@@ -37,6 +37,9 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-031 | How do normal customers sign in? | Email and password. Email verification and account recovery are separate journeys; their proof/delivery details remain to be specified. |
 | PQA-032 | How long is a demonstration workspace accessible? | Expire access after two hours of inactivity or one day from workspace creation, whichever occurs first. A valid visit can resume; after expiry, start a fresh isolated workspace. Cleanup and in-flight-work handling still require specification. |
 | PQA-033 | What happens to a guest basket when signing in to an account with a saved basket? | Combine the baskets and show the result for review. Check quantities, current prices, and availability before checkout. Duplicate-line quantities and conflict presentation remain to be detailed. |
+| PQA-034 | How does a customer reset a forgotten password? | Use a short-lived code sent to the account's stored email address, then allow the customer to choose a new password. Detailed limits and post-reset session behavior remain to be specified. |
+| PQA-035 | What additional sign-in protection applies to staff? | All normal operations-staff and administrator accounts require a password plus an authenticator-app code. Enrollment, recovery, and demonstration handling need detailed rules. |
+| PQA-036 | How are optional demonstration verification/recovery messages delivered? | Use a private in-app sample inbox containing only that visit's synthetic messages. Do not send real email for demonstration personas or expose normal customer codes. Normal customer email delivery remains separate. |
 
 ## Baseline and outstanding detail
 

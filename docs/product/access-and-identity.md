@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-006, DEC-008, DEC-020 through DEC-031; PQA-022 through PQA-033. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
+References: DEC-006, DEC-008, DEC-020 through DEC-034; PQA-022 through PQA-036. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
 
 ## Product intent
 
@@ -13,9 +13,9 @@ NexShop is a complete commerce product with normal customer and staff journeys. 
 | Actor | Confirmed responsibility | Details still open |
 | --- | --- | --- |
 | Guest | Browse, search, prepare a basket, check out without an account, and prove order ownership with an emailed code | Basket merge conflicts, code/session limits, eligible post-purchase actions, and access after account linking |
-| Signed-in customer | Use email/password; register/sign in before email verification; verify email before account checkout or linking guest orders; combine and review baskets at sign-in | Verification/recovery proof, normal account-session rules, and detailed linking/merge eligibility |
-| Operations staff | Fulfillment/post-purchase work and refund-proposal preparation | Exact cancellation, return, exchange, and stock-adjustment authority; cannot authorize refunds independently |
-| Store administrator | Staff responsibilities plus catalog, prices, stock, staff-access management, and refund authorization; cannot approve own refund proposals | Staff provisioning and other privileged action restrictions |
+| Signed-in customer | Use email/password and email-code password recovery; verify email before account checkout or linking guest orders; combine and review baskets at sign-in | Email-verification method, proof/session limits, and detailed linking/merge eligibility |
+| Operations staff | Password/authenticator sign-in; fulfillment/post-purchase work and refund-proposal preparation | Enrollment/recovery and exact cancellation, return, exchange, and stock-adjustment authority; cannot authorize refunds independently |
+| Store administrator | Password/authenticator sign-in; staff responsibilities plus catalog, prices, stock, staff-access management, and refund authorization; no self-approval | Staff provisioning/recovery and other privileged action restrictions |
 | Demonstration participant | Explore customer, operations, and administrator roles in isolated data until two hours idle or one day from creation; no real staff invitations, global settings, or cross-visitor access | Reset/cleanup, session linkage, persona counts, and privileged-action simulation |
 
 These are responsibilities, not a complete permission matrix. Do not infer unrestricted refunds, global account management, or unrestricted access to every visitor's records from a role name. Deployment-owner operations and global secrets are not established storefront/dashboard permissions.
@@ -40,6 +40,9 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | FR-ACC-014 | Normal customer sign-in uses email and password. Verification and recovery are separate journeys. |
 | FR-ACC-015 | Expire demonstration-workspace access at the earlier of two hours of inactivity and one day from creation. A later visit starts with fresh isolated data rather than inheriting an expired workspace. |
 | FR-ACC-016 | Combine the guest basket with the saved account basket when signing in, present the combined result for review, and check quantities, current prices, and availability before checkout. |
+| FR-ACC-017 | Customer password recovery requires a short-lived code delivered to the account's stored email before allowing a new password. |
+| FR-ACC-018 | All normal operations-staff and administrator accounts require a password plus an authenticator-app code for sign-in. Enrollment and factor-recovery rules must be specified before implementation. |
+| FR-ACC-019 | Deliver demonstration-persona verification/recovery messages only to the visit's private synthetic inbox. Never expose normal customer codes there or send real email for these personas. |
 
 ## Initial journey catalog
 
@@ -48,10 +51,10 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | WF-ACC-001 | Browse and prepare a basket as a guest | Entry behavior and combine/review at sign-in confirmed; conflict/concurrency details pending |
 | WF-ACC-002 | Complete guest checkout and later access the order | Email-code ownership proof confirmed; access flow below; timing and detailed failure rules pending |
 | WF-ACC-003 | Register and sign in as a customer | Email/password and sign-in before verification confirmed; proof/session details pending |
-| WF-ACC-004 | Recover account access | Required; recovery proof, delivery, and expiry rules pending |
+| WF-ACC-004 | Recover account access | Customer email-code password recovery confirmed; limits, session changes, and staff factor recovery pending |
 | WF-ACC-005 | Associate guest orders with an account | Verified-email matching and customer opt-in confirmed; flow below; detailed eligibility and post-link access pending |
 | WF-ACC-006 | Enter and switch roles within an isolated demonstration visit | Role types, restrictions, and idle/absolute expiry confirmed; session linkage, persona counts, and cleanup/reset details pending |
-| WF-ACC-007 | Perform staff actions under role permissions | Roles and refund approval split confirmed; remaining action matrix pending |
+| WF-ACC-007 | Perform staff actions under role permissions | Roles, staff authenticator requirement, and refund approval split confirmed; remaining action matrix and enrollment/recovery pending |
 
 Full normal flows, branches, remaining timers, resulting states, and diagrams will follow the outstanding decisions. This document selects email/password for normal customer sign-in and the demonstration idle/absolute access limits. It does not select an identity provider, wire contract, token format, normal account-session duration, or verification/recovery timing.
 
@@ -81,6 +84,22 @@ When an unverified customer reaches a protected step, present the verification r
 
 Verification method, proof lifetime, retry limits, changed-email behavior, and other account actions requiring verification remain to be specified. Do not treat the guest order-access code as an unrestricted account sign-in credential.
 
+## Customer password recovery: WF-ACC-004
+
+1. The customer requests password recovery for an account.
+2. For an eligible account, send a short-lived recovery code to its stored email address. The requester cannot substitute the destination.
+3. Validate the submitted proof for the account and recovery purpose before allowing a new password.
+4. Apply the new password and consume the recovery proof. Repeated use must not authorize another reset.
+5. Apply the session-invalidation policy once that policy is specified.
+
+Use a generic pre-verification response and bounded request/attempt behavior. Wrong, expired, reused, or differently scoped codes must not reset a password. A guest-order access code is not an account-recovery code. Password recovery does not automatically waive an additional staff authenticator requirement. Code lifetime, delivery failure, resend rules, session invalidation, and staff recovery remain open.
+
+## Normal staff sign-in
+
+Both operations staff and store administrators sign in with a password and an authenticator-app code. Password validation alone does not grant a staff session. Define enrollment, failed-attempt handling, lost-factor recovery, factor changes, and privileged-session invalidation before implementing normal staff access.
+
+Normal staff account provisioning and authenticator recovery are distinct from the optional demonstration path. Public demonstration controls must not create normal staff accounts, reveal real factors, or disable staff verification.
+
 ## Explicit guest-order linking: WF-ACC-005
 
 Preconditions: the customer is signed in and the account email is verified. Eligibility and access after linking still require final rules.
@@ -109,6 +128,14 @@ Demonstration access expires at the earlier of `last qualifying activity + 2 hou
 
 Define what counts as qualifying visitor activity and how role views share the activity clock. Access expiry is distinct from physical deletion: specify how pending test payments, queued events, reconciliation, and stored records are settled or retired before cleanup. No immediate destructive cleanup behavior is selected by the access-lifetime decision.
 
+### Private synthetic inbox
+
+Each demonstration visit has a private in-app inbox for its synthetic verification and recovery messages. It is part of the same isolated workspace, not a global mailbox. Demonstration-persona flows do not send real email. Normal customer and staff messages or codes must never be copied into this inbox, even if a request attempts to label a normal identity as a demonstration identity.
+
+Use the inbox to demonstrate proof entry and expiry rather than pretending an external email was delivered. The application must determine message scope from the authorized identity/workspace. Authentication-factor demonstration details remain open; an authenticator-app factor must not be represented as a normal customer email-code factor.
+
+Normal customer delivery must still be validated at $0 under VERIFY-010. The sample inbox does not establish real email-provider access or replace the normal account recovery requirement.
+
 ## Verification catalog
 
 The following are planned acceptance cases, not executed tests:
@@ -131,7 +158,10 @@ The following are planned acceptance cases, not executed tests:
 - **TV-ACC-016:** Normal customer sign-in uses email/password and does not silently verify the contact email.
 - **TV-ACC-017:** Either idle expiry or the absolute one-day boundary denies further workspace access; continued activity cannot extend the absolute deadline or resurrect expired access.
 - **TV-ACC-018:** Signing in combines and presents guest/account baskets for review; checkout revalidates quantities, current prices, and availability.
+- **TV-ACC-019:** Password recovery accepts only valid account/purpose-scoped email proof; invalid, expired, reused, or guest-order codes cannot authorize a reset.
+- **TV-ACC-020:** Password-only sign-in cannot grant either normal staff role; both require the authenticator step.
+- **TV-ACC-021:** Synthetic inbox messages are visible only within their visit; normal identities cannot route their codes into that inbox and demonstration personas do not trigger real email delivery.
 
 ## Next decisions
 
-Decide verification/recovery methods and staff security; code/normal-account-session limits and account-linking edge cases; basket merge conflicts; remaining staff permissions; demonstration persona counts, activity, reset, and cleanup rules. Keep these decisions separate from provider or framework selection, which belongs to implementation branches.
+Decide email-verification proof and code/session limits; staff invitations, factor enrollment/recovery, and remaining action permissions; account-linking edge cases and basket conflicts; demonstration persona counts, activity, reset, cleanup, and authenticator presentation. Keep these decisions separate from provider or framework selection, which belongs to implementation branches.
