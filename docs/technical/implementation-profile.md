@@ -36,7 +36,7 @@ These preserve the existing implementation candidates without imposing them on f
 ## Payments, shipping, and search
 
 - **Stripe test mode** is the payment integration direction. Verify account/test-key access, signed webhooks, safe retries, reconciliation, duplicate processing, and test refunds. Do not process live money or store raw card details.
-- **EasyPost test mode** plus a clearly labeled simulator is the shipping direction. Verify account/wallet/ship-from prerequisites and usable test credentials at $0. Demonstrate rates, test labels, and tracking only to the extent supported by the validated test account. Test labels are not usable postage.
+- **EasyPost test mode** plus a clearly labeled simulator is the shipping direction. Account signup was reported complete on 21 October 2026. Test-key access, wallet/ship-from prerequisites, no-charge eligibility, and API calls have not been verified. Demonstrate rates, test labels, and tracking only to the extent supported by the validated test account. Test labels are not usable postage. No account identifiers or credentials are stored in this document.
 - **Natural-language search** starts without a paid inference dependency. Evaluate a compact query runtime and precomputed product indexing against keyword search. The model, license, execution location, resource use, and evaluation set remain open. Optional free hosted inference is a later candidate, subject to no-charge verification.
 - **Identity-provider selection** remains open. Implement the [shared access specification](../product/access-and-identity.md): customer email/password, verification gates, email-code password recovery, staff password/authenticator sign-in, and isolated demonstration personas with a private synthetic inbox. Customer/staff views within a demonstration visit must reference the same isolated records. Concrete provider and factor-presentation choices remain pending.
 
@@ -49,13 +49,13 @@ These preserve the existing implementation candidates without imposing them on f
 | VERIFY-003 | Neon Free PostgreSQL | Storage/compute/transfer quotas, per-service access, connection budget, sleep, and export/restore |
 | VERIFY-004 | Upstash Free Redis | Free account access, operation/bandwidth/storage quotas, compatibility, expiry, and quota-exhaustion behavior |
 | VERIFY-005 | CloudAMQP Little Lemur RabbitMQ | Free account access, connections, capacity, inactivity deletion, queue behavior, and reconnect/replay |
-| VERIFY-006 | EasyPost test environment | Account prerequisites, free test credentials, available carriers, labels, tracking callbacks, and simulator parity |
+| VERIFY-006 | EasyPost test environment | Signup reported complete; verify remaining account prerequisites, free test credentials, available carriers, labels, tracking callbacks, and simulator parity |
 | VERIFY-007 | Compact semantic-search runtime | Model/license suitability, measured resource use and query latency, relevance, and honest fallback |
 | VERIFY-008 | Optional free hosted inference | Free quota, account prerequisites, no paid overage, privacy, and fallback |
 | VERIFY-009 | Stripe test access | Test credentials, signed webhook delivery after service wake-up, and test refunds |
 | VERIFY-010 | Normal customer email delivery; provider not selected | Free access, sender activation, quotas, delivery/retries, verification/recovery usability, and separation from synthetic inboxes |
 
-All hosting choices remain unverified candidates. No account, database, broker, paid resource, or deployment has been provisioned by branch creation. The budget is strictly $0; prefer no-payment-method services and do not enable automatic billable overages. Published free allowances do not prove a usable end-to-end demo or guarantee future free access. Record actual measurements and dated provider terms before accepting a deployment.
+All hosting choices remain unverified candidates. A shipping-provider account has been created externally as reported above; no test API calls or no-charge prerequisites are verified by that report. No hosting deployment, database, broker, or paid resource has been provisioned by this documentation. The budget is strictly $0; prefer no-payment-method services and do not enable automatic billable overages. Published free allowances do not prove a usable end-to-end demo or guarantee future free access. Record actual measurements and dated provider terms before accepting a deployment.
 
 ## Provider research references
 
