@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-005, DEC-010, DEC-041 through DEC-050; PQA-008, PQA-015, PQA-043 through PQA-053. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [catalog, basket, and staff stock](https://github.com/tengtium-tech/NexShop/issues/9).
+References: DEC-005, DEC-010, DEC-041 through DEC-050, DEC-053, DEC-062, DEC-064; PQA-008, PQA-015, PQA-043 through PQA-053, PQA-056, PQA-065, PQA-067. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [catalog, basket, and staff stock](https://github.com/tengtium-tech/NexShop/issues/9).
 
 ## Product model
 
@@ -66,6 +66,8 @@ This is an all-or-nothing business outcome, not a promise of a cross-service dat
 After verified payment and stock commitment, the order's allocation must not be released by an old unpaid-reservation expiry operation. For eligible reservation-expiry recovery after verified late payment and release, try to reacquire all original stock without creating a new purchase or overselling. Partial recovery does not permit partial fulfillment: release those provisional holds and route cancellation/refund if complete recovery is impossible. Do not both commit fulfillment and compensate the same payment. An explicitly cancelled or definitively declined order cannot be silently revived by this path; conflicting evidence requires reconciliation/review. See [checkout and payments](checkout-and-payments.md).
 
 Whole-order, selected-item, and partial-quantity cancellations are supported under the confirmed fulfillment cutoffs. Release only applicable cancelled allocations and preserve the remaining purchase; duplicate requests must not credit stock twice. Late-payment recovery must not restore explicitly cancelled quantities. Exact partial-cancellation payment/allocation transitions remain open. A physically returned item does not become saleable merely because it was received; inspection and disposition rules are still required. See [cancellation and refunds](cancellation-and-refunds.md) and [returns and exchanges](returns-and-exchanges.md).
+
+For exchanges, reserve replacement stock only after return inspection passes and the customer accepts the replacement quote, before collecting extra payment. Earlier replacement selection does not hold stock. Dispatch additionally requires committed replacement stock and the exchange's settlement gates. Exchange hold expiry and failed/late settlement recovery remain open; do not assume the normal checkout hold automatically defines them. See [exchange confirmation and dispatch](returns-and-exchanges.md#wf-exc-002-confirm-reserve-settle-and-dispatch).
 
 ## Verification catalog
 

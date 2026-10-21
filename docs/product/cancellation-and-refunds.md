@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-060; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-063. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
+References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-060, DEC-063, DEC-064; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-063, PQA-066, PQA-067. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
 
 ## Confirmed cancellation boundary
 
@@ -72,6 +72,8 @@ These calculations do not waive operations preparation, required inspection for 
 
 Return postage is distinct from the original outbound delivery charge. Customers bear change-of-mind return postage, while the store covers confirmed defective, arrival-damaged, or incorrect-item cases. This responsibility does not yet choose a deduction from the item refund, a prepaid-label mechanism, or a reimbursement amount. See [returns and exchanges](returns-and-exchanges.md).
 
+For a cheaper-variant exchange, the difference refund follows the same original-method and distinct-administrator approval rules. Once the other exchange dispatch gates are met, refund approval permits replacement dispatch while provider completion is still pending. Keep the refund outstanding and reconcile failures/uncertainty without duplicate refunds; dispatch itself does not complete it. An exchange's internal original-item credit is not a store-credit balance or authorization for an additional full item refund. See [exchange valuation and workflow](returns-and-exchanges.md#exchange-valuation).
+
 ## Verification catalog
 
 These are planned cases, not executed tests:
@@ -96,4 +98,4 @@ These are planned cases, not executed tests:
 
 ## Next decisions
 
-Specify detailed allocation/rounding and prior-adjustment handling, staff review authority/timing, inventory release, pending/unknown-payment transitions, return handling/inspection, fault-case amounts and exception policies, and exchange settlement. Whole/partial pre-dispatch and accepted change-of-mind refund components, original-method destination, and return-postage responsibility are confirmed. Preserve the full post-purchase scope while each workflow is completed.
+Specify detailed allocation/rounding and prior-adjustment handling, staff review authority/timing, inventory release, pending/unknown-payment transitions, return handling/inspection, fault-case amounts, and exchange tax/delivery, hold, and failed/late settlement recovery. Exchange item-price differences and separately completed approved refunds are confirmed alongside the standard cancellation/return rules. Preserve the full post-purchase scope while each workflow is completed.

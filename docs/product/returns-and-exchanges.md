@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-052, DEC-054 through DEC-061; PQA-025 through PQA-029, PQA-038, PQA-055, PQA-057 through PQA-064. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
+References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-052, DEC-054 through DEC-064; PQA-025 through PQA-029, PQA-038, PQA-055, PQA-057 through PQA-067. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
 
 ## Confirmed standard return policy
 
@@ -10,7 +10,7 @@ Accept standard return requests within thirty days after recorded delivery. This
 
 Opened items may qualify after reasonable tryout if inspection finds the item undamaged and all required accessories included. Opening the packaging alone is not a rejection reason. Reasonable tryout does not automatically approve a refund or waive inspection. Detailed condition criteria, accessory lists, evidence, and disputed findings remain to be specified.
 
-Defects, damage on arrival, and delivery problems need separate rules. Do not silently apply an unopened-only rule, assume every damaged item is a change-of-mind return, or invent an exception deadline. Exchanges may select the same variant or another variant of the same product; price differences, reservation, and replacement fulfillment remain open.
+Defects, damage on arrival, and delivery problems need separate rules. Do not silently apply an unopened-only rule, assume every damaged item is a change-of-mind return, or invent an exception deadline. Exchanges may select the same variant or another variant of the same product. Reservation follows passed inspection and accepted quote; item-price differences and dispatch gates are confirmed below, while tax/delivery and recovery details remain open.
 
 ## Requirements
 
@@ -27,6 +27,10 @@ Defects, damage on arrival, and delivery problems need separate rules. Do not si
 | FR-RET-009 | Accepted change-of-mind returns refund original net paid item amounts plus associated test tax without original outbound delivery, including when all items are returned. |
 | FR-EXC-001 | Allow exchange selection of the same sellable variant or another variant belonging to the same product; do not accept another product as an exchange replacement. |
 | FR-EXC-002 | Validate replacement product/variant identity authoritatively; selection alone does not guarantee stock, freeze its price, create a reservation, or authorize dispatch. |
+| FR-EXC-003 | Reserve replacement stock after passed inspection and customer acceptance of the replacement quote, before collecting any extra payment. |
+| FR-EXC-004 | An identical-variant replacement has zero item-price difference. For another variant, compare its accepted current item price with the original item's net paid amount; collect a positive difference or refund a negative difference. |
+| FR-EXC-005 | Require passed inspection, committed replacement stock, verified extra payment when due, and required approval of a cheaper-variant refund before dispatch. |
+| FR-EXC-006 | An approved difference refund may complete after replacement dispatch; retain an outstanding refund/reconciliation record until verified completion without duplicate execution. |
 
 ## WF-RET-001: request a standard return
 
@@ -57,9 +61,29 @@ Approved change-of-mind refunds use original net paid amounts for the accepted r
 
 The customer may request the same variant or another variant of the same product, such as a different color or layout. Resolve the original purchase's product and the requested replacement variant using authoritative records. A matching display name or a changed client identifier is not proof that two variants belong to the same product. Recheck the authorized case and selection before committing exchange effects.
 
-Cross-product replacement is outside the selected exchange scope. Do not silently substitute another product or variant if the chosen replacement is unavailable. The first release's no-backorder policy remains applicable. Eligibility for an exchange, case review/inspection, when replacement stock is reserved, reservation lifetime, original-item valuation, replacement pricing, tax/shipping differences, settlement, and dispatch timing remain open. Selection alone does not hold stock or complete any of those steps.
+Cross-product replacement is outside the selected exchange scope. Do not silently substitute another product or variant if the chosen replacement is unavailable. The first release's no-backorder policy remains applicable. Eligibility for an exchange, detailed case review/inspection, hold lifetime, shortage alternatives, tax/shipping differences, and settlement recovery remain open. Earlier selection does not hold stock or complete any of those steps; the reservation and dispatch gates below still apply.
 
 Preserve the original purchase and the replacement/case relationship rather than overwriting the historical item with the new variant. Exact records and transitions require design. Exchanges must not duplicate a refund, replacement allocation, or shipment under replay/concurrent requests. Declining a replacement does not silently create an approved refund; any alternative return/refund follows its own eligibility and approval rules.
+
+## Exchange valuation
+
+An identical-variant exchange has no item-price difference, even if that variant's catalog price has changed. This is not a decision that all exchange tax and shipping adjustments are zero.
+
+For another variant of the same product, use the original item's net paid amount as the item-value credit against the replacement's accepted current item price. A higher replacement price requires a test top-up; a lower price requires a difference refund; an equal price has no item-price settlement. Preserve the original purchase valuation and the accepted replacement quote. Do not silently charge a revised quote or apply the original credit to a second exchange/full return refund as well.
+
+This credit is valuation within the exchange, not a spendable store-credit balance. Difference refunds follow the original-payment-method and distinct-administrator approval rules. Exact unit-level discount allocations, quantity handling, test-tax/delivery adjustments, rounding, multiple payment records, and later repeat-exchange valuation require specification.
+
+## WF-EXC-002: confirm, reserve, settle, and dispatch
+
+1. Verify authorized case access, passed inspection, and eligibility under the final exchange rules.
+2. Present the selected same-product variant and replacement quote with the item-value credit, any item-price difference, and separately determined test-tax/delivery components. Obtain customer acceptance. If the quote changes before commitment, require review again.
+3. Reserve the accepted replacement stock under authoritative inventory controls. Do not collect extra payment while stock admission is unknown or unsuccessful. Selection or return authorization before inspection does not hold stock.
+4. If extra payment is due, collect and verify its test-payment outcome. A timeout or a browser success screen is not verified payment; reconcile uncertainty without another independent charge.
+5. If a difference refund is due, operations prepares the proposal and a different administrator approves it under the existing rules. Approval must match the current proposal; a material change requires fresh approval.
+6. Permit dispatch only when inspection has passed, replacement stock is committed, any required extra payment is verified, and any required difference refund is approved. Recheck the authoritative case, allocation, and settlement outcomes rather than trusting a stale page.
+7. If the refund is approved but incomplete, track it as outstanding while allowing otherwise eligible dispatch. Provider failure or uncertainty must enter reconciliation/review; dispatch does not mark the refund complete or remove the customer's pending refund.
+
+Exact exchange hold expiry, decline/late-payment recovery, quote lifetime, and shortage/rejection alternatives remain open. The checkout's fifteen-minute pending-payment reservation is not automatically an exchange hold policy. Do not reuse checkout expiry recovery blindly to dispatch a replacement, consume the original credit twice, or refund both the item credit and the difference independently. Preserve one coherent case outcome across retries, callbacks, and concurrent stock/refund/dispatch work. Detailed states and contracts remain design work.
 
 All public demonstration purchases, returns, and shipping operations remain synthetic/test-only under the $0 constraint. These workflows are documented requirements, not implementation or integration evidence.
 
@@ -81,7 +105,13 @@ These are planned cases, not executed tests:
 - **TV-EXC-001:** Same-variant and alternate-variant selections belonging to the original product are allowed; another product or a manipulated product/variant association is rejected.
 - **TV-EXC-002:** Replacement selection does not silently reserve stock, authorize dispatch, create a backorder, or substitute an unavailable variant.
 - **TV-EXC-003:** Replayed or competing exchange requests cannot duplicate replacement/refund effects or overwrite the original purchased-variant history.
+- **TV-EXC-004:** No replacement stock is held before passed inspection and customer quote acceptance; any extra payment is blocked until replacement stock is reserved.
+- **TV-EXC-005:** An identical-variant exchange has zero item-price difference after a catalog edit; an alternate same-product variant uses original net paid credit against the accepted current replacement item price.
+- **TV-EXC-006:** A changed quote requires review; original credit cannot also fund another replacement or a duplicate full item refund.
+- **TV-EXC-007:** Failed, unknown, or unverified extra payment blocks dispatch. Missing/self-approved/stale refund authorization also blocks dispatch when a difference refund is due.
+- **TV-EXC-008:** Passed inspection and committed stock plus verified top-up/required refund approval permit dispatch while that approved refund is pending; its provider outcome is still reconciled to verified completion.
+- **TV-EXC-009:** Repeated payment/refund callbacks or dispatch attempts cannot duplicate charges, difference refunds, stock commitments, or replacement shipments.
 
 ## Next decisions
 
-Define exact window boundaries, partial return scope, request review, postage mechanisms/instructions, receipt deadlines, detailed inspection criteria, fault confirmation/eligibility/refund components, detailed amount allocation, restocking, and exchange stock/price/settlement/dispatch rules. Standard change-of-mind refund components, postage responsibility, original-method refunds, and same-product variant replacement scope are confirmed. Keep unresolved details visible while preserving the full post-purchase scope.
+Define exact window boundaries, partial return/exchange quantities, request review, postage instructions, receipt deadlines, inspection criteria, fault policies, detailed amount allocation, restocking, exchange test-tax/delivery adjustments, quote/hold lifetime, shortages, and failed/late settlement recovery. Exchange scope, reservation trigger, item-price valuation, dispatch gates, and separate approved-refund completion are confirmed. Keep unresolved details visible while preserving the full post-purchase scope.
