@@ -2,13 +2,15 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-009, DEC-012, DEC-042, DEC-051, DEC-052, DEC-072, DEC-073, DEC-075, DEC-076; PQA-044, PQA-054, PQA-055, PQA-075, PQA-076, PQA-078, PQA-079. Delivery tasks: [search and shipping workflows](https://github.com/tengtium-tech/NexShop/issues/4) and [shipping implementation](https://github.com/tengtium-tech/NexShop/issues/12).
+References: DEC-009, DEC-012, DEC-042, DEC-051, DEC-052, DEC-072, DEC-073, DEC-075 through DEC-079; PQA-044, PQA-054, PQA-055, PQA-075, PQA-076, PQA-078 through PQA-082. Delivery tasks: [search and shipping workflows](https://github.com/tengtium-tech/NexShop/issues/4) and [shipping implementation](https://github.com/tengtium-tech/NexShop/issues/12).
 
 ## Confirmed direction
 
 The public demonstration uses synthetic addresses and test shipping. Checkout offers available test delivery services and prices. When the test provider is unavailable, offer a clearly labeled simulator fallback. A simulated quote is not a live carrier quote or a promise of actual delivery. No live label purchase or real delivery is authorized by this specification.
 
 Use one stock location in the first release. Provider selection, credentials, actual free access, supported test services, and integration evidence belong on implementation branches. Account signup alone does not verify any of these capabilities. The $0 constraint applies to quoting, test fulfillment, labels, tracking, and retry behavior.
+
+First-release synthetic destinations are limited to the contiguous US and Washington, DC. Alaska, Hawaii, territories, and other countries are outside that boundary. Enforce destination eligibility before quote/order acceptance; a simulator fallback does not expand coverage. An eligible region is not proof of a valid address or an available test service. Detailed address, postal, service, origin, and parcel validation still require specification and provider verification.
 
 ## Requirements
 
@@ -21,10 +23,11 @@ Use one stock location in the first release. Provider selection, credentials, ac
 | FR-SHP-005 | Preserve visitor-workspace isolation across quotes, test shipments, tracking, retries, and callbacks. |
 | FR-SHP-006 | Treat packing start and dispatch as authoritative fulfillment milestones for cancellation checks; a stale page cannot authorize cancellation after the applicable boundary. |
 | FR-SHP-007 | Show customer-paid change-of-mind replacement outbound delivery in the accepted exchange quote; the store covers confirmed faulty, arrival-damaged, or incorrect-item replacement delivery. Keep return postage and original outbound delivery separate. |
+| FR-SHP-008 | Limit first-release synthetic shipping destinations to the contiguous US and Washington, DC, including when using simulator fallback; regional eligibility does not prove test-provider service coverage. |
 
 ## WF-SHP-001: select delivery
 
-1. Obtain the checkout's synthetic address and parcel inputs under their eventual validation rules.
+1. Obtain the checkout's synthetic address and parcel inputs. Enforce contiguous-US/DC destination eligibility and the eventual detailed address/parcel validation rules.
 2. Request eligible delivery options from the test adapter under the verified implementation's $0 limits.
 3. If the provider is unavailable, explain that condition and offer clearly labeled simulated options. Do not silently present fabricated rates as provider quotes.
 4. Show the service, delivery price, and source before selection and include the chosen charge in the reviewed total.
@@ -32,6 +35,8 @@ Use one stock location in the first release. Provider selection, credentials, ac
 6. Preserve the accepted commercial snapshot. An expired quote or later provider outage does not authorize a silent increase to the paid order's total.
 
 Do not assume test-provider and simulator identifiers are interchangeable. Their relationship to later fulfillment needs an explicit adapter contract. If neither source can produce an eligible option, do not invent one or silently omit delivery charges; present the unavailable condition. Retry limits and the exact recovery experience remain to be specified.
+
+The reviewed customer-paid outbound delivery amount is subject to the illustrative eight-percent test tax and is not discounted by an item promotion code. Preserve accepted delivery and associated test-tax components for later refund rules. Test-provider or simulated rates are inputs to the shared review, not authority to override the illustrative tax policy or original accepted totals. See [checkout totals](checkout-and-payments.md#demonstration-totals-and-promotion-codes).
 
 ## Fulfillment boundaries
 
@@ -56,7 +61,8 @@ These are planned cases, not executed tests:
 - **TV-SHP-007:** Replacement delivery payer follows the confirmed exchange reason and appears in the accepted quote when customer-paid; no component is silently substituted for original delivery or return postage.
 - **TV-SHP-008:** Missing/undelivered parcel reports remain distinct from delivered-item fault/return windows and cannot create false delivery evidence.
 - **TV-SHP-009:** An authorized return's recorded handover within fourteen days remains timely despite later transit/receipt/inspection; label creation or replayed notices alone cannot prove carrier handover.
+- **TV-SHP-010:** Outside-boundary destinations are rejected consistently by test-provider and simulator paths; an eligible region alone cannot establish address validity or service availability.
 
 ## Next decisions
 
-Specify origin, address/service eligibility, parcel weights/dimensions, quote expiry, rate/rounding rules, fulfillment adapter behavior after provider failure, label/dispatch evidence, tracking, and notifications. Confirm free integration access with actual evidence on each implementation branch.
+Specify origin, detailed address/service validation within the selected region, parcel weights/dimensions, quote expiry, rate/rounding rules, provider-failure behavior, label/dispatch evidence, tracking, and notifications. Destination scope is confirmed; free integration access and actual service coverage still require evidence on each implementation branch.

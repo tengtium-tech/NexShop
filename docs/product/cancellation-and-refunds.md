@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-060, DEC-063, DEC-064, DEC-068, DEC-074 through DEC-076; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-063, PQA-066, PQA-067, PQA-071, PQA-077 through PQA-079. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
+References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-060, DEC-063, DEC-064, DEC-068, DEC-074 through DEC-078; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-063, PQA-066, PQA-067, PQA-071, PQA-077 through PQA-081. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
 
 ## Confirmed cancellation boundary
 
@@ -72,6 +72,8 @@ For an accepted post-delivery change-of-mind return, DEC-060 refunds accepted re
 For an approved confirmed-fault refund, DEC-074 uses affected items' original net paid amounts plus associated test tax. Retain original outbound delivery for partial fault refunds and refund it in full only if all purchased items qualify. All-selected case lines, all remaining lines, or mixed fault/change-of-mind reasons do not by themselves establish that condition. Reconcile earlier item/delivery refunds so staged cases cannot refund the same component twice. Store-covered return postage remains a separate component; detailed tax/rounding and mixed/prior-adjustment allocation still require design.
 
 These calculations do not waive operations preparation, required inspection for ordinary returns, or distinct-administrator approval. Detailed unit-level discount/test-tax allocations, rounding, prior-adjustment reconciliation, and multiple payment records still need explicit design. Never substitute current catalog prices or an undiscounted list total for original net paid amounts. Unpaid or uncaptured amounts are not refundable captured funds; cancellation/payment adjustment before capture remains separate lifecycle work.
+
+Accepted amounts use the illustrative eight-percent tax on net items after the order's single item-discount code and on customer-paid outbound delivery. Preserve original discount and component-tax allocations. Refund associated accepted tax with the eligible refunded component; retaining original delivery retains its associated tax. Do not recalculate a promotion threshold or a later edited rule to reprice retained items. Detailed unit rounding and exchange tax offsets remain open. See [checkout totals](checkout-and-payments.md#demonstration-totals-and-promotion-codes).
 
 Return postage is distinct from the original outbound delivery charge. Customers bear change-of-mind return postage, while the store covers confirmed defective, arrival-damaged, or incorrect-item cases. This responsibility does not yet choose a deduction from the item refund, a prepaid-label mechanism, or a reimbursement amount. See [returns and exchanges](returns-and-exchanges.md).
 
