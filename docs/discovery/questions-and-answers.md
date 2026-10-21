@@ -83,6 +83,9 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-077 | What does an approved confirmed-fault refund include? | Affected items at original net paid amounts plus associated test tax. Retain original outbound delivery for a partial fault refund; refund it in full if all purchased items qualify for the fault refund. Store-covered return postage remains separate. |
 | PQA-078 | How soon must authorized returns be handed to the carrier? | Within fourteen days of staff authorization, using recorded carrier handover. Later carrier transit does not make an on-time handover late; the handover window is separate from the thirty-day request/report window and warehouse receipt/inspection. |
 | PQA-079 | How are the thirty-day standard-return and delivered-item fault-report windows measured? | Thirty elapsed days, or thirty times twenty-four hours, after recorded delivery. Accept submission at or before that fixed deadline, independent of visitor timezone. |
+| PQA-080 | How is demonstration test tax calculated? | Use a clearly labeled illustrative eight-percent rate on net item amounts and customer-paid outbound delivery. Preserve accepted component amounts for later refunds; do not claim to calculate actual US sales tax. |
+| PQA-081 | Are promotion codes included in the first release? | Yes. Allow one percentage or fixed-amount item-discount code per order, without stacking codes or discounting delivery. Preserve accepted discount allocations. |
+| PQA-082 | Which destinations can first-release synthetic shipping addresses use? | The contiguous US and Washington, DC. This is the planned product boundary; actual test-provider service coverage remains unverified. |
 
 ## Baseline and outstanding detail
 

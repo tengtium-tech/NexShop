@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-053, DEC-056, DEC-057, DEC-059, DEC-060, DEC-068, DEC-074; PQA-047 through PQA-056, PQA-059, PQA-060, PQA-062, PQA-063, PQA-071, PQA-077. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
+References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-053, DEC-056, DEC-057, DEC-059, DEC-060, DEC-068, DEC-074, DEC-077 through DEC-079; PQA-047 through PQA-056, PQA-059, PQA-060, PQA-062, PQA-063, PQA-071, PQA-077, PQA-080 through PQA-082. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
 
 ## Confirmed checkout behavior
 
@@ -33,10 +33,38 @@ Stock admission is all-or-nothing for the confirmed purchase. If any requested l
 | FR-CHK-013 | After definitive decline, release the failed attempt's stock, preserve the basket, and require a fresh checkout review and new order; the declined order cannot accept another payment. |
 | FR-CHK-014 | A newly confirmed purchase after decline revalidates current prices and stock and gets its own fifteen-minute reservation. It does not extend or revive the old order. |
 | FR-CHK-015 | Include the selected test or clearly labeled simulated delivery service/rate in the reviewed total; changed delivery charges require review before acceptance. |
+| FR-CHK-016 | Apply a clearly labeled illustrative eight-percent test tax to net item amounts and customer-paid outbound delivery; do not represent it as actual US sales tax. |
+| FR-CHK-017 | Accept at most one percentage or fixed-amount item-discount code per order, without code stacking or delivery discounts. |
+| FR-CHK-018 | Preserve accepted discount and item/delivery/test-tax component allocations for payment, cancellation, refund, and exchange accounting. |
+| FR-CHK-019 | Enforce the first-release contiguous-US/DC synthetic destination boundary before accepting delivery options or a purchase; simulator fallback does not expand it. |
+
+## Demonstration totals and promotion codes
+
+The public demonstration uses an illustrative eight-percent test tax, labeled as such in quote/review and order/refund presentation. It does not calculate or claim actual US sales tax. Apply the rate to net item amounts after the accepted item discount and to customer-paid outbound delivery. Store-covered shipping costs are not added as customer-paid delivery simply to calculate tax.
+
+Support one percentage or fixed-amount promotion code per order. Discount items, not delivery, and do not stack codes. Preserve the accepted code/rule and its item allocations alongside original prices and quantities. A later promotion edit or expiry must not rewrite an accepted order or its net paid item values. Promotion validity is checked before acceptance; a code becoming invalid cannot silently alter the reviewed amount without explanation and renewed review.
+
+For a normal purchase, the calculation order is:
+
+1. Establish authoritative item prices and quantities.
+2. Validate the single selected promotion and allocate its item discount under the final monetary rules.
+3. Derive net item amounts and add the accepted customer-paid outbound delivery charge.
+4. Calculate illustrative test tax on those components and present item subtotal, item discount, net items, delivery, test tax, and final USD total for review.
+5. On acceptance, preserve component amounts and allocations for the matching test payment and later adjustments.
+
+For example, $100.00 of items with a ten-percent item discount produces $90.00 net items. With $5.00 customer-paid delivery, illustrative test tax is $7.60 and the total is $102.60. This example does not choose a cent-rounding or per-unit allocation algorithm.
+
+Do not produce negative item amounts or charge client-supplied totals. Exact promotion product scope, dates, thresholds, usage limits/reservation, management permissions, fixed discounts exceeding eligible subtotal, cent rounding, per-unit remainder allocation, and repeat/exchange eligibility remain open. Tax/discount rules are shared product behavior and do not select a paid service or provider.
+
+### Refund and exchange implications
+
+Use accepted original net item, discount, delivery, and associated test-tax amounts when refunding eligible components. Refund associated accepted tax when its component is refunded; retaining original delivery also retains its associated tax. Do not re-run current catalog prices, promotion thresholds, or edited rules to increase retained items' prices or invent an original refund amount. Prior refunds and per-unit allocations must prevent duplicate value/tax credits.
+
+Replacement quotes use the illustrative policy and the confirmed customer/store delivery responsibility. Original-item credit is exchange valuation, not another promotion or a store-credit balance. Detailed exchange tax offsets, replacement promotion eligibility, and unit-level rounding require explicit design before implementation. See [cancellation and refunds](cancellation-and-refunds.md) and [returns and exchanges](returns-and-exchanges.md).
 
 ## WF-CHK-001: review and confirm a purchase
 
-Preconditions: a customer has a basket; checkout contact, shipping, and total components must satisfy their product rules. Delivery uses test quotes or clearly labeled simulated fallback rates. Exact address/service eligibility, quote validity, tax, and discount policies remain open. See [shipping and fulfillment](shipping-and-fulfillment.md).
+Preconditions: a customer has a basket and a synthetic destination within the contiguous US or Washington, DC. Delivery uses test quotes or clearly labeled simulated fallback rates. Apply the confirmed single-code item discount and illustrative tax rules above. Detailed address/service validation, quote validity, promotion eligibility/usage, and monetary allocations remain open. See [shipping and fulfillment](shipping-and-fulfillment.md).
 
 1. Identify the customer or guest checkout context and applicable access rules.
 2. Resolve the selected variants and quantities and validate current authoritative prices and availability.
@@ -115,7 +143,11 @@ The following are planned cases, not executed tests:
 - **TV-CHK-014:** A fresh customer confirmation after decline rechecks prices, delivery, and stock and creates one new order/reservation; duplicate events or old confirmation retries cannot create it.
 - **TV-CHK-015:** A timeout/pending outcome cannot trigger the decline retry path or an independent second payment; conflicting later evidence enters reconciliation.
 - **TV-CHK-016:** Delivery quote changes and switching to simulated rates are visible for review; accepted order totals do not change silently afterward.
+- **TV-CHK-017:** One percentage or fixed-amount code discounts items without stacking codes or discounting delivery; a changed/invalid code requires explanation and review rather than a silent total change.
+- **TV-CHK-018:** Illustrative eight-percent tax uses net items and customer-paid outbound delivery; labels do not claim actual US tax calculation.
+- **TV-CHK-019:** Accepted component/discount allocations survive later catalog/promotion edits and are used for eligible original item/delivery/tax refunds without duplicate credits.
+- **TV-CHK-020:** An outside-scope destination cannot bypass admission through client-supplied rates or simulator fallback; an inside-scope address still needs a valid delivery option.
 
 ## Next decisions
 
-Define detailed payment/order states, cancellation interactions, and recovery/compensation races. Then specify quote validity, total calculation, stock consumption, detailed refund allocations, return evidence/exception handling, and exchange settlement. Decline retry, delivery-rate source, cancellation scope/cutoff, original-method refunds, and standard/fault item/delivery refund components are confirmed in the linked workflows. Additional automatic-compensation reasons require explicit rules. Concrete provider behavior belongs on implementation branches after validation.
+Define detailed payment/order states, cancellation/recovery races, quote validity, promotion eligibility/usage/management, fixed-discount limits, monetary rounding/allocations, stock consumption, return evidence/exceptions, and exchange tax/settlement. Illustrative tax, one-code item discounts, destination scope, and standard/fault refund components are confirmed. Additional automatic-compensation reasons require explicit rules. Concrete provider behavior belongs on implementation branches after validation.
