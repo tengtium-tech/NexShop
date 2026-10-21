@@ -31,6 +31,9 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-025 | How does a guest prove order ownership? | Enter an order reference and verify a short-lived code delivered to the email address already associated with that order. An order reference alone does not grant access. Delivery and expiry/attempt rules require further specification. |
 | PQA-026 | How are guest purchases linked to a customer account? | After verifying the account email, offer eligible matching guest orders for the customer to select and link. Do not automatically attach orders or link solely on an unverified email match. |
 | PQA-027 | Who authorizes refunds? | Operations staff review and prepare refund proposals; a store administrator approves them. Operations staff cannot independently authorize a refund. Self-approval and detailed refund eligibility rules remain open. |
+| PQA-028 | When is registered-customer email verification required? | Registration and sign-in are allowed before verification. Require verified email before account-based checkout and before linking guest purchases. Guest checkout remains a separate journey. |
+| PQA-029 | May a refund preparer approve their own proposal? | No. Approval requires a store administrator with a different staff identity from the preparer. An administrator-prepared proposal must be approved by another administrator. |
+| PQA-030 | Which optional demonstration roles are available? | Customer, operations staff, and store administrator. All actions stay within the visit's synthetic workspace. Real staff invitations, global settings, and access to other visitors are disabled. |
 
 ## Baseline and outstanding detail
 

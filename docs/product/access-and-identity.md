@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-006, DEC-008, DEC-020 through DEC-025; PQA-022 through PQA-027. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
+References: DEC-006, DEC-008, DEC-020 through DEC-028; PQA-022 through PQA-030. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
 
 ## Product intent
 
@@ -13,10 +13,10 @@ NexShop is a complete commerce product with normal customer and staff journeys. 
 | Actor | Confirmed responsibility | Details still open |
 | --- | --- | --- |
 | Guest | Browse, search, prepare a basket, check out without an account, and prove order ownership with an emailed code | Basket continuity, code/session limits, eligible post-purchase actions, and access after account linking |
-| Signed-in customer | Shop with an account; use registration/sign-in/recovery; select eligible guest orders to link after email verification | Registration verification, recovery proof, session rules, and detailed linking eligibility |
+| Signed-in customer | Register/sign in before email verification; verify email before account checkout or linking guest orders; use account recovery | Sign-in method, verification/recovery proof, session rules, and detailed linking eligibility |
 | Operations staff | Fulfillment/post-purchase work and refund-proposal preparation | Exact cancellation, return, exchange, and stock-adjustment authority; cannot authorize refunds independently |
-| Store administrator | Staff responsibilities plus catalog, prices, stock, staff-access management, and refund authorization | Staff provisioning, self-approval, and other privileged action restrictions |
-| Demonstration participant | Explore the corresponding customer/staff responsibilities within isolated synthetic session data | Available personas, reset/expiry, session linkage, and privileged-action simulation |
+| Store administrator | Staff responsibilities plus catalog, prices, stock, staff-access management, and refund authorization; cannot approve own refund proposals | Staff provisioning and other privileged action restrictions |
+| Demonstration participant | Explore customer, operations, and administrator roles within isolated synthetic data; no real staff invitations, global settings, or cross-visitor access | Reset/expiry, session linkage, persona counts, and privileged-action simulation |
 
 These are responsibilities, not a complete permission matrix. Do not infer unrestricted refunds, global account management, or unrestricted access to every visitor's records from a role name. Deployment-owner operations and global secrets are not established storefront/dashboard permissions.
 
@@ -34,6 +34,9 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | FR-ACC-008 | Guest order access requires a short-lived verification code sent to that order's stored email address. An order reference alone never grants access. |
 | FR-ACC-009 | Require account-email verification before offering eligible guest orders associated with the same email for linking. The customer explicitly selects the orders to link; no automatic attachment occurs. |
 | FR-ACC-010 | Operations staff may prepare refund proposals. A store administrator must authorize a proposal before refund execution is permitted. Approval is not proof of provider-side refund success. |
+| FR-ACC-011 | Allow registration and sign-in while account email is unverified. Enforce verification before account-based checkout or guest-order linking. |
+| FR-ACC-012 | The refund approver must have administrator authority and a different staff identity from the proposal preparer. Role changes or repeated requests do not bypass this rule. |
+| FR-ACC-013 | Offer customer, operations, and administrator demonstration roles within the same isolated synthetic workspace. Disable real staff invitations, global settings, and cross-visitor access for every demonstration persona. |
 
 ## Initial journey catalog
 
@@ -41,10 +44,10 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | --- | --- | --- |
 | WF-ACC-001 | Browse and prepare a basket as a guest | Entry behavior confirmed; continuity details pending |
 | WF-ACC-002 | Complete guest checkout and later access the order | Email-code ownership proof confirmed; access flow below; timing and detailed failure rules pending |
-| WF-ACC-003 | Register and sign in as a customer | Required; verification and session rules pending |
+| WF-ACC-003 | Register and sign in as a customer | Sign-in before verification confirmed; verification gates below; sign-in/proof/session rules pending |
 | WF-ACC-004 | Recover account access | Required; recovery proof, delivery, and expiry rules pending |
 | WF-ACC-005 | Associate guest orders with an account | Verified-email matching and customer opt-in confirmed; flow below; detailed eligibility and post-link access pending |
-| WF-ACC-006 | Enter and switch roles within an isolated demonstration visit | Required; persona availability, session linkage, and reset rules pending |
+| WF-ACC-006 | Enter and switch roles within an isolated demonstration visit | Three role types and global-action restrictions confirmed; session linkage, persona counts, and reset rules pending |
 | WF-ACC-007 | Perform staff actions under role permissions | Roles and refund approval split confirmed; remaining action matrix pending |
 
 Full normal flows, branches, timers, resulting states, and diagrams will follow the outstanding decisions. No sign-in method, provider, wire contract, token format, or timeout is selected by this document.
@@ -61,6 +64,14 @@ Precondition: a guest purchase exists with a stored contact email. The order ref
 
 Safeguards to specify in detail: single-use proof, generic responses before verification, bounded request/attempt rates, resend behavior, expiry, delivery failure, order-access duration, and privacy-safe audit records. Missing, wrong, expired, or reused proof must not grant access. Normal customer-account access is not granted by guest-order verification.
 
+## Registered-customer verification gate: WF-ACC-003
+
+Registration and sign-in do not require completed email verification. An unverified customer may use public browsing and basket functions. Before placing an account order or linking guest orders, require verified account email. Signing in alone is not proof of email verification.
+
+When an unverified customer reaches a protected step, present the verification requirement and preserve shopping intent. Failure, expiry, or interrupted delivery must not bypass the gate. The guest checkout path remains separate; choosing it does not grant account-order history or guest-order linking privileges.
+
+Verification method, proof lifetime, retry limits, changed-email behavior, and other account actions requiring verification remain to be specified. Do not treat the guest order-access code as an unrestricted account sign-in credential.
+
 ## Explicit guest-order linking: WF-ACC-005
 
 Preconditions: the customer is signed in and the account email is verified. Eligibility and access after linking still require final rules.
@@ -75,9 +86,15 @@ An email typed into an unverified profile is insufficient. Concurrent requests a
 
 ## Refund authority boundary
 
-Operations staff review the case and prepare a proposal for administrator review. The proposal identifies the affected purchase and requested refund. A store administrator approves or rejects it. Execution must use the approved proposal; material changes require a fresh approval. Provider failure or an uncertain result must remain distinct from approval and be reconciled without duplicate refunds.
+Operations staff review the case and prepare a proposal for administrator review. The proposal identifies the affected purchase and requested refund. A store administrator with a different staff identity from the preparer approves or rejects it. An administrator who prepares a proposal also needs approval from another administrator. Switching roles does not change the preparer's identity or permit self-approval. Execution must use the approved proposal; material changes require a fresh approval. Provider failure or an uncertain result must remain distinct from approval and be reconciled without duplicate refunds.
 
-Amount calculations, partial refunds, cancellation/return eligibility, self-approval restrictions, and detailed refund states belong to the upcoming commerce specification. This authority decision does not resolve those business rules.
+Amount calculations, partial refunds, cancellation/return eligibility, and detailed refund states belong to the upcoming commerce specification. This authority decision does not resolve those business rules.
+
+## Optional demonstration-role boundary: WF-ACC-006
+
+Provide customer, operations, and administrator role types within each visit's isolated synthetic workspace. Its personas must observe the same product permissions and refund preparer/approver checks. The demonstration may let one visitor explore multiple synthetic staff identities; that demonstrates identity-level authorization and does not establish two independent real people.
+
+Every demonstration role is denied real staff invitations, global application settings, and access to another visitor's workspace. A demonstration administrator is not a deployment owner or global operator. Choosing a role must not change the workspace scope. Exact persona counts, session access, expiry/reset, and simulated staff-management behavior remain open.
 
 ## Verification catalog
 
@@ -95,7 +112,10 @@ The following are planned acceptance cases, not executed tests:
 - **TV-ACC-010:** Eligible matching guest orders are offered only after verified account-email proof, and only selected orders are linked.
 - **TV-ACC-011:** Concurrent/repeated linking does not create duplicate or conflicting ownership.
 - **TV-ACC-012:** Operations staff cannot authorize a refund; approval and provider execution success remain separate states.
+- **TV-ACC-013:** An unverified account can sign in but cannot place an account order or link guest purchases until verification succeeds.
+- **TV-ACC-014:** An administrator cannot approve their own refund proposal, including after a role change; a different authorized administrator may approve an eligible proposal.
+- **TV-ACC-015:** All three demonstration role types can explore their permitted synthetic workspace, while real invitations, global settings, and cross-visitor actions are denied.
 
 ## Next decisions
 
-Decide registration/contact verification and recovery behavior; code/access-session limits and account-linking edge cases; self-approval and remaining staff permissions; demonstration personas and session lifecycle. Keep these decisions separate from provider or framework selection, which belongs to implementation branches.
+Decide customer sign-in and verification/recovery methods; code/access-session limits and account-linking edge cases; remaining staff permissions; demonstration persona counts and session lifecycle. Keep these decisions separate from provider or framework selection, which belongs to implementation branches.
