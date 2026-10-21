@@ -1,0 +1,60 @@
+# NexShop: concept and project discovery
+
+Version 0.1 | 21 October 2026 | Status: confirmed discovery baseline, detailed product rules pending.
+
+## Purpose and audience
+
+NexShop is a portfolio project demonstrating full-stack development, C#/.NET backend engineering, microservices, and search relevance engineering through an end-to-end online store. Recruiters and hiring engineers should be able to open a public link from LinkedIn or a resume, try the product, and inspect its source, architecture, delivery board, and engineering evidence.
+
+The product is one retailer selling physical tech accessories such as keyboards, headphones, webcams, and hubs. It represents a US store with USD pricing. Multiple independent sellers and marketplace payment allocation are outside this baseline.
+
+## Confirmed product scope
+
+| Capability | Discovery baseline |
+| --- | --- |
+| Customer storefront | React shopping experience for product discovery, basket, checkout, orders, and shipment tracking |
+| Staff operations | Separate staff-facing dashboard for catalog, stock, orders, fulfillment, and tracking |
+| Recruiter access | Shared customer and demo-staff credentials, with data separated by visitor session |
+| Inventory | Limited stock, checkout reservations, overselling prevention, and release after failed or expired payment |
+| Payments | Stripe test mode; payment lifecycle and reliable processing are part of the engineering goal |
+| Shipping | EasyPost test-mode adapter plus an explicitly labeled simulator; provider access must remain free |
+| Post-purchase | Tracking, cancellation, refunds, returns, and exchanges are all in the requested project scope |
+| Search | Natural-language product search; no paid inference dependency first, optional free hosted inference later |
+
+The complete post-purchase scope is required. Delivery may be phased, but returns and exchanges must not be silently removed from the documented product. Their eligibility rules and implementation milestones remain to be specified.
+
+## Demo experience
+
+The public entry point should explain what the project demonstrates and how to try it. The intended journey is sign in with demo credentials, browse or search for a product, add it to a basket, complete a test checkout, and inspect the resulting order. The staff view should make operational behavior visible. A visitor's customer and staff views must be able to inspect that visitor's purchase journey without exposing or changing another visitor's data.
+
+A shared login is the accepted access model. Separate session data is also accepted. The technical mechanism connecting these two requirements remains open; shared credentials alone are not sufficient isolation. Session lifetime, reset behavior, and cross-device continuity need explicit rules.
+
+Use synthetic data, test payments, and test shipping in the recruiter demo. Test labels must not be described as usable postage. A clearly labeled simulator should support repeatable shipping demonstrations when provider-backed testing is unavailable.
+
+## Architecture and budget constraints
+
+Use C#/.NET microservices from the start with independently runnable services and explicit data ownership. React is the confirmed frontend direction; TypeScript remains the proposed implementation language. Exact service count, identity platform, framework versions, and persistence contracts remain technical-design decisions.
+
+The recurring budget is strictly $0. Do not select paid resources, automatic billable overages, or a short-lived credit offer as the long-term operating foundation. No-payment-method plans are preferred. Provider signup eligibility, quota behavior, test access, and hosting limits must be checked before commitment.
+
+A public complete demo is the target. Free-tier sleeping, cold starts, quotas, and delayed background processing must be evaluated against recruiter usability. No production availability guarantee or acceptable startup-time measurement has been established.
+
+The current hosting candidate is a static frontend on Cloudflare Pages, separate backend web services on Render Free, Neon PostgreSQL, Upstash Redis, and CloudAMQP RabbitMQ. This is a feasibility proposal, not a verified deployment or a guarantee that all requirements fit its free limits. See the [decision register](decisions-and-open-questions.md).
+
+## Evidence and success criteria
+
+- A recruiter can use the public customer and staff demo without installing tools.
+- Visitor-session data and staff permissions are enforced by the backend.
+- The complete documented commerce scope is delivered through explicit milestones.
+- Critical failure behavior is demonstrated: competing stock requests, repeated checkout, duplicate/delayed webhooks, broker interruption, and process restart.
+- Natural-language search has an evaluation set and a comparison against keyword search; no relevance or performance results are claimed before measurement.
+- Source, documentation, tasks, tests, and implementation evidence can be reached from the GitHub project entry point.
+- Deployment uses only verified free resources, with documented quota and degradation behavior.
+
+These are intended acceptance outcomes. Detailed thresholds and scenario specifications remain to be agreed and tested.
+
+## Next discovery topics
+
+Clarify customer and staff permissions, session lifecycle, product variants, reservation/payment timing, cancellations, refunds, return eligibility, exchange fulfillment, shipping quote/label/tracking behavior, and search evaluation. Resolve these as written workflows before final API and data contracts.
+
+Related records: [Q&A](questions-and-answers.md), [decisions and open questions](decisions-and-open-questions.md), and [delivery plan](../delivery/documentation-and-github-plan.md).

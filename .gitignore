@@ -1,0 +1,28 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+appsettings.Local.json
+appsettings.*.Local.json
+
+# Local tooling and workspace artifacts
+/.*/
+!/.github/
+.idea/
+.vs/
+work/
+outputs/
+attachments/
+*.log
+
+# Build output
+bin/
+obj/
+node_modules/
+dist/
+coverage/
+TestResults/

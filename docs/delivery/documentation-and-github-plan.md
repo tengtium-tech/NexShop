@@ -1,0 +1,110 @@
+# NexShop documentation and GitHub delivery plan
+
+Version 0.1 | 21 October 2026. Initial delivery baseline. Repository: `tengtium-tech/NexShop`, initially private. The board, application, and deployment remain planned.
+
+## Baseline and ownership
+
+Keep all NexShop documents and future source in this repository. The authoritative discovery records are the [project brief](../discovery/concept-and-project-discovery.md), [Q&A](../discovery/questions-and-answers.md), and [decision register](../discovery/decisions-and-open-questions.md).
+
+Preserve the strict $0 constraint, microservices architecture, public recruiter demo, customer and staff applications, isolated visitor data, semantic search, inventory reservations, and complete post-purchase scope. Hosting is a candidate until actual free-account and deployment verification succeeds.
+
+## Repository and Project responsibilities
+
+Propose one `nexshop` monorepo so documents, contracts, and code changes can be reviewed together. Independent deployment does not require separate repositories. Use Markdown and Mermaid alongside source, GitHub Issues for actionable work, and a GitHub Project for status and planning. Link Project items to repository specifications rather than duplicating them.
+
+Intended structure as substantive work is added:
+
+```text
+README.md
+docs/
+  README.md
+  discovery/
+  product/
+  technical/
+  adr/
+  delivery/
+  operations/
+  evidence/
+  design-journal/
+src/
+  storefront/
+  operations-dashboard/
+  gateway/
+  catalog/
+  basket/
+  orders/
+  payments/
+tests/
+deploy/
+.github/
+  ISSUE_TEMPLATE/
+  workflows/
+```
+
+This is a layout proposal, not a finalized service design or a request for empty placeholders. Shipping and search code placement will follow the accepted boundaries. Separate staff and customer experiences need not imply separate frontend deployments.
+
+## Documentation sequence
+
+1. Record discovery, questions, confirmed decisions, open details, audience, and constraints.
+2. Specify actors, permissions, product rules, complete workflows, state models, and acceptance scenarios.
+3. Prove free deployment and integration access with minimal executable slices; measure cold starts and recovery.
+4. Finalize service boundaries, owned data, API/event contracts, identity, reliability, security, observability, and operations.
+5. Convert accepted scope into dependent issues, milestones, and board views.
+6. Implement slices and update the specification with dated verification evidence.
+
+Identity implementation and inventory timing rules remain open. Stock reservations themselves are confirmed. Technical choices must not replace unanswered business rules with hidden defaults.
+
+## Workflow standard and initial catalog
+
+For each workflow record its ID, purpose, owning domain, actors, trigger, preconditions, normal steps, branches, failure paths, timers, permissions, resulting states, business rules, data exposure, commands/queries, APIs/events, idempotency/concurrency behavior, audit needs, and verification cases. Add business flow diagrams and technical sequence/state diagrams when they aid implementation. Written rules remain authoritative.
+
+The initial workflow catalog must cover:
+
+- Demo sign-in, visitor-session isolation, switching customer/staff view, and reset/expiry.
+- Browse/filter products, natural-language search, keyword fallback, and search evaluation.
+- Catalog and stock management, basket updates, and stock reservation/release.
+- Checkout, test payment, duplicate/delayed webhook handling, and payment reconciliation.
+- Staff order review, packing, EasyPost test shipment/label creation, simulator operation, and tracking updates.
+- Customer order history, cancellation, test refunds, return request/review/receipt, and exchange fulfillment.
+- Outbox dispatch, duplicate delivery, failed-message handling, provider outage, and restart/sleep recovery.
+
+This is a coverage catalog; exact state transitions and contracts are not yet approved.
+
+## GitHub Project proposal
+
+Columns: Backlog, Ready, In progress, In review, Done. Track blocked work with a separate field and an explicit reason.
+
+Fields: Status, Priority, Area, Milestone, Work type, Blocked. Use issue relationships for dependencies where supported, otherwise explicit links. Views: status board, milestone roadmap, area/service table, bugs and reliability, documentation.
+
+Each issue includes the problem, intended outcome, scope/exclusions, requirement/workflow/ADR references, dependencies, acceptance criteria, verification steps, evidence, documentation changes, and its implementation pull request when one exists.
+
+Proposed traceability: decision -> business/functional rule -> workflow -> issue -> pull request -> verification case -> dated evidence. Stable identifiers should be assigned when substantive records are written. Example `FR-CHK-001 -> WF-CHK-001 -> issue -> pull request -> TV-CHK-001` is illustrative, not evidence of created artifacts.
+
+## Milestones and initial backlog
+
+| ID | Outcome | Initial tasks | Evidence |
+| --- | --- | --- | --- |
+| M0 | Product baseline | Record discovery; specify customer/staff permissions, isolation, commerce rules, search and shipping scope; resolve open product decisions | Reviewed product rules, workflow catalog, and acceptance scenarios |
+| M1 | Free deployment proof | Deploy minimal separate APIs; verify service communication, owned PostgreSQL data, Redis and RabbitMQ; check EasyPost/Stripe test access and search runtime feasibility; measure startup and recovery; record quotas/no-charge behavior | Reproducible notes, dated provider checks, measurements and unresolved limitations |
+| M2 | Executable foundation | Create solution, frontend shells, local Compose, identity/session boundaries, configuration, health checks, CI and issue/PR templates | Fresh-checkout setup, build and isolation checks |
+| M3 | Catalog, basket and staff stock | Seed tech accessories; implement browsing, filters, basket versioning/expiry, staff catalog/stock tools and visitor-owned data | Customer/staff journey and authorization tests |
+| M4 | Reliable checkout | Confirm prices/totals; reserve stock; persist checkout idempotency; integrate test payments, signatures, event deduplication and reconciliation | Competing checkouts, payload mismatch, timeouts, duplicate/reordered webhooks and late-payment cases |
+| M5 | Messaging and recovery | Transactional outboxes, idempotent consumers, bounded retries, failed-message handling, reconnect and catch-up after sleep | Broker interruption and process-restart recovery evidence |
+| M6 | Shipping and fulfillment | Staff fulfillment; EasyPost test rates/labels/tracking as supported by validated account; simulator and honest mode labels | Completed order-to-shipment journey and tracking/retry tests |
+| M7 | Cancellations, returns and exchanges | Implement cancellation rules, test refunds, return review/receipt and exchange stock/fulfillment under the accepted specification | Repeated refund requests, invalid transitions, return/exchange concurrency and stock/payment consistency cases |
+| M8 | Evaluated semantic search | Build no-paid-dependency semantic search, index generation, query runtime, filtering, keyword fallback and evaluation dataset; investigate optional free hosted inference later | Relevance comparison, measured latency, resource/quota behavior and fallback checks |
+| M9 | Complete recruiter release | Public demo onboarding, customer/staff tour, session reset, startup feedback, README, architecture diagram, screenshots, video and source/board links | All in-scope journeys verified on deployment, linked evidence and documented limits |
+
+Milestone ordering is a planning proposal; dependencies should be refined when contracts are written. Earlier demonstrable releases may be published with accurate scope labels. Full release acceptance retains returns, exchanges, staff tools, and semantic search. Create individual issues after the product baseline is settled; this table has not been imported into GitHub.
+
+## Definition of done
+
+Applicable acceptance criteria and security/behavior checks pass; specifications and contracts match the code; CI passes; no secrets or real personal data are committed; evidence is linked. Public demo work is checked on the deployment. Record results with environment and date, including failures and limits. Do not invent availability, throughput, search relevance, completed integrations, or production-readiness claims.
+
+## Recruiter entry point
+
+The root README will present current implementation status, live demo, startup expectations, customer/staff instructions, architecture, engineering highlights backed by evidence, local setup, documentation, Project board, and walkthrough. Add live links only after their destinations exist. Clearly identify test payments, test shipping, and simulated results.
+
+## Publication prerequisites
+
+GitHub owner: `tengtium-tech`; repository: `NexShop`; initial visibility: private. Verify permissions for required Project operations. Public source visibility can be enabled later for recruiter review. Repository publication does not provision infrastructure or implement application features. Project board and issue creation remain separate delivery tasks.

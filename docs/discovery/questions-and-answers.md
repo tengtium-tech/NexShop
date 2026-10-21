@@ -1,0 +1,32 @@
+# NexShop product questions and answers
+
+Version 0.1 | 21 October 2026. This register captures product decisions and their rationale. Detailed workflow specifications remain pending.
+
+| ID | Product question | Decision and rationale |
+| --- | --- | --- |
+| PQA-001 | What is the operating budget? | Strictly $0. Use free services without automatic billable overages and prefer accounts without payment methods. |
+| PQA-002 | Is local execution sufficient? | A complete public demo is required for recruiter access from LinkedIn or a resume. Local execution and a walkthrough supplement it. |
+| PQA-003 | What is the architectural direction? | C#/.NET microservices from the start, with independent service deployment and explicit data ownership. |
+| PQA-004 | How is the project documented and delivered? | Maintain discovery, questions and answers, product workflows, technical specifications, decisions, and implementation evidence. Use GitHub for source, documents, issues, and a Project board. |
+| PQA-005 | What engineering capabilities should it demonstrate? | Full-stack delivery, reliable backend systems, distributed workflows, and evaluated natural-language product search. |
+| PQA-006 | Which store model? | One retailer selling physical products. Multi-seller marketplace workflows are excluded from the baseline. |
+| PQA-007 | How do recruiters enter? | Shared demo credentials, with customer and demo-staff access and separate data per visitor session. |
+| PQA-008 | What products are sold? | Tech accessories, such as keyboards, headphones, webcams, and hubs. Seed products and variant rules require specification. |
+| PQA-009 | Which search capability is required? | Natural-language search, such as finding a quiet keyboard for office work. Compare relevance against keyword search. |
+| PQA-010 | What is the logistics boundary? | NexShop owns order management. A shipping adapter handles provider test rates, labels, and tracking as supported by the validated account. |
+| PQA-011 | Which shipping implementation? | EasyPost test mode plus an explicitly labeled simulator. Provider access must be verified to remain free. |
+| PQA-012 | Which interfaces are included? | Customer storefront and staff operations dashboard, supported by API documentation, tests, and a walkthrough. |
+| PQA-013 | What market and currency? | US market and USD, using synthetic US addresses for test scenarios. |
+| PQA-014 | How is simultaneous demo use handled? | Isolate each visitor's basket, orders, and editable stock/catalog data. Customer and staff views within a visit share that visit's records. Isolation mechanics remain to be designed. |
+| PQA-015 | Is stock limited? | Reserve stock during checkout, prevent overselling, and release reservations after failed or expired payment. Expiry and late-success rules remain open. |
+| PQA-016 | What post-purchase features are required? | Tracking, cancellation, test refunds, returns, and exchanges. Delivery is phased without removing these capabilities from the complete scope. |
+| PQA-017 | How does search inference remain free? | Start without a paid inference dependency. Investigate optional verified free hosted inference later. Model/runtime selection remains pending. |
+| PQA-018 | How are project artifacts organized? | Keep documentation and future source together in the NexShop repository, with a root overview and documentation index. |
+
+## Baseline and outstanding detail
+
+The customer storefront uses React. Payments use Stripe test mode. Framework versions, identity implementation, shipping policies, return rules, and the semantic-search runtime require technical design.
+
+The complete product scope is broader than the first working vertical slice. Milestones must identify delivered and outstanding capabilities accurately.
+
+See the [discovery brief](concept-and-project-discovery.md) and [decision register](decisions-and-open-questions.md).

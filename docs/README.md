@@ -1,0 +1,38 @@
+# NexShop documentation
+
+Baseline v0.1 | 21 October 2026
+
+This is the shared record for NexShop's discovery, confirmed decisions, delivery proposals, and future specifications. Documentation separates product discovery from technical design and implementation evidence.
+
+## Reading order
+
+1. [Concept and project discovery](discovery/concept-and-project-discovery.md)
+2. [Questions and answers](discovery/questions-and-answers.md)
+3. [Decisions and open questions](discovery/decisions-and-open-questions.md)
+4. [Documentation and GitHub plan](delivery/documentation-and-github-plan.md)
+
+Return to the [project overview](../README.md).
+
+## Current status
+
+| Artifact | Status |
+| --- | --- |
+| Project brief and discovery baseline | Documented project requirements |
+| Product behavior and acceptance specifications | Not yet written |
+| Service boundaries and contracts | Candidate design; not finalized |
+| Free hosting feasibility | Not verified by an actual deployment |
+| GitHub repository | `tengtium-tech/NexShop`, initially private |
+| GitHub issues and Project | Planned; not created yet |
+| Application source code and tests | Not implemented by this task |
+
+## Documentation workflow
+
+Record answers with stable PQA identifiers and confirmed decisions with DEC identifiers. Preserve the context and any qualification. Mark unanswered product rules as OPEN rather than choosing them silently. A proposal becomes a decision only when accepted; an implemented capability requires code and evidence.
+
+Expand discovery into product actors, rules, permissions, workflows, and acceptance scenarios. Each written workflow should describe normal, alternative, failure, timer, authorization, idempotency, concurrency, and recovery behavior. Use Mermaid diagrams when they clarify the written specification; a rule must not exist only in a diagram.
+
+Validate free account access and deployment behavior before finalizing infrastructure assumptions. Then document architecture decisions, service-owned data, APIs, events, security, observability, testing, operations, and recovery. Link requirements and verification cases to GitHub issues and pull requests as they exist.
+
+Keep current documents coherent when decisions change. Record the date, reason, and superseded decision in the register or version history. Preserve completed version baselines through Git history once the repository exists; do not label future work as delivered.
+
+Create new documents only when they contain substantive NexShop content. Future product, technical, operations, evidence, and design-journal material belongs under this documentation tree. Source code will live beside `docs` under the permanent project root.
