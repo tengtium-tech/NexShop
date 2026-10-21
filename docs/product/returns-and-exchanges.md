@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-052, DEC-054, DEC-055; PQA-025 through PQA-029, PQA-038, PQA-055, PQA-057, PQA-058. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
+References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-052, DEC-054 through DEC-058; PQA-025 through PQA-029, PQA-038, PQA-055, PQA-057 through PQA-061. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
 
 ## Confirmed standard return policy
 
@@ -22,6 +22,8 @@ Defects, damage on arrival, and delivery problems need separate rules. Do not si
 | FR-RET-004 | Record inspection findings before an ordinary return refund is approved; operations prepares the proposal and a different administrator approves it. |
 | FR-RET-005 | Enforce owning-account or unlinked-guest proof and demonstration-workspace isolation across requests, inspection, and refunds. |
 | FR-RET-006 | Keep requests, receipt, inspection, refund authorization, provider completion, and stock disposition distinct; one does not prove the others occurred. |
+| FR-RET-007 | Assign change-of-mind return postage to the customer; the store covers confirmed defective, damaged-on-arrival, or incorrect-item cases. |
+| FR-RET-008 | Return approved refund amounts through the original test payment method; provide no store-credit balance. Return refund components remain to be specified. |
 
 ## WF-RET-001: request a standard return
 
@@ -40,6 +42,14 @@ Inspect the received item against the standard condition policy before refund ap
 
 An ordinary refund requires operations preparation and approval by an administrator with a different staff identity. A successful inspection alone does not authorize payment execution or prove provider completion. See [cancellation and refunds](cancellation-and-refunds.md). Return receipt alone does not make stock saleable; inspection/disposition and restocking permissions require explicit rules.
 
+## Return postage and refund destination
+
+The customer bears standard change-of-mind return postage. The store covers postage for confirmed defective, damaged-on-arrival, or incorrect-item cases. A reported fault alone is not a recorded confirmation; evidence, confirmation authority, disputed cases, and any provisional label authorization remain to be specified. This cost policy does not establish fault eligibility windows or automatically grant a refund.
+
+Outbound delivery paid at checkout and postage to send an item back are separate components. Do not infer that customer-paid return postage must be deducted from the item refund, or that store-covered postage authorizes a particular reimbursement amount. Prepaid test labels versus customer-arranged return shipment, cost presentation, reimbursement/deduction mechanics, and failed-shipment handling remain open. All demonstration costs and shipments stay test/simulated; no live label purchase or real parcel movement is required.
+
+Approved item refunds use the original test payment method, with no store credit. Exact returned-item amounts, associated test tax, original outbound delivery refunds, and any partial-return allocation remain open. The full-paid-amount rule for an entire order cancelled before dispatch is not automatically a post-delivery return rule.
+
 All public demonstration purchases, returns, and shipping operations remain synthetic/test-only under the $0 constraint. These workflows are documented requirements, not implementation or integration evidence.
 
 ## Verification catalog
@@ -53,7 +63,10 @@ These are planned cases, not executed tests:
 - **TV-RET-005:** Another account, unverified guest reference, or different demonstration workspace cannot access the return case.
 - **TV-RET-006:** Replayed/overlapping requests cannot duplicate claims, refunds, or stock credits; inspection acceptance does not bypass distinct-administrator refund approval.
 - **TV-RET-007:** Receipt, inspection, saleable stock, and verified refund completion remain separate outcomes.
+- **TV-RET-008:** Change-of-mind return postage is assigned to the customer; confirmed fault/arrival-damage/incorrect-item postage is assigned to the store without a live label purchase.
+- **TV-RET-009:** Merely selecting a fault reason cannot assert confirmation, a free live label, or a completed refund; disputed cases follow the eventual review rules.
+- **TV-RET-010:** Approved refunds use the original test payment method; neither postage responsibility nor pre-dispatch cancellation policy silently changes return-refund amounts or creates store credit.
 
 ## Next decisions
 
-Define exact window boundaries, partial return scope, request review, return-shipping responsibility and instructions, receipt deadlines, detailed inspection criteria, defect/damage exceptions, refund components/methods, restocking, and exchange/replacement rules. Keep these unresolved details visible while preserving the full post-purchase scope.
+Define exact window boundaries, partial return scope, request review, postage mechanisms/instructions, receipt deadlines, detailed inspection criteria, fault confirmation and exception policies, return-refund components, restocking, and exchange/replacement rules. Postage responsibility and original-method refunds are confirmed. Keep these unresolved details visible while preserving the full post-purchase scope.

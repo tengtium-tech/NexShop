@@ -62,6 +62,9 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-056 | Can customers cancel selected quantities? | Yes. Support cancellation of the whole order, individual items, or part of an item's quantity while preserving the remaining purchase. The confirmed packing/dispatch cutoffs and refund-approval rules still apply. |
 | PQA-057 | What is the standard return-request window? | Thirty days after recorded delivery. This is the demonstration store's standard return policy; defect, damage, and delivery-problem cases need separate rules. |
 | PQA-058 | Can opened items qualify for a standard change-of-mind return? | Yes, after reasonable tryout, provided inspection finds the item undamaged and all required accessories included. Defects and delivery damage are assessed separately. Refund approval follows inspection and the existing administrator-approval rule. |
+| PQA-059 | Where do approved refunds go? | To the original payment method through the original test payment. Do not add a store-credit balance. Public demonstration payments/refunds remain test-only. |
+| PQA-060 | What is refunded for an approved whole-order cancellation before dispatch? | The full amount paid, including purchased items, original delivery charge, and associated test tax, with no cancellation fee. Partial-cancellation calculations remain a separate decision. |
+| PQA-061 | Who bears return postage? | The customer bears standard change-of-mind return postage. The store covers confirmed defective, damaged-on-arrival, or incorrect-item cases. Demonstration costs and shipping remain simulated/test-only, with no live label purchases. |
 
 ## Baseline and outstanding detail
 
