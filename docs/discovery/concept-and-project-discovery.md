@@ -14,7 +14,9 @@ The product is one retailer selling physical tech accessories such as keyboards,
 | --- | --- |
 | Customer storefront | Shopping experience for product discovery, basket, checkout, orders, and shipment tracking |
 | Staff operations | Separate staff-facing dashboard for catalog, stock, orders, fulfillment, and tracking |
-| Recruiter access | Shared customer and demo-staff credentials, with data separated by visitor session |
+| Customer access | Public browsing and basket preparation, guest checkout, signed-in checkout, registration, sign-in, and account recovery |
+| Recruiter access | Optional pre-created customer and staff demonstration identities, with data separated by visitor session |
+| Staff roles | Operations staff for fulfillment/post-purchase work; store administrators additionally manage catalog, prices, stock, and staff access; detailed permissions pending |
 | Inventory | Limited stock, checkout reservations, overselling prevention, and release after failed or expired payment |
 | Payments | Test-mode payments, refunds, and reliable payment-lifecycle processing |
 | Shipping | A test-mode provider adapter plus an explicitly labeled simulator; provider access must remain free |
@@ -25,9 +27,9 @@ The complete post-purchase scope is required. Delivery may be phased, but return
 
 ## Demo experience
 
-The public entry point should explain what the project demonstrates and how to try it. The intended journey is sign in with demo credentials, browse or search for a product, add it to a basket, complete a test checkout, and inspect the resulting order. The staff view should make operational behavior visible. A visitor's customer and staff views must be able to inspect that visitor's purchase journey without exposing or changing another visitor's data.
+The product supports normal customer journeys as well as optional demonstration access. Customers can browse and prepare a basket without signing in, then choose guest or signed-in checkout. Registration and account recovery are part of the specification. The public portfolio entry point should also explain how to try the application with pre-created identities and synthetic data. The staff view should make operational behavior visible. Within an isolated demonstration visit, customer and staff views must be able to inspect that visit's purchase journey without exposing or changing another visitor's data.
 
-A shared login is the accepted access model. Separate session data is also accepted. The technical mechanism connecting these two requirements remains open; shared credentials alone are not sufficient isolation. Session lifetime, reset behavior, and cross-device continuity need explicit rules.
+Shared credentials are the accepted optional demonstration access model, alongside normal customer account and guest journeys. Separate demonstration-session data is also accepted. The technical mechanism connecting shared credentials and isolation remains open. Session lifetime, reset behavior, guest ownership, account linking, and cross-device continuity need explicit rules. See the [access and identity specification](../product/access-and-identity.md).
 
 Use synthetic data, test payments, and test shipping in the recruiter demo. Test labels must not be described as usable postage. A clearly labeled simulator should support repeatable shipping demonstrations when provider-backed testing is unavailable.
 

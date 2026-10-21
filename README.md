@@ -12,7 +12,9 @@ A microservices commerce platform for a tech-accessories retailer, with a custom
 
 NexShop demonstrates end-to-end product delivery, distributed systems, reliable commerce workflows, and search relevance through a public portfolio demo. The store represents the US market and uses USD, synthetic customers and addresses, test payments, and test shipping.
 
-The confirmed scope covers stock reservations, shopping, checkout, order management, fulfillment, tracking, cancellations, refunds, returns, and exchanges. The customer and staff experiences will use shared demo credentials with separate data for each visitor session. Exact rules and contracts still require discovery.
+The confirmed scope covers stock reservations, shopping, checkout, order management, fulfillment, tracking, cancellations, refunds, returns, and exchanges. Optional demonstration access uses pre-created identities with separate data for each visitor session. Exact rules and contracts still require discovery.
+
+Normal shopping supports both guest and signed-in checkout, with registration and account recovery. Pre-created demonstration identities are optional access paths. Operations staff and store administrators have separate responsibilities; detailed permissions are being specified.
 
 The operating budget is strictly **$0**, using free resources without automatic billable overages. The system uses independently deployable microservices with explicit data ownership.
 
@@ -37,6 +39,7 @@ For the selected stack, integrations, hosting candidates, and setup status, refe
 | [Questions and answers](docs/discovery/questions-and-answers.md) | Discovery answers and the context behind decisions |
 | [Decisions and open questions](docs/discovery/decisions-and-open-questions.md) | Confirmed decisions, proposed architecture, and unresolved details |
 | [Documentation and GitHub plan](docs/delivery/documentation-and-github-plan.md) | Repository structure, milestones, issue standard, and board workflow |
+| [Access and identity](docs/product/access-and-identity.md) | Actors, customer accounts, checkout access, and permission decisions in progress |
 
 ## Availability
 

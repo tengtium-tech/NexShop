@@ -25,6 +25,9 @@ Version 0.1 | 21 October 2026. Confirmed requirements, proposals, and verificati
 | DEC-017 | Keep the shared product baseline and root overview technology-neutral; implementation branches specify their stack, setup, and verified capabilities | PQA-019 |
 | DEC-018 | Concrete languages, frameworks, tools, providers, and hosting candidates are documented only in the relevant implementation branch; shared documents link to it | PQA-020 |
 | DEC-019 | Maintain a shared overview Project and a separate delivery Project for each implementation branch; reuse the same repository issue across its overview and implementation board | PQA-021 |
+| DEC-020 | Support public browsing/basket preparation, guest checkout, and signed-in customer checkout | PQA-022 |
+| DEC-021 | Include registration, sign-in, and account recovery; optional pre-created demonstration identities supplement the normal account journeys | PQA-023 |
+| DEC-022 | Separate operations staff and store administrator roles; exact action permissions and approval limits require further specification | PQA-024 |
 
 ## Proposed technical direction, not finalized
 
@@ -56,7 +59,7 @@ These checks apply to every implementation. Provider names, research links, and 
 
 | ID | Question | Why it matters |
 | --- | --- | --- |
-| OPEN-001 | What are customer, demo-staff, and project-owner permissions? | Define which changes public demo users may make |
+| OPEN-001 | What actions and approval limits apply to guests, customers, operations staff, administrators, and demonstration personas? | Checkout/account paths and two staff roles are confirmed; exact permissions, guest ownership, and privileged access remain open |
 | OPEN-002 | How are isolated sessions created, linked across customer/staff views, expired, and reset? | Shared credentials must not expose or corrupt another visit's records |
 | OPEN-003 | What products, variants, stock units, and initial quantities are seeded? | Shapes catalog, basket, stock, and search behavior |
 | OPEN-004 | What are reservation expiry, price confirmation, payment timeout, and late-success rules? | Prevent inconsistent paid orders and stock allocations |
@@ -66,6 +69,8 @@ These checks apply to every implementation. Provider names, research links, and 
 | OPEN-008 | What queries and relevance criteria evaluate semantic search? | Makes search relevance engineering measurable |
 | OPEN-009 | What startup delay and unavailable-provider behavior are acceptable for recruiters? | Determines deployment acceptance rather than merely successful provisioning |
 | OPEN-010 | Which completed capabilities define each public release? | Keeps phased delivery honest while preserving the full requested scope |
+| OPEN-011 | How are guest orders securely accessed and linked to a customer account? | Guest checkout must support tracking and post-purchase actions without exposing another customer's records |
+| OPEN-012 | What verification, recovery, and account-session rules apply to normal customer accounts? | Full account journeys are required alongside optional demonstration access |
 
 ## Open implementation and publication decisions
 
