@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-005, DEC-010, DEC-041 through DEC-050, DEC-053, DEC-062, DEC-064 through DEC-067; PQA-008, PQA-015, PQA-043 through PQA-053, PQA-056, PQA-065, PQA-067 through PQA-070. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [catalog, basket, and staff stock](https://github.com/tengtium-tech/NexShop/issues/9).
+References: DEC-005, DEC-010, DEC-041 through DEC-050, DEC-053, DEC-062, DEC-064 through DEC-069; PQA-008, PQA-015, PQA-043 through PQA-053, PQA-056, PQA-065, PQA-067 through PQA-072. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [catalog, basket, and staff stock](https://github.com/tengtium-tech/NexShop/issues/9).
 
 ## Product model
 
@@ -38,6 +38,7 @@ Do not accept backorders. Keep out-of-stock product information visible, but blo
 | FR-INV-010 | After definitive decline, release the failed attempt's stock. A fresh customer confirmation must pass new admission for a new order; do not extend or reopen the declined order's reservation. |
 | FR-INV-011 | Exchange stock awaiting extra payment has a fixed fifteen-minute hold from creation without refresh extension; expiry releases unpaid stock, keeps the case open, and cannot release valid committed allocation. |
 | FR-INV-012 | Permit operations/admin restocking only for eligible received goods after a separate resale check; audit condition, saleability, quantity, and staff identity and prevent duplicate stock credit. |
+| FR-INV-013 | With no extra payment due, exchange stock awaiting required refund approval has a fixed twenty-four-hour limit from reservation, without refresh extension; release expired stock and keep the case open without completing a refund. |
 
 ## Actors and ownership
 
@@ -69,7 +70,7 @@ After verified payment and stock commitment, the order's allocation must not be 
 
 Whole-order, selected-item, and partial-quantity cancellations are supported under the confirmed fulfillment cutoffs. Release only applicable cancelled allocations and preserve the remaining purchase; duplicate requests must not credit stock twice. Late-payment recovery must not restore explicitly cancelled quantities. Exact partial-cancellation payment/allocation transitions remain open. A physically returned item does not become saleable merely because it was received; inspection and disposition rules are still required. See [cancellation and refunds](cancellation-and-refunds.md) and [returns and exchanges](returns-and-exchanges.md).
 
-For exchanges, reserve replacement stock only after return inspection passes and the customer accepts the replacement quote, before collecting extra payment. Earlier selection does not hold stock. A hold awaiting extra payment lasts fifteen minutes from creation without refresh extension; expiry releases unpaid stock and leaves the case open. Verified payment coordinated with the valid hold commits stock, protected against stale expiry. Dispatch also requires the exchange settlement gates. At shortage, offer another available same-product variant or an eligible refund under customer choice and applicable approval rules. Failed/late settlement recovery and non-top-up allocation limits remain open. See [exchange confirmation and dispatch](returns-and-exchanges.md#wf-exc-002-confirm-reserve-settle-and-dispatch).
+For exchanges, reserve replacement stock only after return inspection passes and the customer accepts the replacement quote, before collecting extra payment. Earlier selection does not hold stock. A hold awaiting extra payment lasts fifteen minutes from creation without refresh extension; expiry releases unpaid stock and leaves the case open. Verified payment coordinated with the valid hold commits stock, protected against stale expiry. With no extra payment due, stock awaiting required difference-refund approval has a fixed twenty-four-hour limit from reservation, without refresh extension; expiry releases stock and keeps the case open. Dispatch requires valid stock and the settlement gates. At shortage, offer customer choice of another available same-product variant or an eligible refund. Verified late extra payment first tries exact accepted replacement recovery for an eligible case; otherwise compensate only that late extra payment, preserving original-item accounting. See [exchange confirmation and dispatch](returns-and-exchanges.md#wf-exc-002-confirm-reserve-settle-and-dispatch) and [late extra-payment recovery](returns-and-exchanges.md#wf-exc-003-recover-late-exchange-extra-payment).
 
 ## Verification catalog
 
@@ -93,4 +94,4 @@ These are planned cases, not executed tests:
 
 ## Next decisions
 
-Define payment reconciliation and compensation-race behavior; basket merge conflicts; seed catalog; general stock adjustments and paid-allocation consumption; detailed resale criteria/non-saleable disposition; exchange non-top-up allocation limits and late settlement recovery. Operations/admin resale-restocking authority, unpaid exchange hold expiry, and shortage choices are confirmed. Shipping and post-purchase states will connect these workflows to the order lifecycle.
+Define detailed payment/compensation races; basket merge conflicts; seed catalog; general stock adjustments and paid-allocation consumption; resale criteria/disposition; exchange decline and expired-approval recovery transitions. Operations/admin resale-restocking authority, exchange stock limits, late-extra-payment recovery, and shortage choices are confirmed. Shipping and post-purchase states will connect these workflows to the order lifecycle.

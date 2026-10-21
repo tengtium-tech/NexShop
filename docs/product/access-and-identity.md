@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-006, DEC-008, DEC-020 through DEC-040, DEC-049, DEC-067; PQA-022 through PQA-042, PQA-052, PQA-070. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
+References: DEC-006, DEC-008, DEC-020 through DEC-040, DEC-049, DEC-067, DEC-070; PQA-022 through PQA-042, PQA-052, PQA-070, PQA-073. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
 
 ## Product intent
 
@@ -14,7 +14,7 @@ NexShop is a complete commerce product with normal customer and staff journeys. 
 | --- | --- | --- |
 | Guest | Browse, search, prepare a basket, check out without an account, and prove unlinked guest-order ownership with an emailed code | Basket merge conflicts, code/session limits, and eligible post-purchase actions; linked orders require account access |
 | Signed-in customer | Use email/password and email-code password recovery; verify email before account checkout or linking guest orders; combine and review baskets at sign-in | Proof/session limits and detailed linking/merge eligibility |
-| Operations staff | Invited password/authenticator setup with single-use recovery codes; fulfillment/post-purchase work, refund-proposal preparation, and audited restocking of eligible returned goods after a separate resale check | Emergency recovery and other cancellation, return, exchange, and stock-adjustment authority; cannot authorize refunds independently |
+| Operations staff | Invited password/authenticator setup with single-use recovery codes; fulfillment, audited return/exchange request authorization and inspection, refund-proposal preparation, and eligible returned-goods restocking after a separate resale check | Emergency recovery, exception overrides, other cancellation/fulfillment/stock-adjustment actions; cannot authorize ordinary refunds independently |
 | Store administrator | Invited password/authenticator setup; staff responsibilities plus catalog, prices, stock, staff invitations/access management, and refund authorization; no self-approval | Initial administrator setup, emergency recovery, suspension, and other privileged restrictions |
 | Demonstration participant | Explore customer, operations, and administrator roles in isolated data until two hours idle or one day from creation; no real staff invitations, global settings, or cross-visitor access | Reset/cleanup, session linkage, persona counts, and privileged-action simulation |
 
@@ -50,6 +50,7 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | FR-ACC-024 | If a staff authenticator and all recovery codes are lost, a different administrator must perform controlled identity verification and authorize new enrollment with an audit record. A last-administrator lockout requires a separate owner procedure. |
 | FR-ACC-025 | Provide a Start fresh action requiring confirmation for the current demonstration visit. Create a new isolated workspace and safely retire the old one without affecting other visits. |
 | FR-ACC-026 | Operations staff or administrators may restock eligible received returns after a separate resale check with audited condition, saleability, quantity, and staff identity. This does not grant operations unrelated stock, pricing, or catalog powers. |
+| FR-ACC-027 | Operations staff or administrators may authorize return/exchange requests and record inspection results with an audit record. This does not grant policy-override authority or bypass ordinary distinct-administrator refund approval. |
 
 ## Initial journey catalog
 
