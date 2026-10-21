@@ -65,6 +65,8 @@ This is an all-or-nothing business outcome, not a promise of a cross-service dat
 
 After verified payment and stock commitment, the order's allocation must not be released by an old unpaid-reservation expiry operation. For eligible reservation-expiry recovery after verified late payment and release, try to reacquire all original stock without creating a new purchase or overselling. Partial recovery does not permit partial fulfillment: release those provisional holds and route cancellation/refund if complete recovery is impossible. Do not both commit fulfillment and compensate the same payment. An explicitly cancelled or definitively declined order cannot be silently revived by this path; conflicting evidence requires reconciliation/review. See [checkout and payments](checkout-and-payments.md).
 
+Whole-order, selected-item, and partial-quantity cancellations are supported under the confirmed fulfillment cutoffs. Release only applicable cancelled allocations and preserve the remaining purchase; duplicate requests must not credit stock twice. Late-payment recovery must not restore explicitly cancelled quantities. Exact partial-cancellation payment/allocation transitions remain open. A physically returned item does not become saleable merely because it was received; inspection and disposition rules are still required. See [cancellation and refunds](cancellation-and-refunds.md) and [returns and exchanges](returns-and-exchanges.md).
+
 ## Verification catalog
 
 These are planned cases, not executed tests:

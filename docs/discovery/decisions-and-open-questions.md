@@ -58,6 +58,9 @@ Version 0.1 | 21 October 2026. Confirmed requirements, proposals, and verificati
 | DEC-050 | After definitive payment decline, preserve the basket and require a new checkout review/order with current prices, stock admission, and a fresh fifteen-minute reservation; do not reopen the declined order for payment | PQA-053 |
 | DEC-051 | Demonstration checkout offers test delivery quotes and clearly labeled simulated service/rate fallback when the test provider is unavailable; no live label purchases or real delivery | PQA-054 |
 | DEC-052 | Allow customer self-service cancellation before packing starts; require staff review after packing begins and before dispatch; use returns after dispatch. Cancellation does not establish refund completion or bypass ordinary refund approval | PQA-055 |
+| DEC-053 | Support whole-order cancellation, selected items, and partial item quantities while preserving the remaining purchase; existing cancellation cutoffs and refund authority still apply | PQA-056 |
+| DEC-054 | Accept standard return requests within thirty days after recorded delivery; defect, damage, and delivery-problem policies remain separate | PQA-057 |
+| DEC-055 | Standard change-of-mind returns may include opened items after reasonable tryout if inspection finds them undamaged with required accessories; refund approval follows inspection under the existing authority rule | PQA-058 |
 
 ## Proposed technical direction, not finalized
 
@@ -94,8 +97,8 @@ These checks apply to every implementation. Provider names, research links, and 
 | OPEN-002 | How are isolated sessions linked across views and safely retired/cleaned after reset or expiry? | Access limits and confirmed own-visit reset are selected; active-work handling, activity definition, persona counts, and cleanup details remain open |
 | OPEN-003 | Which categories, variant attributes, identifiers, seed products, and starting quantities are used? | Selectable variants, variant-level price/stock, one location, and no backorders are confirmed; detailed catalog content and display rules remain open |
 | OPEN-004 | What reconciliation, state, and compensation-race rules remain? | Definitive decline requires a new checkout/order, and fixed expiry, late-payment recovery, and narrow automatic compensation are confirmed; exact recovery transitions, conflicting outcomes, and additional eligible reasons remain open |
-| OPEN-005 | What cancellation scope, staff review, refund amounts, and partial refunds are allowed? | Self-service ends when packing starts, staff review applies before dispatch, and returns apply afterward; detailed eligibility, amounts, inventory release, and concurrent packing/dispatch rules remain open |
-| OPEN-006 | What are return eligibility, inspection, refund timing, and exchange rules? | Full post-purchase scope needs explicit lifecycle behavior |
+| OPEN-005 | What staff review, refund calculation, and payment/inventory adjustments apply to cancellation? | Whole-order, selected-item, and partial-quantity cancellation are confirmed under the packing/dispatch cutoffs; amounts, allocation release, pending-payment adjustments, and concurrency details remain open |
+| OPEN-006 | What return handling, exception, refund, and exchange rules remain? | A thirty-day standard request window and opened-item eligibility after reasonable tryout/inspection are confirmed; exact time boundary, defect/damage policies, request approval, return shipping/receipt, refund amounts/methods, restocking, and exchange fulfillment remain open |
 | OPEN-007 | What shipping origin, supported services, quote validity, parcel assumptions, and tracking transitions are used? | Test quotes with clearly labeled simulator fallback are confirmed; address/service eligibility, exact rates, post-acceptance failures, and fulfillment details remain open |
 | OPEN-008 | What queries and relevance criteria evaluate semantic search? | Makes search relevance engineering measurable |
 | OPEN-009 | What startup delay and unavailable-provider behavior are acceptable for recruiters? | Determines deployment acceptance rather than merely successful provisioning |

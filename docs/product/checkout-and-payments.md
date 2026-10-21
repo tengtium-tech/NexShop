@@ -91,6 +91,8 @@ Repeated delivery of a decline must not create another order. A repeated request
 
 Customer self-service cancellation ends when packing starts. Later requests require staff review before dispatch; dispatched purchases use the return process. Cancellation stops eligible fulfillment but does not prove that money has been refunded. Ordinary paid-order cancellation refunds require operations preparation and a different administrator's approval; the technical-compensation exception does not automatically apply. See [cancellation and refunds](cancellation-and-refunds.md).
 
+Whole-order, selected-item, and partial-quantity cancellation are supported under the same cutoffs. Preserve uncancelled quantities and the purchase history. The original full-order late-payment recovery path must not restore explicitly cancelled quantities. Exact partial-cancellation payment adjustments and recovery eligibility remain open; reconcile conflicting outcomes rather than guessing a revised payment or fulfillment.
+
 ## Verification catalog
 
 The following are planned cases, not executed tests:
