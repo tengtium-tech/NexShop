@@ -86,6 +86,9 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-080 | How is demonstration test tax calculated? | Use a clearly labeled illustrative eight-percent rate on net item amounts and customer-paid outbound delivery. Preserve accepted component amounts for later refunds; do not claim to calculate actual US sales tax. |
 | PQA-081 | Are promotion codes included in the first release? | Yes. Allow one percentage or fixed-amount item-discount code per order, without stacking codes or discounting delivery. Preserve accepted discount allocations. |
 | PQA-082 | Which destinations can first-release synthetic shipping addresses use? | The contiguous US and Washington, DC. This is the planned product boundary; actual test-provider service coverage remains unverified. |
+| PQA-083 | What if a fixed discount exceeds the eligible item subtotal? | Cap the discount at that subtotal. Eligible items may reach zero; delivery stays undiscounted and customer-paid delivery plus its illustrative tax still apply. Item amounts cannot become negative. |
+| PQA-084 | Which configurable promotion restrictions are supported? | Optional start/end times, minimum eligible item spend, eligible products, and a global redemption limit. Individual codes may leave optional restrictions unset. |
+| PQA-085 | Who manages promotion codes and rules? | Store administrators only, including creating, changing, activating, and disabling codes, with an audit record. Operations may see applied discounts on orders they are authorized to access. |
 
 ## Baseline and outstanding detail
 

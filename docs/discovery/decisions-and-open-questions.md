@@ -85,6 +85,9 @@ Version 0.1 | 21 October 2026. Confirmed requirements, proposals, and verificati
 | DEC-077 | Demonstration tax is a clearly labeled illustrative eight percent of net item amounts and customer-paid outbound delivery; preserve accepted component amounts for refunds and make no actual US sales-tax calculation claim | PQA-080 |
 | DEC-078 | Include one percentage or fixed-amount item-discount code per order, without code stacking or delivery discounts; preserve accepted discount allocations | PQA-081 |
 | DEC-079 | First-release synthetic shipping destinations are limited to the contiguous US and Washington, DC; this does not verify provider/service coverage | PQA-082 |
+| DEC-080 | Cap a fixed-amount item discount at the eligible item subtotal; eligible items may reach zero while delivery remains undiscounted and its illustrative tax still applies | PQA-083 |
+| DEC-081 | Support optional promotion start/end times, minimum eligible item spend, eligible products, and a global redemption limit; individual codes may leave optional restrictions unset | PQA-084 |
+| DEC-082 | Store administrators alone create/change/activate/disable promotion codes and rules with an audit record; operations may view discounts recorded on their authorized orders | PQA-085 |
 
 ## Proposed technical direction, not finalized
 
@@ -117,7 +120,7 @@ These checks apply to every implementation. Provider names, research links, and 
 
 | ID | Question | Why it matters |
 | --- | --- | --- |
-| OPEN-001 | What remaining action permissions apply to customers, operations staff, and administrators? | Roles, distinct refund approvers, invited staff setup, demonstration restrictions, operations/admin return/exchange authorization and inspection, and separate audited resale restocking are confirmed; other fulfillment/stock-adjustment, exception override, suspension, and staff-management permissions remain open |
+| OPEN-001 | What remaining action permissions apply to customers, operations staff, and administrators? | Roles, distinct refund approvers, invited staff setup, demonstration restrictions, operations/admin return/exchange inspection and separate resale restocking, and administrator-only promotion management are confirmed; other fulfillment/stock-adjustment, exception override, suspension, and staff-management permissions remain open |
 | OPEN-002 | How are isolated sessions linked across views and safely retired/cleaned after reset or expiry? | Access limits and confirmed own-visit reset are selected; active-work handling, activity definition, persona counts, and cleanup details remain open |
 | OPEN-003 | Which categories, variant attributes, identifiers, seed products, and starting quantities are used? | Selectable variants, variant-level price/stock, one location, and no backorders are confirmed; detailed catalog content and display rules remain open |
 | OPEN-004 | What reconciliation, state, and compensation-race rules remain? | Definitive decline requires a new checkout/order, and fixed expiry, late-payment recovery, and narrow automatic compensation are confirmed; exact recovery transitions, conflicting outcomes, and additional eligible reasons remain open |
@@ -130,7 +133,7 @@ These checks apply to every implementation. Provider names, research links, and 
 | OPEN-011 | What expiry/attempt limits and linking eligibility rules apply to guest orders? | Email-code proof, opt-in linking, and account-only access after linking are confirmed; changed-email and already-linked-order cases remain open |
 | OPEN-012 | What proof/session limits, enrollment details, identity checks, and last-administrator recovery procedure apply? | Customer email-code verification/recovery, staff factor/recovery codes, and different-administrator emergency authorization are confirmed; detailed timing, owner procedure, and session invalidation remain open |
 | OPEN-013 | How are duplicate basket lines and concurrent sign-in merges reconciled? | Combine-and-review is confirmed; quantity combination, conflict handling, and replay/concurrency rules require specification |
-| OPEN-014 | What detailed promotion eligibility, usage, and monetary allocation rules apply? | One item-discount code per order and an illustrative eight-percent tax on net items/customer-paid outbound delivery are confirmed; promotion dates, thresholds, product scope, usage limits, excessive fixed discounts, staff management, cent rounding, unit allocations, and exchange adjustments remain open |
+| OPEN-014 | What detailed promotion eligibility, usage, and monetary allocation rules apply? | Single-code item discounts, fixed-discount capping, optional time/spend/product/global-limit rules, administrator management, and illustrative tax are confirmed. Exact boundary/threshold basis, product-rule mapping, reservation/consumption/release, refund reuse, zero-total payment handling, cent/unit allocations, and exchange adjustments remain open |
 
 ## Open implementation and publication decisions
 
