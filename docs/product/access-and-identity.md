@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-006, DEC-008, DEC-020 through DEC-034; PQA-022 through PQA-036. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
+References: DEC-006, DEC-008, DEC-020 through DEC-037; PQA-022 through PQA-039. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
 
 ## Product intent
 
@@ -12,10 +12,10 @@ NexShop is a complete commerce product with normal customer and staff journeys. 
 
 | Actor | Confirmed responsibility | Details still open |
 | --- | --- | --- |
-| Guest | Browse, search, prepare a basket, check out without an account, and prove order ownership with an emailed code | Basket merge conflicts, code/session limits, eligible post-purchase actions, and access after account linking |
+| Guest | Browse, search, prepare a basket, check out without an account, and prove unlinked guest-order ownership with an emailed code | Basket merge conflicts, code/session limits, and eligible post-purchase actions; linked orders require account access |
 | Signed-in customer | Use email/password and email-code password recovery; verify email before account checkout or linking guest orders; combine and review baskets at sign-in | Email-verification method, proof/session limits, and detailed linking/merge eligibility |
-| Operations staff | Password/authenticator sign-in; fulfillment/post-purchase work and refund-proposal preparation | Enrollment/recovery and exact cancellation, return, exchange, and stock-adjustment authority; cannot authorize refunds independently |
-| Store administrator | Password/authenticator sign-in; staff responsibilities plus catalog, prices, stock, staff-access management, and refund authorization; no self-approval | Staff provisioning/recovery and other privileged action restrictions |
+| Operations staff | Invited password/authenticator setup with single-use recovery codes; fulfillment/post-purchase work and refund-proposal preparation | Emergency recovery and exact cancellation, return, exchange, and stock-adjustment authority; cannot authorize refunds independently |
+| Store administrator | Invited password/authenticator setup; staff responsibilities plus catalog, prices, stock, staff invitations/access management, and refund authorization; no self-approval | Initial administrator setup, emergency recovery, suspension, and other privileged restrictions |
 | Demonstration participant | Explore customer, operations, and administrator roles in isolated data until two hours idle or one day from creation; no real staff invitations, global settings, or cross-visitor access | Reset/cleanup, session linkage, persona counts, and privileged-action simulation |
 
 These are responsibilities, not a complete permission matrix. Do not infer unrestricted refunds, global account management, or unrestricted access to every visitor's records from a role name. Deployment-owner operations and global secrets are not established storefront/dashboard permissions.
@@ -43,6 +43,9 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | FR-ACC-017 | Customer password recovery requires a short-lived code delivered to the account's stored email before allowing a new password. |
 | FR-ACC-018 | All normal operations-staff and administrator accounts require a password plus an authenticator-app code for sign-in. Enrollment and factor-recovery rules must be specified before implementation. |
 | FR-ACC-019 | Deliver demonstration-persona verification/recovery messages only to the visit's private synthetic inbox. Never expose normal customer codes there or send real email for these personas. |
+| FR-ACC-020 | A store administrator invites a normal staff member with a selected role. Require the recipient to set a password and enroll an authenticator before granting staff access. |
+| FR-ACC-021 | On guest-order linking, invalidate existing guest grants/proofs for that order and deny new guest-verification access. Require sign-in to its owning customer account. |
+| FR-ACC-022 | Generate single-use staff recovery codes at authenticator enrollment. Recovery-code use must not bypass password proof or the controls for replacing the lost factor. A separate controlled all-codes-lost procedure remains to be specified. |
 
 ## Initial journey catalog
 
@@ -55,6 +58,8 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | WF-ACC-005 | Associate guest orders with an account | Verified-email matching and customer opt-in confirmed; flow below; detailed eligibility and post-link access pending |
 | WF-ACC-006 | Enter and switch roles within an isolated demonstration visit | Role types, restrictions, and idle/absolute expiry confirmed; session linkage, persona counts, and cleanup/reset details pending |
 | WF-ACC-007 | Perform staff actions under role permissions | Roles, staff authenticator requirement, and refund approval split confirmed; remaining action matrix and enrollment/recovery pending |
+| WF-ACC-008 | Invite and activate a staff member | Invitation, password setup, and authenticator prerequisites confirmed; invitation proof/expiry and initial administrator setup pending |
+| WF-ACC-009 | Recover and replace a lost staff authenticator | Single-use recovery codes confirmed; replacement details and all-codes-lost procedure pending |
 
 Full normal flows, branches, remaining timers, resulting states, and diagrams will follow the outstanding decisions. This document selects email/password for normal customer sign-in and the demonstration idle/absolute access limits. It does not select an identity provider, wire contract, token format, normal account-session duration, or verification/recovery timing.
 
@@ -66,7 +71,7 @@ The customer must be able to review resulting items, quantities, current prices,
 
 ## Guest order verification: WF-ACC-002
 
-Precondition: a guest purchase exists with a stored contact email. The order reference identifies a purchase but is not an access credential.
+Precondition: an unlinked guest purchase exists with a stored contact email. The order reference identifies a purchase but is not an access credential. Once the order is linked to a customer account, guest verification and previously issued guest access must no longer grant access to it.
 
 1. The guest submits the order reference through the order-access flow.
 2. For an eligible order, send a short-lived code to its stored email address. The caller cannot substitute another destination email in this request.
@@ -100,17 +105,34 @@ Both operations staff and store administrators sign in with a password and an au
 
 Normal staff account provisioning and authenticator recovery are distinct from the optional demonstration path. Public demonstration controls must not create normal staff accounts, reveal real factors, or disable staff verification.
 
+### Staff invitation and activation: WF-ACC-008
+
+1. An authorized store administrator chooses the invited staff role and intended recipient.
+2. Deliver an invitation bound to that recipient and the approved role.
+3. The recipient proves possession of the invitation through the specified acceptance mechanism, sets a password, and enrolls an authenticator.
+4. Grant staff access only after all required setup succeeds and the invitation remains valid.
+5. Record the inviter, intended role, acceptance, and activation outcome without exposing credentials.
+
+An invitation alone is not an active staff session. Uncompleted, revoked, expired, or replayed invitations must not activate an account. Invitation proof format/lifetime, duplicate/existing-account handling, role changes during acceptance, and the first-administrator bootstrap remain open. Public demonstration personas cannot send real invitations or activate normal staff accounts.
+
+### Lost authenticator recovery: WF-ACC-009
+
+Generate single-use recovery codes during staff authenticator enrollment and allow the staff member to store them securely. A recovery code substitutes for proof of the lost factor during a controlled recovery path, not for the account password. Consume it when used so retries or concurrent requests cannot reuse it to gain another recovery authorization.
+
+Specify replacement-factor enrollment, invalidation of the old factor, replacement of recovery-code sets, session handling, and security notifications before implementation. If all codes and the authenticator are lost, require a separate controlled recovery procedure. A normal email password reset or a public sample inbox cannot remove the staff-factor requirement.
+
 ## Explicit guest-order linking: WF-ACC-005
 
-Preconditions: the customer is signed in and the account email is verified. Eligibility and access after linking still require final rules.
+Preconditions: the customer is signed in and the account email is verified. Detailed eligibility rules remain open; access after linking is account-only.
 
 1. Identify eligible guest orders matching the verified account email.
 2. Offer the eligible purchases for review without attaching them automatically.
 3. The customer selects which orders to link and confirms.
 4. Recheck identity, verified-email match, and current eligibility before attaching selected orders to that customer account.
-5. Return the resulting account-order associations without duplicating orders or changing their commercial/payment history.
+5. Invalidate previous guest grants/proofs and disable new guest-verification access for the linked orders.
+6. Return the resulting account-order associations without duplicating orders or changing their commercial/payment history. Subsequent access requires the owning customer account to sign in.
 
-An email typed into an unverified profile is insufficient. Concurrent requests and retries must not assign an order to multiple accounts. Rules for already-linked orders, changed email addresses, and invalidating previous guest access remain open.
+An email typed into an unverified profile is insufficient. Concurrent requests and retries must not assign an order to multiple accounts or leave guest access usable after linking succeeds. Rules for already-linked orders, changed email addresses, and conflicting link attempts remain open. Linking does not recreate an order or abandon an existing cancellation/return case.
 
 ## Refund authority boundary
 
@@ -161,7 +183,10 @@ The following are planned acceptance cases, not executed tests:
 - **TV-ACC-019:** Password recovery accepts only valid account/purpose-scoped email proof; invalid, expired, reused, or guest-order codes cannot authorize a reset.
 - **TV-ACC-020:** Password-only sign-in cannot grant either normal staff role; both require the authenticator step.
 - **TV-ACC-021:** Synthetic inbox messages are visible only within their visit; normal identities cannot route their codes into that inbox and demonstration personas do not trigger real email delivery.
+- **TV-ACC-022:** An invitation without completed password/authenticator setup cannot grant normal staff access; revoked/expired/replayed invitations are rejected.
+- **TV-ACC-023:** After successful account linking, previously granted guest access and fresh guest-verification attempts cannot access the linked order.
+- **TV-ACC-024:** Staff recovery codes require password proof, are single-use under retries/concurrency, and cannot be replaced by a guest/recovery-email code or synthetic message.
 
 ## Next decisions
 
-Decide email-verification proof and code/session limits; staff invitations, factor enrollment/recovery, and remaining action permissions; account-linking edge cases and basket conflicts; demonstration persona counts, activity, reset, cleanup, and authenticator presentation. Keep these decisions separate from provider or framework selection, which belongs to implementation branches.
+Decide email-verification proof and code/session limits; invitation acceptance details, initial administrator setup, emergency factor recovery, and remaining action permissions; account-linking edge cases and basket conflicts; demonstration persona counts, activity, reset, cleanup, and authenticator presentation. Keep these decisions separate from provider or framework selection, which belongs to implementation branches.

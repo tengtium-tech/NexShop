@@ -40,6 +40,9 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-034 | How does a customer reset a forgotten password? | Use a short-lived code sent to the account's stored email address, then allow the customer to choose a new password. Detailed limits and post-reset session behavior remain to be specified. |
 | PQA-035 | What additional sign-in protection applies to staff? | All normal operations-staff and administrator accounts require a password plus an authenticator-app code. Enrollment, recovery, and demonstration handling need detailed rules. |
 | PQA-036 | How are optional demonstration verification/recovery messages delivered? | Use a private in-app sample inbox containing only that visit's synthetic messages. Do not send real email for demonstration personas or expose normal customer codes. Normal customer email delivery remains separate. |
+| PQA-037 | How are normal staff accounts provisioned? | A store administrator chooses the role and invites the recipient. The recipient sets a password and enrolls an authenticator before gaining staff access. Real staff invitations remain disabled for demonstration personas. |
+| PQA-038 | Does guest access remain after an order is linked to an account? | No. Invalidate prior guest access and require the owning customer account to sign in for that order. The guest email-code route no longer grants access to it. |
+| PQA-039 | How do staff recover a lost authenticator? | Generate single-use recovery codes at enrollment for staff to store securely. A separate controlled recovery procedure is required if the authenticator and those codes are all lost. |
 
 ## Baseline and outstanding detail
 

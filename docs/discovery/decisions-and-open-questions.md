@@ -40,6 +40,9 @@ Version 0.1 | 21 October 2026. Confirmed requirements, proposals, and verificati
 | DEC-032 | Customer password recovery uses a short-lived code delivered to the account's stored email before choosing a new password | PQA-034 |
 | DEC-033 | All normal operations-staff and administrator accounts require password and authenticator-app verification at sign-in | PQA-035 |
 | DEC-034 | Demonstration personas receive only workspace-scoped synthetic messages in a private in-app sample inbox; normal customer codes and delivery remain separate | PQA-036 |
+| DEC-035 | Normal staff access begins with an administrator invitation, password setup, and authenticator enrollment; no staff access before setup is complete | PQA-037 |
+| DEC-036 | Linking a guest order to an account invalidates previous guest access and disables the guest-verification route for that order; access requires the owning account | PQA-038 |
+| DEC-037 | Issue single-use authenticator recovery codes at staff enrollment; recovery without those codes requires a separate controlled process | PQA-039 |
 
 ## Proposed technical direction, not finalized
 
@@ -72,7 +75,7 @@ These checks apply to every implementation. Provider names, research links, and 
 
 | ID | Question | Why it matters |
 | --- | --- | --- |
-| OPEN-001 | What remaining action permissions apply to customers, operations staff, and administrators? | Roles, distinct refund approvers, and demonstration restrictions are confirmed; detailed fulfillment, return, stock-adjustment, and staff-provisioning permissions remain open |
+| OPEN-001 | What remaining action permissions apply to customers, operations staff, and administrators? | Roles, distinct refund approvers, invitation-based staff setup, and demonstration restrictions are confirmed; detailed fulfillment, return, stock-adjustment, suspension, and staff-management permissions remain open |
 | OPEN-002 | How are isolated sessions created, linked across views, reset, and cleaned up after expiry? | Two-hour idle and one-day absolute access limits are confirmed; active-work handling, persona counts, and cleanup still require rules |
 | OPEN-003 | What products, variants, stock units, and initial quantities are seeded? | Shapes catalog, basket, stock, and search behavior |
 | OPEN-004 | What are reservation expiry, price confirmation, payment timeout, and late-success rules? | Prevent inconsistent paid orders and stock allocations |
@@ -82,8 +85,8 @@ These checks apply to every implementation. Provider names, research links, and 
 | OPEN-008 | What queries and relevance criteria evaluate semantic search? | Makes search relevance engineering measurable |
 | OPEN-009 | What startup delay and unavailable-provider behavior are acceptable for recruiters? | Determines deployment acceptance rather than merely successful provisioning |
 | OPEN-010 | Which completed capabilities define each public release? | Keeps phased delivery honest while preserving the full requested scope |
-| OPEN-011 | What expiry/attempt limits, eligibility conditions, and post-link access rules apply to guest orders? | Email-code proof and opt-in linking are confirmed; detailed access and linking safeguards still require specification |
-| OPEN-012 | What email-verification method, proof limits, staff enrollment/recovery, and account-session rules apply? | Customer email/password, email-code password recovery, staff authenticator verification, and private synthetic inboxes are confirmed; timing and recovery/enrollment details remain open |
+| OPEN-011 | What expiry/attempt limits and linking eligibility rules apply to guest orders? | Email-code proof, opt-in linking, and account-only access after linking are confirmed; changed-email and already-linked-order cases remain open |
+| OPEN-012 | What email-verification method, proof limits, enrollment details, emergency recovery, and account-session rules apply? | Staff invitations and single-use factor-recovery codes are confirmed alongside customer email/password/recovery and synthetic inboxes; normal proof/session timing and all-codes-lost recovery remain open |
 | OPEN-013 | How are duplicate basket lines and concurrent sign-in merges reconciled? | Combine-and-review is confirmed; quantity combination, conflict handling, and replay/concurrency rules require specification |
 
 ## Open implementation and publication decisions
