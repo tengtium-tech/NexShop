@@ -30,9 +30,9 @@ Version 0.1 | 21 October 2026. Confirmed requirements, proposals, and verificati
 | DEC-022 | Separate operations staff and store administrator roles; exact action permissions and approval limits require further specification | PQA-024 |
 | DEC-023 | Guest order access requires a short-lived code sent to the order's stored email address; an order reference alone is insufficient | PQA-025 |
 | DEC-024 | Offer eligible guest orders for explicit customer-selected linking after account-email verification; do not link automatically | PQA-026 |
-| DEC-025 | Operations staff prepare refund proposals; store administrators authorize them | PQA-027 |
+| DEC-025 | Operations staff prepare ordinary customer/staff refund proposals; store administrators authorize them. The narrow technical-compensation exception is DEC-049 | PQA-027, PQA-052 |
 | DEC-026 | Allow registration and sign-in before email verification, but require verification before account-based checkout and guest-order linking | PQA-028 |
-| DEC-027 | A refund approver must be an administrator with a different staff identity from the preparer; administrator self-approval is prohibited | PQA-029 |
+| DEC-027 | Ordinary refund approval requires an administrator with a different staff identity from the preparer; self-approval is prohibited. Qualified system compensation follows DEC-049 | PQA-029, PQA-052 |
 | DEC-028 | Optional demonstration access supports customer, operations, and administrator roles within isolated synthetic data; real staff invitations, global settings, and cross-visitor access are disabled | PQA-030 |
 | DEC-029 | Normal customer sign-in uses email and password; verification and recovery remain separate journeys | PQA-031 |
 | DEC-030 | Demonstration workspace access expires at the earlier of two hours idle or one day from creation; expired visits restart in fresh isolated data | PQA-032 |
@@ -52,6 +52,9 @@ Version 0.1 | 21 October 2026. Confirmed requirements, proposals, and verificati
 | DEC-044 | Reserve stock on final Place order confirmation, not on basket changes or checkout entry, and before completing payment | PQA-047 |
 | DEC-045 | Reject the entire checkout attempt if any line lacks stock; do not charge or retain partial reservations, and preserve the basket for revision | PQA-048 |
 | DEC-046 | Use current authoritative prices and require review of changed prices/totals before confirmation; never silently charge a revised amount | PQA-049 |
+| DEC-047 | Pending-payment stock reservations expire fifteen minutes from creation; refresh does not extend the window | PQA-050 |
+| DEC-048 | Recover verified late payment by reacquiring all original variants/quantities for the same order at confirmed prices; otherwise cancel and refund without another charge | PQA-051 |
+| DEC-049 | Permit narrowly defined automatic technical-compensation refunds with duplicate protection and audit evidence; ambiguous cases require review and ordinary requested refunds keep distinct-administrator approval | PQA-052 |
 
 ## Proposed technical direction, not finalized
 
@@ -87,7 +90,7 @@ These checks apply to every implementation. Provider names, research links, and 
 | OPEN-001 | What remaining action permissions apply to customers, operations staff, and administrators? | Roles, distinct refund approvers, invitation-based staff setup, and demonstration restrictions are confirmed; detailed fulfillment, return, stock-adjustment, suspension, and staff-management permissions remain open |
 | OPEN-002 | How are isolated sessions linked across views and safely retired/cleaned after reset or expiry? | Access limits and confirmed own-visit reset are selected; active-work handling, activity definition, persona counts, and cleanup details remain open |
 | OPEN-003 | Which categories, variant attributes, identifiers, seed products, and starting quantities are used? | Selectable variants, variant-level price/stock, one location, and no backorders are confirmed; detailed catalog content and display rules remain open |
-| OPEN-004 | What reservation duration, payment timeout, and late-success rules apply? | Final-confirmation reservation, all-or-nothing stock admission, and explicit review of changed prices are confirmed; expiry and payment reconciliation/compensation remain open |
+| OPEN-004 | What payment-retry, reconciliation, state, and compensation-race rules apply? | A fixed fifteen-minute reservation, all-or-nothing admission, late-payment stock reacquisition, and narrow automatic compensation are confirmed; exact recovery transitions and additional eligible reasons remain open |
 | OPEN-005 | When can orders be cancelled; what amounts and partial refunds are allowed? | Defines money and order-state invariants |
 | OPEN-006 | What are return eligibility, inspection, refund timing, and exchange rules? | Full post-purchase scope needs explicit lifecycle behavior |
 | OPEN-007 | What shipping origin, service selection, fees, parcel assumptions, and tracking transitions are used? | Defines shipping-provider/simulator contracts and customer expectations |

@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-006, DEC-008, DEC-020 through DEC-040; PQA-022 through PQA-042. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
+References: DEC-006, DEC-008, DEC-020 through DEC-040, DEC-049; PQA-022 through PQA-042, PQA-052. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
 
 ## Product intent
 
@@ -13,7 +13,7 @@ NexShop is a complete commerce product with normal customer and staff journeys. 
 | Actor | Confirmed responsibility | Details still open |
 | --- | --- | --- |
 | Guest | Browse, search, prepare a basket, check out without an account, and prove unlinked guest-order ownership with an emailed code | Basket merge conflicts, code/session limits, and eligible post-purchase actions; linked orders require account access |
-| Signed-in customer | Use email/password and email-code password recovery; verify email before account checkout or linking guest orders; combine and review baskets at sign-in | Email-verification method, proof/session limits, and detailed linking/merge eligibility |
+| Signed-in customer | Use email/password and email-code password recovery; verify email before account checkout or linking guest orders; combine and review baskets at sign-in | Proof/session limits and detailed linking/merge eligibility |
 | Operations staff | Invited password/authenticator setup with single-use recovery codes; fulfillment/post-purchase work and refund-proposal preparation | Emergency recovery and exact cancellation, return, exchange, and stock-adjustment authority; cannot authorize refunds independently |
 | Store administrator | Invited password/authenticator setup; staff responsibilities plus catalog, prices, stock, staff invitations/access management, and refund authorization; no self-approval | Initial administrator setup, emergency recovery, suspension, and other privileged restrictions |
 | Demonstration participant | Explore customer, operations, and administrator roles in isolated data until two hours idle or one day from creation; no real staff invitations, global settings, or cross-visitor access | Reset/cleanup, session linkage, persona counts, and privileged-action simulation |
@@ -33,9 +33,9 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | FR-ACC-007 | Account and guest-order access must not expose another customer's orders, payment state, or post-purchase actions. Specify the proof of ownership before building these workflows. |
 | FR-ACC-008 | Guest order access requires a short-lived verification code sent to that order's stored email address. An order reference alone never grants access. |
 | FR-ACC-009 | Require account-email verification before offering eligible guest orders associated with the same email for linking. The customer explicitly selects the orders to link; no automatic attachment occurs. |
-| FR-ACC-010 | Operations staff may prepare refund proposals. A store administrator must authorize a proposal before refund execution is permitted. Approval is not proof of provider-side refund success. |
+| FR-ACC-010 | Operations staff may prepare ordinary requested-refund proposals. A different store administrator authorizes them before execution. Qualified system compensation is the explicit DEC-049 exception; approval is not proof of provider-side success. |
 | FR-ACC-011 | Allow registration and sign-in while account email is unverified. Enforce verification before account-based checkout or guest-order linking. |
-| FR-ACC-012 | The refund approver must have administrator authority and a different staff identity from the proposal preparer. Role changes or repeated requests do not bypass this rule. |
+| FR-ACC-012 | Ordinary requested-refund approval requires administrator authority and a different staff identity from the preparer. Role changes, repeated requests, or staff-supplied technical-error labels do not bypass this rule. Qualified compensation is governed by the system policy in DEC-049. |
 | FR-ACC-013 | Offer customer, operations, and administrator demonstration roles within the same isolated synthetic workspace. Disable real staff invitations, global settings, and cross-visitor access for every demonstration persona. |
 | FR-ACC-014 | Normal customer sign-in uses email and password. Verification and recovery are separate journeys. |
 | FR-ACC-015 | Expire demonstration-workspace access at the earlier of two hours of inactivity and one day from creation. A later visit starts with fresh isolated data rather than inheriting an expired workspace. |
@@ -141,7 +141,9 @@ An email typed into an unverified profile is insufficient. Concurrent requests a
 
 ## Refund authority boundary
 
-Operations staff review the case and prepare a proposal for administrator review. The proposal identifies the affected purchase and requested refund. A store administrator with a different staff identity from the preparer approves or rejects it. An administrator who prepares a proposal also needs approval from another administrator. Switching roles does not change the preparer's identity or permit self-approval. Execution must use the approved proposal; material changes require a fresh approval. Provider failure or an uncertain result must remain distinct from approval and be reconciled without duplicate refunds.
+For customer-requested or staff-initiated refunds, operations review the case and prepare a proposal for administrator review. The proposal identifies the affected purchase and requested refund. A store administrator with a different staff identity from the preparer approves or rejects it. An administrator who prepares a proposal also needs approval from another administrator. Switching roles does not change the preparer's identity or permit self-approval. Execution must use the approved proposal; material changes require a fresh approval. Provider failure or an uncertain result must remain distinct from approval and be reconciled without duplicate refunds.
+
+DEC-049 permits narrowly defined system compensation for verified technical failures, with duplicate protection and an audit record. This is an explicit exception, not unrestricted refund authority for staff. A staff-supplied reason cannot reclassify an ordinary refund to bypass approval. Ambiguous cases require review. See [checkout and payment compensation](checkout-and-payments.md).
 
 Amount calculations, partial refunds, cancellation/return eligibility, and detailed refund states belong to the upcoming commerce specification. This authority decision does not resolve those business rules.
 

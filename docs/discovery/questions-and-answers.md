@@ -53,6 +53,9 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-047 | When is stock reserved? | On the final Place order confirmation, after the customer reviews the order and before completing payment. Browsing, basket changes, and entering checkout do not reserve stock. |
 | PQA-048 | What happens when one checkout line lacks stock? | Reject the whole attempt, do not charge or retain partial reservations, identify unavailable items, and preserve the basket for revision. No automatic partial purchase is created. |
 | PQA-049 | What happens when a basket price changes? | Use current authoritative prices, show changed line prices and totals, and require customer review before confirmation. Never silently charge an amount different from the reviewed order. No short-lived price-lock policy is selected. |
+| PQA-050 | How long does the pending-payment stock reservation last? | Fifteen minutes from reservation creation. Page refresh does not extend the fixed window. Paid-order stock allocation is distinct from an unpaid reservation awaiting payment. |
+| PQA-051 | How is verified late payment recovered after stock was released? | Try to reserve every originally ordered variant/quantity again for the same order at its confirmed prices, without charging again. If all stock can be obtained, fulfill that order; otherwise cancel and route the payment for refund. |
+| PQA-052 | Is technical compensation an exception to refund approval? | Yes. Allow narrowly defined automatic compensation with duplicate protection and an audit record. Ambiguous cases require review. Customer-requested/staff-initiated refunds retain operations preparation and a different administrator's approval. |
 
 ## Baseline and outstanding detail
 
