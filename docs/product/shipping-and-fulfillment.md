@@ -1,0 +1,54 @@
+# Shipping and fulfillment
+
+Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
+
+References: DEC-009, DEC-012, DEC-042, DEC-051, DEC-052; PQA-044, PQA-054, PQA-055. Delivery tasks: [search and shipping workflows](https://github.com/tengtium-tech/NexShop/issues/4) and [shipping implementation](https://github.com/tengtium-tech/NexShop/issues/12).
+
+## Confirmed direction
+
+The public demonstration uses synthetic addresses and test shipping. Checkout offers available test delivery services and prices. When the test provider is unavailable, offer a clearly labeled simulator fallback. A simulated quote is not a live carrier quote or a promise of actual delivery. No live label purchase or real delivery is authorized by this specification.
+
+Use one stock location in the first release. Provider selection, credentials, actual free access, supported test services, and integration evidence belong on implementation branches. Account signup alone does not verify any of these capabilities. The $0 constraint applies to quoting, test fulfillment, labels, tracking, and retry behavior.
+
+## Requirements
+
+| ID | Requirement |
+| --- | --- |
+| FR-SHP-001 | Present available test delivery services and prices for customer selection before final purchase confirmation. |
+| FR-SHP-002 | When the test provider is unavailable, offer clearly labeled simulated services/rates without implying carrier verification. |
+| FR-SHP-003 | Preserve the selected service, rate, and source with the reviewed purchase. Recalculate and require review if delivery changes before acceptance. |
+| FR-SHP-004 | Keep quoting and fulfillment in test/simulated operation, without live label purchases or real delivery. |
+| FR-SHP-005 | Preserve visitor-workspace isolation across quotes, test shipments, tracking, retries, and callbacks. |
+| FR-SHP-006 | Treat packing start and dispatch as authoritative fulfillment milestones for cancellation checks; a stale page cannot authorize cancellation after the applicable boundary. |
+
+## WF-SHP-001: select delivery
+
+1. Obtain the checkout's synthetic address and parcel inputs under their eventual validation rules.
+2. Request eligible delivery options from the test adapter under the verified implementation's $0 limits.
+3. If the provider is unavailable, explain that condition and offer clearly labeled simulated options. Do not silently present fabricated rates as provider quotes.
+4. Show the service, delivery price, and source before selection and include the chosen charge in the reviewed total.
+5. If the inputs, option, source, or price change before acceptance, show the revised purchase for review. Provider recovery does not silently replace a previously selected simulator option.
+6. Preserve the accepted commercial snapshot. An expired quote or later provider outage does not authorize a silent increase to the paid order's total.
+
+Do not assume test-provider and simulator identifiers are interchangeable. Their relationship to later fulfillment needs an explicit adapter contract. If neither source can produce an eligible option, do not invent one or silently omit delivery charges; present the unavailable condition. Retry limits and the exact recovery experience remain to be specified.
+
+## Fulfillment boundaries
+
+Operations staff handle fulfillment under the access specification. Packing start ends customer self-service cancellation. Requests after that point require staff review before dispatch. Once dispatched, the customer follows the return process. Cancellation, packing, and dispatch must not produce contradictory recorded outcomes when processed concurrently. See [cancellation and refunds](cancellation-and-refunds.md).
+
+Exact dispatch evidence, test-label creation/voiding, carrier handoff simulation, tracking transitions, delivery notifications, failed-delivery handling, and stock consumption timing remain open. A label being created is not yet a selected definition of dispatch.
+
+## Verification catalog
+
+These are planned cases, not executed tests:
+
+- **TV-SHP-001:** Customer selection includes a delivery service, price, and visible test/simulator source in the reviewed total.
+- **TV-SHP-002:** Provider unavailability exposes a labeled simulated fallback without claiming a live or provider-verified quote.
+- **TV-SHP-003:** Changed address, service, source, or price requires review before acceptance; an accepted total is preserved.
+- **TV-SHP-004:** Public demonstration paths cannot trigger a live label purchase or real delivery.
+- **TV-SHP-005:** Quotes and callbacks from one visitor or retired workspace cannot alter another visitor's purchase.
+- **TV-SHP-006:** Concurrent cancellation and packing/dispatch cannot both commit conflicting fulfillment actions.
+
+## Next decisions
+
+Specify origin, address/service eligibility, parcel weights/dimensions, quote expiry, rate/rounding rules, fulfillment adapter behavior after provider failure, label/dispatch evidence, tracking, and notifications. Confirm free integration access with actual evidence on each implementation branch.

@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-005, DEC-010, DEC-041 through DEC-049; PQA-008, PQA-015, PQA-043 through PQA-052. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [catalog, basket, and staff stock](https://github.com/tengtium-tech/NexShop/issues/9).
+References: DEC-005, DEC-010, DEC-041 through DEC-050; PQA-008, PQA-015, PQA-043 through PQA-053. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [catalog, basket, and staff stock](https://github.com/tengtium-tech/NexShop/issues/9).
 
 ## Product model
 
@@ -34,7 +34,8 @@ Do not accept backorders. Keep out-of-stock product information visible, but blo
 | FR-INV-006 | Preserve inventory ownership and demonstration-workspace isolation when checking, reserving, releasing, or adjusting stock. |
 | FR-INV-007 | If any line is unavailable, reject the whole attempt and release any provisional partial holds safely; do not charge or create an automatic partial purchase. Preserve the basket for revision. |
 | FR-INV-008 | The pending-payment reservation deadline is fixed at creation plus fifteen minutes; refresh does not extend it, and delayed cleanup must not make an expired hold usable. |
-| FR-INV-009 | For verified payment after prior stock release, reacquire all original variants/quantities for the same order without overselling; if full admission fails, release provisional recovery holds and route cancellation/refund under the compensation policy. |
+| FR-INV-009 | For eligible reservation-expiry recovery after verified late payment and prior stock release, reacquire all original variants/quantities for the same order without overselling; if full admission fails, release provisional recovery holds and route cancellation/refund under the compensation policy. |
+| FR-INV-010 | After definitive decline, release the failed attempt's stock. A fresh customer confirmation must pass new admission for a new order; do not extend or reopen the declined order's reservation. |
 
 ## Actors and ownership
 
@@ -49,7 +50,7 @@ Catalog and inventory service ownership remains a technical-design decision. Sha
 | WF-CAT-001 | Browse a product and select a variant | Variant grouping and variant-specific price/stock confirmed; exact attributes and display states pending |
 | WF-CAT-002 | Manage products and variants | Administrator responsibility confirmed; publication, editing, and history rules pending |
 | WF-INV-001 | Determine variant availability | Single location and no-backorder behavior confirmed; stock visibility/adjustment rules pending |
-| WF-INV-002 | Reserve stock for checkout | Final-confirmation trigger, all-or-nothing admission, and fixed fifteen-minute unpaid hold confirmed; retry/reconciliation details pending |
+| WF-INV-002 | Reserve stock for checkout | Final-confirmation trigger, all-or-nothing admission, fixed fifteen-minute unpaid hold, and fresh-order admission after definitive decline confirmed; detailed reconciliation pending |
 | WF-INV-003 | Release or consume a reservation | Failure/expiry release and late-payment full stock reacquisition confirmed; fulfillment, cancellation, and race details pending |
 
 ### Product selection: WF-CAT-001
@@ -62,7 +63,7 @@ At final Place order confirmation, validate the reviewed purchase and reserve it
 
 This is an all-or-nothing business outcome, not a promise of a cross-service database transaction. If communication fails while a reservation outcome is unknown, reconcile it rather than creating another independent purchase or charging while admission is uncertain. The unpaid reservation expires fifteen minutes after creation and is not renewed by refresh. Enforce that deadline at the authoritative inventory boundary even if background cleanup is delayed.
 
-After verified payment and stock commitment, the order's allocation must not be released by an old unpaid-reservation expiry operation. For verified late payment after release, try to reacquire all original stock without creating a new purchase or overselling. Partial recovery does not permit partial fulfillment: release those provisional holds and route cancellation/refund if complete recovery is impossible. Do not both commit fulfillment and compensate the same payment. See [checkout and payments](checkout-and-payments.md).
+After verified payment and stock commitment, the order's allocation must not be released by an old unpaid-reservation expiry operation. For eligible reservation-expiry recovery after verified late payment and release, try to reacquire all original stock without creating a new purchase or overselling. Partial recovery does not permit partial fulfillment: release those provisional holds and route cancellation/refund if complete recovery is impossible. Do not both commit fulfillment and compensate the same payment. An explicitly cancelled or definitively declined order cannot be silently revived by this path; conflicting evidence requires reconciliation/review. See [checkout and payments](checkout-and-payments.md).
 
 ## Verification catalog
 
@@ -84,4 +85,4 @@ These are planned cases, not executed tests:
 
 ## Next decisions
 
-Define payment retry/reconciliation and compensation-race details; basket merge quantity/conflict rules; seed catalog and variant display; stock adjustment, paid allocation consumption, and return-to-stock permissions. Shipping and post-purchase state rules will connect these inventory workflows to the order lifecycle.
+Define detailed payment reconciliation and compensation-race behavior; basket merge quantity/conflict rules; seed catalog and variant display; stock adjustment, paid allocation consumption, and return-to-stock permissions. Fresh checkout admission after definitive decline is confirmed. Shipping and post-purchase state rules will connect these inventory workflows to the order lifecycle.
