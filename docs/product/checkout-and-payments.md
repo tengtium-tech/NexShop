@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-053, DEC-056, DEC-057, DEC-059, DEC-060; PQA-047 through PQA-056, PQA-059, PQA-060, PQA-062, PQA-063. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
+References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-053, DEC-056, DEC-057, DEC-059, DEC-060, DEC-068; PQA-047 through PQA-056, PQA-059, PQA-060, PQA-062, PQA-063, PQA-071. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
 
 ## Confirmed checkout behavior
 
@@ -69,7 +69,7 @@ Reservation expiry is distinct from an explicit customer/staff cancellation or a
 
 ## Qualified automatic compensation
 
-DEC-049 creates a narrow exception to human refund approval. The currently established qualifying scenario is verified late payment for an order whose original stock cannot be fully reacquired and whose fulfillment is cancelled. Additional technical-failure categories require explicit definition before automatic processing; do not interpret every exception or timeout as qualifying.
+DEC-049 creates a narrow exception to human refund approval. The checkout qualifying scenario is verified late payment for an order whose original stock cannot be fully reacquired and whose fulfillment is cancelled. DEC-068 additionally permits compensation limited to late exchange extra payment when exact eligible replacement recovery cannot be performed; the original returned-item value is accounted for separately. See [late exchange extra-payment recovery](returns-and-exchanges.md#wf-exc-003-recover-late-exchange-extra-payment). Other technical-failure categories require explicit definition before automatic processing; do not interpret every exception or timeout as qualifying.
 
 Determine eligibility from verified payment, order, inventory, and compensation records. A caller's label or reason alone cannot authorize the exception. Limit compensation to the eligible, captured and not-already-refunded payment amount. Preserve duplicate protection under retries and uncertainty, and record the system actor, policy/reason, related records, requested amount, provider outcome, and reconciliation status without secrets.
 

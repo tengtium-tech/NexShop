@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-060, DEC-063, DEC-064; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-063, PQA-066, PQA-067. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
+References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-060, DEC-063, DEC-064, DEC-068; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-063, PQA-066, PQA-067, PQA-071. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
 
 ## Confirmed cancellation boundary
 
@@ -54,7 +54,7 @@ An approval must recheck the authoritative fulfillment state and coordinate stop
 
 Operations prepares an ordinary refund proposal. An administrator with a different staff identity approves or rejects it. Approval and payment-provider completion are distinct; material changes to the approved proposal require fresh approval. Retried/uncertain execution must be reconciled without another independent refund.
 
-DEC-049 permits narrowly defined system compensation. The currently confirmed scenario is verified late payment after stock release, failed full recovery of the original stock, and cancelled fulfillment. Customer-requested cancellation or a staff-entered technical-failure label does not by itself qualify. Additional categories need explicit policy. Ambiguous cases require review.
+DEC-049 permits narrowly defined system compensation. The checkout scenario is verified late payment after stock release, failed full recovery of the original stock, and cancelled fulfillment. DEC-068 adds compensation limited to late exchange extra payment when exact eligible replacement recovery cannot be performed; it does not automatically refund the original returned-item value. Both categories require duplicate protection, verified records, and an audit trail. Customer cancellation or a staff-entered technical-failure label does not by itself qualify. Further categories need explicit policy; ambiguous cases require review. See [exchange recovery](returns-and-exchanges.md#wf-exc-003-recover-late-exchange-extra-payment).
 
 The public demonstration uses test payments. These rules specify product behavior and do not establish successful provider access, real-money processing, or executed integration tests.
 
