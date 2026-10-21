@@ -23,6 +23,7 @@ Return to the [project overview](../README.md).
 | Free hosting feasibility | Not verified by an actual deployment |
 | GitHub repository | `tengtium-tech/NexShop`, initially private |
 | GitHub Project | [NexShop](https://github.com/users/tengtium-tech/projects/2), private, with Board and Backlog views |
+| Implementation Project | [First implementation board](https://github.com/users/tengtium-tech/projects/3), private, scoped to its implementation branch |
 | GitHub issues and milestones | Initial delivery work is tracked in the linked Project and repository |
 | Application source code and tests | Not implemented by this task |
 
@@ -41,3 +42,5 @@ Create new documents only when they contain substantive NexShop content. Future 
 Keep the shared baseline technology-neutral. Each implementation branch documents its stack, setup, compatibility with shared contracts, and verification evidence. A new stack must preserve accepted business rules and the $0 constraint.
 
 The first implementation is documented on the [implementation branch](https://github.com/tengtium-tech/NexShop/tree/nexshop-react-csharp). Its [implementation profile](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/technical/implementation-profile.md) owns technology, provider, and hosting details. Do not copy those choices into the shared product baseline.
+
+Use the shared Project for common product decisions and overall visibility. Use the [implementation Project](https://github.com/users/tengtium-tech/projects/3) for branch-specific delivery. The same issue may appear in the overview and its implementation Project; do not create duplicate copies of that issue merely to populate another view.

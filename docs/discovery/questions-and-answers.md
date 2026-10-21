@@ -24,6 +24,7 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-018 | How are project artifacts organized? | Keep documentation and future source together in the NexShop repository, with a root overview and documentation index. |
 | PQA-019 | Is NexShop tied to one technology stack? | No. Maintain generic product information on the default branch and support separate implementation branches with different stacks. Each variant documents its own technology and setup without changing shared business behavior. |
 | PQA-020 | Where are concrete stack and provider choices documented? | In the relevant implementation branch. The first branch is [linked here](https://github.com/tengtium-tech/NexShop/tree/nexshop-react-csharp); its implementation profile records the selected frontend/backend, provider candidates, and verification status. |
+| PQA-021 | Does each implementation need its own delivery Project? | Yes. Retain the shared overview and create a separate Project for each implementation branch. The first [implementation Project](https://github.com/users/tengtium-tech/projects/3) tracks the first branch's existing implementation issues. |
 
 ## Baseline and outstanding detail
 

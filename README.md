@@ -6,7 +6,7 @@ A microservices commerce platform for a tech-accessories retailer, with a custom
 
 **Project organization:** Keep NexShop documentation and future source code together in this repository.
 
-**Project board:** [NexShop planning and delivery](https://github.com/users/tengtium-tech/projects/2) tracks discovery, architecture, implementation, and release work.
+**Shared overview:** [NexShop planning and delivery](https://github.com/users/tengtium-tech/projects/2) tracks shared discovery and overall delivery. Each implementation has its own Project.
 
 ## Product direction
 
@@ -22,9 +22,9 @@ The product specification is independent of any programming language or framewor
 
 The default branch holds the shared product baseline. Technology choices, provider candidates, setup, and implementation evidence belong to the relevant implementation branch.
 
-| Implementation | Branch | Status |
-| --- | --- | --- |
-| [NexShop — React / C#](https://github.com/tengtium-tech/NexShop/tree/nexshop-react-csharp) | `nexshop-react-csharp` | Initial implementation documentation; application code pending |
+| Implementation | Branch | Project | Status |
+| --- | --- | --- | --- |
+| [NexShop — React / C#](https://github.com/tengtium-tech/NexShop/tree/nexshop-react-csharp) | `nexshop-react-csharp` | [Implementation board](https://github.com/users/tengtium-tech/projects/3) | Initial implementation documentation; application code pending |
 
 For the selected stack, integrations, hosting candidates, and setup status, refer to the [implementation profile on that branch](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/technical/implementation-profile.md).
 
@@ -40,6 +40,6 @@ For the selected stack, integrations, hosting candidates, and setup status, refe
 
 ## Availability
 
-The [repository](https://github.com/tengtium-tech/NexShop) and [Project](https://github.com/users/tengtium-tech/projects/2) are private. The live demo and walkthrough are not yet available. Candidate hosting and integration providers remain subject to account and deployment validation.
+The [repository](https://github.com/tengtium-tech/NexShop), [shared overview](https://github.com/users/tengtium-tech/projects/2), and [implementation board](https://github.com/users/tengtium-tech/projects/3) are private. The live demo and walkthrough are not yet available. Candidate hosting and integration providers remain subject to account and deployment validation.
 
 Next work: clarify customer and staff workflows, then produce product specifications and verify free deployment feasibility before finalizing service-level technical designs.

@@ -24,6 +24,7 @@ Version 0.1 | 21 October 2026. Confirmed requirements, proposals, and verificati
 | DEC-016 | Maintain documentation and future source in the NexShop repository | PQA-018 |
 | DEC-017 | Keep the shared product baseline and root overview technology-neutral; implementation branches specify their stack, setup, and verified capabilities | PQA-019 |
 | DEC-018 | Concrete languages, frameworks, tools, providers, and hosting candidates are documented only in the relevant implementation branch; shared documents link to it | PQA-020 |
+| DEC-019 | Maintain a shared overview Project and a separate delivery Project for each implementation branch; reuse the same repository issue across its overview and implementation board | PQA-021 |
 
 ## Proposed technical direction, not finalized
 
@@ -32,6 +33,8 @@ Candidate business services: Catalog, Basket, Orders, and Payments, with a gatew
 Shared engineering requirements cover service-owned persistent data, temporary basket/cache state, reliable messaging, transactional event publication, idempotent consumers, observability, and reproducible local startup. Concrete tools and providers are specified in the first [implementation profile](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/technical/implementation-profile.md).
 
 GitHub organization: one monorepo, written specifications and diagrams, Issues, and a Project board. Owner: `tengtium-tech`; repository: `NexShop`; initial visibility: private. Delivery is tracked in the private [NexShop Project](https://github.com/users/tengtium-tech/projects/2), with Board and Backlog views.
+
+The first branch has a separate private [implementation Project](https://github.com/users/tengtium-tech/projects/3). The overview retains shared discovery and aggregate delivery visibility; the implementation Project contains only its scoped work. Project membership is explicitly managed and does not automatically follow commits to a branch.
 
 ## Hosting and external-provider verification
 
@@ -75,5 +78,7 @@ Select identity behavior, service/data boundaries, observability requirements, a
 21 October 2026: Revised the shared baseline to be technology-neutral and support multiple implementation branches (DEC-017). Stack choices are now variant-specific.
 
 21 October 2026: Moved concrete provider, tooling, and deployment candidates to the first implementation branch (DEC-018). Shared documents retain capability requirements and link to branch-specific details.
+
+21 October 2026: Created the first dedicated implementation Project while retaining the shared overview (DEC-019).
 
 Related: [Q&A](questions-and-answers.md), [discovery brief](concept-and-project-discovery.md), [delivery plan](../delivery/documentation-and-github-plan.md).
