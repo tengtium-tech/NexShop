@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-049; PQA-047 through PQA-052. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
+References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-052; PQA-047 through PQA-055. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
 
 ## Confirmed checkout behavior
 
@@ -30,10 +30,13 @@ Stock admission is all-or-nothing for the confirmed purchase. If any requested l
 | FR-CHK-010 | After verified late payment and prior stock release, try to reacquire every original item/quantity for the same order at its accepted prices; do not charge again or silently substitute a partial purchase. |
 | FR-CHK-011 | If complete late-payment stock recovery is impossible, cancel fulfillment and route the successful payment for refund; permit policy-qualified automatic compensation with duplicate protection and an audit record. |
 | FR-CHK-012 | Ordinary requested refunds retain distinct-administrator approval. Ambiguous compensation, payment, or inventory outcomes require reconciliation/review rather than guessed fulfillment or duplicate refunds. |
+| FR-CHK-013 | After definitive decline, release the failed attempt's stock, preserve the basket, and require a fresh checkout review and new order; the declined order cannot accept another payment. |
+| FR-CHK-014 | A newly confirmed purchase after decline revalidates current prices and stock and gets its own fifteen-minute reservation. It does not extend or revive the old order. |
+| FR-CHK-015 | Include the selected test or clearly labeled simulated delivery service/rate in the reviewed total; changed delivery charges require review before acceptance. |
 
 ## WF-CHK-001: review and confirm a purchase
 
-Preconditions: a customer has a basket; checkout contact, shipping, and total components must satisfy their eventual product rules. Exact address, shipping, tax, and discount policies remain open.
+Preconditions: a customer has a basket; checkout contact, shipping, and total components must satisfy their product rules. Delivery uses test quotes or clearly labeled simulated fallback rates. Exact address/service eligibility, quote validity, tax, and discount policies remain open. See [shipping and fulfillment](shipping-and-fulfillment.md).
 
 1. Identify the customer or guest checkout context and applicable access rules.
 2. Resolve the selected variants and quantities and validate current authoritative prices and availability.
@@ -62,7 +65,7 @@ Trigger: payment is verified successful after the pending-payment stock hold has
 5. If full recovery definitively fails, release provisional recovery holds, cancel fulfillment, and route the payment to technical compensation.
 6. If payment, stock, or prior compensation is uncertain or conflicts with another recorded outcome, reconcile or require review before proceeding.
 
-Reservation expiry is distinct from an explicit customer/staff cancellation. Do not use this recovery rule to revive an intentionally cancelled order, an already compensated order, or a purchase already committed to a conflicting terminal outcome. Enforce one coherent fulfillment/compensation outcome under concurrent callbacks and jobs. Exact states and cancellation interactions require the final lifecycle specification.
+Reservation expiry is distinct from an explicit customer/staff cancellation or a definitive payment decline. Do not use this recovery rule to revive an intentionally cancelled or definitively declined order, an already compensated order, or a purchase already committed to a conflicting terminal outcome. Enforce one coherent fulfillment/compensation outcome under concurrent callbacks and jobs. Exact states and cancellation interactions require the final lifecycle specification.
 
 ## Qualified automatic compensation
 
@@ -72,7 +75,21 @@ Determine eligibility from verified payment, order, inventory, and compensation 
 
 Customer-requested and staff-initiated refunds retain operations preparation and a different administrator's approval. Ambiguous or conflicting compensation cases require review. A refund request/approval is not evidence that the payment provider completed it; continue reconciliation without duplicate refunds. Staff cannot bypass their permission limits by marking a normal return or cancellation as a technical failure.
 
-Failed-payment retries, detailed payment/order states, allocation timing, and any additional compensation categories remain to be specified.
+Detailed payment/order states, allocation timing, and any additional compensation categories remain to be specified.
+
+## WF-CHK-003: retry after definitive decline
+
+1. Verify that the payment outcome is definitively declined. A timeout, missing event, or pending result does not meet this condition; reconcile it before another payment attempt.
+2. Close payment admission for the declined order and release its failed-attempt stock safely. Preserve its order/payment history without allowing a fresh charge against that order.
+3. Preserve shopping intent in the basket. Do not overwrite newer basket edits or silently submit it again.
+4. Offer a fresh checkout review using current prices, stock, and delivery options. Previous prices or stock are not guaranteed for the new purchase.
+5. Only after a new final confirmation, create the new order and its own fixed fifteen-minute reservation using normal admission rules.
+
+Repeated delivery of a decline must not create another order. A repeated request belonging to the original purchase is not evidence of a new customer confirmation. If later verified evidence conflicts with the recorded decline, reconcile and require review rather than reopening the old order for payment or silently fulfilling both purchases. Exact provider outcome classification and attempt correlation belong to implementation design.
+
+## Cancellation boundary
+
+Customer self-service cancellation ends when packing starts. Later requests require staff review before dispatch; dispatched purchases use the return process. Cancellation stops eligible fulfillment but does not prove that money has been refunded. Ordinary paid-order cancellation refunds require operations preparation and a different administrator's approval; the technical-compensation exception does not automatically apply. See [cancellation and refunds](cancellation-and-refunds.md).
 
 ## Verification catalog
 
@@ -90,7 +107,11 @@ The following are planned cases, not executed tests:
 - **TV-CHK-010:** Failed complete recovery cancels fulfillment and runs only qualified compensation; repeated events cannot duplicate a refund or leave partial stock held.
 - **TV-CHK-011:** A staff-supplied technical-failure label cannot bypass ordinary refund approval; ambiguous eligibility is routed to review.
 - **TV-CHK-012:** Concurrent recovery, compensation, and expiry processing cannot both fulfill and compensate the same payment or refund beyond the eligible unrefunded amount.
+- **TV-CHK-013:** Definitive decline releases failed-attempt stock and preserves shopping intent; retries cannot charge the declined order again.
+- **TV-CHK-014:** A fresh customer confirmation after decline rechecks prices, delivery, and stock and creates one new order/reservation; duplicate events or old confirmation retries cannot create it.
+- **TV-CHK-015:** A timeout/pending outcome cannot trigger the decline retry path or an independent second payment; conflicting later evidence enters reconciliation.
+- **TV-CHK-016:** Delivery quote changes and switching to simulated rates are visible for review; accepted order totals do not change silently afterward.
 
 ## Next decisions
 
-Define failed-payment retries, payment/order states, cancellation interactions, and recovery/compensation races. Then specify shipping fees/options, total calculation, stock consumption, cancellation, returns, and exchanges. Additional automatic-compensation reasons require explicit rules. Concrete provider behavior belongs on implementation branches after validation.
+Define detailed payment/order states, cancellation interactions, and recovery/compensation races. Then specify quote validity, total calculation, stock consumption, cancellation scope/refund amounts, returns, and exchanges. Decline retry, delivery-rate source, and cancellation cutoff are confirmed in the linked workflows. Additional automatic-compensation reasons require explicit rules. Concrete provider behavior belongs on implementation branches after validation.

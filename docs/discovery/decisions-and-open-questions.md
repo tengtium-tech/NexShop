@@ -55,6 +55,9 @@ Version 0.1 | 21 October 2026. Confirmed requirements, proposals, and verificati
 | DEC-047 | Pending-payment stock reservations expire fifteen minutes from creation; refresh does not extend the window | PQA-050 |
 | DEC-048 | Recover verified late payment by reacquiring all original variants/quantities for the same order at confirmed prices; otherwise cancel and refund without another charge | PQA-051 |
 | DEC-049 | Permit narrowly defined automatic technical-compensation refunds with duplicate protection and audit evidence; ambiguous cases require review and ordinary requested refunds keep distinct-administrator approval | PQA-052 |
+| DEC-050 | After definitive payment decline, preserve the basket and require a new checkout review/order with current prices, stock admission, and a fresh fifteen-minute reservation; do not reopen the declined order for payment | PQA-053 |
+| DEC-051 | Demonstration checkout offers test delivery quotes and clearly labeled simulated service/rate fallback when the test provider is unavailable; no live label purchases or real delivery | PQA-054 |
+| DEC-052 | Allow customer self-service cancellation before packing starts; require staff review after packing begins and before dispatch; use returns after dispatch. Cancellation does not establish refund completion or bypass ordinary refund approval | PQA-055 |
 
 ## Proposed technical direction, not finalized
 
@@ -90,10 +93,10 @@ These checks apply to every implementation. Provider names, research links, and 
 | OPEN-001 | What remaining action permissions apply to customers, operations staff, and administrators? | Roles, distinct refund approvers, invitation-based staff setup, and demonstration restrictions are confirmed; detailed fulfillment, return, stock-adjustment, suspension, and staff-management permissions remain open |
 | OPEN-002 | How are isolated sessions linked across views and safely retired/cleaned after reset or expiry? | Access limits and confirmed own-visit reset are selected; active-work handling, activity definition, persona counts, and cleanup details remain open |
 | OPEN-003 | Which categories, variant attributes, identifiers, seed products, and starting quantities are used? | Selectable variants, variant-level price/stock, one location, and no backorders are confirmed; detailed catalog content and display rules remain open |
-| OPEN-004 | What payment-retry, reconciliation, state, and compensation-race rules apply? | A fixed fifteen-minute reservation, all-or-nothing admission, late-payment stock reacquisition, and narrow automatic compensation are confirmed; exact recovery transitions and additional eligible reasons remain open |
-| OPEN-005 | When can orders be cancelled; what amounts and partial refunds are allowed? | Defines money and order-state invariants |
+| OPEN-004 | What reconciliation, state, and compensation-race rules remain? | Definitive decline requires a new checkout/order, and fixed expiry, late-payment recovery, and narrow automatic compensation are confirmed; exact recovery transitions, conflicting outcomes, and additional eligible reasons remain open |
+| OPEN-005 | What cancellation scope, staff review, refund amounts, and partial refunds are allowed? | Self-service ends when packing starts, staff review applies before dispatch, and returns apply afterward; detailed eligibility, amounts, inventory release, and concurrent packing/dispatch rules remain open |
 | OPEN-006 | What are return eligibility, inspection, refund timing, and exchange rules? | Full post-purchase scope needs explicit lifecycle behavior |
-| OPEN-007 | What shipping origin, service selection, fees, parcel assumptions, and tracking transitions are used? | Defines shipping-provider/simulator contracts and customer expectations |
+| OPEN-007 | What shipping origin, supported services, quote validity, parcel assumptions, and tracking transitions are used? | Test quotes with clearly labeled simulator fallback are confirmed; address/service eligibility, exact rates, post-acceptance failures, and fulfillment details remain open |
 | OPEN-008 | What queries and relevance criteria evaluate semantic search? | Makes search relevance engineering measurable |
 | OPEN-009 | What startup delay and unavailable-provider behavior are acceptable for recruiters? | Determines deployment acceptance rather than merely successful provisioning |
 | OPEN-010 | Which completed capabilities define each public release? | Keeps phased delivery honest while preserving the full requested scope |
