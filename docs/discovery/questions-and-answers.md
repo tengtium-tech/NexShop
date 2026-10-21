@@ -80,6 +80,9 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-074 | Can returns and exchanges cover selected quantities? | Yes. Support the whole eligible purchase, selected items, or part of a line's quantity. Only eligible quantities not already claimed or resolved are available; prevent overlapping claims. |
 | PQA-075 | Who pays outbound delivery for an exchange replacement? | The customer for change of mind, with the charge shown in the accepted replacement quote; the store for confirmed defective, damaged-on-arrival, or incorrect-item cases. This is separate from return postage. All costs remain test/simulated. |
 | PQA-076 | What is the fault-reporting window after delivery? | Thirty days after recorded delivery for defective, damaged-on-arrival, or incorrect-item reports under the demonstration store's fault policy. Apply fault-specific evidence/review rather than change-of-mind condition rules. Missing or undelivered parcels use a separate delivery-problem process. |
+| PQA-077 | What does an approved confirmed-fault refund include? | Affected items at original net paid amounts plus associated test tax. Retain original outbound delivery for a partial fault refund; refund it in full if all purchased items qualify for the fault refund. Store-covered return postage remains separate. |
+| PQA-078 | How soon must authorized returns be handed to the carrier? | Within fourteen days of staff authorization, using recorded carrier handover. Later carrier transit does not make an on-time handover late; the handover window is separate from the thirty-day request/report window and warehouse receipt/inspection. |
+| PQA-079 | How are the thirty-day standard-return and delivered-item fault-report windows measured? | Thirty elapsed days, or thirty times twenty-four hours, after recorded delivery. Accept submission at or before that fixed deadline, independent of visitor timezone. |
 
 ## Baseline and outstanding detail
 

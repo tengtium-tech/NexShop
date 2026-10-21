@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-009, DEC-012, DEC-042, DEC-051, DEC-052, DEC-072, DEC-073; PQA-044, PQA-054, PQA-055, PQA-075, PQA-076. Delivery tasks: [search and shipping workflows](https://github.com/tengtium-tech/NexShop/issues/4) and [shipping implementation](https://github.com/tengtium-tech/NexShop/issues/12).
+References: DEC-009, DEC-012, DEC-042, DEC-051, DEC-052, DEC-072, DEC-073, DEC-075, DEC-076; PQA-044, PQA-054, PQA-055, PQA-075, PQA-076, PQA-078, PQA-079. Delivery tasks: [search and shipping workflows](https://github.com/tengtium-tech/NexShop/issues/4) and [shipping implementation](https://github.com/tengtium-tech/NexShop/issues/12).
 
 ## Confirmed direction
 
@@ -41,7 +41,7 @@ Exact dispatch evidence, test-label creation/voiding, carrier handoff simulation
 
 Exchange replacement delivery is customer-paid for change of mind and store-covered for confirmed defective, damaged-on-arrival, or incorrect-item cases, using test/simulated costs. Any customer-paid charge belongs in the accepted replacement quote; item-price difference and delivery are separate components. See [returns and exchanges](returns-and-exchanges.md).
 
-Delivered-item fault reports have a thirty-day window after recorded delivery with fault-specific review. Missing or undelivered parcels require a separate delivery-problem workflow with its own still-open investigation, reporting, and remedy rules. Do not invent a delivery record to apply the delivered-item window.
+Delivered-item fault reports have an inclusive deadline of recorded delivery plus thirty times twenty-four hours, independent of visitor timezone, with fault-specific review. Authorized returns require recorded carrier handover within fourteen days of authorization; later transit, receipt, or inspection does not make on-time handover late. Label creation alone is not carrier handover. Missing or undelivered parcels require a separate delivery-problem workflow with its own still-open investigation, reporting, and remedy rules. Do not invent a delivery record to apply the delivered-item window.
 
 ## Verification catalog
 
@@ -55,6 +55,7 @@ These are planned cases, not executed tests:
 - **TV-SHP-006:** Concurrent cancellation and packing/dispatch cannot both commit conflicting fulfillment actions.
 - **TV-SHP-007:** Replacement delivery payer follows the confirmed exchange reason and appears in the accepted quote when customer-paid; no component is silently substituted for original delivery or return postage.
 - **TV-SHP-008:** Missing/undelivered parcel reports remain distinct from delivered-item fault/return windows and cannot create false delivery evidence.
+- **TV-SHP-009:** An authorized return's recorded handover within fourteen days remains timely despite later transit/receipt/inspection; label creation or replayed notices alone cannot prove carrier handover.
 
 ## Next decisions
 
