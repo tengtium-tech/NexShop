@@ -43,6 +43,9 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-037 | How are normal staff accounts provisioned? | A store administrator chooses the role and invites the recipient. The recipient sets a password and enrolls an authenticator before gaining staff access. Real staff invitations remain disabled for demonstration personas. |
 | PQA-038 | Does guest access remain after an order is linked to an account? | No. Invalidate prior guest access and require the owning customer account to sign in for that order. The guest email-code route no longer grants access to it. |
 | PQA-039 | How do staff recover a lost authenticator? | Generate single-use recovery codes at enrollment for staff to store securely. A separate controlled recovery procedure is required if the authenticator and those codes are all lost. |
+| PQA-040 | How does a registered customer verify the account email? | Enter a short-lived verification code sent to the account email. Verification remains required before account checkout or guest-order linking. |
+| PQA-041 | Who authorizes staff recovery when the authenticator and all recovery codes are lost? | A different administrator performs controlled identity verification and authorizes new enrollment with an audit record. Last-administrator lockout requires a separate owner recovery procedure. |
+| PQA-042 | Can a visitor reset a demonstration workspace before it expires? | Yes. A confirmed Start fresh action creates fresh isolated data for that visitor and safely retires the old workspace. Other visitors are unaffected. |
 
 ## Baseline and outstanding detail
 

@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-006, DEC-008, DEC-020 through DEC-037; PQA-022 through PQA-039. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
+References: DEC-006, DEC-008, DEC-020 through DEC-040; PQA-022 through PQA-042. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
 
 ## Product intent
 
@@ -45,7 +45,10 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | FR-ACC-019 | Deliver demonstration-persona verification/recovery messages only to the visit's private synthetic inbox. Never expose normal customer codes there or send real email for these personas. |
 | FR-ACC-020 | A store administrator invites a normal staff member with a selected role. Require the recipient to set a password and enroll an authenticator before granting staff access. |
 | FR-ACC-021 | On guest-order linking, invalidate existing guest grants/proofs for that order and deny new guest-verification access. Require sign-in to its owning customer account. |
-| FR-ACC-022 | Generate single-use staff recovery codes at authenticator enrollment. Recovery-code use must not bypass password proof or the controls for replacing the lost factor. A separate controlled all-codes-lost procedure remains to be specified. |
+| FR-ACC-022 | Generate single-use staff recovery codes at authenticator enrollment. Recovery-code use must not bypass password proof or the controls for replacing the lost factor. Emergency recovery follows FR-ACC-024; detailed identity checks and owner recovery remain to be specified. |
+| FR-ACC-023 | Registered-customer email verification requires a valid short-lived code delivered to the account email. Verification and password-recovery codes are purpose-specific, even when their entry screens are similar. |
+| FR-ACC-024 | If a staff authenticator and all recovery codes are lost, a different administrator must perform controlled identity verification and authorize new enrollment with an audit record. A last-administrator lockout requires a separate owner procedure. |
+| FR-ACC-025 | Provide a Start fresh action requiring confirmation for the current demonstration visit. Create a new isolated workspace and safely retire the old one without affecting other visits. |
 
 ## Initial journey catalog
 
@@ -53,13 +56,13 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | --- | --- | --- |
 | WF-ACC-001 | Browse and prepare a basket as a guest | Entry behavior and combine/review at sign-in confirmed; conflict/concurrency details pending |
 | WF-ACC-002 | Complete guest checkout and later access the order | Email-code ownership proof confirmed; access flow below; timing and detailed failure rules pending |
-| WF-ACC-003 | Register and sign in as a customer | Email/password and sign-in before verification confirmed; proof/session details pending |
+| WF-ACC-003 | Register and sign in as a customer | Email/password, email-code verification, and verification gates confirmed; proof/session limits pending |
 | WF-ACC-004 | Recover account access | Customer email-code password recovery confirmed; limits, session changes, and staff factor recovery pending |
 | WF-ACC-005 | Associate guest orders with an account | Verified-email matching and customer opt-in confirmed; flow below; detailed eligibility and post-link access pending |
 | WF-ACC-006 | Enter and switch roles within an isolated demonstration visit | Role types, restrictions, and idle/absolute expiry confirmed; session linkage, persona counts, and cleanup/reset details pending |
 | WF-ACC-007 | Perform staff actions under role permissions | Roles, staff authenticator requirement, and refund approval split confirmed; remaining action matrix and enrollment/recovery pending |
 | WF-ACC-008 | Invite and activate a staff member | Invitation, password setup, and authenticator prerequisites confirmed; invitation proof/expiry and initial administrator setup pending |
-| WF-ACC-009 | Recover and replace a lost staff authenticator | Single-use recovery codes confirmed; replacement details and all-codes-lost procedure pending |
+| WF-ACC-009 | Recover and replace a lost staff authenticator | Single-use codes and different-administrator emergency authorization confirmed; identity checks, replacement details, and owner fallback pending |
 
 Full normal flows, branches, remaining timers, resulting states, and diagrams will follow the outstanding decisions. This document selects email/password for normal customer sign-in and the demonstration idle/absolute access limits. It does not select an identity provider, wire contract, token format, normal account-session duration, or verification/recovery timing.
 
@@ -87,7 +90,7 @@ Normal customer sign-in uses email and password. Registration and sign-in do not
 
 When an unverified customer reaches a protected step, present the verification requirement and preserve shopping intent. Failure, expiry, or interrupted delivery must not bypass the gate. The guest checkout path remains separate; choosing it does not grant account-order history or guest-order linking privileges.
 
-Verification method, proof lifetime, retry limits, changed-email behavior, and other account actions requiring verification remain to be specified. Do not treat the guest order-access code as an unrestricted account sign-in credential.
+Verify the account email through a short-lived code delivered to that address. Scope the proof to the account and verification purpose. Only successful verification satisfies the checkout/linking gate; a guest-order code or password-recovery code cannot be reused as account-verification proof. Proof lifetime, retry limits, resend/delivery failure, changed-email behavior, and other protected account actions remain to be specified.
 
 ## Customer password recovery: WF-ACC-004
 
@@ -119,7 +122,9 @@ An invitation alone is not an active staff session. Uncompleted, revoked, expire
 
 Generate single-use recovery codes during staff authenticator enrollment and allow the staff member to store them securely. A recovery code substitutes for proof of the lost factor during a controlled recovery path, not for the account password. Consume it when used so retries or concurrent requests cannot reuse it to gain another recovery authorization.
 
-Specify replacement-factor enrollment, invalidation of the old factor, replacement of recovery-code sets, session handling, and security notifications before implementation. If all codes and the authenticator are lost, require a separate controlled recovery procedure. A normal email password reset or a public sample inbox cannot remove the staff-factor requirement.
+Specify replacement-factor enrollment, invalidation of the old factor, replacement of recovery-code sets, session handling, and security notifications before implementation. A normal email password reset or a public sample inbox cannot remove the staff-factor requirement.
+
+If all recovery codes and the authenticator are lost, a different administrator performs controlled identity verification and authorizes new enrollment. Record the affected identity, authorizer, justification, and outcome without storing credentials. The affected staff member cannot authorize their own emergency recovery. If no accessible administrator remains, use a separately documented owner recovery procedure outside the ordinary self-service flow. Exact identity checks, re-enrollment restrictions, notifications, and the last-administrator procedure remain open; this decision does not permit an unchecked factor-removal button.
 
 ## Explicit guest-order linking: WF-ACC-005
 
@@ -149,6 +154,12 @@ Every demonstration role is denied real staff invitations, global application se
 Demonstration access expires at the earlier of `last qualifying activity + 2 hours` and `workspace creation + 1 day`. Activity may extend the idle deadline but not the absolute deadline. A valid visit can resume its isolated data; an expired visit receives a fresh workspace. Expired access must not become valid again merely because another request arrives.
 
 Define what counts as qualifying visitor activity and how role views share the activity clock. Access expiry is distinct from physical deletion: specify how pending test payments, queued events, reconciliation, and stored records are settled or retired before cleanup. No immediate destructive cleanup behavior is selected by the access-lifetime decision.
+
+### Start fresh
+
+Allow the visitor to request a fresh demonstration workspace after an explicit confirmation. Bind the action to the current authorized visit; it cannot name another visitor's workspace for reset. Create fresh synthetic data, move that visit's customer/staff views to the new workspace, and retire access to the old one.
+
+Preserve isolation while retiring pending work. Older callbacks and queued events remain associated with their original workspace; they must not update the fresh workspace or another visit. Exact retirement/cleanup timing and pending-test-operation handling still require design. This is not a normal customer account deletion, a store-wide reset, or a way to modify production configuration.
 
 ### Private synthetic inbox
 
@@ -186,7 +197,10 @@ The following are planned acceptance cases, not executed tests:
 - **TV-ACC-022:** An invitation without completed password/authenticator setup cannot grant normal staff access; revoked/expired/replayed invitations are rejected.
 - **TV-ACC-023:** After successful account linking, previously granted guest access and fresh guest-verification attempts cannot access the linked order.
 - **TV-ACC-024:** Staff recovery codes require password proof, are single-use under retries/concurrency, and cannot be replaced by a guest/recovery-email code or synthetic message.
+- **TV-ACC-025:** Only valid account/purpose-scoped email-verification proof satisfies the account checkout/linking gate; recovery and guest-order codes do not.
+- **TV-ACC-026:** Emergency factor recovery requires a different authorized administrator and auditable identity checks; affected staff cannot authorize their own recovery, and the normal flow does not bypass last-administrator safeguards.
+- **TV-ACC-027:** Confirmed Start fresh affects only the current visit; old workspace access is retired and old callbacks/events cannot mutate new or unrelated workspace data.
 
 ## Next decisions
 
-Decide email-verification proof and code/session limits; invitation acceptance details, initial administrator setup, emergency factor recovery, and remaining action permissions; account-linking edge cases and basket conflicts; demonstration persona counts, activity, reset, cleanup, and authenticator presentation. Keep these decisions separate from provider or framework selection, which belongs to implementation branches.
+Define code/session limits, invitation acceptance details, initial administrator setup, emergency identity checks and owner recovery, and remaining action permissions; account-linking edge cases and basket conflicts; demonstration persona counts, qualifying activity, cleanup, and authenticator presentation. Timing and technical safeguards remain design work; detailed fulfillment, returns, stock changes, and refund eligibility will be resolved with the commerce workflows. Keep concrete provider/framework choices on implementation branches.

@@ -43,6 +43,9 @@ Version 0.1 | 21 October 2026. Confirmed requirements, proposals, and verificati
 | DEC-035 | Normal staff access begins with an administrator invitation, password setup, and authenticator enrollment; no staff access before setup is complete | PQA-037 |
 | DEC-036 | Linking a guest order to an account invalidates previous guest access and disables the guest-verification route for that order; access requires the owning account | PQA-038 |
 | DEC-037 | Issue single-use authenticator recovery codes at staff enrollment; recovery without those codes requires a separate controlled process | PQA-039 |
+| DEC-038 | Registered-customer email verification uses a short-lived code sent to the account email | PQA-040 |
+| DEC-039 | Emergency staff factor recovery requires controlled identity verification and authorization by a different administrator, plus an audit record; last-administrator lockout uses a separate owner procedure | PQA-041 |
+| DEC-040 | Provide a confirmed Start fresh action scoped to the current demonstration visit; create fresh isolated data and safely retire its previous workspace | PQA-042 |
 
 ## Proposed technical direction, not finalized
 
@@ -76,7 +79,7 @@ These checks apply to every implementation. Provider names, research links, and 
 | ID | Question | Why it matters |
 | --- | --- | --- |
 | OPEN-001 | What remaining action permissions apply to customers, operations staff, and administrators? | Roles, distinct refund approvers, invitation-based staff setup, and demonstration restrictions are confirmed; detailed fulfillment, return, stock-adjustment, suspension, and staff-management permissions remain open |
-| OPEN-002 | How are isolated sessions created, linked across views, reset, and cleaned up after expiry? | Two-hour idle and one-day absolute access limits are confirmed; active-work handling, persona counts, and cleanup still require rules |
+| OPEN-002 | How are isolated sessions linked across views and safely retired/cleaned after reset or expiry? | Access limits and confirmed own-visit reset are selected; active-work handling, activity definition, persona counts, and cleanup details remain open |
 | OPEN-003 | What products, variants, stock units, and initial quantities are seeded? | Shapes catalog, basket, stock, and search behavior |
 | OPEN-004 | What are reservation expiry, price confirmation, payment timeout, and late-success rules? | Prevent inconsistent paid orders and stock allocations |
 | OPEN-005 | When can orders be cancelled; what amounts and partial refunds are allowed? | Defines money and order-state invariants |
@@ -86,7 +89,7 @@ These checks apply to every implementation. Provider names, research links, and 
 | OPEN-009 | What startup delay and unavailable-provider behavior are acceptable for recruiters? | Determines deployment acceptance rather than merely successful provisioning |
 | OPEN-010 | Which completed capabilities define each public release? | Keeps phased delivery honest while preserving the full requested scope |
 | OPEN-011 | What expiry/attempt limits and linking eligibility rules apply to guest orders? | Email-code proof, opt-in linking, and account-only access after linking are confirmed; changed-email and already-linked-order cases remain open |
-| OPEN-012 | What email-verification method, proof limits, enrollment details, emergency recovery, and account-session rules apply? | Staff invitations and single-use factor-recovery codes are confirmed alongside customer email/password/recovery and synthetic inboxes; normal proof/session timing and all-codes-lost recovery remain open |
+| OPEN-012 | What proof/session limits, enrollment details, identity checks, and last-administrator recovery procedure apply? | Customer email-code verification/recovery, staff factor/recovery codes, and different-administrator emergency authorization are confirmed; detailed timing, owner procedure, and session invalidation remain open |
 | OPEN-013 | How are duplicate basket lines and concurrent sign-in merges reconciled? | Combine-and-review is confirmed; quantity combination, conflict handling, and replay/concurrency rules require specification |
 
 ## Open implementation and publication decisions
