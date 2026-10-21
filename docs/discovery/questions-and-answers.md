@@ -28,6 +28,9 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-022 | Must customers register before checkout? | Support both guest checkout and signed-in customer checkout. Browsing and basket preparation are public. Secure guest order access and account linking still require detailed rules. |
 | PQA-023 | Is access limited to pre-created demonstration identities? | No. Specify registration, sign-in, and account recovery alongside optional pre-created demonstration access. The product is a complete commerce application; demonstration access is an additional entry path. |
 | PQA-024 | How are staff responsibilities divided? | Separate operations staff from store administrators. Operations handle fulfillment and post-purchase work; administrators additionally manage catalog, prices, stock, and staff access. Exact action permissions and approval limits remain to be specified. |
+| PQA-025 | How does a guest prove order ownership? | Enter an order reference and verify a short-lived code delivered to the email address already associated with that order. An order reference alone does not grant access. Delivery and expiry/attempt rules require further specification. |
+| PQA-026 | How are guest purchases linked to a customer account? | After verifying the account email, offer eligible matching guest orders for the customer to select and link. Do not automatically attach orders or link solely on an unverified email match. |
+| PQA-027 | Who authorizes refunds? | Operations staff review and prepare refund proposals; a store administrator approves them. Operations staff cannot independently authorize a refund. Self-approval and detailed refund eligibility rules remain open. |
 
 ## Baseline and outstanding detail
 

@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-006, DEC-008, DEC-020 through DEC-022; PQA-022 through PQA-024. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
+References: DEC-006, DEC-008, DEC-020 through DEC-025; PQA-022 through PQA-027. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
 
 ## Product intent
 
@@ -12,10 +12,10 @@ NexShop is a complete commerce product with normal customer and staff journeys. 
 
 | Actor | Confirmed responsibility | Details still open |
 | --- | --- | --- |
-| Guest | Browse, search, prepare a basket, and check out without a customer account | Order-access verification, basket continuity, post-purchase ownership, and account linking |
-| Signed-in customer | Shop and check out with an account; use registration, sign-in, and recovery journeys | Contact verification, recovery proof, session rules, and linking prior guest purchases |
-| Operations staff | Fulfillment and post-purchase work | Exact cancellation, refund, return, exchange, and stock-adjustment authority |
-| Store administrator | Staff responsibilities plus catalog, prices, stock, and staff-access management | Approval limits, staff provisioning, and privileged action restrictions |
+| Guest | Browse, search, prepare a basket, check out without an account, and prove order ownership with an emailed code | Basket continuity, code/session limits, eligible post-purchase actions, and access after account linking |
+| Signed-in customer | Shop with an account; use registration/sign-in/recovery; select eligible guest orders to link after email verification | Registration verification, recovery proof, session rules, and detailed linking eligibility |
+| Operations staff | Fulfillment/post-purchase work and refund-proposal preparation | Exact cancellation, return, exchange, and stock-adjustment authority; cannot authorize refunds independently |
+| Store administrator | Staff responsibilities plus catalog, prices, stock, staff-access management, and refund authorization | Staff provisioning, self-approval, and other privileged action restrictions |
 | Demonstration participant | Explore the corresponding customer/staff responsibilities within isolated synthetic session data | Available personas, reset/expiry, session linkage, and privileged-action simulation |
 
 These are responsibilities, not a complete permission matrix. Do not infer unrestricted refunds, global account management, or unrestricted access to every visitor's records from a role name. Deployment-owner operations and global secrets are not established storefront/dashboard permissions.
@@ -31,20 +31,53 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | FR-ACC-005 | Separate operations-staff and store-administrator permissions, with exact permissions specified before implementation. |
 | FR-ACC-006 | Preserve ownership checks and separate visitor-session data for demonstration identities. Customer and staff views within a demonstration visit reference the same isolated records. |
 | FR-ACC-007 | Account and guest-order access must not expose another customer's orders, payment state, or post-purchase actions. Specify the proof of ownership before building these workflows. |
+| FR-ACC-008 | Guest order access requires a short-lived verification code sent to that order's stored email address. An order reference alone never grants access. |
+| FR-ACC-009 | Require account-email verification before offering eligible guest orders associated with the same email for linking. The customer explicitly selects the orders to link; no automatic attachment occurs. |
+| FR-ACC-010 | Operations staff may prepare refund proposals. A store administrator must authorize a proposal before refund execution is permitted. Approval is not proof of provider-side refund success. |
 
 ## Initial journey catalog
 
 | ID | Journey | Specification status |
 | --- | --- | --- |
 | WF-ACC-001 | Browse and prepare a basket as a guest | Entry behavior confirmed; continuity details pending |
-| WF-ACC-002 | Complete guest checkout and later access the order | Required; ownership-verification and secure access rules pending |
+| WF-ACC-002 | Complete guest checkout and later access the order | Email-code ownership proof confirmed; access flow below; timing and detailed failure rules pending |
 | WF-ACC-003 | Register and sign in as a customer | Required; verification and session rules pending |
 | WF-ACC-004 | Recover account access | Required; recovery proof, delivery, and expiry rules pending |
-| WF-ACC-005 | Associate guest orders with an account | Ownership behavior to be decided before this workflow is accepted |
+| WF-ACC-005 | Associate guest orders with an account | Verified-email matching and customer opt-in confirmed; flow below; detailed eligibility and post-link access pending |
 | WF-ACC-006 | Enter and switch roles within an isolated demonstration visit | Required; persona availability, session linkage, and reset rules pending |
-| WF-ACC-007 | Perform staff actions under role permissions | Roles confirmed; action matrix and approvals pending |
+| WF-ACC-007 | Perform staff actions under role permissions | Roles and refund approval split confirmed; remaining action matrix pending |
 
 Full normal flows, branches, timers, resulting states, and diagrams will follow the outstanding decisions. No sign-in method, provider, wire contract, token format, or timeout is selected by this document.
+
+## Guest order verification: WF-ACC-002
+
+Precondition: a guest purchase exists with a stored contact email. The order reference identifies a purchase but is not an access credential.
+
+1. The guest submits the order reference through the order-access flow.
+2. For an eligible order, send a short-lived code to its stored email address. The caller cannot substitute another destination email in this request.
+3. The guest submits the received code for that verification request and order.
+4. Validate the code and its request/order scope before granting access limited to that order.
+5. Enforce applicable order-state and permission rules independently for tracking, cancellation, return, exchange, or refund-related actions.
+
+Safeguards to specify in detail: single-use proof, generic responses before verification, bounded request/attempt rates, resend behavior, expiry, delivery failure, order-access duration, and privacy-safe audit records. Missing, wrong, expired, or reused proof must not grant access. Normal customer-account access is not granted by guest-order verification.
+
+## Explicit guest-order linking: WF-ACC-005
+
+Preconditions: the customer is signed in and the account email is verified. Eligibility and access after linking still require final rules.
+
+1. Identify eligible guest orders matching the verified account email.
+2. Offer the eligible purchases for review without attaching them automatically.
+3. The customer selects which orders to link and confirms.
+4. Recheck identity, verified-email match, and current eligibility before attaching selected orders to that customer account.
+5. Return the resulting account-order associations without duplicating orders or changing their commercial/payment history.
+
+An email typed into an unverified profile is insufficient. Concurrent requests and retries must not assign an order to multiple accounts. Rules for already-linked orders, changed email addresses, and invalidating previous guest access remain open.
+
+## Refund authority boundary
+
+Operations staff review the case and prepare a proposal for administrator review. The proposal identifies the affected purchase and requested refund. A store administrator approves or rejects it. Execution must use the approved proposal; material changes require a fresh approval. Provider failure or an uncertain result must remain distinct from approval and be reconciled without duplicate refunds.
+
+Amount calculations, partial refunds, cancellation/return eligibility, self-approval restrictions, and detailed refund states belong to the upcoming commerce specification. This authority decision does not resolve those business rules.
 
 ## Verification catalog
 
@@ -57,7 +90,12 @@ The following are planned acceptance cases, not executed tests:
 - **TV-ACC-005:** Different demonstration sessions cannot read or modify each other's records.
 - **TV-ACC-006:** Customer and staff views of the same demonstration visit can follow its purchase journey.
 - **TV-ACC-007:** A guest order requires the selected proof of ownership before access, account linking, or post-purchase action.
+- **TV-ACC-008:** Order-reference lookup alone cannot reveal protected order data or substitute a code-delivery email address.
+- **TV-ACC-009:** Wrong, expired, reused, or differently scoped verification codes do not grant order access.
+- **TV-ACC-010:** Eligible matching guest orders are offered only after verified account-email proof, and only selected orders are linked.
+- **TV-ACC-011:** Concurrent/repeated linking does not create duplicate or conflicting ownership.
+- **TV-ACC-012:** Operations staff cannot authorize a refund; approval and provider execution success remain separate states.
 
 ## Next decisions
 
-Decide guest order access and account linking; staff refund/return approval boundaries; registration/contact verification and recovery behavior; demonstration personas and session lifecycle. Keep these decisions separate from provider or framework selection, which belongs to implementation branches.
+Decide registration/contact verification and recovery behavior; code/access-session limits and account-linking edge cases; self-approval and remaining staff permissions; demonstration personas and session lifecycle. Keep these decisions separate from provider or framework selection, which belongs to implementation branches.
