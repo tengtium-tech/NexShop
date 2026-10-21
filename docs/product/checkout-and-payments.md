@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-053, DEC-056, DEC-057, DEC-059, DEC-060, DEC-068, DEC-074, DEC-077 through DEC-079; PQA-047 through PQA-056, PQA-059, PQA-060, PQA-062, PQA-063, PQA-071, PQA-077, PQA-080 through PQA-082. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
+References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-053, DEC-056, DEC-057, DEC-059, DEC-060, DEC-068, DEC-074, DEC-077 through DEC-082; PQA-047 through PQA-056, PQA-059, PQA-060, PQA-062, PQA-063, PQA-071, PQA-077, PQA-080 through PQA-085. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
 
 ## Confirmed checkout behavior
 
@@ -37,12 +37,25 @@ Stock admission is all-or-nothing for the confirmed purchase. If any requested l
 | FR-CHK-017 | Accept at most one percentage or fixed-amount item-discount code per order, without code stacking or delivery discounts. |
 | FR-CHK-018 | Preserve accepted discount and item/delivery/test-tax component allocations for payment, cancellation, refund, and exchange accounting. |
 | FR-CHK-019 | Enforce the first-release contiguous-US/DC synthetic destination boundary before accepting delivery options or a purchase; simulator fallback does not expand it. |
+| FR-CHK-020 | Cap a fixed-amount discount at the eligible item subtotal; do not make item amounts negative or discount delivery. |
+| FR-CHK-021 | Support optional promotion start/end times, minimum eligible item spend, eligible products, and a global redemption limit; enforce configured rules before acceptance under the final reservation/usage lifecycle. |
+| FR-CHK-022 | Restrict promotion creation, changes, activation, and disabling to store administrators, with an audit record; preserve accepted order/discount history. |
 
 ## Demonstration totals and promotion codes
 
 The public demonstration uses an illustrative eight-percent test tax, labeled as such in quote/review and order/refund presentation. It does not calculate or claim actual US sales tax. Apply the rate to net item amounts after the accepted item discount and to customer-paid outbound delivery. Store-covered shipping costs are not added as customer-paid delivery simply to calculate tax.
 
 Support one percentage or fixed-amount promotion code per order. Discount items, not delivery, and do not stack codes. Preserve the accepted code/rule and its item allocations alongside original prices and quantities. A later promotion edit or expiry must not rewrite an accepted order or its net paid item values. Promotion validity is checked before acceptance; a code becoming invalid cannot silently alter the reviewed amount without explanation and renewed review.
+
+Cap a fixed-amount discount at the eligible item subtotal. Eligible items can reach zero, but item amounts cannot become negative and delivery remains undiscounted. Tax still applies to any remaining net items and customer-paid outbound delivery under the illustrative policy. For example, a $25.00 fixed code against $20.00 of eligible items discounts $20.00; with no other items and $5.00 delivery, illustrative tax is $0.40 and the total is $5.40. A completely zero final total needs a separate payment-lifecycle rule; do not fabricate a successful provider charge.
+
+### Configurable promotion rules and authority
+
+Support optional start/end times, minimum eligible item spend, eligible products, and a global redemption limit. An unset optional restriction does not itself make an otherwise valid code ineligible. Actual seeded code values and exact time boundaries, threshold basis, product/variant mapping, and global redemption reservation/consumption/release need specification; supporting a rule type does not select its value or lifecycle.
+
+Store administrators alone create, change, activate, or disable codes and their rules. Audit the administrator, affected promotion, action, changes, and outcome without secrets. Operations may view applied discounts on authorized orders but cannot manage promotions, even by changing a role label or submitting a management request directly. Demonstration administration stays within the visitor's authorized synthetic workspace and cannot affect another visit or global settings. See [access and identity](access-and-identity.md).
+
+Revalidate applicable configured rules at authoritative purchase admission, including when concurrent purchases compete for a limited code. Retries must not duplicate redemption effects or exceed the global limit. Unknown outcomes require reconciliation. Do not infer whether a code use is reserved at basket, checkout entry, confirmation, or payment from this rule; timing and handling of decline, expiry, late payment, cancellation, and refund reuse remain open. Promotion edits do not erase accepted order snapshots or previously recorded usage/audit history.
 
 For a normal purchase, the calculation order is:
 
@@ -54,7 +67,7 @@ For a normal purchase, the calculation order is:
 
 For example, $100.00 of items with a ten-percent item discount produces $90.00 net items. With $5.00 customer-paid delivery, illustrative test tax is $7.60 and the total is $102.60. This example does not choose a cent-rounding or per-unit allocation algorithm.
 
-Do not produce negative item amounts or charge client-supplied totals. Exact promotion product scope, dates, thresholds, usage limits/reservation, management permissions, fixed discounts exceeding eligible subtotal, cent rounding, per-unit remainder allocation, and repeat/exchange eligibility remain open. Tax/discount rules are shared product behavior and do not select a paid service or provider.
+Do not produce negative item amounts or charge client-supplied totals. Detailed rule boundaries/mapping, minimum-spend basis, redemption reservation/consumption/release and reuse, zero-total payment handling, cent rounding, per-unit remainder allocation, and repeat/exchange eligibility remain open. Tax/discount rules are shared product behavior and do not select a paid service or provider.
 
 ### Refund and exchange implications
 
@@ -147,7 +160,11 @@ The following are planned cases, not executed tests:
 - **TV-CHK-018:** Illustrative eight-percent tax uses net items and customer-paid outbound delivery; labels do not claim actual US tax calculation.
 - **TV-CHK-019:** Accepted component/discount allocations survive later catalog/promotion edits and are used for eligible original item/delivery/tax refunds without duplicate credits.
 - **TV-CHK-020:** An outside-scope destination cannot bypass admission through client-supplied rates or simulator fallback; an inside-scope address still needs a valid delivery option.
+- **TV-CHK-021:** An oversized fixed code is capped at eligible item value; ineligible items, delivery, and its illustrative tax remain payable without negative item amounts.
+- **TV-CHK-022:** Configured time, eligible-product, minimum-spend, and global-limit restrictions are checked under the final rule definitions; an unset optional restriction is not treated as an automatic failure.
+- **TV-CHK-023:** Operations/customer identities cannot create, edit, activate, or disable promotions; authorized administrator changes are audited and stay within the permitted workspace.
+- **TV-CHK-024:** Competing limited-code purchases and replayed/uncertain admission cannot exceed the global limit or duplicate usage; later rule edits preserve accepted allocations and usage history.
 
 ## Next decisions
 
-Define detailed payment/order states, cancellation/recovery races, quote validity, promotion eligibility/usage/management, fixed-discount limits, monetary rounding/allocations, stock consumption, return evidence/exceptions, and exchange tax/settlement. Illustrative tax, one-code item discounts, destination scope, and standard/fault refund components are confirmed. Additional automatic-compensation reasons require explicit rules. Concrete provider behavior belongs on implementation branches after validation.
+Define payment/order states, cancellation/recovery races, quote validity, exact promotion boundaries/threshold basis/mapping, redemption lifecycle/reuse, zero-total orders, monetary allocations, stock consumption, return evidence/exceptions, and exchange tax/settlement. Configurable promotion rule types, fixed-discount capping, and administrator-only management are confirmed alongside illustrative tax and existing commerce rules. Additional automatic-compensation reasons require explicit rules. Concrete provider behavior belongs on implementation branches after validation.
