@@ -14,7 +14,8 @@ This is the shared record for NexShop's discovery, confirmed decisions, delivery
 6. [Catalog and inventory specification](product/catalog-and-inventory.md) — confirmed variant/stock direction; checkout reservation details in progress
 7. [Checkout and payments specification](product/checkout-and-payments.md) — confirmed checkout admission and pricing; payment lifecycle details in progress
 8. [Shipping and fulfillment specification](product/shipping-and-fulfillment.md) — test quotes, labeled simulator fallback, and fulfillment boundaries; details in progress
-9. [Cancellation and refunds specification](product/cancellation-and-refunds.md) — confirmed cancellation cutoff and refund authority; amounts, returns, and exchanges pending
+9. [Cancellation and refunds specification](product/cancellation-and-refunds.md) — whole/partial cancellation, cutoff, and refund authority; amount calculations pending
+10. [Returns and exchanges specification](product/returns-and-exchanges.md) — thirty-day standard request window and opened-item eligibility; handling and exchanges in progress
 
 Return to the [project overview](../README.md).
 
@@ -23,7 +24,7 @@ Return to the [project overview](../README.md).
 | Artifact | Status |
 | --- | --- |
 | Project brief and discovery baseline | Documented project requirements |
-| Product behavior and acceptance specifications | Access/identity, catalog/inventory, checkout/payment, shipping/fulfillment, and cancellation/refund specifications in progress; remaining workflows and detailed acceptance rules pending |
+| Product behavior and acceptance specifications | Access/identity, catalog/inventory, checkout/payment, shipping/fulfillment, cancellation/refund, and return/exchange specifications in progress; remaining workflows and detailed acceptance rules pending |
 | Service boundaries and contracts | Candidate design; not finalized |
 | Free hosting feasibility | Not verified by an actual deployment |
 | GitHub repository | `tengtium-tech/NexShop`, initially private |

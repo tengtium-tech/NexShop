@@ -59,6 +59,9 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-053 | How does a customer retry a definitively declined payment? | Preserve the basket and require fresh checkout review of current prices and stock. A new confirmation creates a new order with a fresh fifteen-minute reservation; the declined order cannot be paid again. An unknown outcome is reconciled before another payment is attempted. |
 | PQA-054 | How are demonstration delivery charges calculated? | Show test delivery quotes with available services and prices. If the test provider is unavailable, offer clearly labeled simulated rates. Shipping stays test-only, with no real deliveries or live label purchases. Free provider access remains unverified. |
 | PQA-055 | Until when can a customer cancel without staff review? | Before operations starts packing. Later requests require staff review before dispatch; after dispatch, use the return process. Cancellation and refund completion remain separate, and ordinary paid-order refunds still require administrator approval. |
+| PQA-056 | Can customers cancel selected quantities? | Yes. Support cancellation of the whole order, individual items, or part of an item's quantity while preserving the remaining purchase. The confirmed packing/dispatch cutoffs and refund-approval rules still apply. |
+| PQA-057 | What is the standard return-request window? | Thirty days after recorded delivery. This is the demonstration store's standard return policy; defect, damage, and delivery-problem cases need separate rules. |
+| PQA-058 | Can opened items qualify for a standard change-of-mind return? | Yes, after reasonable tryout, provided inspection finds the item undamaged and all required accessories included. Defects and delivery damage are assessed separately. Refund approval follows inspection and the existing administrator-approval rule. |
 
 ## Baseline and outstanding detail
 
