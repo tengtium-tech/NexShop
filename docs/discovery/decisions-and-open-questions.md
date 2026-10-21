@@ -37,6 +37,9 @@ Version 0.1 | 21 October 2026. Confirmed requirements, proposals, and verificati
 | DEC-029 | Normal customer sign-in uses email and password; verification and recovery remain separate journeys | PQA-031 |
 | DEC-030 | Demonstration workspace access expires at the earlier of two hours idle or one day from creation; expired visits restart in fresh isolated data | PQA-032 |
 | DEC-031 | Combine guest and saved account baskets at sign-in and present the result for review; validate quantities, prices, and availability before checkout | PQA-033 |
+| DEC-032 | Customer password recovery uses a short-lived code delivered to the account's stored email before choosing a new password | PQA-034 |
+| DEC-033 | All normal operations-staff and administrator accounts require password and authenticator-app verification at sign-in | PQA-035 |
+| DEC-034 | Demonstration personas receive only workspace-scoped synthetic messages in a private in-app sample inbox; normal customer codes and delivery remain separate | PQA-036 |
 
 ## Proposed technical direction, not finalized
 
@@ -61,6 +64,7 @@ The first branch has a separate private [implementation Project](https://github.
 | VERIFY-007 | semantic search runtime | Compact model licensing, resource use, query latency, deployment fit, relevance evaluation, and truthful keyword fallback |
 | VERIFY-008 | Optional free hosted inference | Current free quota, account prerequisites, no paid overage, privacy, and fallback behavior |
 | VERIFY-009 | Test payment integration | Account eligibility, usable test credentials, signed callback delivery after cold start, and test refund behavior |
+| VERIFY-010 | Normal customer email delivery | Free account access, sender validation, quotas, delivery/retry behavior, verification/recovery usability, and separation from synthetic sample inboxes |
 
 These checks apply to every implementation. Provider names, research links, and candidate-specific findings belong in the [implementation profile](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/technical/implementation-profile.md). Published quotas alone do not establish deployment feasibility or guarantee future free access. Record dated official sources and actual deployment results on the implementation branch when verification occurs. Do not copy unverified limits into service acceptance promises.
 
@@ -79,7 +83,7 @@ These checks apply to every implementation. Provider names, research links, and 
 | OPEN-009 | What startup delay and unavailable-provider behavior are acceptable for recruiters? | Determines deployment acceptance rather than merely successful provisioning |
 | OPEN-010 | Which completed capabilities define each public release? | Keeps phased delivery honest while preserving the full requested scope |
 | OPEN-011 | What expiry/attempt limits, eligibility conditions, and post-link access rules apply to guest orders? | Email-code proof and opt-in linking are confirmed; detailed access and linking safeguards still require specification |
-| OPEN-012 | What verification/recovery proof, staff sign-in security, and account-session rules apply? | Customer email/password sign-in and verification gates are confirmed; proof/delivery details, staff security, and session invalidation remain open |
+| OPEN-012 | What email-verification method, proof limits, staff enrollment/recovery, and account-session rules apply? | Customer email/password, email-code password recovery, staff authenticator verification, and private synthetic inboxes are confirmed; timing and recovery/enrollment details remain open |
 | OPEN-013 | How are duplicate basket lines and concurrent sign-in merges reconciled? | Combine-and-review is confirmed; quantity combination, conflict handling, and replay/concurrency rules require specification |
 
 ## Open implementation and publication decisions
