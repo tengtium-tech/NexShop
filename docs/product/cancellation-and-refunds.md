@@ -2,13 +2,13 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-055; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-058. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
+References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-058; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-061. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
 
 ## Confirmed cancellation boundary
 
 Customers may cancel the whole order, individual items, or part of an item's quantity while preserving the remaining purchase. Self-service is available before operations starts packing. After packing starts and before dispatch, submit a request for staff review. After dispatch, use the return process. Selecting fewer items does not grant a later cancellation cutoff or permission to cancel dispatched quantities.
 
-Standard return requests have a thirty-day window after recorded delivery. Opened items may qualify after reasonable tryout if inspection finds them undamaged and all required accessories included. Defect and delivery-damage cases are assessed separately. See [returns and exchanges](returns-and-exchanges.md). Refund amounts/methods, detailed exception handling, and exchanges still require specification.
+Standard return requests have a thirty-day window after recorded delivery. Opened items may qualify after reasonable tryout if inspection finds them undamaged and all required accessories included. Defect and delivery-damage cases are assessed separately. See [returns and exchanges](returns-and-exchanges.md). Refunds use the original payment method; partial/return amount calculations, detailed exception handling, and exchanges still require specification.
 
 Every action requires ownership and role authorization. Unlinked guest orders use the selected email-code access flow; linked orders require the owning account. An order reference alone cannot authorize cancellation or reveal protected data. See [access and identity](access-and-identity.md).
 
@@ -26,6 +26,8 @@ Every action requires ownership and role authorization. Unlinked guest orders us
 | FR-RFD-001 | Ordinary cancellation/return refunds require operations preparation and a different administrator's approval; no self-approval. |
 | FR-RFD-002 | Apply automatic technical compensation only under explicitly qualifying policy, with duplicate protection and an audit record; ordinary customer cancellation is not itself that exception. |
 | FR-RFD-003 | Verify payment/refund outcomes and reconcile uncertainty without duplicate refunds or refunds beyond the eligible unrefunded amount. |
+| FR-RFD-004 | Refund approved amounts through the original test payment to its original payment method; do not issue store credit or redirect refunds to a caller-supplied destination. |
+| FR-RFD-005 | Approved whole-order cancellation before dispatch refunds the full amount paid, including original delivery and associated test tax, with no cancellation fee; account for previous refunds to prevent over-refunding. |
 
 ## WF-CAN-001: cancel before packing
 
@@ -34,7 +36,7 @@ Every action requires ownership and role authorization. Unlinked guest orders us
 3. On submission, recheck that packing has not started and commit an outcome coherent with competing packing/dispatch work.
 4. If packing already started, explain the changed state and offer staff review while the order remains undispatched. After dispatch, use returns.
 5. On confirmed cancellation, stop only the cancelled fulfillment work and arrange safe release of its applicable stock under the final inventory lifecycle. Preserve uncancelled items and quantities. Repeated requests must not release stock twice or recreate a refund case.
-6. For a verified paid purchase, start the ordinary refund-proposal workflow. Show cancellation separately from refund pending/completed status. Refund calculation and timing remain open.
+6. For a verified paid purchase, start the ordinary refund-proposal workflow. Show cancellation separately from refund pending/completed status. Whole-order pre-dispatch cancellation uses the full-paid-amount rule below; partial calculations and detailed timing remain open.
 
 An unknown payment outcome requires reconciliation, not an assumption that no money was taken. Explicitly cancelled orders are not revived by the reservation-expiry late-payment recovery path. Conflicting payment evidence requires controlled recovery/review under the final state model. See [checkout and payments](checkout-and-payments.md).
 
@@ -54,6 +56,16 @@ DEC-049 permits narrowly defined system compensation. The currently confirmed sc
 
 The public demonstration uses test payments. These rules specify product behavior and do not establish successful provider access, real-money processing, or executed integration tests.
 
+## Refund destination and whole-order amount
+
+DEC-056 requires approved refunds through the original test payment to its original payment method. There is no store-credit balance or customer-specified alternative refund destination. A failed or unknown provider refund does not authorize redirecting the money or recording a completed refund; reconcile or require review without duplicate execution.
+
+For approved cancellation of the entire order before dispatch, DEC-057 refunds the full amount actually paid: purchased items, original outbound delivery charge, and associated test tax. Charge no cancellation fee. Use the accepted purchase/payment records rather than current catalog prices or an undiscounted list total. Previous completed or pending refunds must be reconciled so cumulative refund effects cannot exceed the eligible amount paid.
+
+This calculation does not waive operations preparation and distinct-administrator approval. It does not select the refund amounts for partial cancellations or post-delivery returns. Exact allocation across discounts/tax/delivery, sequential partial-to-full cancellations, multiple payment records, and provider rounding/reconciliation still need explicit design. Unpaid or uncaptured amounts are not refundable captured funds; cancellation/payment adjustment before capture remains separate lifecycle work.
+
+Return postage is distinct from the original outbound delivery charge. Customers bear change-of-mind return postage, while the store covers confirmed defective, arrival-damaged, or incorrect-item cases. This responsibility does not yet choose a deduction from the item refund, a prepaid-label mechanism, or a reimbursement amount. See [returns and exchanges](returns-and-exchanges.md).
+
 ## Verification catalog
 
 These are planned cases, not executed tests:
@@ -68,7 +80,11 @@ These are planned cases, not executed tests:
 - **TV-CAN-008:** Cancelling one item or part of its quantity preserves the remaining purchase and releases only applicable cancelled allocations.
 - **TV-CAN-009:** Overlarge, stale, repeated, or concurrent quantity requests cannot cancel more than eligible units or duplicate stock releases/refund effects.
 - **TV-CAN-010:** Partial cancellation cannot bypass the packing/dispatch cutoff, silently reprice retained items, or revive cancelled units through late-payment recovery.
+- **TV-RFD-001:** An approved test refund targets the original payment method; caller-supplied destinations and store-credit requests cannot redirect it.
+- **TV-RFD-002:** Approved whole-order pre-dispatch cancellation refunds the actual paid item, outbound delivery, and associated test-tax amounts with no cancellation fee.
+- **TV-RFD-003:** Current catalog prices, undiscounted list totals, prior refunds, repeated callbacks, and uncertain provider responses cannot cause over-refunding or premature completion.
+- **TV-RFD-004:** A full-amount entitlement does not bypass distinct-administrator approval; partial and post-delivery cases are not silently assigned the whole-order cancellation calculation.
 
 ## Next decisions
 
-Specify refund components/methods, staff review authority and timing, inventory release, pending/unknown-payment and partial-cancellation transitions, return handling/inspection, exception policies, and exchanges. Whole/partial cancellation and standard return window/condition are confirmed. Preserve the full post-purchase scope while each workflow is completed.
+Specify partial-cancellation and return refund components, allocation/rounding and prior-adjustment handling, staff review authority/timing, inventory release, pending/unknown-payment transitions, return handling/inspection, exception policies, and exchanges. Original-method refunds, full-paid-amount whole-order pre-dispatch cancellation, and return-postage responsibility are confirmed. Preserve the full post-purchase scope while each workflow is completed.

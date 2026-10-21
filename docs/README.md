@@ -14,8 +14,8 @@ This is the shared record for NexShop's discovery, confirmed decisions, delivery
 6. [Catalog and inventory specification](product/catalog-and-inventory.md) — confirmed variant/stock direction; checkout reservation details in progress
 7. [Checkout and payments specification](product/checkout-and-payments.md) — confirmed checkout admission and pricing; payment lifecycle details in progress
 8. [Shipping and fulfillment specification](product/shipping-and-fulfillment.md) — test quotes, labeled simulator fallback, and fulfillment boundaries; details in progress
-9. [Cancellation and refunds specification](product/cancellation-and-refunds.md) — whole/partial cancellation, cutoff, and refund authority; amount calculations pending
-10. [Returns and exchanges specification](product/returns-and-exchanges.md) — thirty-day standard request window and opened-item eligibility; handling and exchanges in progress
+9. [Cancellation and refunds specification](product/cancellation-and-refunds.md) — whole/partial cancellation, original-method refunds, and full pre-dispatch cancellation amount; partial calculations pending
+10. [Returns and exchanges specification](product/returns-and-exchanges.md) — standard window/condition and return-postage responsibility; handling, refund components, and exchanges in progress
 
 Return to the [project overview](../README.md).
 

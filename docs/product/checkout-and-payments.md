@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-052; PQA-047 through PQA-055. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
+References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-053, DEC-056, DEC-057; PQA-047 through PQA-056, PQA-059, PQA-060. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
 
 ## Confirmed checkout behavior
 
@@ -93,6 +93,8 @@ Customer self-service cancellation ends when packing starts. Later requests requ
 
 Whole-order, selected-item, and partial-quantity cancellation are supported under the same cutoffs. Preserve uncancelled quantities and the purchase history. The original full-order late-payment recovery path must not restore explicitly cancelled quantities. Exact partial-cancellation payment adjustments and recovery eligibility remain open; reconcile conflicting outcomes rather than guessing a revised payment or fulfillment.
 
+Approved refunds use the original test payment method, with no store credit. Approved whole-order cancellation before dispatch refunds the full actual paid amount, including original delivery and associated test tax, without a cancellation fee. Reconcile prior refunds and preserve the ordinary approval workflow. Partial-cancellation and post-delivery return amounts remain separate decisions; see [cancellation and refunds](cancellation-and-refunds.md).
+
 ## Verification catalog
 
 The following are planned cases, not executed tests:
@@ -116,4 +118,4 @@ The following are planned cases, not executed tests:
 
 ## Next decisions
 
-Define detailed payment/order states, cancellation interactions, and recovery/compensation races. Then specify quote validity, total calculation, stock consumption, cancellation scope/refund amounts, returns, and exchanges. Decline retry, delivery-rate source, and cancellation cutoff are confirmed in the linked workflows. Additional automatic-compensation reasons require explicit rules. Concrete provider behavior belongs on implementation branches after validation.
+Define detailed payment/order states, cancellation interactions, and recovery/compensation races. Then specify quote validity, total calculation, stock consumption, partial-cancellation/return refund amounts, return handling, and exchanges. Decline retry, delivery-rate source, cancellation scope/cutoff, original-method refunds, and whole-order pre-dispatch refund amount are confirmed in the linked workflows. Additional automatic-compensation reasons require explicit rules. Concrete provider behavior belongs on implementation branches after validation.
