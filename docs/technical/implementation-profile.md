@@ -38,7 +38,7 @@ These preserve the existing implementation candidates without imposing them on f
 - **Stripe test mode** is the payment integration direction. Verify account/test-key access, signed webhooks, safe retries, reconciliation, duplicate processing, and test refunds. Do not process live money or store raw card details.
 - **EasyPost test mode** plus a clearly labeled simulator is the shipping direction. Verify account/wallet/ship-from prerequisites and usable test credentials at $0. Demonstrate rates, test labels, and tracking only to the extent supported by the validated test account. Test labels are not usable postage.
 - **Natural-language search** starts without a paid inference dependency. Evaluate a compact query runtime and precomputed product indexing against keyword search. The model, license, execution location, resource use, and evaluation set remain open. Optional free hosted inference is a later candidate, subject to no-charge verification.
-- **Identity** remains a design decision. Shared credentials must lead to isolated visitor-session data, and customer/staff views within a visit must reference the same isolated records.
+- **Identity-provider selection** remains open. Implement the [shared access specification](../product/access-and-identity.md): customer email/password, verification gates, email-code password recovery, staff password/authenticator sign-in, and isolated demonstration personas with a private synthetic inbox. Customer/staff views within a demonstration visit must reference the same isolated records. Concrete provider and factor-presentation choices remain pending.
 
 ## Zero-cost hosting candidates
 
@@ -53,6 +53,7 @@ These preserve the existing implementation candidates without imposing them on f
 | VERIFY-007 | Compact semantic-search runtime | Model/license suitability, measured resource use and query latency, relevance, and honest fallback |
 | VERIFY-008 | Optional free hosted inference | Free quota, account prerequisites, no paid overage, privacy, and fallback |
 | VERIFY-009 | Stripe test access | Test credentials, signed webhook delivery after service wake-up, and test refunds |
+| VERIFY-010 | Normal customer email delivery; provider not selected | Free access, sender activation, quotas, delivery/retries, verification/recovery usability, and separation from synthetic inboxes |
 
 All hosting choices remain unverified candidates. No account, database, broker, paid resource, or deployment has been provisioned by branch creation. The budget is strictly $0; prefer no-payment-method services and do not enable automatic billable overages. Published free allowances do not prove a usable end-to-end demo or guarantee future free access. Record actual measurements and dated provider terms before accepting a deployment.
 
