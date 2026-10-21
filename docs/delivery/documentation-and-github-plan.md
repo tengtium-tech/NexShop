@@ -16,6 +16,14 @@ Keep shared product documentation on the default branch independent of technolog
 
 The `main` branch owns shared product requirements and accepted contract specifications. Implementation branches bring in applicable shared changes, record any compatibility gaps, and pass common acceptance scenarios before claiming conformance. Keep variant-specific setup and deployment notes on the variant branch; do not merge technology choices back into the shared baseline.
 
+## Local working directories
+
+Keep the primary checkout on `main` at the project root. Place each implementation's linked working directory under the ignored `implementations/` directory, using its branch name as the folder name. These are Git worktrees of the same repository, not copied projects or separate repositories.
+
+Edit shared product documentation in the primary checkout. Edit implementation-specific documentation and future application code in the corresponding worktree. Each worktree has its own checked-out branch and working files, while sharing repository history and remotes. Bring accepted shared changes into implementation branches deliberately; files do not automatically synchronize between working directories.
+
+The parent checkout ignores `implementations/` so nested worktrees are not committed to `main`. The implementation branch owns its own repository-root documentation and future source/test/deployment folders. Create those development folders when substantive implementation work begins. Do not place a new repository or implementation source directly inside shared documentation folders.
+
 Intended structure as substantive work is added:
 
 ```text
