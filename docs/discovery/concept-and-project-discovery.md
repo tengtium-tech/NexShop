@@ -4,7 +4,7 @@ Version 0.1 | 21 October 2026 | Status: confirmed discovery baseline, detailed p
 
 ## Purpose and audience
 
-NexShop is a portfolio project demonstrating full-stack development, C#/.NET backend engineering, microservices, and search relevance engineering through an end-to-end online store. Recruiters and hiring engineers should be able to open a public link from LinkedIn or a resume, try the product, and inspect its source, architecture, delivery board, and engineering evidence.
+NexShop is a portfolio project demonstrating full-stack development, backend engineering, microservices, and search relevance engineering through an end-to-end online store. Recruiters and hiring engineers should be able to open a public link from LinkedIn or a resume, try the product, and inspect its source, architecture, delivery board, and engineering evidence.
 
 The product is one retailer selling physical tech accessories such as keyboards, headphones, webcams, and hubs. It represents a US store with USD pricing. Multiple independent sellers and marketplace payment allocation are outside this baseline.
 
@@ -12,7 +12,7 @@ The product is one retailer selling physical tech accessories such as keyboards,
 
 | Capability | Discovery baseline |
 | --- | --- |
-| Customer storefront | React shopping experience for product discovery, basket, checkout, orders, and shipment tracking |
+| Customer storefront | Shopping experience for product discovery, basket, checkout, orders, and shipment tracking |
 | Staff operations | Separate staff-facing dashboard for catalog, stock, orders, fulfillment, and tracking |
 | Recruiter access | Shared customer and demo-staff credentials, with data separated by visitor session |
 | Inventory | Limited stock, checkout reservations, overselling prevention, and release after failed or expired payment |
@@ -33,13 +33,13 @@ Use synthetic data, test payments, and test shipping in the recruiter demo. Test
 
 ## Architecture and budget constraints
 
-Use C#/.NET microservices from the start with independently runnable services and explicit data ownership. React is the confirmed frontend direction; TypeScript remains the proposed implementation language. Exact service count, identity platform, framework versions, and persistence contracts remain technical-design decisions.
+Use microservices from the start with independently runnable services and explicit data ownership. The product baseline is language-neutral. Separate implementation branches may use different technology stacks while preserving product behavior, service contracts, security requirements, and acceptance scenarios. Each variant must document its own setup and verification. Exact service count, identity platform, framework versions, and persistence contracts remain technical-design decisions.
 
 The recurring budget is strictly $0. Do not select paid resources, automatic billable overages, or a short-lived credit offer as the long-term operating foundation. No-payment-method plans are preferred. Provider signup eligibility, quota behavior, test access, and hosting limits must be checked before commitment.
 
 A public complete demo is the target. Free-tier sleeping, cold starts, quotas, and delayed background processing must be evaluated against recruiter usability. No production availability guarantee or acceptable startup-time measurement has been established.
 
-The current hosting candidate is a static frontend on Cloudflare Pages, separate backend web services on Render Free, Neon PostgreSQL, Upstash Redis, and CloudAMQP RabbitMQ. This is a feasibility proposal, not a verified deployment or a guarantee that all requirements fit its free limits. See the [decision register](decisions-and-open-questions.md).
+The current hosting candidate is a static frontend on Cloudflare Pages, separate backend web services on Render Free, Neon PostgreSQL, Upstash Redis, and CloudAMQP RabbitMQ. This is a feasibility proposal, not a verified deployment or a guarantee that all requirements fit its free limits. Validate resource use for each implementation variant. See the [decision register](decisions-and-open-questions.md).
 
 ## Evidence and success criteria
 

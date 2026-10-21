@@ -1,6 +1,6 @@
 # NexShop documentation and GitHub delivery plan
 
-Version 0.1 | 21 October 2026. Initial delivery baseline. Repository: `tengtium-tech/NexShop`, initially private. The board, application, and deployment remain planned.
+Version 0.1 | 21 October 2026. Initial delivery baseline. Repository: `tengtium-tech/NexShop`, initially private. The linked Project tracks planning and delivery; application development and deployment remain pending.
 
 ## Baseline and ownership
 
@@ -10,7 +10,9 @@ Preserve the strict $0 constraint, microservices architecture, public recruiter 
 
 ## Repository and Project responsibilities
 
-Propose one `nexshop` monorepo so documents, contracts, and code changes can be reviewed together. Independent deployment does not require separate repositories. Use Markdown and Mermaid alongside source, GitHub Issues for actionable work, and a GitHub Project for status and planning. Link Project items to repository specifications rather than duplicating them.
+Use one `NexShop` monorepo so documents, contracts, and code changes can be reviewed together. Independent deployment does not require separate repositories. Use Markdown and Mermaid alongside source, GitHub Issues for actionable work, and the private [NexShop Project](https://github.com/users/tengtium-tech/projects/2) for status and planning. Link Project items to repository specifications rather than duplicating them.
+
+Keep shared product documentation on the default branch independent of technology. Track variant-specific work by an Implementation field or label, and document each implementation branch's stack, setup, contract compatibility, and verification. Stack substitutions must not silently change business rules. Create variant branches only when their implementation work is scheduled.
 
 Intended structure as substantive work is added:
 
@@ -70,11 +72,13 @@ The initial workflow catalog must cover:
 
 This is a coverage catalog; exact state transitions and contracts are not yet approved.
 
-## GitHub Project proposal
+## GitHub Project workflow
 
 Columns: Backlog, Ready, In progress, In review, Done. Track blocked work with a separate field and an explicit reason.
 
-Fields: Status, Priority, Area, Milestone, Work type, Blocked. Use issue relationships for dependencies where supported, otherwise explicit links. Views: status board, milestone roadmap, area/service table, bugs and reliability, documentation.
+Fields: Status, Priority, Area, Milestone, Work type, Implementation, Blocked. Current views: Board by status and Backlog table. Issues link their dependencies explicitly. Milestone dates and further filtered views can be added when scheduling is established; no delivery dates are promised yet.
+
+Implementation is `Shared baseline` for the initial product and delivery work. Select or add a variant value when implementation-specific work is scheduled. Ready identifies the next specification tasks; application epics remain Backlog until their specifications and dependencies are satisfied. Blocked means an active impediment, not simply future work awaiting its planned prerequisites.
 
 Each issue includes the problem, intended outcome, scope/exclusions, requirement/workflow/ADR references, dependencies, acceptance criteria, verification steps, evidence, documentation changes, and its implementation pull request when one exists.
 
@@ -95,7 +99,7 @@ Proposed traceability: decision -> business/functional rule -> workflow -> issue
 | M8 | Evaluated semantic search | Build no-paid-dependency semantic search, index generation, query runtime, filtering, keyword fallback and evaluation dataset; investigate optional free hosted inference later | Relevance comparison, measured latency, resource/quota behavior and fallback checks |
 | M9 | Complete recruiter release | Public demo onboarding, customer/staff tour, session reset, startup feedback, README, architecture diagram, screenshots, video and source/board links | All in-scope journeys verified on deployment, linked evidence and documented limits |
 
-Milestone ordering is a planning proposal; dependencies should be refined when contracts are written. Earlier demonstrable releases may be published with accurate scope labels. Full release acceptance retains returns, exchanges, staff tools, and semantic search. Create individual issues after the product baseline is settled; this table has not been imported into GitHub.
+Milestone ordering is a planning proposal; dependencies should be refined when contracts are written. Earlier demonstrable releases may be published with accurate scope labels. Full release acceptance retains returns, exchanges, staff tools, and semantic search. The initial Project contains delivery epics and actionable discovery tasks; split epics into implementation issues as the specifications become complete. These planning records do not represent completed application features.
 
 ## Definition of done
 
@@ -107,4 +111,4 @@ The root README will present current implementation status, live demo, startup e
 
 ## Publication prerequisites
 
-GitHub owner: `tengtium-tech`; repository: `NexShop`; initial visibility: private. Verify permissions for required Project operations. Public source visibility can be enabled later for recruiter review. Repository publication does not provision infrastructure or implement application features. Project board and issue creation remain separate delivery tasks.
+GitHub owner: `tengtium-tech`; repository: `NexShop`; repository and Project visibility: private. The Project is linked to the repository. Public visibility can be enabled later for recruiter review. Repository and Project publication do not provision infrastructure or implement application features.

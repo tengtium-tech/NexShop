@@ -1,18 +1,26 @@
 # NexShop
 
-A C#/.NET microservices portfolio project for a single tech-accessories retailer, with a React storefront, staff operations dashboard, and natural-language product search.
+A microservices commerce platform for a tech-accessories retailer, with a customer storefront, staff operations dashboard, and natural-language product search.
 
 **Stage:** Discovery baseline v0.1, recorded 21 October 2026. Documentation only; application development and cloud deployment have not started in this repository.
 
 **Project organization:** Keep NexShop documentation and future source code together in this repository.
 
+**Project board:** [NexShop planning and delivery](https://github.com/users/tengtium-tech/projects/2) tracks discovery, architecture, implementation, and release work.
+
 ## Product direction
 
-NexShop will demonstrate full-stack development, backend engineering, and search relevance engineering through a public demo recruiters can open from LinkedIn or a resume. The store represents the US market and uses USD, synthetic customers and addresses, test payments, and test shipping.
+NexShop demonstrates end-to-end product delivery, distributed systems, reliable commerce workflows, and search relevance through a public portfolio demo. The store represents the US market and uses USD, synthetic customers and addresses, test payments, and test shipping.
 
 The confirmed scope covers stock reservations, shopping, checkout, order management, fulfillment, tracking, cancellations, refunds, returns, and exchanges. The customer and staff experiences will use shared demo credentials with separate data for each visitor session. Exact rules and contracts still require discovery.
 
-The operating budget is strictly **$0**. Paid resources and automatic billable overages are outside the accepted scope. The architecture remains microservices from the start; an internal modular monolith is not an approved replacement.
+The operating budget is strictly **$0**, using free resources without automatic billable overages. The system uses independently deployable microservices with explicit data ownership.
+
+## Implementation approach
+
+The product specification is independent of any programming language or framework. Different implementation branches can use different technology stacks while following the same product rules, service contracts, security requirements, and acceptance scenarios.
+
+The default branch holds the shared project baseline. Each implementation branch will document its own stack, setup, configuration, and verified capabilities. Technology variants will be added as they are implemented; no application variants are available yet.
 
 ## Documentation
 
@@ -22,10 +30,10 @@ The operating budget is strictly **$0**. Paid resources and automatic billable o
 | [Concept and project discovery](docs/discovery/concept-and-project-discovery.md) | Product purpose, audience, scope, constraints, and success criteria |
 | [Questions and answers](docs/discovery/questions-and-answers.md) | Discovery answers and the context behind decisions |
 | [Decisions and open questions](docs/discovery/decisions-and-open-questions.md) | Confirmed decisions, proposed architecture, and unresolved details |
-| [Documentation and GitHub plan](docs/delivery/documentation-and-github-plan.md) | Repository structure, milestones, issue standard, and board proposal |
+| [Documentation and GitHub plan](docs/delivery/documentation-and-github-plan.md) | Repository structure, milestones, issue standard, and board workflow |
 
 ## Availability
 
-Repository: [tengtium-tech/NexShop](https://github.com/tengtium-tech/NexShop), initially private. The live demo, Project board, and walkthrough are not yet available. Add verified links as those artifacts are created. Candidate hosting and integration providers are proposals pending account and deployment validation.
+The [repository](https://github.com/tengtium-tech/NexShop) and [Project](https://github.com/users/tengtium-tech/projects/2) are private. The live demo and walkthrough are not yet available. Candidate hosting and integration providers remain subject to account and deployment validation.
 
 Next work: clarify customer and staff workflows, then produce product specifications and verify free deployment feasibility before finalizing service-level technical designs.

@@ -6,7 +6,7 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | --- | --- | --- |
 | PQA-001 | What is the operating budget? | Strictly $0. Use free services without automatic billable overages and prefer accounts without payment methods. |
 | PQA-002 | Is local execution sufficient? | A complete public demo is required for recruiter access from LinkedIn or a resume. Local execution and a walkthrough supplement it. |
-| PQA-003 | What is the architectural direction? | C#/.NET microservices from the start, with independent service deployment and explicit data ownership. |
+| PQA-003 | What is the architectural direction? | Language-neutral microservices from the start, with independent service deployment and explicit data ownership. Technology-specific branches implement the same product baseline. |
 | PQA-004 | How is the project documented and delivered? | Maintain discovery, questions and answers, product workflows, technical specifications, decisions, and implementation evidence. Use GitHub for source, documents, issues, and a Project board. |
 | PQA-005 | What engineering capabilities should it demonstrate? | Full-stack delivery, reliable backend systems, distributed workflows, and evaluated natural-language product search. |
 | PQA-006 | Which store model? | One retailer selling physical products. Multi-seller marketplace workflows are excluded from the baseline. |
@@ -22,10 +22,11 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-016 | What post-purchase features are required? | Tracking, cancellation, test refunds, returns, and exchanges. Delivery is phased without removing these capabilities from the complete scope. |
 | PQA-017 | How does search inference remain free? | Start without a paid inference dependency. Investigate optional verified free hosted inference later. Model/runtime selection remains pending. |
 | PQA-018 | How are project artifacts organized? | Keep documentation and future source together in the NexShop repository, with a root overview and documentation index. |
+| PQA-019 | Is NexShop tied to one technology stack? | No. Maintain generic product information on the default branch and support separate implementation branches with different stacks. Each variant documents its own technology and setup without changing shared business behavior. |
 
 ## Baseline and outstanding detail
 
-The customer storefront uses React. Payments use Stripe test mode. Framework versions, identity implementation, shipping policies, return rules, and the semantic-search runtime require technical design.
+The product baseline does not mandate a frontend or backend language. Payments use Stripe test mode. Technology selection and framework versions belong to each implementation variant; identity behavior, shipping policies, return rules, and the semantic-search runtime require technical design.
 
 The complete product scope is broader than the first working vertical slice. Milestones must identify delivered and outstanding capabilities accurately.
 

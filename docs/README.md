@@ -22,7 +22,8 @@ Return to the [project overview](../README.md).
 | Service boundaries and contracts | Candidate design; not finalized |
 | Free hosting feasibility | Not verified by an actual deployment |
 | GitHub repository | `tengtium-tech/NexShop`, initially private |
-| GitHub issues and Project | Planned; not created yet |
+| GitHub Project | [NexShop](https://github.com/users/tengtium-tech/projects/2), private, with Board and Backlog views |
+| GitHub issues and milestones | Initial delivery work is tracked in the linked Project and repository |
 | Application source code and tests | Not implemented by this task |
 
 ## Documentation workflow
@@ -36,3 +37,5 @@ Validate free account access and deployment behavior before finalizing infrastru
 Keep current documents coherent when decisions change. Record the date, reason, and superseded decision in the register or version history. Preserve completed version baselines through Git history once the repository exists; do not label future work as delivered.
 
 Create new documents only when they contain substantive NexShop content. Future product, technical, operations, evidence, and design-journal material belongs under this documentation tree. Source code will live beside `docs` under the permanent project root.
+
+Keep the shared baseline technology-neutral. Each implementation branch documents its stack, setup, compatibility with shared contracts, and verification evidence. A new stack must preserve accepted business rules and the $0 constraint.

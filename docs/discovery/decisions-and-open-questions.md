@@ -8,7 +8,7 @@ Version 0.1 | 21 October 2026. Confirmed requirements, proposals, and verificati
 | --- | --- | --- |
 | DEC-001 | Strict $0 budget; no paid resources or automatic billable overages; prefer no payment method | PQA-001 |
 | DEC-002 | Complete public recruiter demo linked from LinkedIn/resume | PQA-002 |
-| DEC-003 | C#/.NET microservices from the start, with React customer frontend | PQA-003 |
+| DEC-003 | Language-neutral microservices from the start; technology selection belongs to each implementation branch | PQA-003, PQA-019 |
 | DEC-004 | Demonstrate full-stack, backend, and search relevance engineering | PQA-005 |
 | DEC-005 | Single physical-product retailer selling tech accessories | PQA-006, PQA-008 |
 | DEC-006 | Shared demo credentials with data separated per visitor session | PQA-007, PQA-014 |
@@ -22,6 +22,7 @@ Version 0.1 | 21 October 2026. Confirmed requirements, proposals, and verificati
 | DEC-014 | No paid inference dependency first; optionally add verified free hosted inference later | PQA-017 |
 | DEC-015 | Maintain discovery, Q&A, workflows, specifications, decisions, and a design journal; deliver documentation/source/tasks on GitHub | PQA-004 |
 | DEC-016 | Maintain documentation and future source in the NexShop repository | PQA-018 |
+| DEC-017 | Keep the shared product baseline and root overview technology-neutral; implementation branches specify their stack, setup, and verified capabilities | PQA-019 |
 
 ## Proposed technical direction, not finalized
 
@@ -29,13 +30,13 @@ Candidate business services: Catalog, Basket, Orders, and Payments, with a gatew
 
 Candidate supporting stack: PostgreSQL, Redis, RabbitMQ, Docker Compose, transactional outbox, idempotent consumers, and OpenTelemetry. Exact versions, libraries, credentials, and contracts remain unspecified.
 
-Proposed GitHub organization: one monorepo, Markdown/Mermaid documents, Issues, and a Project board. Owner: `tengtium-tech`; repository: `NexShop`; initial visibility: private. Board configuration remains pending.
+GitHub organization: one monorepo, Markdown/Mermaid documents, Issues, and a Project board. Owner: `tengtium-tech`; repository: `NexShop`; initial visibility: private. Delivery is tracked in the private [NexShop Project](https://github.com/users/tengtium-tech/projects/2), with Board and Backlog views.
 
 ## Hosting and external-provider verification
 
 | ID | Candidate | Required verification before commitment |
 | --- | --- | --- |
-| VERIFY-001 | Cloudflare Pages for a static React frontend | Free account eligibility, build limits, static deployment, and usable public entry point |
+| VERIFY-001 | Cloudflare Pages for a static frontend | Free account eligibility, build limits, static deployment, and usable public entry point |
 | VERIFY-002 | Separate Render Free web services | Number of services allowed for the account, shared running-hour budget, memory, cold starts, HTTPS calls, suspension behavior without payment method, and worker wake/recovery |
 | VERIFY-003 | Neon Free PostgreSQL | Current storage/compute/transfer limits, roles and service-owned databases, sleep behavior, connection budget, and export/restore |
 | VERIFY-004 | Upstash Free Redis | Account access, command/bandwidth/storage quotas, compatibility, expiry, and quota-exhaustion behavior |
@@ -74,10 +75,12 @@ EasyPost is the selected test-integration direction, with verification still req
 
 ## Open implementation and publication decisions
 
-Select identity provider/mechanism, framework versions, service/data boundaries, search runtime, observability storage, and notification approach during technical design. Repository owner: `tengtium-tech`; repository: `NexShop`. Initial visibility: private. Project association and board configuration remain pending. Record actual resources and URLs only after creation.
+Select identity provider/mechanism, framework versions, service/data boundaries, search runtime, observability storage, and notification approach during technical design. Technology choices belong to implementation branches; their contracts and accepted business behavior must remain consistent with the shared baseline. Repository owner: `tengtium-tech`; repository: `NexShop`. Repository and Project visibility are private. Future visibility changes and implementation-branch selection remain open. Record actual resources and URLs only after creation.
 
 ## History
 
 21 October 2026: Saved discovery v0.1. Reconciled the earlier delivery draft with stock reservations, the operations dashboard, natural-language search, EasyPost plus simulator, session isolation, and the complete post-purchase scope.
+
+21 October 2026: Revised the shared baseline to be technology-neutral and support multiple implementation branches (DEC-017). Stack choices are now variant-specific.
 
 Related: [Q&A](questions-and-answers.md), [discovery brief](concept-and-project-discovery.md), [delivery plan](../delivery/documentation-and-github-plan.md).
