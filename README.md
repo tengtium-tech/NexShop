@@ -16,6 +16,8 @@ The confirmed scope covers stock reservations, shopping, checkout, order managem
 
 Normal shopping supports both guest and signed-in checkout, with registration and account recovery. Pre-created demonstration identities are optional access paths. Operations staff and store administrators have separate responsibilities; detailed permissions are being specified.
 
+Products have selectable variants with separate identifiers, prices, and stock. The first release manages one stock location and blocks purchases of unavailable quantities while keeping out-of-stock products visible.
+
 The operating budget is strictly **$0**, using free resources without automatic billable overages. The system uses independently deployable microservices with explicit data ownership.
 
 ## Implementation approach
@@ -40,6 +42,7 @@ For the selected stack, integrations, hosting candidates, and setup status, refe
 | [Decisions and open questions](docs/discovery/decisions-and-open-questions.md) | Confirmed decisions, proposed architecture, and unresolved details |
 | [Documentation and GitHub plan](docs/delivery/documentation-and-github-plan.md) | Repository structure, milestones, issue standard, and board workflow |
 | [Access and identity](docs/product/access-and-identity.md) | Actors, customer accounts, checkout access, and permission decisions in progress |
+| [Catalog and inventory](docs/product/catalog-and-inventory.md) | Product variants, stock ownership, availability, and reservation decisions in progress |
 
 ## Availability
 

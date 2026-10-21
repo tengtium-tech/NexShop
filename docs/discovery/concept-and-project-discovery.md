@@ -17,7 +17,8 @@ The product is one retailer selling physical tech accessories such as keyboards,
 | Customer access | Public browsing and basket preparation, guest checkout, signed-in checkout, registration, sign-in, and account recovery |
 | Recruiter access | Optional pre-created customer and staff demonstration identities, with data separated by visitor session |
 | Staff roles | Operations staff for fulfillment/post-purchase work; store administrators additionally manage catalog, prices, stock, and staff access; detailed permissions pending |
-| Inventory | Limited stock, checkout reservations, overselling prevention, and release after failed or expired payment |
+| Product configurations | Selectable variants on one product page; each variant has its own identifier, price, and stock |
+| Inventory | One stock location, limited variant stock, checkout reservations, overselling prevention, and release after failed or expired payment; out-of-stock items remain visible but cannot be ordered; no backorders |
 | Payments | Test-mode payments, refunds, and reliable payment-lifecycle processing |
 | Shipping | A test-mode provider adapter plus an explicitly labeled simulator; provider access must remain free |
 | Post-purchase | Tracking, cancellation, refunds, returns, and exchanges are all in the requested project scope |

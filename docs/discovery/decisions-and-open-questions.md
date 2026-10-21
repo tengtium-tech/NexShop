@@ -46,6 +46,9 @@ Version 0.1 | 21 October 2026. Confirmed requirements, proposals, and verificati
 | DEC-038 | Registered-customer email verification uses a short-lived code sent to the account email | PQA-040 |
 | DEC-039 | Emergency staff factor recovery requires controlled identity verification and authorization by a different administrator, plus an audit record; last-administrator lockout uses a separate owner procedure | PQA-041 |
 | DEC-040 | Provide a confirmed Start fresh action scoped to the current demonstration visit; create fresh isolated data and safely retire its previous workspace | PQA-042 |
+| DEC-041 | Group selectable product configurations on one product page; each sellable variant owns an identifier, price, and stock | PQA-043 |
+| DEC-042 | Use one stock location/inventory pool in the first release; no cross-warehouse allocation or multi-location fulfillment | PQA-044 |
+| DEC-043 | Out-of-stock products stay visible but unavailable quantities cannot be purchased; no first-release backorders | PQA-045 |
 
 ## Proposed technical direction, not finalized
 
@@ -80,7 +83,7 @@ These checks apply to every implementation. Provider names, research links, and 
 | --- | --- | --- |
 | OPEN-001 | What remaining action permissions apply to customers, operations staff, and administrators? | Roles, distinct refund approvers, invitation-based staff setup, and demonstration restrictions are confirmed; detailed fulfillment, return, stock-adjustment, suspension, and staff-management permissions remain open |
 | OPEN-002 | How are isolated sessions linked across views and safely retired/cleaned after reset or expiry? | Access limits and confirmed own-visit reset are selected; active-work handling, activity definition, persona counts, and cleanup details remain open |
-| OPEN-003 | What products, variants, stock units, and initial quantities are seeded? | Shapes catalog, basket, stock, and search behavior |
+| OPEN-003 | Which categories, variant attributes, identifiers, seed products, and starting quantities are used? | Selectable variants, variant-level price/stock, one location, and no backorders are confirmed; detailed catalog content and display rules remain open |
 | OPEN-004 | What are reservation expiry, price confirmation, payment timeout, and late-success rules? | Prevent inconsistent paid orders and stock allocations |
 | OPEN-005 | When can orders be cancelled; what amounts and partial refunds are allowed? | Defines money and order-state invariants |
 | OPEN-006 | What are return eligibility, inspection, refund timing, and exchange rules? | Full post-purchase scope needs explicit lifecycle behavior |
