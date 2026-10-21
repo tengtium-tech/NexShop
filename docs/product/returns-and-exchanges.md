@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-052, DEC-054 through DEC-058; PQA-025 through PQA-029, PQA-038, PQA-055, PQA-057 through PQA-061. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
+References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-052, DEC-054 through DEC-061; PQA-025 through PQA-029, PQA-038, PQA-055, PQA-057 through PQA-064. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
 
 ## Confirmed standard return policy
 
@@ -10,7 +10,7 @@ Accept standard return requests within thirty days after recorded delivery. This
 
 Opened items may qualify after reasonable tryout if inspection finds the item undamaged and all required accessories included. Opening the packaging alone is not a rejection reason. Reasonable tryout does not automatically approve a refund or waive inspection. Detailed condition criteria, accessory lists, evidence, and disputed findings remain to be specified.
 
-Defects, damage on arrival, and delivery problems need separate rules. Do not silently apply an unopened-only rule, assume every damaged item is a change-of-mind return, or invent an exception deadline. Exchanges remain in product scope; replacement selection, price differences, reservation, and fulfillment have not yet been decided.
+Defects, damage on arrival, and delivery problems need separate rules. Do not silently apply an unopened-only rule, assume every damaged item is a change-of-mind return, or invent an exception deadline. Exchanges may select the same variant or another variant of the same product; price differences, reservation, and replacement fulfillment remain open.
 
 ## Requirements
 
@@ -23,7 +23,10 @@ Defects, damage on arrival, and delivery problems need separate rules. Do not si
 | FR-RET-005 | Enforce owning-account or unlinked-guest proof and demonstration-workspace isolation across requests, inspection, and refunds. |
 | FR-RET-006 | Keep requests, receipt, inspection, refund authorization, provider completion, and stock disposition distinct; one does not prove the others occurred. |
 | FR-RET-007 | Assign change-of-mind return postage to the customer; the store covers confirmed defective, damaged-on-arrival, or incorrect-item cases. |
-| FR-RET-008 | Return approved refund amounts through the original test payment method; provide no store-credit balance. Return refund components remain to be specified. |
+| FR-RET-008 | Return approved refund amounts through the original test payment method; provide no store-credit balance. |
+| FR-RET-009 | Accepted change-of-mind returns refund original net paid item amounts plus associated test tax without original outbound delivery, including when all items are returned. |
+| FR-EXC-001 | Allow exchange selection of the same sellable variant or another variant belonging to the same product; do not accept another product as an exchange replacement. |
+| FR-EXC-002 | Validate replacement product/variant identity authoritatively; selection alone does not guarantee stock, freeze its price, create a reservation, or authorize dispatch. |
 
 ## WF-RET-001: request a standard return
 
@@ -48,7 +51,15 @@ The customer bears standard change-of-mind return postage. The store covers post
 
 Outbound delivery paid at checkout and postage to send an item back are separate components. Do not infer that customer-paid return postage must be deducted from the item refund, or that store-covered postage authorizes a particular reimbursement amount. Prepaid test labels versus customer-arranged return shipment, cost presentation, reimbursement/deduction mechanics, and failed-shipment handling remain open. All demonstration costs and shipments stay test/simulated; no live label purchase or real parcel movement is required.
 
-Approved item refunds use the original test payment method, with no store credit. Exact returned-item amounts, associated test tax, original outbound delivery refunds, and any partial-return allocation remain open. The full-paid-amount rule for an entire order cancelled before dispatch is not automatically a post-delivery return rule.
+Approved change-of-mind refunds use original net paid amounts for the accepted returned items plus associated test tax, through the original test payment method and without store credit. Do not refund original outbound delivery under this policy, even if all items are returned. The full-paid-amount rule for an entire order cancelled before dispatch is a different rule. Detailed unit-level discount/tax allocation, rounding, prior refund reconciliation, and fault-case refund components remain open.
+
+## WF-EXC-001: select a same-product replacement
+
+The customer may request the same variant or another variant of the same product, such as a different color or layout. Resolve the original purchase's product and the requested replacement variant using authoritative records. A matching display name or a changed client identifier is not proof that two variants belong to the same product. Recheck the authorized case and selection before committing exchange effects.
+
+Cross-product replacement is outside the selected exchange scope. Do not silently substitute another product or variant if the chosen replacement is unavailable. The first release's no-backorder policy remains applicable. Eligibility for an exchange, case review/inspection, when replacement stock is reserved, reservation lifetime, original-item valuation, replacement pricing, tax/shipping differences, settlement, and dispatch timing remain open. Selection alone does not hold stock or complete any of those steps.
+
+Preserve the original purchase and the replacement/case relationship rather than overwriting the historical item with the new variant. Exact records and transitions require design. Exchanges must not duplicate a refund, replacement allocation, or shipment under replay/concurrent requests. Declining a replacement does not silently create an approved refund; any alternative return/refund follows its own eligibility and approval rules.
 
 All public demonstration purchases, returns, and shipping operations remain synthetic/test-only under the $0 constraint. These workflows are documented requirements, not implementation or integration evidence.
 
@@ -66,7 +77,11 @@ These are planned cases, not executed tests:
 - **TV-RET-008:** Change-of-mind return postage is assigned to the customer; confirmed fault/arrival-damage/incorrect-item postage is assigned to the store without a live label purchase.
 - **TV-RET-009:** Merely selecting a fault reason cannot assert confirmation, a free live label, or a completed refund; disputed cases follow the eventual review rules.
 - **TV-RET-010:** Approved refunds use the original test payment method; neither postage responsibility nor pre-dispatch cancellation policy silently changes return-refund amounts or creates store credit.
+- **TV-RET-011:** Accepted change-of-mind items use their original net paid amounts and associated test tax, without original outbound delivery even for an all-item return.
+- **TV-EXC-001:** Same-variant and alternate-variant selections belonging to the original product are allowed; another product or a manipulated product/variant association is rejected.
+- **TV-EXC-002:** Replacement selection does not silently reserve stock, authorize dispatch, create a backorder, or substitute an unavailable variant.
+- **TV-EXC-003:** Replayed or competing exchange requests cannot duplicate replacement/refund effects or overwrite the original purchased-variant history.
 
 ## Next decisions
 
-Define exact window boundaries, partial return scope, request review, postage mechanisms/instructions, receipt deadlines, detailed inspection criteria, fault confirmation and exception policies, return-refund components, restocking, and exchange/replacement rules. Postage responsibility and original-method refunds are confirmed. Keep these unresolved details visible while preserving the full post-purchase scope.
+Define exact window boundaries, partial return scope, request review, postage mechanisms/instructions, receipt deadlines, detailed inspection criteria, fault confirmation/eligibility/refund components, detailed amount allocation, restocking, and exchange stock/price/settlement/dispatch rules. Standard change-of-mind refund components, postage responsibility, original-method refunds, and same-product variant replacement scope are confirmed. Keep unresolved details visible while preserving the full post-purchase scope.

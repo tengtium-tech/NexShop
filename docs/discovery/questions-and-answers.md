@@ -65,6 +65,9 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-059 | Where do approved refunds go? | To the original payment method through the original test payment. Do not add a store-credit balance. Public demonstration payments/refunds remain test-only. |
 | PQA-060 | What is refunded for an approved whole-order cancellation before dispatch? | The full amount paid, including purchased items, original delivery charge, and associated test tax, with no cancellation fee. Partial-cancellation calculations remain a separate decision. |
 | PQA-061 | Who bears return postage? | The customer bears standard change-of-mind return postage. The store covers confirmed defective, damaged-on-arrival, or incorrect-item cases. Demonstration costs and shipping remain simulated/test-only, with no live label purchases. |
+| PQA-062 | What does a partial cancellation refund before dispatch? | Cancelled units at their original net paid prices plus associated test tax, without repricing retained items. Keep the original delivery charge while items remain; if the whole order is cancelled, apply the confirmed full-refund rule. |
+| PQA-063 | Does an accepted change-of-mind return refund outbound delivery? | No. Refund accepted returned items at their original net paid amounts plus associated test tax, but retain the original outbound delivery charge. Return postage remains the customer's responsibility. |
+| PQA-064 | Which replacements can an exchange select? | The same variant or any other variant of the same product, such as a different color or layout. Exchange stock reservation, price differences, and replacement dispatch timing remain to be specified. |
 
 ## Baseline and outstanding detail
 
