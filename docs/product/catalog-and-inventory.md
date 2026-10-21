@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-005, DEC-010, DEC-041 through DEC-046; PQA-008, PQA-015, PQA-043 through PQA-049. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [catalog, basket, and staff stock](https://github.com/tengtium-tech/NexShop/issues/9).
+References: DEC-005, DEC-010, DEC-041 through DEC-049; PQA-008, PQA-015, PQA-043 through PQA-052. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [catalog, basket, and staff stock](https://github.com/tengtium-tech/NexShop/issues/9).
 
 ## Product model
 
@@ -14,7 +14,7 @@ Each variant has its own stable sellable identifier, price, and stock. A product
 
 Use one stock location and inventory pool. Track inventory separately for each sellable variant within that location and, for isolated demonstration data, within its authorized workspace. Do not add cross-warehouse allocation, transfers, or multi-location shipment logic to this first-release baseline.
 
-Limited stock and concurrency-safe checkout reservations are already required. Availability is the quantity of saleable on-hand stock not committed to active reservations. Basket contents are shopping intent and do not themselves reserve stock. A stock check alone is not a reservation; the authoritative reservation operation must enforce availability under competing requests.
+Limited stock and concurrency-safe checkout reservations are already required. Availability is the quantity of saleable on-hand stock not committed to active reservations or paid-order allocations. Basket contents are shopping intent and do not themselves reserve stock. A stock check alone is not a reservation; the authoritative reservation operation must enforce availability under competing requests.
 
 Do not accept backorders. Keep out-of-stock product information visible, but block purchases of unavailable quantities until stock is replenished. Do not silently change the selected variant or reduce an order quantity to fit stock. If any line lacks stock on final confirmation, reject the entire checkout attempt, do not charge or retain partial reservations, identify the unavailable items, and preserve the basket for revision.
 
@@ -28,11 +28,13 @@ Do not accept backorders. Keep out-of-stock product information visible, but blo
 | FR-CAT-004 | Revalidate authoritative prices during checkout and show changed prices/totals for customer review before confirmation; do not silently use revised amounts. |
 | FR-INV-001 | Use one stock location/pool for the first release, with separate variant balances. |
 | FR-INV-002 | Reserve stock at final Place order confirmation before completing payment, and prevent competing requests from overselling it. Checkout entry does not hold stock. |
-| FR-INV-003 | Release reservations after the applicable failed-payment or expiry outcome under the final checkout lifecycle. |
+| FR-INV-003 | Release unpaid reservations after applicable failed-payment outcomes or at the fixed fifteen-minute deadline. Do not expire stock already committed to a verified paid order as though it were unpaid. |
 | FR-INV-004 | Keep out-of-stock products visible, but block purchase of unavailable quantities. No backorders are accepted in the first release. |
 | FR-INV-005 | Adding items to a basket does not reserve stock. Confirm availability again at the authoritative checkout boundary. |
 | FR-INV-006 | Preserve inventory ownership and demonstration-workspace isolation when checking, reserving, releasing, or adjusting stock. |
 | FR-INV-007 | If any line is unavailable, reject the whole attempt and release any provisional partial holds safely; do not charge or create an automatic partial purchase. Preserve the basket for revision. |
+| FR-INV-008 | The pending-payment reservation deadline is fixed at creation plus fifteen minutes; refresh does not extend it, and delayed cleanup must not make an expired hold usable. |
+| FR-INV-009 | For verified payment after prior stock release, reacquire all original variants/quantities for the same order without overselling; if full admission fails, release provisional recovery holds and route cancellation/refund under the compensation policy. |
 
 ## Actors and ownership
 
@@ -47,8 +49,8 @@ Catalog and inventory service ownership remains a technical-design decision. Sha
 | WF-CAT-001 | Browse a product and select a variant | Variant grouping and variant-specific price/stock confirmed; exact attributes and display states pending |
 | WF-CAT-002 | Manage products and variants | Administrator responsibility confirmed; publication, editing, and history rules pending |
 | WF-INV-001 | Determine variant availability | Single location and no-backorder behavior confirmed; stock visibility/adjustment rules pending |
-| WF-INV-002 | Reserve stock for checkout | Final-confirmation trigger and all-or-nothing stock admission confirmed; duration and recovery details pending |
-| WF-INV-003 | Release or consume a reservation | Failure/expiry release required; late payment, fulfillment, and cancellation compensation pending |
+| WF-INV-002 | Reserve stock for checkout | Final-confirmation trigger, all-or-nothing admission, and fixed fifteen-minute unpaid hold confirmed; retry/reconciliation details pending |
+| WF-INV-003 | Release or consume a reservation | Failure/expiry release and late-payment full stock reacquisition confirmed; fulfillment, cancellation, and race details pending |
 
 ### Product selection: WF-CAT-001
 
@@ -58,7 +60,9 @@ The shopper opens the shared product page and selects a variant. Show the applic
 
 At final Place order confirmation, validate the reviewed purchase and reserve its variant quantities without permitting overlapping requests to consume the same units. Admit the purchase only when every line can be reserved. A definitive shortage rejects the whole attempt; any provisional partial holds are released, no charge is made, and the basket remains available for revision. Retried operations must not create duplicate reservations.
 
-This is an all-or-nothing business outcome, not a promise of a cross-service database transaction. If communication fails while a reservation outcome is unknown, reconcile it rather than creating another independent purchase or charging while admission is uncertain. Reservation duration, payment timeout, and detailed compensation rules remain open. See [checkout and payments](checkout-and-payments.md).
+This is an all-or-nothing business outcome, not a promise of a cross-service database transaction. If communication fails while a reservation outcome is unknown, reconcile it rather than creating another independent purchase or charging while admission is uncertain. The unpaid reservation expires fifteen minutes after creation and is not renewed by refresh. Enforce that deadline at the authoritative inventory boundary even if background cleanup is delayed.
+
+After verified payment and stock commitment, the order's allocation must not be released by an old unpaid-reservation expiry operation. For verified late payment after release, try to reacquire all original stock without creating a new purchase or overselling. Partial recovery does not permit partial fulfillment: release those provisional holds and route cancellation/refund if complete recovery is impossible. Do not both commit fulfillment and compensate the same payment. See [checkout and payments](checkout-and-payments.md).
 
 ## Verification catalog
 
@@ -74,7 +78,10 @@ These are planned cases, not executed tests:
 - **TV-INV-006:** Entering checkout creates no stock hold; final confirmation reserves only the validated purchase.
 - **TV-INV-007:** A shortage on one line prevents the entire purchase, releases provisional partial holds, preserves the basket, and does not charge.
 - **TV-CAT-003:** A changed price is shown for review and reconfirmation; no stale browser amount or silently changed total is charged.
+- **TV-INV-008:** Refresh, delayed cleanup, or a sleeping worker cannot extend a pending-payment reservation beyond fifteen minutes.
+- **TV-INV-009:** A stale expiry/release action cannot release inventory committed to a paid order or a later recovery allocation.
+- **TV-INV-010:** Late-payment reacquisition is all-or-nothing under concurrency; a failed reacquisition leaves no provisional partial allocation and proceeds to the compensation path.
 
 ## Next decisions
 
-Define reservation duration, payment timeout, and late successful payment; basket merge quantity/conflict rules; seed catalog and variant display; stock adjustment and return-to-stock permissions. Shipping and post-purchase state rules will connect these inventory workflows to the order lifecycle.
+Define payment retry/reconciliation and compensation-race details; basket merge quantity/conflict rules; seed catalog and variant display; stock adjustment, paid allocation consumption, and return-to-stock permissions. Shipping and post-purchase state rules will connect these inventory workflows to the order lifecycle.
