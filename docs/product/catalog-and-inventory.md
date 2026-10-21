@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-005, DEC-010, DEC-041 through DEC-050, DEC-053, DEC-062, DEC-064; PQA-008, PQA-015, PQA-043 through PQA-053, PQA-056, PQA-065, PQA-067. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [catalog, basket, and staff stock](https://github.com/tengtium-tech/NexShop/issues/9).
+References: DEC-005, DEC-010, DEC-041 through DEC-050, DEC-053, DEC-062, DEC-064 through DEC-067; PQA-008, PQA-015, PQA-043 through PQA-053, PQA-056, PQA-065, PQA-067 through PQA-070. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [catalog, basket, and staff stock](https://github.com/tengtium-tech/NexShop/issues/9).
 
 ## Product model
 
@@ -36,10 +36,12 @@ Do not accept backorders. Keep out-of-stock product information visible, but blo
 | FR-INV-008 | The pending-payment reservation deadline is fixed at creation plus fifteen minutes; refresh does not extend it, and delayed cleanup must not make an expired hold usable. |
 | FR-INV-009 | For eligible reservation-expiry recovery after verified late payment and prior stock release, reacquire all original variants/quantities for the same order without overselling; if full admission fails, release provisional recovery holds and route cancellation/refund under the compensation policy. |
 | FR-INV-010 | After definitive decline, release the failed attempt's stock. A fresh customer confirmation must pass new admission for a new order; do not extend or reopen the declined order's reservation. |
+| FR-INV-011 | Exchange stock awaiting extra payment has a fixed fifteen-minute hold from creation without refresh extension; expiry releases unpaid stock, keeps the case open, and cannot release valid committed allocation. |
+| FR-INV-012 | Permit operations/admin restocking only for eligible received goods after a separate resale check; audit condition, saleability, quantity, and staff identity and prevent duplicate stock credit. |
 
 ## Actors and ownership
 
-Customers choose configurations and quantities; the application enforces availability. Store administrators manage catalog, prices, and stock under the accepted role model. Operations staff handle fulfillment and post-purchase workflows. Their authority to make manual stock adjustments, receive returns, and change saleable stock still requires explicit rules.
+Customers choose configurations and quantities; the application enforces availability. Store administrators manage catalog, prices, and stock under the accepted role model. Operations staff handle fulfillment and post-purchase workflows. Operations staff or administrators may restock eligible physically returned goods after a separate resale check with audited condition, saleability, quantity, and actor. This does not grant operations unrestricted manual stock-adjustment, catalog, or pricing authority; other stock/receipt permissions still require specification.
 
 Catalog and inventory service ownership remains a technical-design decision. Shared requirements do not select a language, database, locking mechanism, or provider. Implementations must prove the same stock invariants through their own architecture.
 
@@ -67,7 +69,7 @@ After verified payment and stock commitment, the order's allocation must not be 
 
 Whole-order, selected-item, and partial-quantity cancellations are supported under the confirmed fulfillment cutoffs. Release only applicable cancelled allocations and preserve the remaining purchase; duplicate requests must not credit stock twice. Late-payment recovery must not restore explicitly cancelled quantities. Exact partial-cancellation payment/allocation transitions remain open. A physically returned item does not become saleable merely because it was received; inspection and disposition rules are still required. See [cancellation and refunds](cancellation-and-refunds.md) and [returns and exchanges](returns-and-exchanges.md).
 
-For exchanges, reserve replacement stock only after return inspection passes and the customer accepts the replacement quote, before collecting extra payment. Earlier replacement selection does not hold stock. Dispatch additionally requires committed replacement stock and the exchange's settlement gates. Exchange hold expiry and failed/late settlement recovery remain open; do not assume the normal checkout hold automatically defines them. See [exchange confirmation and dispatch](returns-and-exchanges.md#wf-exc-002-confirm-reserve-settle-and-dispatch).
+For exchanges, reserve replacement stock only after return inspection passes and the customer accepts the replacement quote, before collecting extra payment. Earlier selection does not hold stock. A hold awaiting extra payment lasts fifteen minutes from creation without refresh extension; expiry releases unpaid stock and leaves the case open. Verified payment coordinated with the valid hold commits stock, protected against stale expiry. Dispatch also requires the exchange settlement gates. At shortage, offer another available same-product variant or an eligible refund under customer choice and applicable approval rules. Failed/late settlement recovery and non-top-up allocation limits remain open. See [exchange confirmation and dispatch](returns-and-exchanges.md#wf-exc-002-confirm-reserve-settle-and-dispatch).
 
 ## Verification catalog
 
@@ -86,7 +88,9 @@ These are planned cases, not executed tests:
 - **TV-INV-008:** Refresh, delayed cleanup, or a sleeping worker cannot extend a pending-payment reservation beyond fifteen minutes.
 - **TV-INV-009:** A stale expiry/release action cannot release inventory committed to a paid order or a later recovery allocation.
 - **TV-INV-010:** Late-payment reacquisition is all-or-nothing under concurrency; a failed reacquisition leaves no provisional partial allocation and proceeds to the compensation path.
+- **TV-INV-011:** Exchange top-up holds enforce the fixed fifteen-minute deadline, release unpaid stock once while preserving the case, and protect committed allocation against stale expiry.
+- **TV-INV-012:** Returned goods reach saleable stock only through an authorized, audited resale check; replay/concurrency cannot credit more eligible units than received.
 
 ## Next decisions
 
-Define detailed payment reconciliation and compensation-race behavior; basket merge quantity/conflict rules; seed catalog and variant display; stock adjustment, paid allocation consumption, and return-to-stock permissions. Fresh checkout admission after definitive decline is confirmed. Shipping and post-purchase state rules will connect these inventory workflows to the order lifecycle.
+Define payment reconciliation and compensation-race behavior; basket merge conflicts; seed catalog; general stock adjustments and paid-allocation consumption; detailed resale criteria/non-saleable disposition; exchange non-top-up allocation limits and late settlement recovery. Operations/admin resale-restocking authority, unpaid exchange hold expiry, and shortage choices are confirmed. Shipping and post-purchase states will connect these workflows to the order lifecycle.

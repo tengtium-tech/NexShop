@@ -71,6 +71,9 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-065 | When is exchange replacement stock reserved? | After the return passes inspection and the customer accepts the replacement quote. Reserve stock before collecting any extra payment. Earlier selection shows availability without guaranteeing stock. |
 | PQA-066 | How are exchange item-price differences settled? | An identical-variant replacement has no item-price difference. For another variant of the same product, credit the original item's net paid amount against the accepted current replacement price; collect extra or refund the difference. Test tax and delivery adjustments remain separate decisions. |
 | PQA-067 | When may an exchange replacement dispatch? | After inspection passes, replacement stock is committed, any extra payment is verified, and any cheaper-variant refund has the required approval. That approved refund may finish separately and must still be tracked to completion. |
+| PQA-068 | How long is replacement stock held while exchange extra payment is outstanding? | Fifteen minutes from hold creation, without refresh extension. Expiry releases unpaid replacement stock while keeping the exchange case open. Verified payment converts the hold into committed stock. |
+| PQA-069 | What if the selected exchange replacement is unavailable at confirmation? | Offer another available variant of the same product or an eligible refund under the applicable return and approval rules. The customer chooses; no backorders or silent substitutions. |
+| PQA-070 | Who may restock physically returned goods? | Operations staff or a store administrator may restock eligible goods after a separate resale check. Record the condition, saleability decision, quantity, and staff identity with an audit record. Return acceptance alone does not establish resale eligibility. |
 
 ## Baseline and outstanding detail
 
