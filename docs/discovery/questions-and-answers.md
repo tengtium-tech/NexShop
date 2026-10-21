@@ -46,6 +46,10 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-040 | How does a registered customer verify the account email? | Enter a short-lived verification code sent to the account email. Verification remains required before account checkout or guest-order linking. |
 | PQA-041 | Who authorizes staff recovery when the authenticator and all recovery codes are lost? | A different administrator performs controlled identity verification and authorizes new enrollment with an audit record. Last-administrator lockout requires a separate owner recovery procedure. |
 | PQA-042 | Can a visitor reset a demonstration workspace before it expires? | Yes. A confirmed Start fresh action creates fresh isolated data for that visitor and safely retires the old workspace. Other visitors are unaffected. |
+| PQA-043 | How are product configurations presented? | Use products with selectable variants. Each sellable variant has its own identifier, price, and stock; related options share a product page. |
+| PQA-044 | How many stock locations are in the first release? | One stock location and inventory pool. Multiple warehouses, cross-location allocation, and split fulfillment across locations are outside the first-release baseline. |
+| PQA-045 | Can customers order unavailable stock? | No. Keep out-of-stock products visible but block purchases of unavailable quantities until restocked. No backorders in the first release. |
+| PQA-046 | Has shipping-provider account setup started? | Account signup for the first implementation's shipping provider is reported complete. Provider-specific status is recorded in its [implementation profile](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/technical/implementation-profile.md). Test credentials, API calls, prerequisites, and no-charge access are not yet verified. |
 
 ## Baseline and outstanding detail
 

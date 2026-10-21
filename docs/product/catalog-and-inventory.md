@@ -1,0 +1,73 @@
+# Catalog and inventory
+
+Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
+
+References: DEC-005, DEC-010, DEC-041 through DEC-043; PQA-008, PQA-015, PQA-043 through PQA-045. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [catalog, basket, and staff stock](https://github.com/tengtium-tech/NexShop/issues/9).
+
+## Product model
+
+NexShop is one retailer selling physical tech accessories. Group related configurations on a product page and let the shopper select a sellable variant. Examples include keyboard color/layout or a headset's configuration; the exact seed catalog and attributes remain to be specified.
+
+Each variant has its own stable sellable identifier, price, and stock. A product-page grouping is not a shared stock balance: selecting a different variant can change the price and availability. Basket and order lines must identify the selected variant so another configuration's stock is never consumed accidentally. Customer-facing identifier format and product-level price presentation remain open.
+
+## First-release stock model
+
+Use one stock location and inventory pool. Track inventory separately for each sellable variant within that location and, for isolated demonstration data, within its authorized workspace. Do not add cross-warehouse allocation, transfers, or multi-location shipment logic to this first-release baseline.
+
+Limited stock and concurrency-safe checkout reservations are already required. Availability is the quantity of saleable on-hand stock not committed to active reservations. Basket contents are shopping intent and do not themselves reserve stock. A stock check alone is not a reservation; the authoritative reservation operation must enforce availability under competing requests.
+
+Do not accept backorders. Keep out-of-stock product information visible, but block purchases of unavailable quantities until stock is replenished. Do not silently change the selected variant or reduce an order quantity to fit stock. The whole-order response to partial unavailability is still a product decision.
+
+## Confirmed requirements
+
+| ID | Requirement |
+| --- | --- |
+| FR-CAT-001 | Group related configurations under a product page with a selectable variant. |
+| FR-CAT-002 | Each sellable variant has its own identifier, price, and stock. |
+| FR-CAT-003 | Preserve the selected variant identity through basket and order processing. |
+| FR-INV-001 | Use one stock location/pool for the first release, with separate variant balances. |
+| FR-INV-002 | Reserve stock during checkout and prevent competing requests from overselling it. |
+| FR-INV-003 | Release reservations after the applicable failed-payment or expiry outcome under the final checkout lifecycle. |
+| FR-INV-004 | Keep out-of-stock products visible, but block purchase of unavailable quantities. No backorders are accepted in the first release. |
+| FR-INV-005 | Adding items to a basket does not reserve stock. Confirm availability again at the authoritative checkout boundary. |
+| FR-INV-006 | Preserve inventory ownership and demonstration-workspace isolation when checking, reserving, releasing, or adjusting stock. |
+
+## Actors and ownership
+
+Customers choose configurations and quantities; the application enforces availability. Store administrators manage catalog, prices, and stock under the accepted role model. Operations staff handle fulfillment and post-purchase workflows. Their authority to make manual stock adjustments, receive returns, and change saleable stock still requires explicit rules.
+
+Catalog and inventory service ownership remains a technical-design decision. Shared requirements do not select a language, database, locking mechanism, or provider. Implementations must prove the same stock invariants through their own architecture.
+
+## Initial journey catalog
+
+| ID | Journey | Specification status |
+| --- | --- | --- |
+| WF-CAT-001 | Browse a product and select a variant | Variant grouping and variant-specific price/stock confirmed; exact attributes and display states pending |
+| WF-CAT-002 | Manage products and variants | Administrator responsibility confirmed; publication, editing, and history rules pending |
+| WF-INV-001 | Determine variant availability | Single location and no-backorder behavior confirmed; stock visibility/adjustment rules pending |
+| WF-INV-002 | Reserve stock for checkout | Concurrency safety required; reservation trigger, duration, and partial-unavailability handling pending |
+| WF-INV-003 | Release or consume a reservation | Failure/expiry release required; late payment, fulfillment, and cancellation compensation pending |
+
+### Product selection: WF-CAT-001
+
+The shopper opens the shared product page and selects a variant. Show the applicable price and availability for that variant. A basket line keeps that choice; a later product edit or a lack of stock must not quietly substitute another configuration. Out-of-stock variants remain identifiable, with purchase blocked until enough stock is available.
+
+### Concurrent stock: WF-INV-002
+
+At the checkout reservation boundary, determine availability and reserve the requested variant quantities without permitting overlapping requests to consume the same units. Retried operations must not create duplicate reservations. Reservation trigger/duration and all-or-nothing versus customer-reviewed partial checkout remain open; do not invent them in application code.
+
+## Verification catalog
+
+These are planned cases, not executed tests:
+
+- **TV-CAT-001:** Selecting a different variant shows and preserves that variant's identifier, price, and availability.
+- **TV-CAT-002:** A basket/order cannot consume another variant's inventory through a changed client identifier or stale product grouping.
+- **TV-INV-001:** With one unit available and two competing reservation requests, at most one unit is allocated.
+- **TV-INV-002:** Zero or insufficient available stock blocks purchasing that quantity without creating a backorder or silently substituting/reducing items.
+- **TV-INV-003:** Failed/expired reservations release stock safely; duplicate release attempts cannot increase stock twice.
+- **TV-INV-004:** Separate demonstration workspaces cannot inspect or change each other's variant balances.
+- **TV-INV-005:** Basket presence does not hold stock, and checkout does not trust a stale browser availability display.
+
+## Next decisions
+
+Define the exact reservation boundary and duration; partial stock failure, changed prices, and late successful payment; basket merge quantity/conflict rules; seed catalog and variant display; stock adjustment and return-to-stock permissions. Shipping and post-purchase state rules will connect these inventory workflows to the order lifecycle.
