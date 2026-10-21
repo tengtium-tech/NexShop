@@ -30,7 +30,7 @@ Return to the [project overview](../README.md).
 
 Record answers with stable PQA identifiers and confirmed decisions with DEC identifiers. Preserve the context and any qualification. Mark unanswered product rules as OPEN rather than choosing them silently. A proposal becomes a decision only when accepted; an implemented capability requires code and evidence.
 
-Expand discovery into product actors, rules, permissions, workflows, and acceptance scenarios. Each written workflow should describe normal, alternative, failure, timer, authorization, idempotency, concurrency, and recovery behavior. Use Mermaid diagrams when they clarify the written specification; a rule must not exist only in a diagram.
+Expand discovery into product actors, rules, permissions, workflows, and acceptance scenarios. Each written workflow should describe normal, alternative, failure, timer, authorization, idempotency, concurrency, and recovery behavior. Use diagrams when they clarify the written specification; a rule must not exist only in a diagram.
 
 Validate free account access and deployment behavior before finalizing infrastructure assumptions. Then document architecture decisions, service-owned data, APIs, events, security, observability, testing, operations, and recovery. Link requirements and verification cases to GitHub issues and pull requests as they exist.
 
@@ -39,3 +39,5 @@ Keep current documents coherent when decisions change. Record the date, reason, 
 Create new documents only when they contain substantive NexShop content. Future product, technical, operations, evidence, and design-journal material belongs under this documentation tree. Source code will live beside `docs` under the permanent project root.
 
 Keep the shared baseline technology-neutral. Each implementation branch documents its stack, setup, compatibility with shared contracts, and verification evidence. A new stack must preserve accepted business rules and the $0 constraint.
+
+The first implementation is documented on the [implementation branch](https://github.com/tengtium-tech/NexShop/tree/nexshop-react-csharp). Its [implementation profile](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/technical/implementation-profile.md) owns technology, provider, and hosting details. Do not copy those choices into the shared product baseline.

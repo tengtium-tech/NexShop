@@ -16,8 +16,8 @@ The product is one retailer selling physical tech accessories such as keyboards,
 | Staff operations | Separate staff-facing dashboard for catalog, stock, orders, fulfillment, and tracking |
 | Recruiter access | Shared customer and demo-staff credentials, with data separated by visitor session |
 | Inventory | Limited stock, checkout reservations, overselling prevention, and release after failed or expired payment |
-| Payments | Stripe test mode; payment lifecycle and reliable processing are part of the engineering goal |
-| Shipping | EasyPost test-mode adapter plus an explicitly labeled simulator; provider access must remain free |
+| Payments | Test-mode payments, refunds, and reliable payment-lifecycle processing |
+| Shipping | A test-mode provider adapter plus an explicitly labeled simulator; provider access must remain free |
 | Post-purchase | Tracking, cancellation, refunds, returns, and exchanges are all in the requested project scope |
 | Search | Natural-language product search; no paid inference dependency first, optional free hosted inference later |
 
@@ -39,7 +39,7 @@ The recurring budget is strictly $0. Do not select paid resources, automatic bil
 
 A public complete demo is the target. Free-tier sleeping, cold starts, quotas, and delayed background processing must be evaluated against recruiter usability. No production availability guarantee or acceptable startup-time measurement has been established.
 
-The current hosting candidate is a static frontend on Cloudflare Pages, separate backend web services on Render Free, Neon PostgreSQL, Upstash Redis, and CloudAMQP RabbitMQ. This is a feasibility proposal, not a verified deployment or a guarantee that all requirements fit its free limits. Validate resource use for each implementation variant. See the [decision register](decisions-and-open-questions.md).
+Each implementation branch owns its hosting and provider candidates. Refer to the first [implementation profile](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/technical/implementation-profile.md) for concrete choices. No hosting arrangement is verified or guaranteed to fit the free limits until its deployment proof succeeds. Validate resource use for each implementation variant. See the [decision register](decisions-and-open-questions.md) for shared feasibility requirements.
 
 ## Evidence and success criteria
 

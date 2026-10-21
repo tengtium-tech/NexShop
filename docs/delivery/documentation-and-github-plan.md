@@ -10,9 +10,11 @@ Preserve the strict $0 constraint, microservices architecture, public recruiter 
 
 ## Repository and Project responsibilities
 
-Use one `NexShop` monorepo so documents, contracts, and code changes can be reviewed together. Independent deployment does not require separate repositories. Use Markdown and Mermaid alongside source, GitHub Issues for actionable work, and the private [NexShop Project](https://github.com/users/tengtium-tech/projects/2) for status and planning. Link Project items to repository specifications rather than duplicating them.
+Use one `NexShop` monorepo so documents, contracts, and code changes can be reviewed together. Independent deployment does not require separate repositories. Keep written specifications and diagrams alongside source, use GitHub Issues for actionable work, and use the private [NexShop Project](https://github.com/users/tengtium-tech/projects/2) for status and planning. Link Project items to repository specifications rather than duplicating them.
 
-Keep shared product documentation on the default branch independent of technology. Track variant-specific work by an Implementation field or label, and document each implementation branch's stack, setup, contract compatibility, and verification. Stack substitutions must not silently change business rules. Create variant branches only when their implementation work is scheduled.
+Keep shared product documentation on the default branch independent of technology. Track variant-specific work by an Implementation field or label, and document each implementation branch's stack, setup, contract compatibility, and verification. Stack substitutions must not silently change business rules. The first [implementation branch](https://github.com/tengtium-tech/NexShop/tree/nexshop-react-csharp) is available for planning; its [implementation profile](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/technical/implementation-profile.md) owns concrete technology and provider choices. Branch creation does not mean application code is complete.
+
+The `main` branch owns shared product requirements and accepted contract specifications. Implementation branches bring in applicable shared changes, record any compatibility gaps, and pass common acceptance scenarios before claiming conformance. Keep variant-specific setup and deployment notes on the variant branch; do not merge technology choices back into the shared baseline.
 
 Intended structure as substantive work is added:
 
@@ -66,7 +68,7 @@ The initial workflow catalog must cover:
 - Browse/filter products, natural-language search, keyword fallback, and search evaluation.
 - Catalog and stock management, basket updates, and stock reservation/release.
 - Checkout, test payment, duplicate/delayed webhook handling, and payment reconciliation.
-- Staff order review, packing, EasyPost test shipment/label creation, simulator operation, and tracking updates.
+- Staff order review, packing, provider test shipment/label creation, simulator operation, and tracking updates.
 - Customer order history, cancellation, test refunds, return request/review/receipt, and exchange fulfillment.
 - Outbox dispatch, duplicate delivery, failed-message handling, provider outage, and restart/sleep recovery.
 
@@ -78,7 +80,7 @@ Columns: Backlog, Ready, In progress, In review, Done. Track blocked work with a
 
 Fields: Status, Priority, Area, Milestone, Work type, Implementation, Blocked. Current views: Board by status and Backlog table. Issues link their dependencies explicitly. Milestone dates and further filtered views can be added when scheduling is established; no delivery dates are promised yet.
 
-Implementation is `Shared baseline` for the initial product and delivery work. Select or add a variant value when implementation-specific work is scheduled. Ready identifies the next specification tasks; application epics remain Backlog until their specifications and dependencies are satisfied. Blocked means an active impediment, not simply future work awaiting its planned prerequisites.
+Implementation is `Shared baseline` for product and acceptance work. Use the corresponding branch value for variant-specific work, and link its specification references to that branch. Ready identifies the next specification tasks; application epics remain Backlog until their specifications and dependencies are satisfied. Blocked means an active impediment, not simply future work awaiting its planned prerequisites.
 
 Each issue includes the problem, intended outcome, scope/exclusions, requirement/workflow/ADR references, dependencies, acceptance criteria, verification steps, evidence, documentation changes, and its implementation pull request when one exists.
 
@@ -89,12 +91,12 @@ Proposed traceability: decision -> business/functional rule -> workflow -> issue
 | ID | Outcome | Initial tasks | Evidence |
 | --- | --- | --- | --- |
 | M0 | Product baseline | Record discovery; specify customer/staff permissions, isolation, commerce rules, search and shipping scope; resolve open product decisions | Reviewed product rules, workflow catalog, and acceptance scenarios |
-| M1 | Free deployment proof | Deploy minimal separate APIs; verify service communication, owned PostgreSQL data, Redis and RabbitMQ; check EasyPost/Stripe test access and search runtime feasibility; measure startup and recovery; record quotas/no-charge behavior | Reproducible notes, dated provider checks, measurements and unresolved limitations |
-| M2 | Executable foundation | Create solution, frontend shells, local Compose, identity/session boundaries, configuration, health checks, CI and issue/PR templates | Fresh-checkout setup, build and isolation checks |
+| M1 | Free deployment proof | Deploy minimal separate services; verify service communication, owned durable storage, basket/cache storage, and messaging; check test-provider access and search runtime feasibility; measure startup and recovery; record quotas/no-charge behavior | Reproducible notes, dated provider checks, measurements and unresolved limitations |
+| M2 | Executable foundation | Create service and frontend shells, local dependency startup, identity/session boundaries, configuration, health checks, automated checks, and issue/review templates | Fresh-checkout setup, build and isolation checks |
 | M3 | Catalog, basket and staff stock | Seed tech accessories; implement browsing, filters, basket versioning/expiry, staff catalog/stock tools and visitor-owned data | Customer/staff journey and authorization tests |
 | M4 | Reliable checkout | Confirm prices/totals; reserve stock; persist checkout idempotency; integrate test payments, signatures, event deduplication and reconciliation | Competing checkouts, payload mismatch, timeouts, duplicate/reordered webhooks and late-payment cases |
 | M5 | Messaging and recovery | Transactional outboxes, idempotent consumers, bounded retries, failed-message handling, reconnect and catch-up after sleep | Broker interruption and process-restart recovery evidence |
-| M6 | Shipping and fulfillment | Staff fulfillment; EasyPost test rates/labels/tracking as supported by validated account; simulator and honest mode labels | Completed order-to-shipment journey and tracking/retry tests |
+| M6 | Shipping and fulfillment | Staff fulfillment; provider test rates/labels/tracking as supported by validated account; simulator and honest mode labels | Completed order-to-shipment journey and tracking/retry tests |
 | M7 | Cancellations, returns and exchanges | Implement cancellation rules, test refunds, return review/receipt and exchange stock/fulfillment under the accepted specification | Repeated refund requests, invalid transitions, return/exchange concurrency and stock/payment consistency cases |
 | M8 | Evaluated semantic search | Build no-paid-dependency semantic search, index generation, query runtime, filtering, keyword fallback and evaluation dataset; investigate optional free hosted inference later | Relevance comparison, measured latency, resource/quota behavior and fallback checks |
 | M9 | Complete recruiter release | Public demo onboarding, customer/staff tour, session reset, startup feedback, README, architecture diagram, screenshots, video and source/board links | All in-scope journeys verified on deployment, linked evidence and documented limits |

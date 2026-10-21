@@ -6,23 +6,13 @@
 *.key
 *.pfx
 *.p12
-appsettings.Local.json
-appsettings.*.Local.json
 
 # Local tooling and workspace artifacts
 /.*/
 !/.github/
-.idea/
-.vs/
 work/
 outputs/
 attachments/
 *.log
 
-# Build output
-bin/
-obj/
-node_modules/
-dist/
-coverage/
-TestResults/
+# Implementation-specific build and tooling exclusions belong to the implementation branch.

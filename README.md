@@ -20,7 +20,13 @@ The operating budget is strictly **$0**, using free resources without automatic 
 
 The product specification is independent of any programming language or framework. Different implementation branches can use different technology stacks while following the same product rules, service contracts, security requirements, and acceptance scenarios.
 
-The default branch holds the shared project baseline. Each implementation branch will document its own stack, setup, configuration, and verified capabilities. Technology variants will be added as they are implemented; no application variants are available yet.
+The default branch holds the shared product baseline. Technology choices, provider candidates, setup, and implementation evidence belong to the relevant implementation branch.
+
+| Implementation | Branch | Status |
+| --- | --- | --- |
+| [NexShop — React / C#](https://github.com/tengtium-tech/NexShop/tree/nexshop-react-csharp) | `nexshop-react-csharp` | Initial implementation documentation; application code pending |
+
+For the selected stack, integrations, hosting candidates, and setup status, refer to the [implementation profile on that branch](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/technical/implementation-profile.md).
 
 ## Documentation
 

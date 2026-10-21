@@ -14,7 +14,7 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-008 | What products are sold? | Tech accessories, such as keyboards, headphones, webcams, and hubs. Seed products and variant rules require specification. |
 | PQA-009 | Which search capability is required? | Natural-language search, such as finding a quiet keyboard for office work. Compare relevance against keyword search. |
 | PQA-010 | What is the logistics boundary? | NexShop owns order management. A shipping adapter handles provider test rates, labels, and tracking as supported by the validated account. |
-| PQA-011 | Which shipping implementation? | EasyPost test mode plus an explicitly labeled simulator. Provider access must be verified to remain free. |
+| PQA-011 | Which shipping behavior is required? | Test-mode provider integration plus an explicitly labeled simulator. Provider selection is documented in the implementation branch and access must be verified to remain free. |
 | PQA-012 | Which interfaces are included? | Customer storefront and staff operations dashboard, supported by API documentation, tests, and a walkthrough. |
 | PQA-013 | What market and currency? | US market and USD, using synthetic US addresses for test scenarios. |
 | PQA-014 | How is simultaneous demo use handled? | Isolate each visitor's basket, orders, and editable stock/catalog data. Customer and staff views within a visit share that visit's records. Isolation mechanics remain to be designed. |
@@ -23,10 +23,11 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-017 | How does search inference remain free? | Start without a paid inference dependency. Investigate optional verified free hosted inference later. Model/runtime selection remains pending. |
 | PQA-018 | How are project artifacts organized? | Keep documentation and future source together in the NexShop repository, with a root overview and documentation index. |
 | PQA-019 | Is NexShop tied to one technology stack? | No. Maintain generic product information on the default branch and support separate implementation branches with different stacks. Each variant documents its own technology and setup without changing shared business behavior. |
+| PQA-020 | Where are concrete stack and provider choices documented? | In the relevant implementation branch. The first branch is [linked here](https://github.com/tengtium-tech/NexShop/tree/nexshop-react-csharp); its implementation profile records the selected frontend/backend, provider candidates, and verification status. |
 
 ## Baseline and outstanding detail
 
-The product baseline does not mandate a frontend or backend language. Payments use Stripe test mode. Technology selection and framework versions belong to each implementation variant; identity behavior, shipping policies, return rules, and the semantic-search runtime require technical design.
+The product baseline does not mandate a frontend or backend language. Payments use test mode. Technology selection, framework versions, and provider candidates belong to each implementation variant; identity behavior, shipping policies, return rules, and the semantic-search runtime require technical design.
 
 The complete product scope is broader than the first working vertical slice. Milestones must identify delivered and outstanding capabilities accurately.
 
