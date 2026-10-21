@@ -16,3 +16,13 @@ attachments/
 *.log
 
 # Implementation-specific build and tooling exclusions belong to the implementation branch.
+
+# React / C# implementation build output and local settings
+node_modules/
+dist/
+bin/
+obj/
+coverage/
+TestResults/
+appsettings.Local.json
+appsettings.*.Local.json

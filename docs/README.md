@@ -2,6 +2,8 @@
 
 Baseline v0.1 | 21 October 2026
 
+**Implementation branch:** React frontend and C# backend. Start with the [implementation profile](technical/implementation-profile.md) for branch-specific technology, provider candidates, and verification status. The shared product baseline remains on [main](https://github.com/tengtium-tech/NexShop/tree/main).
+
 This is the shared record for NexShop's discovery, confirmed decisions, delivery proposals, and future specifications. Documentation separates product discovery from technical design and implementation evidence.
 
 ## Reading order

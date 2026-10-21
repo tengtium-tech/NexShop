@@ -1,8 +1,10 @@
 # NexShop
 
-A microservices commerce platform for a tech-accessories retailer, with a customer storefront, staff operations dashboard, and natural-language product search.
+The React frontend and C# backend implementation of NexShop, a microservices commerce platform for a tech-accessories retailer.
 
-**Stage:** Discovery baseline v0.1, recorded 21 October 2026. Documentation only; application development and cloud deployment have not started in this repository.
+**Branch:** `nexshop-react-csharp` — NexShop — React / C#.
+
+**Stage:** Initial implementation documentation, 21 October 2026. Application source code, framework versions, and deployment are pending; this branch does not yet contain a runnable application.
 
 **Project organization:** Keep NexShop documentation and future source code together in this repository.
 
@@ -20,13 +22,13 @@ The operating budget is strictly **$0**, using free resources without automatic 
 
 The product specification is independent of any programming language or framework. Different implementation branches can use different technology stacks while following the same product rules, service contracts, security requirements, and acceptance scenarios.
 
-The default branch holds the shared product baseline. Technology choices, provider candidates, setup, and implementation evidence belong to the relevant implementation branch.
+The [default branch](https://github.com/tengtium-tech/NexShop/tree/main) holds the technology-neutral product baseline. This branch owns the React/C# implementation choices, provider candidates, setup, and implementation evidence. See the [implementation profile](docs/technical/implementation-profile.md).
 
 | Implementation | Branch | Status |
 | --- | --- | --- |
-| [NexShop — React / C#](https://github.com/tengtium-tech/NexShop/tree/nexshop-react-csharp) | `nexshop-react-csharp` | Initial implementation documentation; application code pending |
+| NexShop — React / C# | `nexshop-react-csharp` | Initial implementation documentation; application code pending |
 
-For the selected stack, integrations, hosting candidates, and setup status, refer to the [implementation profile on that branch](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/technical/implementation-profile.md).
+For the selected stack, integrations, hosting candidates, and setup status, refer to this branch's [implementation profile](docs/technical/implementation-profile.md).
 
 ## Documentation
 

@@ -1,0 +1,82 @@
+# NexShop — React / C# implementation profile
+
+Branch: `nexshop-react-csharp` | Created 21 October 2026 | Status: documentation and planning only.
+
+## Selected implementation
+
+| Area | Selection | Status |
+| --- | --- | --- |
+| Customer storefront | React | Selected; code and framework/build-tool versions pending |
+| Staff operations dashboard | React | Selected; code and hosting arrangement pending |
+| Backend services | C# | Selected; code pending |
+| Backend framework/runtime | ASP.NET Core on .NET | Proposed implementation framework; runtime and package versions must be pinned during the foundation milestone |
+| Frontend supporting tools | TypeScript and a static frontend build | Candidates; exact tooling and versions pending |
+
+The selected frontend/backend pairing defines this branch. The product scope is the same as the [shared baseline on main](https://github.com/tengtium-tech/NexShop/tree/main). Branch existence does not mean runnable services, application tests, deployment, or public demo availability.
+
+## Ownership and shared behavior
+
+`main` owns shared product requirements, decision identifiers, business workflows, and accepted service contracts. This branch implements those requirements and keeps its technology, configuration, provider research, and measured results here. Bring applicable shared changes into this branch and record compatibility gaps. Do not merge branch-specific technology decisions into the shared baseline.
+
+Candidate service boundaries are Catalog, Basket, Orders, and Payments, with a gateway and supporting background processing. Inventory, shipping, and search ownership still require detailed design. Services own their data; another service must not access it directly. Use explicit contracts for immediate calls and versioned messages for asynchronous business workflows.
+
+## Supporting technology candidates
+
+| Capability | Candidate | Design or validation still required |
+| --- | --- | --- |
+| Durable service-owned state | PostgreSQL | Database/role ownership, migrations, concurrency, connection budgets, backups, and restore |
+| Basket and disposable cache | Redis | Data isolation, expiry, versioning, connection compatibility, and loss/quota behavior |
+| Message transport | RabbitMQ | Outbox publishers, idempotent consumers, retry/dead-letter handling, capacity, and recovery |
+| Local dependency startup | Docker Compose | Reproducible configuration and safe examples without credentials |
+| Observability | OpenTelemetry | Correlation, redaction, operational signals, export destination, and storage budget |
+| Specification diagrams | Mermaid | Written requirements remain authoritative |
+
+These preserve the existing implementation candidates without imposing them on future variants. No framework version, package selection, resource allocation, or performance claim is finalized by this profile.
+
+## Payments, shipping, and search
+
+- **Stripe test mode** is the payment integration direction. Verify account/test-key access, signed webhooks, safe retries, reconciliation, duplicate processing, and test refunds. Do not process live money or store raw card details.
+- **EasyPost test mode** plus a clearly labeled simulator is the shipping direction. Verify account/wallet/ship-from prerequisites and usable test credentials at $0. Demonstrate rates, test labels, and tracking only to the extent supported by the validated test account. Test labels are not usable postage.
+- **Natural-language search** starts without a paid inference dependency. Evaluate a compact query runtime and precomputed product indexing against keyword search. The model, license, execution location, resource use, and evaluation set remain open. Optional free hosted inference is a later candidate, subject to no-charge verification.
+- **Identity** remains a design decision. Shared credentials must lead to isolated visitor-session data, and customer/staff views within a visit must reference the same isolated records.
+
+## Zero-cost hosting candidates
+
+| Check | Candidate | Required evidence |
+| --- | --- | --- |
+| VERIFY-001 | Cloudflare Pages for the static frontend | Account access, build limits, deployment, and usable public entry point |
+| VERIFY-002 | Separate Render Free web services | Account service limits, shared running-hour allowance, memory, cold starts, authenticated service calls, worker wake/catch-up, and suspension behavior without payment method |
+| VERIFY-003 | Neon Free PostgreSQL | Storage/compute/transfer quotas, per-service access, connection budget, sleep, and export/restore |
+| VERIFY-004 | Upstash Free Redis | Free account access, operation/bandwidth/storage quotas, compatibility, expiry, and quota-exhaustion behavior |
+| VERIFY-005 | CloudAMQP Little Lemur RabbitMQ | Free account access, connections, capacity, inactivity deletion, queue behavior, and reconnect/replay |
+| VERIFY-006 | EasyPost test environment | Account prerequisites, free test credentials, available carriers, labels, tracking callbacks, and simulator parity |
+| VERIFY-007 | Compact semantic-search runtime | Model/license suitability, measured resource use and query latency, relevance, and honest fallback |
+| VERIFY-008 | Optional free hosted inference | Free quota, account prerequisites, no paid overage, privacy, and fallback |
+| VERIFY-009 | Stripe test access | Test credentials, signed webhook delivery after service wake-up, and test refunds |
+
+All hosting choices remain unverified candidates. No account, database, broker, paid resource, or deployment has been provisioned by branch creation. The budget is strictly $0; prefer no-payment-method services and do not enable automatic billable overages. Published free allowances do not prove a usable end-to-end demo or guarantee future free access. Record actual measurements and dated provider terms before accepting a deployment.
+
+## Provider research references
+
+Existing research pointers, carried forward on 21 October 2026; recheck current terms during account and deployment validation:
+
+- [Render free service behavior](https://render.com/docs/free)
+- [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/)
+- [Neon plans](https://neon.com/pricing)
+- [Upstash Redis pricing](https://upstash.com/pricing/redis)
+- [CloudAMQP plans](https://www.cloudamqp.com/plans/)
+- [Stripe testing](https://docs.stripe.com/testing)
+- [EasyPost API access prerequisites](https://docs.easypost.com/docs/authentication)
+- [EasyPost test environment](https://support.easypost.com/hc/en-us/articles/360044353331-Test-Environment)
+- [EasyPost tracking test states](https://docs.easypost.com/docs/trackers)
+- [ShipEngine free-plan requirements](https://help.shipengine.com/hc/en-us/articles/19326486755867-Free-Plan)
+
+ShipEngine is a research alternative rather than the selected shipping direction. Earlier research identified a no-card trial limitation; account access and plan terms must be checked rather than treated as a lasting free service promise.
+
+## Setup and verification status
+
+There are no application startup commands yet because the application has not been scaffolded. The next work is product-rule completion, branch-specific technical design, runtime/version selection, and a minimal free-deployment proof. Add accurate installation, dependency startup, build, test, and demo instructions as those steps become executable.
+
+Required evidence includes stock concurrency, repeated checkout, payload-conflict rejection, delayed/duplicate/reordered payment callbacks, outbox and broker restart recovery, test shipping callbacks, isolated demo visitors, returns/exchanges, and measured search relevance. Cross-implementation compatibility must be assessed against shared contracts and acceptance scenarios; changing language does not relax those requirements.
+
+Track branch-specific work in the [NexShop Project](https://github.com/users/tengtium-tech/projects/2) using the corresponding Implementation value. Shared discovery work remains under `Shared baseline`.
