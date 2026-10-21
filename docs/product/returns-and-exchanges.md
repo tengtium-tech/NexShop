@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-052, DEC-054 through DEC-070; PQA-025 through PQA-029, PQA-038, PQA-055, PQA-057 through PQA-073. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
+References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-052, DEC-054 through DEC-073; PQA-025 through PQA-029, PQA-038, PQA-055, PQA-057 through PQA-076. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
 
 ## Confirmed standard return policy
 
@@ -10,7 +10,7 @@ Accept standard return requests within thirty days after recorded delivery. This
 
 Opened items may qualify after reasonable tryout if inspection finds the item undamaged and all required accessories included. Opening the packaging alone is not a rejection reason. Reasonable tryout does not automatically approve a refund or waive inspection. Detailed condition criteria, accessory lists, evidence, and disputed findings remain to be specified.
 
-Defects, damage on arrival, and delivery problems need separate rules. Do not silently apply an unopened-only rule, assume every damaged item is a change-of-mind return, or invent an exception deadline. Exchanges may select the same variant or another variant of the same product. Reservation follows passed inspection and accepted quote; item-price differences and dispatch gates are confirmed below, while tax/delivery and recovery details remain open.
+Defective, damaged-on-arrival, and incorrect-item reports have a thirty-day window after recorded delivery under the separate fault policy below. Apply fault-specific evidence and review, rather than requiring a faulty item to meet the change-of-mind undamaged condition. Missing or undelivered parcels need a separate delivery-problem process. Exchanges may select the same variant or another variant of the same product. Reservation follows passed inspection and accepted quote; item-price and delivery responsibility are confirmed below, while detailed tax/quote allocation and recovery transitions remain open.
 
 ## Requirements
 
@@ -37,6 +37,9 @@ Defects, damage on arrival, and delivery problems need separate rules. Do not si
 | FR-RET-011 | Operations staff or administrators may authorize return/exchange requests and record inspection results with an audit record; this does not grant refund execution or policy-override authority. |
 | FR-EXC-009 | After verified extra payment and prior stock release, recover the exact accepted replacement only if the case remains eligible; otherwise apply audited, duplicate-protected compensation only to the eligible late extra payment. |
 | FR-EXC-010 | When no extra payment is due, stock awaiting required difference-refund approval expires twenty-four hours from reservation without refresh extension; release stock and preserve the case without approving or completing a refund. |
+| FR-RET-012 | Allow whole eligible purchases, selected items, and partial line quantities for returns/exchanges; prevent overlapping active or resolved claims on the same eligible units. |
+| FR-RET-013 | Accept defective, damaged-on-arrival, or incorrect-item reports within thirty days after recorded delivery under the final time-boundary definition, with fault-specific evidence/review. |
+| FR-EXC-011 | Show customer-paid change-of-mind replacement delivery in the accepted quote; the store covers replacement outbound delivery for confirmed defective, arrival-damaged, or incorrect-item cases. |
 
 ## WF-RET-001: request a standard return
 
@@ -44,10 +47,24 @@ Defects, damage on arrival, and delivery problems need separate rules. Do not si
 2. Inspect the recorded delivery context and the requested purchase/item references. An order number or a client-supplied delivery date is not authoritative proof.
 3. Record the requested reason and submission time. Evaluate standard-window eligibility against recorded delivery under the final boundary rule.
 4. Explain the standard condition requirements: reasonable tryout is permitted; the item must be undamaged with all required accessories, subject to inspection.
-5. Create or resume the appropriate return case without duplicating its effects on retry. Operations staff or administrators may authorize the return/exchange request and record inspection with an audit record. Item/quantity scope, instructions, evidence, and detailed approval-to-send rules remain open.
+5. Let the customer select the whole eligible purchase, items, or partial line quantities. Recheck eligible unclaimed/unresolved quantities when creating or updating the case, without duplicating effects on retry. Operations staff or administrators may authorize the request and record inspection with an audit record. Instructions, evidence, and detailed approval-to-send rules remain open.
 6. Route defect, damage, or delivery-problem reasons through separately specified policies rather than silently approving or rejecting them under change-of-mind rules.
 
 Request submission is not evidence of return authorization, physical receipt, inspection acceptance, restocking, or refund completion. Prevent overlapping cancellation/return/refund work from claiming the same units or payment amount more than once. Detailed case states and concurrency rules belong to the final lifecycle specification.
+
+### Quantity scope and claim ownership
+
+Whole-purchase selection covers only currently eligible units, not previously cancelled, already claimed, or resolved quantities. Each exchanged line selects a replacement variant of its own original product; selecting multiple products does not permit cross-product exchanges. Preserve unaffected lines and quantities.
+
+Authoritatively coordinate claim ownership across active return/exchange work and recorded resolutions. A stale page, concurrent request, or replay cannot consume the same units twice. Recording a return claim is not an inventory reservation for a replacement. Exact unit/quantity records, claim release after withdrawal/rejection, mixed case handling, and repeat-exchange lineage require the final state model.
+
+## Fault-reporting policy
+
+Accept reports of defective, damaged-on-arrival, or incorrect items within thirty days after recorded delivery. Preserve the report's submission time; later staff review/inspection does not turn an on-time report into a late submission. Exact time-boundary inclusivity, timezone, and delivery corrections remain open alongside the standard-return boundary definition.
+
+Record the fault reason and assess it under fault-specific evidence and review. A selected reason alone is not confirmation, refund approval, a passed resale check, or permission for a live shipping operation. The change-of-mind requirement that an item be undamaged cannot be used as the sole reason to reject an arrival-damage report. Detailed evidence, confirmation criteria, disputed findings, fault refund amounts, and exception/override handling remain open.
+
+Missing or undelivered parcels use a separately specified delivery-problem workflow. A parcel reported missing may already have a carrier delivery record; a delivery scan alone does not resolve the customer's missing-parcel report. Do not invent a delivery timestamp or silently classify that report as a standard return. Delivery-problem reporting deadlines, investigation, and remedies remain open.
 
 ## Inspection and refund boundary
 
@@ -65,11 +82,13 @@ An opened item may qualify for a customer return without qualifying for sale as 
 
 ## Return postage and refund destination
 
-The customer bears standard change-of-mind return postage. The store covers postage for confirmed defective, damaged-on-arrival, or incorrect-item cases. A reported fault alone is not a recorded confirmation; evidence, confirmation authority, disputed cases, and any provisional label authorization remain to be specified. This cost policy does not establish fault eligibility windows or automatically grant a refund.
+The customer bears standard change-of-mind return postage. The store covers postage for confirmed defective, damaged-on-arrival, or incorrect-item cases. A reported fault alone is not a recorded confirmation; detailed evidence, confirmation criteria, disputed cases, and any provisional label authorization remain to be specified. The thirty-day fault-reporting window is confirmed above; postage coverage does not automatically grant a refund.
 
 Outbound delivery paid at checkout and postage to send an item back are separate components. Do not infer that customer-paid return postage must be deducted from the item refund, or that store-covered postage authorizes a particular reimbursement amount. Prepaid test labels versus customer-arranged return shipment, cost presentation, reimbursement/deduction mechanics, and failed-shipment handling remain open. All demonstration costs and shipments stay test/simulated; no live label purchase or real parcel movement is required.
 
 Approved change-of-mind refunds use original net paid amounts for the accepted returned items plus associated test tax, through the original test payment method and without store credit. Do not refund original outbound delivery under this policy, even if all items are returned. The full-paid-amount rule for an entire order cancelled before dispatch is a different rule. Detailed unit-level discount/tax allocation, rounding, prior refund reconciliation, and fault-case refund components remain open.
+
+For outbound delivery of the exchange replacement, the customer pays in change-of-mind cases and the store covers confirmed faulty, arrival-damaged, or incorrect-item cases. Show any customer-paid replacement delivery in the accepted quote before committing to it or collecting extra payment. Keep original outbound delivery, return postage, and replacement outbound delivery distinct; coverage of one does not silently refund or pay another. Test quotes and labeled simulated fallback still apply. Detailed rate/service selection, tax adjustments, mixed-case allocation, and cost-recovery mechanics remain open. See [shipping and fulfillment](shipping-and-fulfillment.md).
 
 ## WF-EXC-001: select a same-product replacement
 
@@ -85,7 +104,7 @@ An identical-variant exchange has no item-price difference, even if that variant
 
 For another variant of the same product, use the original item's net paid amount as the item-value credit against the replacement's accepted current item price. A higher replacement price requires a test top-up; a lower price requires a difference refund; an equal price has no item-price settlement. Preserve the original purchase valuation and the accepted replacement quote. Do not silently charge a revised quote or apply the original credit to a second exchange/full return refund as well.
 
-This credit is valuation within the exchange, not a spendable store-credit balance. Difference refunds follow the original-payment-method and distinct-administrator approval rules. Exact unit-level discount allocations, quantity handling, test-tax/delivery adjustments, rounding, multiple payment records, and later repeat-exchange valuation require specification.
+This credit is valuation within the exchange, not a spendable store-credit balance. Difference refunds follow the original-payment-method and distinct-administrator approval rules. Replacement delivery responsibility is defined above and does not change the item-price comparison. Exact unit-level discount allocations, quantity-level valuation, test-tax/rate adjustments, rounding, multiple payment records, and later repeat-exchange valuation require specification.
 
 ## WF-EXC-002: confirm, reserve, settle, and dispatch
 
@@ -149,7 +168,13 @@ These are planned cases, not executed tests:
 - **TV-EXC-015:** With no top-up due, stock awaiting required refund approval expires at twenty-four hours despite refresh/delayed cleanup; late approval cannot dispatch against a released allocation.
 - **TV-EXC-016:** Concurrent recovery, compensation, approval, and expiry cannot both spend/refund the same funds or release valid committed stock.
 - **TV-RET-014:** Only authorized operations/admin identities can authorize requests or record inspection; audited decisions cannot bypass ordinary distinct-administrator refunds, resale checks, or policy boundaries.
+- **TV-RET-015:** Whole-purchase, selected-line, and partial-quantity requests preserve unaffected units; stale/replayed/concurrent claims cannot consume already claimed or resolved quantities.
+- **TV-RET-016:** Multi-product exchange requests keep each replacement within its original product; claiming units alone does not reserve replacement stock.
+- **TV-RET-017:** Delivered-item fault reports use the thirty-day reporting window and preserve on-time submission through later review; arrival damage is not rejected merely for failing change-of-mind condition rules.
+- **TV-RET-018:** Missing/undelivered parcels cannot acquire a fabricated delivery date or be silently subjected to the delivered-item return window.
+- **TV-EXC-017:** Change-of-mind replacement delivery is presented in the accepted quote for customer payment; confirmed fault/arrival-damage/incorrect-item replacement delivery is store-covered without a live purchase.
+- **TV-EXC-018:** Original outbound delivery, return postage, and replacement delivery remain distinct; coverage changes require appropriate quote/review and cannot silently alter item-price credit.
 
 ## Next decisions
 
-Define exact window boundaries, partial return/exchange quantities, request evidence/instructions, postage/receipt rules, inspection/fault/override policies, detailed amount allocation, resale criteria/disposition, exchange test-tax/delivery, quote lifetime, and detailed decline/expired-approval/reconciliation transitions. Stock limits, late-top-up recovery, shortage choices, and operations/admin request, inspection, and separate resale-restocking authority are confirmed. Keep unresolved details visible while preserving the full post-purchase scope.
+Define exact time boundaries, quantity-level claim/valuation transitions, request evidence/instructions, postage/receipt rules, fault confirmation/refund/override policies, missing-delivery handling, detailed amount/tax/rate allocation, resale criteria/disposition, quote lifetime, and decline/expired-approval/reconciliation transitions. Whole/partial scope, replacement delivery responsibility, and the thirty-day delivered-item fault-report window are confirmed alongside existing exchange and staff rules. Keep unresolved details visible while preserving the full post-purchase scope.

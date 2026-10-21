@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-009, DEC-012, DEC-042, DEC-051, DEC-052; PQA-044, PQA-054, PQA-055. Delivery tasks: [search and shipping workflows](https://github.com/tengtium-tech/NexShop/issues/4) and [shipping implementation](https://github.com/tengtium-tech/NexShop/issues/12).
+References: DEC-009, DEC-012, DEC-042, DEC-051, DEC-052, DEC-072, DEC-073; PQA-044, PQA-054, PQA-055, PQA-075, PQA-076. Delivery tasks: [search and shipping workflows](https://github.com/tengtium-tech/NexShop/issues/4) and [shipping implementation](https://github.com/tengtium-tech/NexShop/issues/12).
 
 ## Confirmed direction
 
@@ -20,6 +20,7 @@ Use one stock location in the first release. Provider selection, credentials, ac
 | FR-SHP-004 | Keep quoting and fulfillment in test/simulated operation, without live label purchases or real delivery. |
 | FR-SHP-005 | Preserve visitor-workspace isolation across quotes, test shipments, tracking, retries, and callbacks. |
 | FR-SHP-006 | Treat packing start and dispatch as authoritative fulfillment milestones for cancellation checks; a stale page cannot authorize cancellation after the applicable boundary. |
+| FR-SHP-007 | Show customer-paid change-of-mind replacement outbound delivery in the accepted exchange quote; the store covers confirmed faulty, arrival-damaged, or incorrect-item replacement delivery. Keep return postage and original outbound delivery separate. |
 
 ## WF-SHP-001: select delivery
 
@@ -38,6 +39,10 @@ Operations staff handle fulfillment under the access specification. Packing star
 
 Exact dispatch evidence, test-label creation/voiding, carrier handoff simulation, tracking transitions, delivery notifications, failed-delivery handling, and stock consumption timing remain open. A label being created is not yet a selected definition of dispatch.
 
+Exchange replacement delivery is customer-paid for change of mind and store-covered for confirmed defective, damaged-on-arrival, or incorrect-item cases, using test/simulated costs. Any customer-paid charge belongs in the accepted replacement quote; item-price difference and delivery are separate components. See [returns and exchanges](returns-and-exchanges.md).
+
+Delivered-item fault reports have a thirty-day window after recorded delivery with fault-specific review. Missing or undelivered parcels require a separate delivery-problem workflow with its own still-open investigation, reporting, and remedy rules. Do not invent a delivery record to apply the delivered-item window.
+
 ## Verification catalog
 
 These are planned cases, not executed tests:
@@ -48,6 +53,8 @@ These are planned cases, not executed tests:
 - **TV-SHP-004:** Public demonstration paths cannot trigger a live label purchase or real delivery.
 - **TV-SHP-005:** Quotes and callbacks from one visitor or retired workspace cannot alter another visitor's purchase.
 - **TV-SHP-006:** Concurrent cancellation and packing/dispatch cannot both commit conflicting fulfillment actions.
+- **TV-SHP-007:** Replacement delivery payer follows the confirmed exchange reason and appears in the accepted quote when customer-paid; no component is silently substituted for original delivery or return postage.
+- **TV-SHP-008:** Missing/undelivered parcel reports remain distinct from delivered-item fault/return windows and cannot create false delivery evidence.
 
 ## Next decisions
 
