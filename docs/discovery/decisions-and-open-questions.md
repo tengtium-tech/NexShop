@@ -88,6 +88,9 @@ Version 0.1 | 21 October 2026. Confirmed requirements, proposals, and verificati
 | DEC-080 | Cap a fixed-amount item discount at the eligible item subtotal; eligible items may reach zero while delivery remains undiscounted and its illustrative tax still applies | PQA-083 |
 | DEC-081 | Support optional promotion start/end times, minimum eligible item spend, eligible products, and a global redemption limit; individual codes may leave optional restrictions unset | PQA-084 |
 | DEC-082 | Store administrators alone create/change/activate/disable promotion codes and rules with an audit record; operations may view discounts recorded on their authorized orders | PQA-085 |
+| DEC-083 | Reserve limited promotion capacity at final Place order admission before payment, not browsing/checkout entry; successful payment consumes the use, unpaid failure/expiry releases it, and unknown outcomes require reconciliation | PQA-086 |
+| DEC-084 | A successfully paid order's promotion use remains consumed after cancellation/refund; preserve usage history and do not restore global capacity | PQA-087 |
+| DEC-085 | A configured promotion minimum uses the current eligible item subtotal before that code's discount, excluding delivery and illustrative tax | PQA-088 |
 
 ## Proposed technical direction, not finalized
 
@@ -133,7 +136,7 @@ These checks apply to every implementation. Provider names, research links, and 
 | OPEN-011 | What expiry/attempt limits and linking eligibility rules apply to guest orders? | Email-code proof, opt-in linking, and account-only access after linking are confirmed; changed-email and already-linked-order cases remain open |
 | OPEN-012 | What proof/session limits, enrollment details, identity checks, and last-administrator recovery procedure apply? | Customer email-code verification/recovery, staff factor/recovery codes, and different-administrator emergency authorization are confirmed; detailed timing, owner procedure, and session invalidation remain open |
 | OPEN-013 | How are duplicate basket lines and concurrent sign-in merges reconciled? | Combine-and-review is confirmed; quantity combination, conflict handling, and replay/concurrency rules require specification |
-| OPEN-014 | What detailed promotion eligibility, usage, and monetary allocation rules apply? | Single-code item discounts, fixed-discount capping, optional time/spend/product/global-limit rules, administrator management, and illustrative tax are confirmed. Exact boundary/threshold basis, product-rule mapping, reservation/consumption/release, refund reuse, zero-total payment handling, cent/unit allocations, and exchange adjustments remain open |
+| OPEN-014 | What detailed promotion recovery and monetary allocation rules apply? | Rule types, discount capping, administrator management, pre-code eligible-item minimum, final-confirmation reservation/payment consumption, unpaid release, and no paid-use restoration after refunds are confirmed. Exact time boundaries/product mapping, promotion-hold duration, late-payment quota recovery, zero-total handling, cent/unit allocations, and exchange adjustments remain open |
 
 ## Open implementation and publication decisions
 

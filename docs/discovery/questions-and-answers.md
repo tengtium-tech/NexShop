@@ -89,6 +89,9 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-083 | What if a fixed discount exceeds the eligible item subtotal? | Cap the discount at that subtotal. Eligible items may reach zero; delivery stays undiscounted and customer-paid delivery plus its illustrative tax still apply. Item amounts cannot become negative. |
 | PQA-084 | Which configurable promotion restrictions are supported? | Optional start/end times, minimum eligible item spend, eligible products, and a global redemption limit. Individual codes may leave optional restrictions unset. |
 | PQA-085 | Who manages promotion codes and rules? | Store administrators only, including creating, changing, activating, and disabling codes, with an audit record. Operations may see applied discounts on orders they are authorized to access. |
+| PQA-086 | When is limited promotion capacity reserved and consumed? | Reserve at final Place order confirmation with purchase admission before payment. Browsing and entering checkout do not hold a use. Completed payment consumes the reserved use; unpaid failures/expiry release it, while unknown payment outcomes require reconciliation. |
+| PQA-087 | Does cancellation or refund restore a paid promotion use? | No. A successfully paid order's use stays consumed after cancellation or refund; do not restore global capacity or rewrite usage history. Temporary holds for failed unpaid attempts are handled separately. |
+| PQA-088 | How is a promotion's minimum eligible item spend measured? | Compare the current eligible item subtotal before this code's discount with the configured minimum, excluding delivery and illustrative tax. Apply the code after that check. |
 
 ## Baseline and outstanding detail
 

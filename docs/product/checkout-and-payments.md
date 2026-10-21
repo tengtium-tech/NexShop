@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-053, DEC-056, DEC-057, DEC-059, DEC-060, DEC-068, DEC-074, DEC-077 through DEC-082; PQA-047 through PQA-056, PQA-059, PQA-060, PQA-062, PQA-063, PQA-071, PQA-077, PQA-080 through PQA-085. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
+References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-053, DEC-056, DEC-057, DEC-059, DEC-060, DEC-068, DEC-074, DEC-077 through DEC-085; PQA-047 through PQA-056, PQA-059, PQA-060, PQA-062, PQA-063, PQA-071, PQA-077, PQA-080 through PQA-088. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
 
 ## Confirmed checkout behavior
 
@@ -40,6 +40,10 @@ Stock admission is all-or-nothing for the confirmed purchase. If any requested l
 | FR-CHK-020 | Cap a fixed-amount discount at the eligible item subtotal; do not make item amounts negative or discount delivery. |
 | FR-CHK-021 | Support optional promotion start/end times, minimum eligible item spend, eligible products, and a global redemption limit; enforce configured rules before acceptance under the final reservation/usage lifecycle. |
 | FR-CHK-022 | Restrict promotion creation, changes, activation, and disabling to store administrators, with an audit record; preserve accepted order/discount history. |
+| FR-CHK-023 | Reserve limited promotion capacity at final Place order admission before payment; browsing and entering checkout do not reserve a use. |
+| FR-CHK-024 | Successful payment consumes the reserved use once; release failed/expired unpaid holds safely and reconcile unknown payment outcomes without duplicate consumption/release. |
+| FR-CHK-025 | Keep a successfully paid order's use consumed after cancellation or refund; do not restore global promotion capacity. |
+| FR-CHK-026 | Evaluate a configured minimum against current eligible item subtotal before the selected code's discount, excluding delivery, illustrative tax, and ineligible items. |
 
 ## Demonstration totals and promotion codes
 
@@ -51,11 +55,21 @@ Cap a fixed-amount discount at the eligible item subtotal. Eligible items can re
 
 ### Configurable promotion rules and authority
 
-Support optional start/end times, minimum eligible item spend, eligible products, and a global redemption limit. An unset optional restriction does not itself make an otherwise valid code ineligible. Actual seeded code values and exact time boundaries, threshold basis, product/variant mapping, and global redemption reservation/consumption/release need specification; supporting a rule type does not select its value or lifecycle.
+Support optional start/end times, minimum eligible item spend, eligible products, and a global redemption limit. An unset optional restriction does not itself make an otherwise valid code ineligible. The minimum compares the current eligible item subtotal before this code's discount with the configured amount. Exclude delivery, illustrative tax, and ineligible items. For example, $60.00 of eligible items and $40.00 of ineligible items do not meet a $75.00 eligible-item minimum. Seeded rule values, exact time boundaries, and product/variant mapping still need specification.
 
 Store administrators alone create, change, activate, or disable codes and their rules. Audit the administrator, affected promotion, action, changes, and outcome without secrets. Operations may view applied discounts on authorized orders but cannot manage promotions, even by changing a role label or submitting a management request directly. Demonstration administration stays within the visitor's authorized synthetic workspace and cannot affect another visit or global settings. See [access and identity](access-and-identity.md).
 
-Revalidate applicable configured rules at authoritative purchase admission, including when concurrent purchases compete for a limited code. Retries must not duplicate redemption effects or exceed the global limit. Unknown outcomes require reconciliation. Do not infer whether a code use is reserved at basket, checkout entry, confirmation, or payment from this rule; timing and handling of decline, expiry, late payment, cancellation, and refund reuse remain open. Promotion edits do not erase accepted order snapshots or previously recorded usage/audit history.
+Revalidate configured rules at authoritative purchase admission, including when concurrent purchases compete for a limited code. Promotion edits do not erase accepted order snapshots or recorded usage/audit history. Detailed late-payment and rule-edit recovery remains separate from normal admission.
+
+### Limited redemption lifecycle
+
+Reserve a limited promotion use at final Place order confirmation, together with purchase admission and before payment. Browsing, entering a code in the basket, and entering checkout do not reserve capacity. A configured global limit applies to the promotion in its authorized store/workspace; isolated demonstration visits do not share another visitor's mutable quota.
+
+Admit a new use only when existing consumed uses and active reserved uses leave capacity under the applicable limit. Coordinate stock and promotion admission: a definitive stock shortage or promotion-capacity failure must not charge or leave a failed attempt holding provisional resources. Preserve the basket and explain any unavailable code; do not silently remove the discount and charge a higher total. Unknown admission outcomes need reconciliation rather than an independent duplicate purchase.
+
+Verified successful payment consumes the reserved use once. Definitively failed unpaid attempts and expired unpaid holds release capacity safely. A timeout is not proof that payment failed; reconcile unknown outcomes. Exact promotion-hold duration, coordination with the stock/payment deadline, and late-payment quota recovery remain open. Stock recovery alone cannot prove promotion capacity or authorize disregarding its limit; preserve accepted prices and use reconciliation/review until the complete recovery rules are defined.
+
+Once an order has successfully paid, its use stays consumed through later cancellation or refund, including a complete refund. Do not restore global capacity or rewrite usage history. Repeated payment/refund notifications must not consume another use or return a consumed use to the available pool. This differs from releasing an unused unpaid reservation. Administrator rule changes do not themselves authorize deleting historical uses.
 
 For a normal purchase, the calculation order is:
 
@@ -67,7 +81,7 @@ For a normal purchase, the calculation order is:
 
 For example, $100.00 of items with a ten-percent item discount produces $90.00 net items. With $5.00 customer-paid delivery, illustrative test tax is $7.60 and the total is $102.60. This example does not choose a cent-rounding or per-unit allocation algorithm.
 
-Do not produce negative item amounts or charge client-supplied totals. Detailed rule boundaries/mapping, minimum-spend basis, redemption reservation/consumption/release and reuse, zero-total payment handling, cent rounding, per-unit remainder allocation, and repeat/exchange eligibility remain open. Tax/discount rules are shared product behavior and do not select a paid service or provider.
+Do not produce negative item amounts or charge client-supplied totals. Detailed time boundaries/product mapping, promotion-hold duration, late-payment quota recovery, zero-total payment handling, cent rounding, per-unit remainder allocation, and repeat/exchange eligibility remain open. Minimum-spend basis and normal reserve/consume/release/no-restoration behavior are confirmed. Tax/discount rules are shared product behavior and do not select a paid service or provider.
 
 ### Refund and exchange implications
 
@@ -82,10 +96,12 @@ Preconditions: a customer has a basket and a synthetic destination within the co
 1. Identify the customer or guest checkout context and applicable access rules.
 2. Resolve the selected variants and quantities and validate current authoritative prices and availability.
 3. Present the purchase for review. If prices or totals change, show the differences and require confirmation of the revised purchase.
-4. On final Place order confirmation, revalidate the reviewed purchase and enforce all-or-nothing stock admission.
+4. On final Place order confirmation, revalidate the reviewed purchase and enforce all-or-nothing stock admission together with any limited promotion reservation.
 5. If a line has insufficient stock, reject the attempt, release provisional partial holds safely, preserve the basket, and identify what needs revision. Do not charge.
 6. If the reviewed prices no longer match the accepted pricing decision, require another review rather than silently revising the charge.
 7. After successful admission, retain the confirmed commercial snapshot and associated reservations, then proceed with test payment processing under the final payment lifecycle.
+
+If the promotion cannot be admitted, preserve shopping intent and require review of any changed purchase instead of silently dropping the code. Failed stock/promotion admission must release provisional resources safely without charging.
 
 The business admission decision must remain coherent across retries and failures. This document does not select a distributed transaction, API payload, data schema, lock, or provider. Exactly how a price version and reservation outcome are coordinated belongs to technical design and its failure tests.
 
@@ -164,7 +180,12 @@ The following are planned cases, not executed tests:
 - **TV-CHK-022:** Configured time, eligible-product, minimum-spend, and global-limit restrictions are checked under the final rule definitions; an unset optional restriction is not treated as an automatic failure.
 - **TV-CHK-023:** Operations/customer identities cannot create, edit, activate, or disable promotions; authorized administrator changes are audited and stay within the permitted workspace.
 - **TV-CHK-024:** Competing limited-code purchases and replayed/uncertain admission cannot exceed the global limit or duplicate usage; later rule edits preserve accepted allocations and usage history.
+- **TV-CHK-025:** Basket/code entry and checkout entry hold no promotion use; final confirmation reserves capacity with purchase admission before payment.
+- **TV-CHK-026:** Payment success consumes one use; unpaid failure/expiry releases a hold once. Duplicate/unknown outcomes cannot duplicate consumption or release a paid consumed use.
+- **TV-CHK-027:** Partial/full cancellation and partial/full refunds after successful payment leave the promotion use consumed.
+- **TV-CHK-028:** A minimum-spend check includes only eligible pre-code item amounts; ineligible lines, delivery, and illustrative tax cannot satisfy it. Later partial cancellation/refund does not reprice retained items.
+- **TV-CHK-029:** A stock/promotion admission failure leaves no failed-attempt provisional holds or charge; limited capacity cannot leak across demonstration workspaces or be silently bypassed by late-payment stock recovery.
 
 ## Next decisions
 
-Define payment/order states, cancellation/recovery races, quote validity, exact promotion boundaries/threshold basis/mapping, redemption lifecycle/reuse, zero-total orders, monetary allocations, stock consumption, return evidence/exceptions, and exchange tax/settlement. Configurable promotion rule types, fixed-discount capping, and administrator-only management are confirmed alongside illustrative tax and existing commerce rules. Additional automatic-compensation reasons require explicit rules. Concrete provider behavior belongs on implementation branches after validation.
+Define payment/order states, recovery races, quote validity, exact promotion time boundaries/product mapping, promotion-hold duration and late quota recovery, zero-total orders, monetary allocations, stock consumption, return evidence/exceptions, and exchange tax/settlement. Final-confirmation promotion reservation, payment consumption, unpaid release, no paid-use restoration, and pre-code eligible-item minimum are confirmed alongside existing rules. Additional automatic-compensation reasons require explicit rules. Concrete provider behavior belongs on implementation branches after validation.
