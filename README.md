@@ -47,6 +47,7 @@ For the selected stack, integrations, hosting candidates, and setup status, refe
 | [Documentation and GitHub plan](docs/delivery/documentation-and-github-plan.md) | Repository structure, milestones, issue standard, and board workflow |
 | [Access and identity](docs/product/access-and-identity.md) | Actors, customer accounts, checkout access, and permission decisions in progress |
 | [Catalog and inventory](docs/product/catalog-and-inventory.md) | Product variants, stock ownership, availability, and reservation decisions in progress |
+| [Checkout and payments](docs/product/checkout-and-payments.md) | Final confirmation, reviewed prices, stock admission, and payment recovery decisions in progress |
 
 ## Availability
 

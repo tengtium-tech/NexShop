@@ -16,6 +16,7 @@ This is the shared record for NexShop's discovery, confirmed decisions, delivery
 4. [Documentation and GitHub plan](delivery/documentation-and-github-plan.md)
 5. [Access and identity specification](product/access-and-identity.md) — confirmed actor/account direction; detailed rules in progress
 6. [Catalog and inventory specification](product/catalog-and-inventory.md) — confirmed variant/stock direction; checkout reservation details in progress
+7. [Checkout and payments specification](product/checkout-and-payments.md) — confirmed checkout admission and pricing; payment lifecycle details in progress
 
 Return to the [project overview](../README.md).
 
@@ -24,7 +25,7 @@ Return to the [project overview](../README.md).
 | Artifact | Status |
 | --- | --- |
 | Project brief and discovery baseline | Documented project requirements |
-| Product behavior and acceptance specifications | Access/identity and catalog/inventory specifications in progress; remaining workflows and detailed acceptance rules pending |
+| Product behavior and acceptance specifications | Access/identity, catalog/inventory, and checkout/payment specifications in progress; remaining workflows and detailed acceptance rules pending |
 | Service boundaries and contracts | Candidate design; not finalized |
 | Free hosting feasibility | Not verified by an actual deployment |
 | GitHub repository | `tengtium-tech/NexShop`, initially private |
