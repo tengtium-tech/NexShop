@@ -2,13 +2,13 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-060, DEC-063, DEC-064, DEC-068; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-063, PQA-066, PQA-067, PQA-071. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
+References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-060, DEC-063, DEC-064, DEC-068, DEC-074 through DEC-076; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-063, PQA-066, PQA-067, PQA-071, PQA-077 through PQA-079. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
 
 ## Confirmed cancellation boundary
 
 Customers may cancel the whole order, individual items, or part of an item's quantity while preserving the remaining purchase. Self-service is available before operations starts packing. After packing starts and before dispatch, submit a request for staff review. After dispatch, use the return process. Selecting fewer items does not grant a later cancellation cutoff or permission to cancel dispatched quantities.
 
-Standard return requests have a thirty-day window after recorded delivery. Opened items may qualify after reasonable tryout if inspection finds them undamaged and all required accessories included. Defect and delivery-damage cases are assessed separately. See [returns and exchanges](returns-and-exchanges.md). Original-method refunds and standard item/delivery components are confirmed below; detailed allocation, fault-case amounts, and exchange settlement still require specification.
+Standard return requests have a fixed inclusive deadline of recorded delivery plus thirty times twenty-four hours, independent of visitor timezone. Opened items may qualify after reasonable tryout if inspection finds them undamaged with required accessories. Defect and delivery-damage cases use separate evidence/review under the same report cutoff. Authorized return shipments require recorded carrier handover within fourteen days of authorization. See [returns and exchanges](returns-and-exchanges.md). Item/delivery refund components are confirmed below; detailed allocations and exchange settlement still require specification.
 
 Every action requires ownership and role authorization. Unlinked guest orders use the selected email-code access flow; linked orders require the owning account. An order reference alone cannot authorize cancellation or reveal protected data. See [access and identity](access-and-identity.md).
 
@@ -30,6 +30,7 @@ Every action requires ownership and role authorization. Unlinked guest orders us
 | FR-RFD-005 | Approved whole-order cancellation before dispatch refunds the full amount paid, including original delivery and associated test tax, with no cancellation fee; account for previous refunds to prevent over-refunding. |
 | FR-RFD-006 | Partial pre-dispatch cancellation refunds cancelled units at original net paid prices plus associated test tax. Retain original delivery while items remain and do not reprice retained items. |
 | FR-RFD-007 | Accepted change-of-mind returns refund the accepted items at original net paid amounts plus associated test tax; retain original outbound delivery, even if all items are returned under that policy. |
+| FR-RFD-008 | Approved confirmed-fault refunds use affected original net paid item amounts plus associated test tax; retain original outbound delivery for partial fault refunds and refund it in full only if all purchased items qualify, reconciling prior refunds. |
 
 ## WF-CAN-001: cancel before packing
 
@@ -66,7 +67,9 @@ For approved cancellation of the entire order before dispatch, DEC-057 refunds t
 
 For partial pre-dispatch cancellation, DEC-059 refunds cancelled units at their original net paid prices plus associated test tax. Preserve retained items' prices and keep the original delivery charge while items remain. Do not recalculate a retained item's price because cancellation would change a promotion threshold. If the whole order is ultimately cancelled before dispatch, apply DEC-057 to the full paid amount and reconcile prior refunds so delivery and previously refunded units are not refunded twice.
 
-For an accepted post-delivery change-of-mind return, DEC-060 refunds accepted returned items at original net paid amounts plus associated test tax. Keep original outbound delivery, including when all items are returned under this policy. This is distinct from cancelling an entire order before dispatch. Fault/damage/incorrect-item refund amounts remain separate open rules.
+For an accepted post-delivery change-of-mind return, DEC-060 refunds accepted returned items at original net paid amounts plus associated test tax. Keep original outbound delivery, including when all items are returned under this policy. This is distinct from cancelling an entire order before dispatch.
+
+For an approved confirmed-fault refund, DEC-074 uses affected items' original net paid amounts plus associated test tax. Retain original outbound delivery for partial fault refunds and refund it in full only if all purchased items qualify. All-selected case lines, all remaining lines, or mixed fault/change-of-mind reasons do not by themselves establish that condition. Reconcile earlier item/delivery refunds so staged cases cannot refund the same component twice. Store-covered return postage remains a separate component; detailed tax/rounding and mixed/prior-adjustment allocation still require design.
 
 These calculations do not waive operations preparation, required inspection for ordinary returns, or distinct-administrator approval. Detailed unit-level discount/test-tax allocations, rounding, prior-adjustment reconciliation, and multiple payment records still need explicit design. Never substitute current catalog prices or an undiscounted list total for original net paid amounts. Unpaid or uncaptured amounts are not refundable captured funds; cancellation/payment adjustment before capture remains separate lifecycle work.
 
@@ -95,7 +98,9 @@ These are planned cases, not executed tests:
 - **TV-RFD-005:** Partial pre-dispatch cancellation refunds only cancelled units' original net paid amounts and associated test tax; original delivery and retained item prices remain unchanged while items remain.
 - **TV-RFD-006:** A sequence ending in complete pre-dispatch cancellation applies the full-paid-amount rule without double-refunding earlier cancelled units or delivery.
 - **TV-RFD-007:** Accepted change-of-mind returns refund original net item amounts and associated test tax without outbound delivery, even when every item is returned; fault cases are not silently assigned this policy.
+- **TV-RFD-008:** Approved partial fault refunds retain original delivery; if all purchased items qualify for fault refund, refund original delivery in full once alongside eligible original item amounts and associated test tax.
+- **TV-RFD-009:** Mixed reasons, staged claims, or prior cancellations/refunds cannot falsely establish whole-order fault eligibility, duplicate delivery refunds, or exceed eligible paid amounts.
 
 ## Next decisions
 
-Specify detailed allocation/rounding and prior-adjustment handling, staff review authority/timing, inventory release, pending/unknown-payment transitions, return handling/inspection, fault-case amounts, and exchange tax/delivery, hold, and failed/late settlement recovery. Exchange item-price differences and separately completed approved refunds are confirmed alongside the standard cancellation/return rules. Preserve the full post-purchase scope while each workflow is completed.
+Specify detailed allocation/rounding and prior-adjustment handling, staff review authority/timing, inventory release, pending/unknown-payment transitions, return evidence/inspection and handover exceptions, and exchange tax/rate and recovery transitions. Standard/fault item/delivery refund components, exchange item-price differences, and separately completed approved refunds are confirmed. Preserve the full post-purchase scope while each workflow is completed.

@@ -2,11 +2,11 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-052, DEC-054 through DEC-073; PQA-025 through PQA-029, PQA-038, PQA-055, PQA-057 through PQA-076. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
+References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-052, DEC-054 through DEC-076; PQA-025 through PQA-029, PQA-038, PQA-055, PQA-057 through PQA-079. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
 
 ## Confirmed standard return policy
 
-Accept standard return requests within thirty days after recorded delivery. This is the demonstration store's product policy. The selected limit applies to requesting a return, not an already selected deadline for receipt or inspection. Exact day-boundary inclusivity, timezone, delivery corrections, and any ship-back deadline remain open; preserve the recorded submission time for eligibility review.
+Accept standard return requests at or before the fixed deadline of recorded delivery plus thirty times twenty-four hours. This is the demonstration store's product policy, measured as elapsed time independently of visitor timezone. Preserve the authoritative delivery and submission timestamps; a client-edited clock or a draft created earlier is not proof of timely submission. The limit applies to requesting a return, separately from the fourteen-day authorized-return carrier-handover rule below and later receipt/inspection. Delivery corrections and their audit/eligibility consequences still require design.
 
 Opened items may qualify after reasonable tryout if inspection finds the item undamaged and all required accessories included. Opening the packaging alone is not a rejection reason. Reasonable tryout does not automatically approve a refund or waive inspection. Detailed condition criteria, accessory lists, evidence, and disputed findings remain to be specified.
 
@@ -16,7 +16,7 @@ Defective, damaged-on-arrival, and incorrect-item reports have a thirty-day wind
 
 | ID | Requirement |
 | --- | --- |
-| FR-RET-001 | Allow authorized standard return requests within thirty days after recorded delivery under the final time-boundary definition. |
+| FR-RET-001 | Accept authorized standard return requests submitted at or before recorded delivery plus thirty times twenty-four hours, independently of visitor timezone. |
 | FR-RET-002 | Evaluate the request's submission time separately from later receipt/inspection; staff processing delay alone must not turn a timely request into a late submission. |
 | FR-RET-003 | Permit opened items after reasonable tryout when inspection finds them undamaged with all required accessories; opening alone does not make them ineligible. |
 | FR-RET-004 | Record inspection findings before an ordinary return refund is approved; operations prepares the proposal and a different administrator approves it. |
@@ -38,14 +38,16 @@ Defective, damaged-on-arrival, and incorrect-item reports have a thirty-day wind
 | FR-EXC-009 | After verified extra payment and prior stock release, recover the exact accepted replacement only if the case remains eligible; otherwise apply audited, duplicate-protected compensation only to the eligible late extra payment. |
 | FR-EXC-010 | When no extra payment is due, stock awaiting required difference-refund approval expires twenty-four hours from reservation without refresh extension; release stock and preserve the case without approving or completing a refund. |
 | FR-RET-012 | Allow whole eligible purchases, selected items, and partial line quantities for returns/exchanges; prevent overlapping active or resolved claims on the same eligible units. |
-| FR-RET-013 | Accept defective, damaged-on-arrival, or incorrect-item reports within thirty days after recorded delivery under the final time-boundary definition, with fault-specific evidence/review. |
+| FR-RET-013 | Accept defective, damaged-on-arrival, or incorrect-item reports at or before recorded delivery plus thirty times twenty-four hours, with fault-specific evidence/review. |
 | FR-EXC-011 | Show customer-paid change-of-mind replacement delivery in the accepted quote; the store covers replacement outbound delivery for confirmed defective, arrival-damaged, or incorrect-item cases. |
+| FR-RET-014 | Require recorded return-carrier handover within fourteen days of staff authorization; do not reject timely handover solely because transit, warehouse receipt, or inspection happens later. |
+| FR-RET-015 | Approved confirmed-fault refunds use affected original net paid item amounts plus associated test tax; refund original outbound delivery only when all purchased items qualify for that fault refund. |
 
 ## WF-RET-001: request a standard return
 
 1. Verify access to the purchase using the account or unlinked-guest rules in [access and identity](access-and-identity.md).
 2. Inspect the recorded delivery context and the requested purchase/item references. An order number or a client-supplied delivery date is not authoritative proof.
-3. Record the requested reason and submission time. Evaluate standard-window eligibility against recorded delivery under the final boundary rule.
+3. Record the requested reason and submission time. Evaluate standard-window eligibility against the inclusive recorded-delivery-plus-thirty-elapsed-days deadline.
 4. Explain the standard condition requirements: reasonable tryout is permitted; the item must be undamaged with all required accessories, subject to inspection.
 5. Let the customer select the whole eligible purchase, items, or partial line quantities. Recheck eligible unclaimed/unresolved quantities when creating or updating the case, without duplicating effects on retry. Operations staff or administrators may authorize the request and record inspection with an audit record. Instructions, evidence, and detailed approval-to-send rules remain open.
 6. Route defect, damage, or delivery-problem reasons through separately specified policies rather than silently approving or rejecting them under change-of-mind rules.
@@ -60,11 +62,17 @@ Authoritatively coordinate claim ownership across active return/exchange work an
 
 ## Fault-reporting policy
 
-Accept reports of defective, damaged-on-arrival, or incorrect items within thirty days after recorded delivery. Preserve the report's submission time; later staff review/inspection does not turn an on-time report into a late submission. Exact time-boundary inclusivity, timezone, and delivery corrections remain open alongside the standard-return boundary definition.
+Accept defective, damaged-on-arrival, or incorrect-item reports at or before recorded delivery plus thirty times twenty-four hours, using the same elapsed-time, inclusive cutoff as standard return requests. Visitor timezone does not change eligibility. Preserve the report's submission time; later staff review/inspection does not turn an on-time report into a late submission. Delivery corrections and disputed delivery records still require controlled handling.
 
-Record the fault reason and assess it under fault-specific evidence and review. A selected reason alone is not confirmation, refund approval, a passed resale check, or permission for a live shipping operation. The change-of-mind requirement that an item be undamaged cannot be used as the sole reason to reject an arrival-damage report. Detailed evidence, confirmation criteria, disputed findings, fault refund amounts, and exception/override handling remain open.
+Record the fault reason and assess it under fault-specific evidence and review. A selected reason alone is not confirmation, refund approval, a passed resale check, or permission for a live shipping operation. The change-of-mind requirement that an item be undamaged cannot be used as the sole reason to reject an arrival-damage report. Fault refund components are confirmed below; detailed evidence, confirmation criteria, disputed findings, and exception/override handling remain open.
 
 Missing or undelivered parcels use a separately specified delivery-problem workflow. A parcel reported missing may already have a carrier delivery record; a delivery scan alone does not resolve the customer's missing-parcel report. Do not invent a delivery timestamp or silently classify that report as a standard return. Delivery-problem reporting deadlines, investigation, and remedies remain open.
+
+## Authorized-return carrier handover
+
+After staff authorizes a return, the customer has fourteen days to hand the goods to the return carrier, using recorded carrier handover as the relevant event. This applies to authorized return shipment for refund or exchange and is separate from timely request/report submission. A label or set of instructions being generated is not proof of carrier handover.
+
+Later carrier transit, warehouse receipt, or inspection does not make an on-time handover late. Preserve the recorded authorization, handover, and subsequent receipt/inspection evidence distinctly. Replayed notices or resending the same instructions do not create a new authorization timestamp. Carrier/test-adapter or labeled simulator evidence, delayed/missing events, exact handover-cutoff validation, extensions/re-authorization, and late/no-handover outcomes still require explicit rules. No immediate automatic refund, destruction, case closure, or live label purchase is selected by this deadline.
 
 ## Inspection and refund boundary
 
@@ -86,7 +94,9 @@ The customer bears standard change-of-mind return postage. The store covers post
 
 Outbound delivery paid at checkout and postage to send an item back are separate components. Do not infer that customer-paid return postage must be deducted from the item refund, or that store-covered postage authorizes a particular reimbursement amount. Prepaid test labels versus customer-arranged return shipment, cost presentation, reimbursement/deduction mechanics, and failed-shipment handling remain open. All demonstration costs and shipments stay test/simulated; no live label purchase or real parcel movement is required.
 
-Approved change-of-mind refunds use original net paid amounts for the accepted returned items plus associated test tax, through the original test payment method and without store credit. Do not refund original outbound delivery under this policy, even if all items are returned. The full-paid-amount rule for an entire order cancelled before dispatch is a different rule. Detailed unit-level discount/tax allocation, rounding, prior refund reconciliation, and fault-case refund components remain open.
+Approved change-of-mind refunds use original net paid amounts for the accepted returned items plus associated test tax, through the original test payment method and without store credit. Do not refund original outbound delivery under this policy, even if all items are returned. The full-paid-amount rule for an entire order cancelled before dispatch is a different rule.
+
+Approved confirmed-fault refunds also use affected items' original net paid amounts plus associated test tax. Retain original outbound delivery for partial fault refunds; refund it in full only if all purchased items qualify for the fault refund. Selecting all lines in one case is not proof that the entire purchased order qualifies. Account for earlier refunds and case outcomes so item value and delivery cannot be refunded twice, including when fault claims occur in stages. Mixed fault/change-of-mind cases do not automatically qualify for a full delivery refund. Detailed unit-level discount/tax allocation, delivery-tax treatment, rounding, mixed/prior-adjustment reconciliation, and payment records remain design work.
 
 For outbound delivery of the exchange replacement, the customer pays in change-of-mind cases and the store covers confirmed faulty, arrival-damaged, or incorrect-item cases. Show any customer-paid replacement delivery in the accepted quote before committing to it or collecting extra payment. Keep original outbound delivery, return postage, and replacement outbound delivery distinct; coverage of one does not silently refund or pay another. Test quotes and labeled simulated fallback still apply. Detailed rate/service selection, tax adjustments, mixed-case allocation, and cost-recovery mechanics remain open. See [shipping and fulfillment](shipping-and-fulfillment.md).
 
@@ -139,7 +149,7 @@ All public demonstration purchases, returns, and shipping operations remain synt
 These are planned cases, not executed tests:
 
 - **TV-RET-001:** Standard request eligibility uses recorded delivery and submission timestamps; a customer cannot supply a different delivery date to extend the window.
-- **TV-RET-002:** Requests inside/outside the thirty-day boundary follow the final boundary rule; a timely request is not rejected merely because inspection occurs later.
+- **TV-RET-002:** Requests immediately before and exactly at recorded delivery plus thirty times twenty-four hours qualify; requests after it do not qualify under the ordinary window. Timezone changes cannot alter the cutoff, and later inspection cannot make a timely submission late.
 - **TV-RET-003:** An opened item after reasonable tryout can pass when undamaged with required accessories; opening alone does not force rejection.
 - **TV-RET-004:** Condition findings and exception reasons are recorded; defect/damage cases are not silently processed under an invented standard-policy exception.
 - **TV-RET-005:** Another account, unverified guest reference, or different demonstration workspace cannot access the return case.
@@ -174,7 +184,10 @@ These are planned cases, not executed tests:
 - **TV-RET-018:** Missing/undelivered parcels cannot acquire a fabricated delivery date or be silently subjected to the delivered-item return window.
 - **TV-EXC-017:** Change-of-mind replacement delivery is presented in the accepted quote for customer payment; confirmed fault/arrival-damage/incorrect-item replacement delivery is store-covered without a live purchase.
 - **TV-EXC-018:** Original outbound delivery, return postage, and replacement delivery remain distinct; coverage changes require appropriate quote/review and cannot silently alter item-price credit.
+- **TV-RET-019:** Fault reports use the same inclusive thirty-elapsed-day cutoff as standard requests, independently of visitor timezone and later review.
+- **TV-RET-020:** Recorded carrier handover within fourteen days of authorization remains timely despite later transit/receipt/inspection; a label alone, replayed instruction notice, or customer-edited date cannot establish timely handover.
+- **TV-RET-021:** Partial confirmed-fault refunds retain original delivery; a fully qualifying purchased order refunds it once, without confusing all-selected or mixed-reason cases with whole-order fault eligibility.
 
 ## Next decisions
 
-Define exact time boundaries, quantity-level claim/valuation transitions, request evidence/instructions, postage/receipt rules, fault confirmation/refund/override policies, missing-delivery handling, detailed amount/tax/rate allocation, resale criteria/disposition, quote lifetime, and decline/expired-approval/reconciliation transitions. Whole/partial scope, replacement delivery responsibility, and the thirty-day delivered-item fault-report window are confirmed alongside existing exchange and staff rules. Keep unresolved details visible while preserving the full post-purchase scope.
+Define delivery correction and handover evidence/exception handling, quantity-level claim/valuation transitions, instructions/receipt and late/no-handover outcomes, fault confirmation/override policies, missing-delivery handling, detailed amount/tax/rate allocation, resale criteria/disposition, quote lifetime, and recovery transitions. Inclusive thirty-elapsed-day request/report deadlines, fourteen-day authorized-return handover, and fault refund item/delivery components are confirmed. Keep unresolved details visible while preserving the full post-purchase scope.

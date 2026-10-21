@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-053, DEC-056, DEC-057, DEC-059, DEC-060, DEC-068; PQA-047 through PQA-056, PQA-059, PQA-060, PQA-062, PQA-063, PQA-071. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
+References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-053, DEC-056, DEC-057, DEC-059, DEC-060, DEC-068, DEC-074; PQA-047 through PQA-056, PQA-059, PQA-060, PQA-062, PQA-063, PQA-071, PQA-077. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
 
 ## Confirmed checkout behavior
 
@@ -93,7 +93,7 @@ Customer self-service cancellation ends when packing starts. Later requests requ
 
 Whole-order, selected-item, and partial-quantity cancellation are supported under the same cutoffs. Preserve uncancelled quantities and the purchase history. The original full-order late-payment recovery path must not restore explicitly cancelled quantities. Exact partial-cancellation payment adjustments and recovery eligibility remain open; reconcile conflicting outcomes rather than guessing a revised payment or fulfillment.
 
-Approved refunds use the original test payment method, with no store credit. Approved whole-order cancellation before dispatch refunds the full actual paid amount, including original delivery and associated test tax, without a cancellation fee. Partial pre-dispatch cancellation refunds cancelled units at original net paid prices plus associated test tax, retaining delivery while items remain and preserving retained prices. Accepted change-of-mind returns refund original net paid item amounts and associated test tax without outbound delivery. Reconcile prior refunds and preserve the ordinary approval workflow. Detailed allocation and fault-case amounts remain open; see [cancellation and refunds](cancellation-and-refunds.md).
+Approved refunds use the original test payment method, with no store credit. Approved whole-order cancellation before dispatch refunds the full actual paid amount, including original delivery and associated test tax, without a cancellation fee. Partial pre-dispatch cancellation refunds cancelled units at original net paid prices plus associated test tax, retaining delivery while items remain and preserving retained prices. Accepted change-of-mind returns refund original net paid item amounts and associated test tax without outbound delivery. Confirmed-fault refunds use affected original net item amounts and associated test tax, refunding original delivery only if all purchased items qualify. Reconcile prior refunds and preserve the ordinary approval workflow. Detailed allocation remains open; see [cancellation and refunds](cancellation-and-refunds.md).
 
 ## Verification catalog
 
@@ -118,4 +118,4 @@ The following are planned cases, not executed tests:
 
 ## Next decisions
 
-Define detailed payment/order states, cancellation interactions, and recovery/compensation races. Then specify quote validity, total calculation, stock consumption, detailed refund allocations, fault-case amounts, return handling, and exchange settlement. Decline retry, delivery-rate source, cancellation scope/cutoff, original-method refunds, and standard whole/partial cancellation and change-of-mind refund components are confirmed in the linked workflows. Additional automatic-compensation reasons require explicit rules. Concrete provider behavior belongs on implementation branches after validation.
+Define detailed payment/order states, cancellation interactions, and recovery/compensation races. Then specify quote validity, total calculation, stock consumption, detailed refund allocations, return evidence/exception handling, and exchange settlement. Decline retry, delivery-rate source, cancellation scope/cutoff, original-method refunds, and standard/fault item/delivery refund components are confirmed in the linked workflows. Additional automatic-compensation reasons require explicit rules. Concrete provider behavior belongs on implementation branches after validation.
