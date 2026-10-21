@@ -25,6 +25,9 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-019 | Is NexShop tied to one technology stack? | No. Maintain generic product information on the default branch and support separate implementation branches with different stacks. Each variant documents its own technology and setup without changing shared business behavior. |
 | PQA-020 | Where are concrete stack and provider choices documented? | In the relevant implementation branch. The first branch is [linked here](https://github.com/tengtium-tech/NexShop/tree/nexshop-react-csharp); its implementation profile records the selected frontend/backend, provider candidates, and verification status. |
 | PQA-021 | Does each implementation need its own delivery Project? | Yes. Retain the shared overview and create a separate Project for each implementation branch. The first [implementation Project](https://github.com/users/tengtium-tech/projects/3) tracks the first branch's existing implementation issues. |
+| PQA-022 | Must customers register before checkout? | Support both guest checkout and signed-in customer checkout. Browsing and basket preparation are public. Secure guest order access and account linking still require detailed rules. |
+| PQA-023 | Is access limited to pre-created demonstration identities? | No. Specify registration, sign-in, and account recovery alongside optional pre-created demonstration access. The product is a complete commerce application; demonstration access is an additional entry path. |
+| PQA-024 | How are staff responsibilities divided? | Separate operations staff from store administrators. Operations handle fulfillment and post-purchase work; administrators additionally manage catalog, prices, stock, and staff access. Exact action permissions and approval limits remain to be specified. |
 
 ## Baseline and outstanding detail
 

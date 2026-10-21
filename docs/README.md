@@ -14,6 +14,7 @@ This is the shared record for NexShop's discovery, confirmed decisions, delivery
 2. [Questions and answers](discovery/questions-and-answers.md)
 3. [Decisions and open questions](discovery/decisions-and-open-questions.md)
 4. [Documentation and GitHub plan](delivery/documentation-and-github-plan.md)
+5. [Access and identity specification](product/access-and-identity.md) — confirmed actor/account direction; detailed rules in progress
 
 Return to the [project overview](../README.md).
 
@@ -22,7 +23,7 @@ Return to the [project overview](../README.md).
 | Artifact | Status |
 | --- | --- |
 | Project brief and discovery baseline | Documented project requirements |
-| Product behavior and acceptance specifications | Not yet written |
+| Product behavior and acceptance specifications | Access and identity specification started; other workflows and detailed acceptance rules pending |
 | Service boundaries and contracts | Candidate design; not finalized |
 | Free hosting feasibility | Not verified by an actual deployment |
 | GitHub repository | `tengtium-tech/NexShop`, initially private |
