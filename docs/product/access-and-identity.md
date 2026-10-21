@@ -2,7 +2,7 @@
 
 Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-006, DEC-008, DEC-020 through DEC-028; PQA-022 through PQA-030. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
+References: DEC-006, DEC-008, DEC-020 through DEC-031; PQA-022 through PQA-033. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
 
 ## Product intent
 
@@ -12,11 +12,11 @@ NexShop is a complete commerce product with normal customer and staff journeys. 
 
 | Actor | Confirmed responsibility | Details still open |
 | --- | --- | --- |
-| Guest | Browse, search, prepare a basket, check out without an account, and prove order ownership with an emailed code | Basket continuity, code/session limits, eligible post-purchase actions, and access after account linking |
-| Signed-in customer | Register/sign in before email verification; verify email before account checkout or linking guest orders; use account recovery | Sign-in method, verification/recovery proof, session rules, and detailed linking eligibility |
+| Guest | Browse, search, prepare a basket, check out without an account, and prove order ownership with an emailed code | Basket merge conflicts, code/session limits, eligible post-purchase actions, and access after account linking |
+| Signed-in customer | Use email/password; register/sign in before email verification; verify email before account checkout or linking guest orders; combine and review baskets at sign-in | Verification/recovery proof, normal account-session rules, and detailed linking/merge eligibility |
 | Operations staff | Fulfillment/post-purchase work and refund-proposal preparation | Exact cancellation, return, exchange, and stock-adjustment authority; cannot authorize refunds independently |
 | Store administrator | Staff responsibilities plus catalog, prices, stock, staff-access management, and refund authorization; cannot approve own refund proposals | Staff provisioning and other privileged action restrictions |
-| Demonstration participant | Explore customer, operations, and administrator roles within isolated synthetic data; no real staff invitations, global settings, or cross-visitor access | Reset/expiry, session linkage, persona counts, and privileged-action simulation |
+| Demonstration participant | Explore customer, operations, and administrator roles in isolated data until two hours idle or one day from creation; no real staff invitations, global settings, or cross-visitor access | Reset/cleanup, session linkage, persona counts, and privileged-action simulation |
 
 These are responsibilities, not a complete permission matrix. Do not infer unrestricted refunds, global account management, or unrestricted access to every visitor's records from a role name. Deployment-owner operations and global secrets are not established storefront/dashboard permissions.
 
@@ -37,20 +37,29 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | FR-ACC-011 | Allow registration and sign-in while account email is unverified. Enforce verification before account-based checkout or guest-order linking. |
 | FR-ACC-012 | The refund approver must have administrator authority and a different staff identity from the proposal preparer. Role changes or repeated requests do not bypass this rule. |
 | FR-ACC-013 | Offer customer, operations, and administrator demonstration roles within the same isolated synthetic workspace. Disable real staff invitations, global settings, and cross-visitor access for every demonstration persona. |
+| FR-ACC-014 | Normal customer sign-in uses email and password. Verification and recovery are separate journeys. |
+| FR-ACC-015 | Expire demonstration-workspace access at the earlier of two hours of inactivity and one day from creation. A later visit starts with fresh isolated data rather than inheriting an expired workspace. |
+| FR-ACC-016 | Combine the guest basket with the saved account basket when signing in, present the combined result for review, and check quantities, current prices, and availability before checkout. |
 
 ## Initial journey catalog
 
 | ID | Journey | Specification status |
 | --- | --- | --- |
-| WF-ACC-001 | Browse and prepare a basket as a guest | Entry behavior confirmed; continuity details pending |
+| WF-ACC-001 | Browse and prepare a basket as a guest | Entry behavior and combine/review at sign-in confirmed; conflict/concurrency details pending |
 | WF-ACC-002 | Complete guest checkout and later access the order | Email-code ownership proof confirmed; access flow below; timing and detailed failure rules pending |
-| WF-ACC-003 | Register and sign in as a customer | Sign-in before verification confirmed; verification gates below; sign-in/proof/session rules pending |
+| WF-ACC-003 | Register and sign in as a customer | Email/password and sign-in before verification confirmed; proof/session details pending |
 | WF-ACC-004 | Recover account access | Required; recovery proof, delivery, and expiry rules pending |
 | WF-ACC-005 | Associate guest orders with an account | Verified-email matching and customer opt-in confirmed; flow below; detailed eligibility and post-link access pending |
-| WF-ACC-006 | Enter and switch roles within an isolated demonstration visit | Three role types and global-action restrictions confirmed; session linkage, persona counts, and reset rules pending |
+| WF-ACC-006 | Enter and switch roles within an isolated demonstration visit | Role types, restrictions, and idle/absolute expiry confirmed; session linkage, persona counts, and cleanup/reset details pending |
 | WF-ACC-007 | Perform staff actions under role permissions | Roles and refund approval split confirmed; remaining action matrix pending |
 
-Full normal flows, branches, timers, resulting states, and diagrams will follow the outstanding decisions. No sign-in method, provider, wire contract, token format, or timeout is selected by this document.
+Full normal flows, branches, remaining timers, resulting states, and diagrams will follow the outstanding decisions. This document selects email/password for normal customer sign-in and the demonstration idle/absolute access limits. It does not select an identity provider, wire contract, token format, normal account-session duration, or verification/recovery timing.
+
+## Basket continuity at sign-in: WF-ACC-001
+
+A visitor may build a basket anonymously. If the visitor signs in to a customer account with a saved basket, combine their guest and account baskets and present the result for review. Signing in and combining baskets do not reserve stock, freeze prices, or bypass account-email verification before account checkout.
+
+The customer must be able to review resulting items, quantities, current prices, and availability before checkout. Do not silently lose a guest basket or silently complete a purchase. Exact duplicate-variant quantity combination, unavailable-item presentation, concurrent basket updates, replay handling, and when the consumed guest basket is cleared remain open.
 
 ## Guest order verification: WF-ACC-002
 
@@ -66,7 +75,7 @@ Safeguards to specify in detail: single-use proof, generic responses before veri
 
 ## Registered-customer verification gate: WF-ACC-003
 
-Registration and sign-in do not require completed email verification. An unverified customer may use public browsing and basket functions. Before placing an account order or linking guest orders, require verified account email. Signing in alone is not proof of email verification.
+Normal customer sign-in uses email and password. Registration and sign-in do not require completed email verification. An unverified customer may use public browsing and basket functions. Before placing an account order or linking guest orders, require verified account email. Signing in alone is not proof of email verification.
 
 When an unverified customer reaches a protected step, present the verification requirement and preserve shopping intent. Failure, expiry, or interrupted delivery must not bypass the gate. The guest checkout path remains separate; choosing it does not grant account-order history or guest-order linking privileges.
 
@@ -94,7 +103,11 @@ Amount calculations, partial refunds, cancellation/return eligibility, and detai
 
 Provide customer, operations, and administrator role types within each visit's isolated synthetic workspace. Its personas must observe the same product permissions and refund preparer/approver checks. The demonstration may let one visitor explore multiple synthetic staff identities; that demonstrates identity-level authorization and does not establish two independent real people.
 
-Every demonstration role is denied real staff invitations, global application settings, and access to another visitor's workspace. A demonstration administrator is not a deployment owner or global operator. Choosing a role must not change the workspace scope. Exact persona counts, session access, expiry/reset, and simulated staff-management behavior remain open.
+Every demonstration role is denied real staff invitations, global application settings, and access to another visitor's workspace. A demonstration administrator is not a deployment owner or global operator. Choosing a role must not change the workspace scope. Exact persona counts, session linkage, reset/cleanup, and simulated staff-management behavior remain open.
+
+Demonstration access expires at the earlier of `last qualifying activity + 2 hours` and `workspace creation + 1 day`. Activity may extend the idle deadline but not the absolute deadline. A valid visit can resume its isolated data; an expired visit receives a fresh workspace. Expired access must not become valid again merely because another request arrives.
+
+Define what counts as qualifying visitor activity and how role views share the activity clock. Access expiry is distinct from physical deletion: specify how pending test payments, queued events, reconciliation, and stored records are settled or retired before cleanup. No immediate destructive cleanup behavior is selected by the access-lifetime decision.
 
 ## Verification catalog
 
@@ -115,7 +128,10 @@ The following are planned acceptance cases, not executed tests:
 - **TV-ACC-013:** An unverified account can sign in but cannot place an account order or link guest purchases until verification succeeds.
 - **TV-ACC-014:** An administrator cannot approve their own refund proposal, including after a role change; a different authorized administrator may approve an eligible proposal.
 - **TV-ACC-015:** All three demonstration role types can explore their permitted synthetic workspace, while real invitations, global settings, and cross-visitor actions are denied.
+- **TV-ACC-016:** Normal customer sign-in uses email/password and does not silently verify the contact email.
+- **TV-ACC-017:** Either idle expiry or the absolute one-day boundary denies further workspace access; continued activity cannot extend the absolute deadline or resurrect expired access.
+- **TV-ACC-018:** Signing in combines and presents guest/account baskets for review; checkout revalidates quantities, current prices, and availability.
 
 ## Next decisions
 
-Decide customer sign-in and verification/recovery methods; code/access-session limits and account-linking edge cases; remaining staff permissions; demonstration persona counts and session lifecycle. Keep these decisions separate from provider or framework selection, which belongs to implementation branches.
+Decide verification/recovery methods and staff security; code/normal-account-session limits and account-linking edge cases; basket merge conflicts; remaining staff permissions; demonstration persona counts, activity, reset, and cleanup rules. Keep these decisions separate from provider or framework selection, which belongs to implementation branches.
