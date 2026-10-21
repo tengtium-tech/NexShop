@@ -68,6 +68,9 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-062 | What does a partial cancellation refund before dispatch? | Cancelled units at their original net paid prices plus associated test tax, without repricing retained items. Keep the original delivery charge while items remain; if the whole order is cancelled, apply the confirmed full-refund rule. |
 | PQA-063 | Does an accepted change-of-mind return refund outbound delivery? | No. Refund accepted returned items at their original net paid amounts plus associated test tax, but retain the original outbound delivery charge. Return postage remains the customer's responsibility. |
 | PQA-064 | Which replacements can an exchange select? | The same variant or any other variant of the same product, such as a different color or layout. Exchange stock reservation, price differences, and replacement dispatch timing remain to be specified. |
+| PQA-065 | When is exchange replacement stock reserved? | After the return passes inspection and the customer accepts the replacement quote. Reserve stock before collecting any extra payment. Earlier selection shows availability without guaranteeing stock. |
+| PQA-066 | How are exchange item-price differences settled? | An identical-variant replacement has no item-price difference. For another variant of the same product, credit the original item's net paid amount against the accepted current replacement price; collect extra or refund the difference. Test tax and delivery adjustments remain separate decisions. |
+| PQA-067 | When may an exchange replacement dispatch? | After inspection passes, replacement stock is committed, any extra payment is verified, and any cheaper-variant refund has the required approval. That approved refund may finish separately and must still be tracked to completion. |
 
 ## Baseline and outstanding detail
 
