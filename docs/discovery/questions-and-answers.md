@@ -34,6 +34,9 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-028 | When is registered-customer email verification required? | Registration and sign-in are allowed before verification. Require verified email before account-based checkout and before linking guest purchases. Guest checkout remains a separate journey. |
 | PQA-029 | May a refund preparer approve their own proposal? | No. Approval requires a store administrator with a different staff identity from the preparer. An administrator-prepared proposal must be approved by another administrator. |
 | PQA-030 | Which optional demonstration roles are available? | Customer, operations staff, and store administrator. All actions stay within the visit's synthetic workspace. Real staff invitations, global settings, and access to other visitors are disabled. |
+| PQA-031 | How do normal customers sign in? | Email and password. Email verification and account recovery are separate journeys; their proof/delivery details remain to be specified. |
+| PQA-032 | How long is a demonstration workspace accessible? | Expire access after two hours of inactivity or one day from workspace creation, whichever occurs first. A valid visit can resume; after expiry, start a fresh isolated workspace. Cleanup and in-flight-work handling still require specification. |
+| PQA-033 | What happens to a guest basket when signing in to an account with a saved basket? | Combine the baskets and show the result for review. Check quantities, current prices, and availability before checkout. Duplicate-line quantities and conflict presentation remain to be detailed. |
 
 ## Baseline and outstanding detail
 

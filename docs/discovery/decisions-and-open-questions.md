@@ -34,6 +34,9 @@ Version 0.1 | 21 October 2026. Confirmed requirements, proposals, and verificati
 | DEC-026 | Allow registration and sign-in before email verification, but require verification before account-based checkout and guest-order linking | PQA-028 |
 | DEC-027 | A refund approver must be an administrator with a different staff identity from the preparer; administrator self-approval is prohibited | PQA-029 |
 | DEC-028 | Optional demonstration access supports customer, operations, and administrator roles within isolated synthetic data; real staff invitations, global settings, and cross-visitor access are disabled | PQA-030 |
+| DEC-029 | Normal customer sign-in uses email and password; verification and recovery remain separate journeys | PQA-031 |
+| DEC-030 | Demonstration workspace access expires at the earlier of two hours idle or one day from creation; expired visits restart in fresh isolated data | PQA-032 |
+| DEC-031 | Combine guest and saved account baskets at sign-in and present the result for review; validate quantities, prices, and availability before checkout | PQA-033 |
 
 ## Proposed technical direction, not finalized
 
@@ -66,7 +69,7 @@ These checks apply to every implementation. Provider names, research links, and 
 | ID | Question | Why it matters |
 | --- | --- | --- |
 | OPEN-001 | What remaining action permissions apply to customers, operations staff, and administrators? | Roles, distinct refund approvers, and demonstration restrictions are confirmed; detailed fulfillment, return, stock-adjustment, and staff-provisioning permissions remain open |
-| OPEN-002 | How are isolated sessions created, linked across customer/staff views, expired, and reset? | Shared credentials must not expose or corrupt another visit's records |
+| OPEN-002 | How are isolated sessions created, linked across views, reset, and cleaned up after expiry? | Two-hour idle and one-day absolute access limits are confirmed; active-work handling, persona counts, and cleanup still require rules |
 | OPEN-003 | What products, variants, stock units, and initial quantities are seeded? | Shapes catalog, basket, stock, and search behavior |
 | OPEN-004 | What are reservation expiry, price confirmation, payment timeout, and late-success rules? | Prevent inconsistent paid orders and stock allocations |
 | OPEN-005 | When can orders be cancelled; what amounts and partial refunds are allowed? | Defines money and order-state invariants |
@@ -76,7 +79,8 @@ These checks apply to every implementation. Provider names, research links, and 
 | OPEN-009 | What startup delay and unavailable-provider behavior are acceptable for recruiters? | Determines deployment acceptance rather than merely successful provisioning |
 | OPEN-010 | Which completed capabilities define each public release? | Keeps phased delivery honest while preserving the full requested scope |
 | OPEN-011 | What expiry/attempt limits, eligibility conditions, and post-link access rules apply to guest orders? | Email-code proof and opt-in linking are confirmed; detailed access and linking safeguards still require specification |
-| OPEN-012 | What sign-in method, verification/recovery proof, and account-session rules apply? | Verification is required before signed-in checkout/linking; proof mechanisms, timing, and session invalidation remain open |
+| OPEN-012 | What verification/recovery proof, staff sign-in security, and account-session rules apply? | Customer email/password sign-in and verification gates are confirmed; proof/delivery details, staff security, and session invalidation remain open |
+| OPEN-013 | How are duplicate basket lines and concurrent sign-in merges reconciled? | Combine-and-review is confirmed; quantity combination, conflict handling, and replay/concurrency rules require specification |
 
 ## Open implementation and publication decisions
 
