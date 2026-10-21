@@ -76,6 +76,10 @@ This is a coverage catalog; exact state transitions and contracts are not yet ap
 
 ## GitHub Project workflow
 
+The [shared overview](https://github.com/users/tengtium-tech/projects/2) holds common discovery and the overall delivery picture. Each implementation branch has a dedicated Project; the first [implementation Project](https://github.com/users/tengtium-tech/projects/3) contains its nine existing implementation epics. Both Projects are linked to the repository and remain private.
+
+Repository issues are the work records. An issue can appear in both the overview and its implementation Project without duplicating the issue itself. Its title, description, milestone, comments, and open/closed state are shared; Project field values and view settings are independent and must be maintained deliberately. New technology variants receive separate scoped implementation issues and a dedicated Project. Project membership does not automatically track branch commits.
+
 Columns: Backlog, Ready, In progress, In review, Done. Track blocked work with a separate field and an explicit reason.
 
 Fields: Status, Priority, Area, Milestone, Work type, Implementation, Blocked. Current views: Board by status and Backlog table. Issues link their dependencies explicitly. Milestone dates and further filtered views can be added when scheduling is established; no delivery dates are promised yet.
@@ -113,4 +117,4 @@ The root README will present current implementation status, live demo, startup e
 
 ## Publication prerequisites
 
-GitHub owner: `tengtium-tech`; repository: `NexShop`; repository and Project visibility: private. The Project is linked to the repository. Public visibility can be enabled later for recruiter review. Repository and Project publication do not provision infrastructure or implement application features.
+GitHub owner: `tengtium-tech`; repository: `NexShop`; repository and both Project visibilities: private. Both Projects are linked to the repository. Public visibility can be enabled later for recruiter review. Repository and Project publication do not provision infrastructure or implement application features.
