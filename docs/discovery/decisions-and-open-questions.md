@@ -49,6 +49,9 @@ Version 0.1 | 21 October 2026. Confirmed requirements, proposals, and verificati
 | DEC-041 | Group selectable product configurations on one product page; each sellable variant owns an identifier, price, and stock | PQA-043 |
 | DEC-042 | Use one stock location/inventory pool in the first release; no cross-warehouse allocation or multi-location fulfillment | PQA-044 |
 | DEC-043 | Out-of-stock products stay visible but unavailable quantities cannot be purchased; no first-release backorders | PQA-045 |
+| DEC-044 | Reserve stock on final Place order confirmation, not on basket changes or checkout entry, and before completing payment | PQA-047 |
+| DEC-045 | Reject the entire checkout attempt if any line lacks stock; do not charge or retain partial reservations, and preserve the basket for revision | PQA-048 |
+| DEC-046 | Use current authoritative prices and require review of changed prices/totals before confirmation; never silently charge a revised amount | PQA-049 |
 
 ## Proposed technical direction, not finalized
 
@@ -84,7 +87,7 @@ These checks apply to every implementation. Provider names, research links, and 
 | OPEN-001 | What remaining action permissions apply to customers, operations staff, and administrators? | Roles, distinct refund approvers, invitation-based staff setup, and demonstration restrictions are confirmed; detailed fulfillment, return, stock-adjustment, suspension, and staff-management permissions remain open |
 | OPEN-002 | How are isolated sessions linked across views and safely retired/cleaned after reset or expiry? | Access limits and confirmed own-visit reset are selected; active-work handling, activity definition, persona counts, and cleanup details remain open |
 | OPEN-003 | Which categories, variant attributes, identifiers, seed products, and starting quantities are used? | Selectable variants, variant-level price/stock, one location, and no backorders are confirmed; detailed catalog content and display rules remain open |
-| OPEN-004 | What are reservation expiry, price confirmation, payment timeout, and late-success rules? | Prevent inconsistent paid orders and stock allocations |
+| OPEN-004 | What reservation duration, payment timeout, and late-success rules apply? | Final-confirmation reservation, all-or-nothing stock admission, and explicit review of changed prices are confirmed; expiry and payment reconciliation/compensation remain open |
 | OPEN-005 | When can orders be cancelled; what amounts and partial refunds are allowed? | Defines money and order-state invariants |
 | OPEN-006 | What are return eligibility, inspection, refund timing, and exchange rules? | Full post-purchase scope needs explicit lifecycle behavior |
 | OPEN-007 | What shipping origin, service selection, fees, parcel assumptions, and tracking transitions are used? | Defines shipping-provider/simulator contracts and customer expectations |

@@ -50,6 +50,9 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-044 | How many stock locations are in the first release? | One stock location and inventory pool. Multiple warehouses, cross-location allocation, and split fulfillment across locations are outside the first-release baseline. |
 | PQA-045 | Can customers order unavailable stock? | No. Keep out-of-stock products visible but block purchases of unavailable quantities until restocked. No backorders in the first release. |
 | PQA-046 | Has shipping-provider account setup started? | Account signup for the first implementation's shipping provider is reported complete. Provider-specific status is recorded in its [implementation profile](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/technical/implementation-profile.md). Test credentials, API calls, prerequisites, and no-charge access are not yet verified. |
+| PQA-047 | When is stock reserved? | On the final Place order confirmation, after the customer reviews the order and before completing payment. Browsing, basket changes, and entering checkout do not reserve stock. |
+| PQA-048 | What happens when one checkout line lacks stock? | Reject the whole attempt, do not charge or retain partial reservations, identify unavailable items, and preserve the basket for revision. No automatic partial purchase is created. |
+| PQA-049 | What happens when a basket price changes? | Use current authoritative prices, show changed line prices and totals, and require customer review before confirmation. Never silently charge an amount different from the reviewed order. No short-lived price-lock policy is selected. |
 
 ## Baseline and outstanding detail
 
