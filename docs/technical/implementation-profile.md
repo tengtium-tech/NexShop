@@ -67,6 +67,8 @@ Research checked in October 2026: [Render's free-service documentation](https://
 
 The shared DEC-118 / PQA-121 target is a usable authorized demonstration visit within sixty seconds from the visitor's startup action, with visible progress and retry if that target is exceeded. No candidate above has been deployed or measured against this target. Validate end-to-end readiness, including service wake-up and isolated sample-state initialization, under the strict $0 constraints; a frontend page alone does not prove the visit is usable.
 
+DEC-120 / PQA-123 permits backend idle sleep while keeping that sixty-second target. Sleeping-service candidates remain eligible for investigation, but their actual wake-up, dependent-service recovery, and visit initialization must be measured together before accepting the deployment. This is permission to consider idle sleep, not verified candidate performance.
+
 Follow the [shared startup acceptance target](../delivery/documentation-and-github-plan.md#startup-acceptance-target) and record actual conditions, timings, failures, and original/retry attempts as evidence for VERIFY-002. Exact readiness probes and repeated-run acceptance criteria remain open under OPEN-009. This target does not verify any candidate's current free limits, cold-start behavior, or suitability.
 
 ## Provider research references
