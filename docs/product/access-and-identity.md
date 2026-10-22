@@ -60,6 +60,7 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | FR-ACC-034 | Provide two distinct customer personas and enforce purchase ownership within the visit as well as across visits; shared workspace membership or knowledge of another customer's order reference does not grant customer access. |
 | FR-ACC-035 | Target a usable authorized demonstration visit within sixty seconds from the visitor's startup action; showing a page alone does not establish that the visit is ready. Actual deployment performance must be measured. |
 | FR-ACC-036 | Show factual startup progress and offer retry when the sixty-second target is exceeded; do not falsely label an unavailable or still-initializing visit as ready. |
+| FR-ACC-037 | Verify the initial deployment with three simultaneous independent visitors using isolated shopping/staff workflows, checking responsiveness, ownership, and the existing sixty-second startup target. Do not present this testing target as measured capacity or an automatic visitor cap. |
 
 ## Initial journey catalog
 
@@ -186,6 +187,8 @@ From the visitor's action to start the demonstration, target a usable authorized
 
 DEC-120 / PQA-123 permits backend services to sleep after inactivity. A returning visitor may see startup progress while dependencies wake, but the end-to-end target remains sixty seconds. Include startup after idle sleep in actual deployment verification; permission to sleep does not establish readiness, extend the timing target, or relax authorization, stock/payment reconciliation, and visit-expiry rules.
 
+DEC-123 / PQA-126 sets the initial verification target at three simultaneous independent visitors, each with an isolated visit. Exercise shopping and staff workflows while checking responsiveness and the existing startup target. Count visitors rather than personas, browser views, services, or providers. This does not establish measured capacity or impose a three-visit admission limit; exact workload, response criteria, overload behavior, and repeat-run protocol remain design work under OPEN-009.
+
 Retry must preserve ownership/workspace boundaries and reconcile any startup already in progress; a timeout does not prove initialization never completed. It must not replay purchases, payments, or other commerce actions. Exact retry/resume and initialization behavior remains design work. Keep original attempt timings so retry cannot conceal an earlier target miss. See the [startup acceptance protocol](../delivery/documentation-and-github-plan.md#startup-acceptance-target) for evidence still required under OPEN-009.
 
 ### Initial sample orders and cases
@@ -251,6 +254,8 @@ The following are planned acceptance cases, not executed tests:
 - **TV-ACC-035:** Measure end-to-end startup from the visitor's start action to a usable authorized visit with prepared personas/sample records; at or below sixty seconds meets the selected timing target, while a rendered shell alone does not prove readiness.
 - **TV-ACC-036:** Startup beyond sixty seconds shows the exceeded/unready state and retry with factual progress; failed dependencies and delayed responses cannot falsely claim readiness or expose another visit.
 - **TV-ACC-037:** Retrying uncertain initialization reconciles the authorized visit without replaying commerce actions, violating expiry/reset boundaries, or erasing the original attempt's measured timing; exact recovery cases await design.
+- **TV-ACC-038:** Three simultaneous independent visits can be exercised through the selected shopping/staff workload while preserving per-visit isolation, within-visit customer ownership, staff approval identities, and ordinary business gates; record actual outcomes rather than claiming capacity from configuration alone.
+- **TV-ACC-039:** Record each concurrent visitor's startup and responsiveness outcomes, including original misses/retries and cold versus warm conditions; exact workload/response thresholds await design, and a target of three cannot silently become an admission cap or a claim about untested larger loads.
 
 ## Next decisions
 
