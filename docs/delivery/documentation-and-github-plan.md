@@ -157,6 +157,12 @@ This is a deployment acceptance target, not verified performance, uptime, or a p
 
 FR-ACC-035 through FR-ACC-036 and planned TV-ACC-035 through TV-ACC-037 connect this target to [demonstration startup](../product/access-and-identity.md#demonstration-startup-target). Attach actual evidence to the [free-deployment proof](https://github.com/tengtium-tech/NexShop/issues/7) and [recruiter release](https://github.com/tengtium-tech/NexShop/issues/15) before claiming acceptance. Retry must reconcile authorized initialization without replaying commerce actions; it is not an implicit Start fresh reset or evidence that previous work failed.
 
+## Manual releases for the first implementation
+
+DEC-129 / PQA-137 selects manual releases after required checks pass for the first implementation's future public demo. Explicitly select the tested revision to publish. Ordinary commits, including documentation-only edits, do not update the live demo. This policy is scoped to the first [implementation branch](https://github.com/tengtium-tech/NexShop/tree/nexshop-react-csharp); future variants need their own release policy.
+
+During implementation, ensure hosting integrations and deployment workflows preserve this rule rather than publishing on every push. Verify that an ordinary commit leaves the live version unchanged, a failed required check prevents release, and an explicit release deploys the chosen revision. Record revision, applicable check results, deployed components, and outcome. Exact release tooling, component-version coordination, check selection, and rollback/data-migration procedures remain design work. No release workflow or hosting configuration has been created or tested, and recording this policy does not deploy the application.
+
 ## Publication prerequisites
 
 GitHub owner: `tengtium-tech`; repository: `NexShop`; repository and both Project visibilities: private. Both Projects are linked to the repository. Public visibility can be enabled later for recruiter review. Repository and Project publication do not provision infrastructure or implement application features.
