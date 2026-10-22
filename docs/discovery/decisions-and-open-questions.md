@@ -135,6 +135,7 @@ Version 0.1 | October 2026. Confirmed requirements, proposals, and verification 
 | DEC-127 | Investigate the requested normal-email provider documented on the implementation branch as a candidate. A single provider-editor test reached the owner's normal inbox with a user-reported provider-managed From domain; application sending, activation, sustained sender eligibility, no-card access, and quota/recovery still require verification | PQA-130 through PQA-135 |
 | DEC-128 | When the frontend remains reachable during backend unavailability, retain the project overview and valid documentation/source links, show the live demo as unavailable, and offer retry. Verify this fallback without counting it as a ready visit or changing the full-demo scope | PQA-136 |
 | DEC-129 | Use explicit manual releases of a chosen revision after required checks pass for the first implementation's public demo; ordinary commits must not publish changes. Release tooling, host configuration, and verification remain pending; future variants require their own release policy | PQA-137 |
+| DEC-130 | Initially plan one hosted public-demo environment for the first implementation, with development/checks locally or in CI and manual release followed by deployed verification; no separate hosted staging copy. This does not reduce microservice independence, full scope, or acceptance targets; no environment is provisioned | PQA-143 |
 
 ## Proposed technical direction, not finalized
 
