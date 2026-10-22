@@ -46,7 +46,7 @@ These preserve the existing implementation candidates without imposing them on f
 | --- | --- | --- |
 | VERIFY-001 | Cloudflare Pages for the static frontend | No-card eligibility, build limits, deployment, assigned host-provided hostname, public secure access, and a usable entry point without domain purchase |
 | VERIFY-002 | Separate Render Free web services | Account service limits, shared running-hour allowance, memory, cold starts, authenticated service calls, worker wake/catch-up, and suspension behavior without payment method |
-| VERIFY-003 | Neon Free PostgreSQL | Storage/compute/transfer quotas, per-service access, connection budget, sleep, and export/restore |
+| VERIFY-003 | Neon Free PostgreSQL | Storage/compute/transfer quotas, separate service-owned databases/schemas and credentials, enforced cross-service access denial, aggregate connection/capacity limits, sleep/shared-host recovery, and export/restore preserving ownership |
 | VERIFY-004 | Upstash Free Redis | Free account access, operation/bandwidth/storage quotas, compatibility, expiry, and quota-exhaustion behavior |
 | VERIFY-005 | CloudAMQP Little Lemur RabbitMQ | Free account access, connections, capacity, inactivity deletion, queue behavior, and reconnect/replay |
 | VERIFY-006 | EasyPost test environment | Signup reported complete; verify remaining account prerequisites, free test credentials, available carriers, labels, tracking callbacks, and simulator parity |
@@ -62,6 +62,12 @@ All hosting choices remain unverified candidates. A shipping-provider account ha
 Verify no-card signup, activation, deployment, and continued use for every hosting dependency. Exclude candidates requiring a payment card for any required step, even on a free plan. Published no-payment-method quota behavior alone does not prove that this account can activate a usable deployment without a card.
 
 Research checked in October 2026: [Render's free-service documentation](https://render.com/docs/free) describes idle sleep after fifteen minutes, about one minute to start again, and 750 monthly free instance-hours shared per workspace. It describes free-service suspension on bandwidth exhaustion without a payment method. These are documented constraints, not account/deployment verification; their implications for multiple services and the sixty-second target still need testing.
+
+### Shared database hosting with service-owned isolation
+
+DEC-125 / PQA-128 permits evaluating shared database hosting with separate service-owned databases or schemas, credentials, and enforced access permissions. Services cannot directly access another service's private data; the owner exposes supported contracts. Sharing resources does not authorize shared application credentials, merged ownership, or bypassing service boundaries. The [database-per-service pattern](https://microservices.io/patterns/data/database-per-service.html) describes logical isolation on shared hosting as an architectural option, not evidence of any candidate's free-plan capabilities.
+
+Verify the selected arrangement under VERIFY-003: runtime permission denial across services, migration ownership, aggregate storage/compute/connections, shared-host failure/recovery, and export/restore preserving permissions. Exact database-versus-schema layout, grants, resource allocation, and provider suitability remain design/verification work under the $0/no-card requirements. No database resource, permission configuration, or isolation test is established by this decision.
 
 ### Public demonstration address
 
