@@ -2,7 +2,7 @@
 
 Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-005, DEC-010, DEC-041 through DEC-050, DEC-053, DEC-062, DEC-064 through DEC-069, DEC-086 through DEC-088; PQA-008, PQA-015, PQA-043 through PQA-053, PQA-056, PQA-065, PQA-067 through PQA-072, PQA-089 through PQA-091. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [catalog, basket, and staff stock](https://github.com/tengtium-tech/NexShop/issues/9).
+References: DEC-005, DEC-010, DEC-041 through DEC-050, DEC-053, DEC-062, DEC-064 through DEC-069, DEC-086 through DEC-088, DEC-092, DEC-093; PQA-008, PQA-015, PQA-043 through PQA-053, PQA-056, PQA-065, PQA-067 through PQA-072, PQA-089 through PQA-091, PQA-095, PQA-096. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [catalog, basket, and staff stock](https://github.com/tengtium-tech/NexShop/issues/9).
 
 ## Product model
 
@@ -60,6 +60,8 @@ Catalog and inventory service ownership remains a technical-design decision. Sha
 ### Product selection: WF-CAT-001
 
 The shopper opens the shared product page and selects a variant. Show the applicable price and availability for that variant. A basket line keeps that choice; a later product edit or a lack of stock must not quietly substitute another configuration. Out-of-stock variants remain identifiable, with purchase blocked until enough stock is available.
+
+Search uses one product card with a qualifying variant's matching price/options, and opening that result selects the same variant. Search budget filters use its current catalog unit price before illustrative tax, delivery, and codes. Do not combine one variant's low price with another variant's required attributes or silently switch to the product's default variant. See [search and discovery](search-and-discovery.md#price-basis-and-matching-product-cards).
 
 ### Concurrent stock: WF-INV-002
 

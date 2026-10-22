@@ -98,6 +98,9 @@ Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. This registe
 | PQA-092 | Can natural-language requests become visible search filters? | Yes. Extract supported category, price, and catalog-attribute filters, show the interpretation for review/editing, and enforce confirmed filters as hard constraints. |
 | PQA-093 | What happens when semantic search is temporarily unavailable? | Automatically use a clearly labeled keyword fallback while preserving the same hard filters and the strict $0 budget. Show the active mode rather than presenting fallback as semantic results. |
 | PQA-094 | What happens when no products match the hard filters? | Explain the empty result and offer editable filters. The shopper explicitly changes constraints; never relax them silently or insert outside-filter alternatives as matches. |
+| PQA-095 | Which price do search budget filters use? | The matching sellable variant's current catalog unit price before illustrative tax, delivery, or promotion codes. Those checkout components do not change search budget eligibility. |
+| PQA-096 | How are matching variants grouped in search? | Show one product card with a qualifying variant's matching price/options and open the product with that variant selected. Every displayed match must satisfy confirmed filters. |
+| PQA-097 | What if inferred query filters conflict with explicit selections? | The shopper's explicit selected filter wins. Show the conflict and retain that value; never silently overwrite it with an inferred value. |
 
 ## Baseline and outstanding detail
 
