@@ -4,7 +4,7 @@ Version 0.1 | October 2026 | Status: scope established; detailed specification i
 
 ## Assessment
 
-NexShop follows the agreed documentation and repository structure. Discovery and the main product scope are established. The [consolidated product specification](../product/product-specification.md) now provides a first draft covering scope, actors, main journeys, login-first sample-account entry, proposed screens/state outline and CAP-001 through CAP-010 release acceptance scenarios. Eight detailed domain specifications retain confirmed requirements, workflows and planned verification scenarios. These are working specifications, not a completed implementation-ready baseline. The decision register still tracks fifteen open topic groups, including engineering details that do not require individual discovery questions.
+NexShop follows the agreed documentation and repository structure. Discovery and the main product scope are established. The [consolidated product specification](../product/product-specification.md) now provides a first draft covering scope, actors, main journeys, login-first sample-account entry, proposed screens/state outline and CAP-001 through CAP-010 release acceptance scenarios. Eight detailed domain specifications retain confirmed requirements, workflows and planned verification scenarios. These are working specifications, not a completed implementation-ready baseline. The decision register tracks open topics through OPEN-016, including engineering details that do not require individual discovery questions and the newly required EDI conformance profile.
 
 This review summarizes existing records; it does not introduce new business rules, reopen confirmed decisions, claim agreement on draft designs, or report executed tests. DEC-132 / PQA-145 defers planning/executing the small deployment proof while documentation continues. Hosting and runtime acceptance remain unverified.
 
@@ -41,6 +41,8 @@ The proposed `docs/technical/`, `docs/adr/`, `docs/operations/`, `docs/evidence/
 Startup/readiness measurement and recovery detail remain under OPEN-009. Release capability boundaries remain under OPEN-010. These do not erase the confirmed sixty-second startup target, three-visitor verification target, complete post-purchase scope, or $0/no-card constraint.
 
 ## Documentation work order
+
+DEC-140 / PQA-153 requires EDI conformance. Select the standard/profile and supported exchange scope under OPEN-016 before fixing EDI mappings and validation contracts. FR-DAT-001 and planned TV-DAT-001 in the [consolidated draft](../product/product-specification.md#edi-conformance-requirement) track the requirement. No message conformance or $0 licensing feasibility is verified.
 
 Review the consolidated draft as one coherent outline. Its login-first entry is confirmed by DEC-139 / PQA-152; the proposed layout, guide sequence and state vocabulary are clearly labeled for grouped review. Use the following as design work areas rather than a sequence of individual user questions.
 

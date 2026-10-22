@@ -76,6 +76,18 @@ Exchange holds last 15 minutes when extra payment is due, or 24 hours when no ex
 
 Exact cent allocation and connected recovery mechanics remain design tasks; this summary introduces no new rounding rule.
 
+## EDI conformance requirement
+
+DEC-140 / PQA-153 adds EDI conformance to the product baseline. **FR-DAT-001:** Applicable commerce data exchanges must conform to the selected EDI standard, version/release and implementation profile. Selection and exchange scope are pending under OPEN-016; this requirement does not establish conformance today.
+
+The data dictionary must identify the commerce fields required by the selected messages and document their mappings: business and line references, party/product identifiers, quantities and units, prices/currency, dates, shipment references and applicable monetary components. Exact field constraints come from the chosen profile. EDI exchange requirements and internal service-owned storage remain separate design concerns; no requirement to store every database record in EDI syntax is established here.
+
+Before implementing message exchange, specify the participating roles, inbound/outbound directions, supported business documents, envelope/control references, validation errors, acknowledgment behavior where required, and duplicate handling. Record whether the demonstration uses a synthetic partner rather than implying a live trading-partner connection. A checkout order is not automatically an EDI purchase order without a defined mapping and business context.
+
+**TV-DAT-001 (planned):** Validate representative supported messages against the selected profile and check their mapping to authoritative commerce data. Include invalid required fields, identifiers, quantities/totals and duplicate messages where applicable. Publish validation evidence before describing the supported scope as conformant. An illustrative file or field mapping alone is insufficient evidence.
+
+Candidate research references: [X12 transaction sets](https://x12.org/products/transaction-sets), [X12 licensing program](https://x12.org/products/licensing-program), and [UN/EDIFACT overview](https://unece.org/trade/documents/2023/10/executive-guide-unedifact). These describe potential standards; no candidate or paid license is selected. Verify applicable access, usage and publication terms within the $0 budget before committing to one.
+
 ## Proposed screen inventory
 
 These groupings describe the first design draft. They are not approved wireframes or new capabilities.
@@ -137,6 +149,6 @@ These proposals do not alter the confirmed product scope or authorize bypassing 
 
 ## Next documentation step
 
-Review the consolidated screen/journey outline, then draft the architecture, service ownership and main contracts on the relevant implementation branch. Resolve genuinely blocking policy choices in grouped reviews; design routine concurrency, retry and storage mechanisms under the accepted behavior. Keep exact financial allocations explicit before implementing adjustments.
+Review the consolidated screen/journey outline, then draft service boundaries/data ownership, a shared data dictionary with EDI mappings, and the main API/event and EDI exchange contracts. Keep shared, technology-neutral requirements and accepted contracts on main; put implementation-specific architecture and tools on the relevant implementation branch. Resolve genuinely blocking policy choices in grouped reviews; design routine concurrency, retry and storage mechanisms under the accepted behavior. Keep exact financial allocations explicit before implementing adjustments.
 
 The [completeness review](../delivery/specification-completeness-review.md) tracks remaining detail. [Issue #5](https://github.com/tengtium-tech/NexShop/issues/5) stays open until the baseline and acceptance traceability are reviewed. Deployment proof remains deferred; no code, passed acceptance test or live demo is claimed by this draft.
