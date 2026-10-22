@@ -44,7 +44,7 @@ These preserve the existing implementation candidates without imposing them on f
 
 | Check | Candidate | Required evidence |
 | --- | --- | --- |
-| VERIFY-001 | Cloudflare Pages for the static frontend | No-card eligibility, build limits, deployment, assigned host-provided hostname, public secure access, and a usable entry point without domain purchase |
+| VERIFY-001 | Cloudflare Pages for the static frontend | Partial account evidence in PQA-138: authenticated access, a current Free Workers plan, and Pages setup entry. Verify no-card deployment, Pages-specific build limits, manual-release controls, assigned hostname, public secure access, and backend-independent fallback |
 | VERIFY-002 | Separate Render Free web services | Account service limits, shared running-hour allowance, memory, cold starts, authenticated service calls, worker wake/catch-up, and suspension behavior without payment method |
 | VERIFY-003 | Neon Free PostgreSQL | Storage/compute/transfer quotas, separate service-owned databases/schemas and credentials, enforced cross-service access denial, aggregate connection/capacity limits, sleep/shared-host recovery, and export/restore preserving ownership |
 | VERIFY-004 | Upstash Free Redis | Free account access, operation/bandwidth/storage quotas, compatibility, expiry, and quota-exhaustion behavior |
@@ -62,6 +62,19 @@ All hosting choices remain unverified candidates. A shipping-provider account ha
 Verify no-card signup, activation, deployment, and continued use for every hosting dependency. Exclude candidates requiring a payment card for any required step, even on a free plan. Published no-payment-method quota behavior alone does not prove that this account can activate a usable deployment without a card.
 
 Research checked in October 2026: [Render's free-service documentation](https://render.com/docs/free) describes idle sleep after fifteen minutes, about one minute to start again, and 750 monthly free instance-hours shared per workspace. It describes free-service suspension on bandwidth exhaustion without a payment method. These are documented constraints, not account/deployment verification; their implications for multiple services and the sixty-second target still need testing.
+
+### Frontend account inspection: October 2026
+
+PQA-138 confirms an existing Cloudflare account made available by the owner for read-only inspection. No private account identifier, email address, unrelated project name, repository connection details, or account screenshot is published here.
+
+| Area | Observed status | Limit of the evidence |
+| --- | --- | --- |
+| Account access | The authenticated dashboard and Workers & Pages listing were accessible. An existing unrelated project was present and left untouched. | Account access does not prove NexShop deployment or isolate account-wide quota use. |
+| Current plan | Workers plans marked Free / $0 / Current plan. | This is the Workers plan panel, not a measurement of Pages-specific build/storage limits or evidence that no payment method is attached; billing history was not inspected. |
+| Pages setup entry | Create an app offered a link labeled as the legacy Pages workflow. The Pages Get started screen offered Git repository import and direct asset upload. | These are visible setup options, not proof of completed no-card creation, deployment, or a recommendation to select an integration route. The label alone does not establish discontinuation. |
+| Changes and deployment | No project, repository connection, credential, billing change, upload, or deployment was created during inspection. | No NexShop hostname, manual-release configuration, successful build, backend-independent fallback, or public demo was verified. |
+
+VERIFY-001 remains open. Verify the actual Pages-specific limits and no-card eligibility through the selected setup/deployment route, keep release controls consistent with DEC-129, and test assigned-hostname access and the overview fallback without a working backend. Account setup evidence does not establish backend feasibility, startup performance, or deployment readiness.
 
 ### Normal email: Brevo feasibility
 
@@ -138,7 +151,7 @@ DEC-129 / PQA-137 selects manual releases for this branch's future public demo. 
 
 Research checked in October 2026: [Cloudflare Pages branch controls](https://developers.cloudflare.com/pages/configuration/branch-build-controls/) document separate controls to disable automatic production deployments and automatic preview builds. This is a candidate configuration route, not an implemented manual-release process. Verify that host integration and release workflows deploy only the chosen revision after required checks; source pushes must not bypass the policy. The exact upload/integration route remains undecided.
 
-[Cloudflare's Pages product page](https://www.cloudflare.com/products/pages/) advertises free entry without a credit card. Actual account access, plan eligibility, static-site deployment, assigned hostname, free limits, and backend-independent fallback still require verification under VERIFY-001. Published terms do not establish a working deployment or validate the other hosting dependencies.
+[Cloudflare's Pages product page](https://www.cloudflare.com/products/pages/) advertises free entry without a credit card. Account access and a Free Workers plan are now observed under PQA-138; actual Pages deployment eligibility, assigned hostname, site-specific limits, and backend-independent fallback still require verification under VERIFY-001. Published terms and partial account inspection do not establish a working deployment or validate the other hosting dependencies.
 
 ## Provider research references
 
