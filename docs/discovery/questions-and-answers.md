@@ -134,6 +134,7 @@ Version 0.1 | October 2026. This register captures product decisions and their r
 | PQA-128 | May services share database hosting? | Yes. Evaluate shared hosting with separate service-owned databases or schemas, credentials, and access permissions. Services cannot directly access each other's private data. This permits fewer hosting resources without selecting a provider or proving that its free plan supports the required isolation. |
 | PQA-129 | Is an owned domain available for normal customer email? | No owned domain is available for this purpose. Keep the first public demo on its host-provided address and investigate email without a domain purchase. |
 | PQA-130 | What should be evaluated for normal email delivery next? | Investigate the requested transactional-email provider recorded on the implementation branch. Account activation, no-domain sender eligibility, no-card access, actual delivery, and quota/recovery behavior remain unverified. This does not replace normal email flows with the private synthetic demo inbox. |
+| PQA-131 | Is the proposed normal-email account available for verification? | An existing account is confirmed through its authenticated dashboard. A Free-plan panel and one verified sender mailbox were observed. The dashboard requires phone verification before sending, and transactional setup/delivery remain unverified. Provider-specific observations are recorded on the implementation branch without private account identifiers. |
 
 ## Baseline and outstanding detail
 
