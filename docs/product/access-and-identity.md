@@ -63,6 +63,7 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | FR-ACC-037 | Verify the initial deployment with three simultaneous independent visitors using isolated shopping/staff workflows, checking responsiveness, ownership, and the existing sixty-second startup target. Do not present this testing target as measured capacity or an automatic visitor cap. |
 | FR-ACC-038 | During detected temporary overload, explain that a new demonstration visit cannot start yet and offer retry without a waiting queue; preserve the sixty-second target and do not infer an admission cap from the three-visitor test target. |
 | FR-ACC-039 | When the frontend remains reachable but the live demo backend is unavailable, keep the project overview and valid documentation/source links visible, clearly label the live demo unavailable, and offer retry. A visible fallback is not a ready visit. |
+| FR-ACC-040 | When sign-in merges a guest basket and saved account basket, add quantities for the same sellable variant and show the combined basket for review. Different variants remain distinct; checkout stock validation still applies. |
 
 ## Initial journey catalog
 
@@ -84,7 +85,9 @@ Full normal flows, branches, remaining timers, resulting states, and diagrams wi
 
 A visitor may build a basket anonymously. If the visitor signs in to a customer account with a saved basket, combine their guest and account baskets and present the result for review. Signing in and combining baskets do not reserve stock, freeze prices, or bypass account-email verification before account checkout.
 
-The customer must be able to review resulting items, quantities, current prices, and availability before checkout. Do not silently lose a guest basket or silently complete a purchase. Exact duplicate-variant quantity combination, unavailable-item presentation, concurrent basket updates, replay handling, and when the consumed guest basket is cleared remain open.
+DEC-133 / PQA-146 selects addition for matching sellable variants: guest quantity two plus saved-account quantity three becomes a requested quantity of five. Retain distinct variant identities; different colors/layouts of one product are not automatically the same basket line. Other distinct variants remain in the combined basket.
+
+The customer must be able to review resulting items, quantities, current prices, and availability before checkout. Stock validation is still required; a combined quantity is shopping intent, not proof of availability or a stock reservation. Do not silently lose a guest basket or silently complete a purchase. Exact unavailable-item presentation, concurrent basket updates, replay handling, and when the consumed guest basket is cleared remain open. Addition describes one merge's result, not permission to apply the guest quantity again on retries.
 
 ## Guest order verification: WF-ACC-002
 
@@ -275,6 +278,8 @@ The following are planned acceptance cases, not executed tests:
 
 - **TV-ACC-042:** With the frontend reachable and the backend unavailable, the project overview and valid documentation/source links remain accessible, the live demo is labeled unavailable, and retry is offered without requiring backend initialization to render the fallback.
 - **TV-ACC-043:** The fallback does not claim a usable visit or a met startup target, promise recovery from retry, replay commerce actions, reset existing visits, or imply availability during frontend failure; verify intended audience access to linked resources.
+
+- **TV-ACC-044:** Matching-variant guest quantity two and account quantity three produce requested quantity five for review; distinct variants stay separate. The merged basket does not reserve stock, freeze prices, place an order, or bypass checkout stock checks. Retry/concurrent-merge acceptance details remain pending under OPEN-013.
 
 ## Next decisions
 
