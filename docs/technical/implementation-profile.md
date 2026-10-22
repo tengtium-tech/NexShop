@@ -232,7 +232,7 @@ ShipEngine is a research alternative rather than the selected shipping direction
 
 ## Setup and verification status
 
-There are no application startup commands yet because the application has not been scaffolded. The next work is product-rule completion, branch-specific technical design, runtime/version selection, and a minimal free-deployment proof. Add accurate installation, dependency startup, build, test, and demo instructions as those steps become executable.
+There are no application startup commands yet because the application has not been scaffolded. DEC-132 / PQA-145 makes documentation and specification completion the current work; planning/executing the small deployment proof is deferred to later work. The [specification completeness review](../delivery/specification-completeness-review.md) records the eight in-progress product domains and remaining product/design work. Continue provider-independent architecture drafts while keeping provider-dependent choices provisional. Runtime/version selection and eventual free-deployment proof remain required before claiming readiness. Add accurate installation, dependency startup, build, test, and demo instructions as those steps become executable.
 
 Required evidence includes stock concurrency, repeated checkout, payload-conflict rejection, delayed/duplicate/reordered payment callbacks, outbox and broker restart recovery, test shipping callbacks, isolated demo visitors, returns/exchanges, and measured search relevance. Cross-implementation compatibility must be assessed against shared contracts and acceptance scenarios; changing language does not relax those requirements.
 
