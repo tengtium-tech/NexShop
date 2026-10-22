@@ -1,6 +1,6 @@
 # NexShop decisions and open questions
 
-Version 0.1 | 21 October 2026. Confirmed requirements, proposals, and verification tasks are explicitly separate.
+Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. Confirmed requirements, proposals, and verification tasks are explicitly separate.
 
 ## Confirmed decisions
 
@@ -91,6 +91,9 @@ Version 0.1 | 21 October 2026. Confirmed requirements, proposals, and verificati
 | DEC-083 | Reserve limited promotion capacity at final Place order admission before payment, not browsing/checkout entry; successful payment consumes the use, unpaid failure/expiry releases it, and unknown outcomes require reconciliation | PQA-086 |
 | DEC-084 | A successfully paid order's promotion use remains consumed after cancellation/refund; preserve usage history and do not restore global capacity | PQA-087 |
 | DEC-085 | A configured promotion minimum uses the current eligible item subtotal before that code's discount, excluding delivery and illustrative tax | PQA-088 |
+| DEC-086 | Unpaid promotion and stock reservations share the checkout's original fixed fifteen-minute deadline without refresh extension; expiry releases the unused promotion hold | PQA-089 |
+| DEC-087 | Verified late checkout payment requires exact stock and original promotion-use recovery; unrecoverable promotion capacity cancels fulfillment and permits audited, duplicate-protected automatic captured-payment compensation without increasing price or bypassing the limit | PQA-090 |
+| DEC-088 | Accept zero-total orders after normal admission, consume applicable promotion use once on acceptance, and commit stock without a provider charge or fabricated provider transaction | PQA-091 |
 
 ## Proposed technical direction, not finalized
 
@@ -126,7 +129,7 @@ These checks apply to every implementation. Provider names, research links, and 
 | OPEN-001 | What remaining action permissions apply to customers, operations staff, and administrators? | Roles, distinct refund approvers, invited staff setup, demonstration restrictions, operations/admin return/exchange inspection and separate resale restocking, and administrator-only promotion management are confirmed; other fulfillment/stock-adjustment, exception override, suspension, and staff-management permissions remain open |
 | OPEN-002 | How are isolated sessions linked across views and safely retired/cleaned after reset or expiry? | Access limits and confirmed own-visit reset are selected; active-work handling, activity definition, persona counts, and cleanup details remain open |
 | OPEN-003 | Which categories, variant attributes, identifiers, seed products, and starting quantities are used? | Selectable variants, variant-level price/stock, one location, and no backorders are confirmed; detailed catalog content and display rules remain open |
-| OPEN-004 | What reconciliation, state, and compensation-race rules remain? | Definitive decline requires a new checkout/order, and fixed expiry, late-payment recovery, and narrow automatic compensation are confirmed; exact recovery transitions, conflicting outcomes, and additional eligible reasons remain open |
+| OPEN-004 | What reconciliation, state, and compensation-race rules remain? | Fixed shared stock/promotion expiry, exact late recovery, compensation for failed stock/promotion recovery, zero-total acceptance, and new checkout after definitive decline are confirmed; detailed transitions, conflicting/partial outcomes, and any further compensation reasons remain open |
 | OPEN-005 | What staff review, detailed allocation, and payment/inventory adjustments apply to cancellation? | Whole/partial scope, original-method refunds, original net item amounts/test tax, retained delivery while items remain, and full-paid-amount whole-order pre-dispatch refunds are confirmed. Rounding/discount allocation, prior adjustments, allocation release, pending-payment changes, and concurrency details remain open |
 | OPEN-006 | What return handling, exception, and exchange recovery details remain? | Thirty-elapsed-day inclusive request/report deadlines, fourteen-day authorized-return handover, standard/fault refund components, whole/partial quantities, shipping responsibility, exchange rules, and operations/admin authority are confirmed. Delivery correction and handover proof/exception handling, fault evidence/overrides, instructions/receipt handling, resale criteria/disposition, detailed tax/quote/quantity allocation, and recovery transitions remain open |
 | OPEN-007 | What shipping origin, supported services, quote validity, parcel assumptions, and tracking transitions are used? | Test quotes/labeled simulator fallback and contiguous-US/DC destination scope are confirmed; detailed address/service validation, exact rates, post-acceptance failures, and fulfillment details remain open |
@@ -136,13 +139,15 @@ These checks apply to every implementation. Provider names, research links, and 
 | OPEN-011 | What expiry/attempt limits and linking eligibility rules apply to guest orders? | Email-code proof, opt-in linking, and account-only access after linking are confirmed; changed-email and already-linked-order cases remain open |
 | OPEN-012 | What proof/session limits, enrollment details, identity checks, and last-administrator recovery procedure apply? | Customer email-code verification/recovery, staff factor/recovery codes, and different-administrator emergency authorization are confirmed; detailed timing, owner procedure, and session invalidation remain open |
 | OPEN-013 | How are duplicate basket lines and concurrent sign-in merges reconciled? | Combine-and-review is confirmed; quantity combination, conflict handling, and replay/concurrency rules require specification |
-| OPEN-014 | What detailed promotion recovery and monetary allocation rules apply? | Rule types, discount capping, administrator management, pre-code eligible-item minimum, final-confirmation reservation/payment consumption, unpaid release, and no paid-use restoration after refunds are confirmed. Exact time boundaries/product mapping, promotion-hold duration, late-payment quota recovery, zero-total handling, cent/unit allocations, and exchange adjustments remain open |
+| OPEN-014 | What detailed promotion recovery and monetary allocation rules apply? | Rule types/capping, administrator management, pre-code minimum, shared fifteen-minute hold, normal/zero-total consumption, unpaid release, no paid-use restoration, and failed late-quota compensation are confirmed. Exact code time/product mapping, rule-edit/partial recovery races, cent/unit allocations, and exchange adjustments remain open |
 
 ## Open implementation and publication decisions
 
 Select identity behavior, service/data boundaries, observability requirements, and notification behavior during shared design. Concrete implementation choices belong to implementation branches and must remain consistent with the shared baseline. The first [implementation branch](https://github.com/tengtium-tech/NexShop/tree/nexshop-react-csharp) has been created for documentation and future code. Repository and Project visibility remain private. Future public visibility, additional variants, and detailed versions/configuration remain open. Record actual resources and URLs only after creation.
 
 ## History
+
+22 October 2026: Documented shared checkout stock/promotion expiry, compensation for failed late promotion recovery, and zero-total acceptance without provider charges (DEC-086 through DEC-088).
 
 21 October 2026: Saved discovery v0.1 with stock reservations, the operations dashboard, natural-language search, test shipping plus a simulator, session isolation, and the complete post-purchase scope.
 

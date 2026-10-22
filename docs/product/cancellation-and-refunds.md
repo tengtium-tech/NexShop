@@ -1,8 +1,8 @@
 # Cancellation and refunds
 
-Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
+Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-060, DEC-063, DEC-064, DEC-068, DEC-074 through DEC-078, DEC-084; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-063, PQA-066, PQA-067, PQA-071, PQA-077 through PQA-081, PQA-087. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
+References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-060, DEC-063, DEC-064, DEC-068, DEC-074 through DEC-078, DEC-084, DEC-087, DEC-088; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-063, PQA-066, PQA-067, PQA-071, PQA-077 through PQA-081, PQA-087, PQA-090, PQA-091. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
 
 ## Confirmed cancellation boundary
 
@@ -55,7 +55,7 @@ An approval must recheck the authoritative fulfillment state and coordinate stop
 
 Operations prepares an ordinary refund proposal. An administrator with a different staff identity approves or rejects it. Approval and payment-provider completion are distinct; material changes to the approved proposal require fresh approval. Retried/uncertain execution must be reconciled without another independent refund.
 
-DEC-049 permits narrowly defined system compensation. The checkout scenario is verified late payment after stock release, failed full recovery of the original stock, and cancelled fulfillment. DEC-068 adds compensation limited to late exchange extra payment when exact eligible replacement recovery cannot be performed; it does not automatically refund the original returned-item value. Both categories require duplicate protection, verified records, and an audit trail. Customer cancellation or a staff-entered technical-failure label does not by itself qualify. Further categories need explicit policy; ambiguous cases require review. See [exchange recovery](returns-and-exchanges.md#wf-exc-003-recover-late-exchange-extra-payment).
+DEC-049 permits narrowly defined system compensation. Checkout scenarios are verified late payment with failed exact stock recovery or failed original promotion-capacity recovery under DEC-087, with fulfillment cancelled. Refund eligible captured funds without increasing the accepted price or bypassing the cap. DEC-068 separately covers only late exchange extra payment when exact eligible replacement recovery cannot be performed; it does not automatically refund the original returned-item value. These categories require duplicate protection, verified records, and an audit trail. Customer cancellation or a staff-entered technical-failure label does not by itself qualify. Further categories need explicit policy; ambiguous cases require review. See [checkout compensation](checkout-and-payments.md#qualified-automatic-compensation) and [exchange recovery](returns-and-exchanges.md#wf-exc-003-recover-late-exchange-extra-payment).
 
 The public demonstration uses test payments. These rules specify product behavior and do not establish successful provider access, real-money processing, or executed integration tests.
 
@@ -76,6 +76,8 @@ These calculations do not waive operations preparation, required inspection for 
 Accepted amounts use the illustrative eight-percent tax on net items after the order's single item-discount code and on customer-paid outbound delivery. Preserve original discount and component-tax allocations. Refund associated accepted tax with the eligible refunded component; retaining original delivery retains its associated tax. Do not recalculate a promotion threshold or a later edited rule to reprice retained items. Detailed unit rounding and exchange tax offsets remain open. See [checkout totals](checkout-and-payments.md#demonstration-totals-and-promotion-codes).
 
 A successfully paid order's promotion use remains consumed after partial/full cancellation or refund, including a complete refund. Do not restore global code capacity or erase usage history. This is distinct from releasing a temporary unused hold after an unpaid failed/expired attempt; unknown outcomes require reconciliation. See [limited redemption lifecycle](checkout-and-payments.md#limited-redemption-lifecycle).
+
+Zero-total orders are accepted without captured payment funds or fabricated provider transactions. Cancellation/return permissions still apply, but do not create a monetary refund or provider payout for uncaptured value; record the nonfinancial case/stock outcome separately. A consumed zero-total acceptance is not an unused pending-payment hold that stale expiry may release. See [zero-total checkout](checkout-and-payments.md#wf-chk-004-accept-a-zero-total-purchase).
 
 Return postage is distinct from the original outbound delivery charge. Customers bear change-of-mind return postage, while the store covers confirmed defective, arrival-damaged, or incorrect-item cases. This responsibility does not yet choose a deduction from the item refund, a prepaid-label mechanism, or a reimbursement amount. See [returns and exchanges](returns-and-exchanges.md).
 

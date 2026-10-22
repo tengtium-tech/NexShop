@@ -1,8 +1,8 @@
 # Checkout and payments
 
-Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
+Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-053, DEC-056, DEC-057, DEC-059, DEC-060, DEC-068, DEC-074, DEC-077 through DEC-085; PQA-047 through PQA-056, PQA-059, PQA-060, PQA-062, PQA-063, PQA-071, PQA-077, PQA-080 through PQA-088. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
+References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-053, DEC-056, DEC-057, DEC-059, DEC-060, DEC-068, DEC-074, DEC-077 through DEC-088; PQA-047 through PQA-056, PQA-059, PQA-060, PQA-062, PQA-063, PQA-071, PQA-077, PQA-080 through PQA-091. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
 
 ## Confirmed checkout behavior
 
@@ -44,6 +44,9 @@ Stock admission is all-or-nothing for the confirmed purchase. If any requested l
 | FR-CHK-024 | Successful payment consumes the reserved use once; release failed/expired unpaid holds safely and reconcile unknown payment outcomes without duplicate consumption/release. |
 | FR-CHK-025 | Keep a successfully paid order's use consumed after cancellation or refund; do not restore global promotion capacity. |
 | FR-CHK-026 | Evaluate a configured minimum against current eligible item subtotal before the selected code's discount, excluding delivery, illustrative tax, and ineligible items. |
+| FR-CHK-027 | Unpaid stock and promotion reservations share the original checkout deadline of fifteen minutes; refresh, replay, or staggered reservation work cannot extend it. |
+| FR-CHK-028 | Late checkout payment must recover exact stock and original promotion capacity at accepted prices; failed promotion recovery cancels fulfillment and permits qualified captured-payment compensation without exceeding the limit. |
+| FR-CHK-029 | Accept an authoritatively zero-total purchase after normal admission; consume applicable promotion use once, commit stock, and record no payment required without a provider charge or fabricated transaction. |
 
 ## Demonstration totals and promotion codes
 
@@ -51,7 +54,7 @@ The public demonstration uses an illustrative eight-percent test tax, labeled as
 
 Support one percentage or fixed-amount promotion code per order. Discount items, not delivery, and do not stack codes. Preserve the accepted code/rule and its item allocations alongside original prices and quantities. A later promotion edit or expiry must not rewrite an accepted order or its net paid item values. Promotion validity is checked before acceptance; a code becoming invalid cannot silently alter the reviewed amount without explanation and renewed review.
 
-Cap a fixed-amount discount at the eligible item subtotal. Eligible items can reach zero, but item amounts cannot become negative and delivery remains undiscounted. Tax still applies to any remaining net items and customer-paid outbound delivery under the illustrative policy. For example, a $25.00 fixed code against $20.00 of eligible items discounts $20.00; with no other items and $5.00 delivery, illustrative tax is $0.40 and the total is $5.40. A completely zero final total needs a separate payment-lifecycle rule; do not fabricate a successful provider charge.
+Cap a fixed-amount discount at the eligible item subtotal. Eligible items can reach zero, but item amounts cannot become negative and delivery remains undiscounted. Tax still applies to any remaining net items and customer-paid outbound delivery under the illustrative policy. For example, a $25.00 fixed code against $20.00 of eligible items discounts $20.00; with no other items and $5.00 delivery, illustrative tax is $0.40 and the total is $5.40. A completely zero final total follows WF-CHK-004 below without a provider charge.
 
 ### Configurable promotion rules and authority
 
@@ -67,7 +70,7 @@ Reserve a limited promotion use at final Place order confirmation, together with
 
 Admit a new use only when existing consumed uses and active reserved uses leave capacity under the applicable limit. Coordinate stock and promotion admission: a definitive stock shortage or promotion-capacity failure must not charge or leave a failed attempt holding provisional resources. Preserve the basket and explain any unavailable code; do not silently remove the discount and charge a higher total. Unknown admission outcomes need reconciliation rather than an independent duplicate purchase.
 
-Verified successful payment consumes the reserved use once. Definitively failed unpaid attempts and expired unpaid holds release capacity safely. A timeout is not proof that payment failed; reconcile unknown outcomes. Exact promotion-hold duration, coordination with the stock/payment deadline, and late-payment quota recovery remain open. Stock recovery alone cannot prove promotion capacity or authorize disregarding its limit; preserve accepted prices and use reconciliation/review until the complete recovery rules are defined.
+Verified successful payment consumes the reserved use once; an accepted zero-total order consumes its applicable use once without payment. Unpaid stock and promotion holds share the original fixed checkout deadline of fifteen minutes. Refresh, retries, or staggered reservation operations do not restart separate windows. Definitively failed unpaid attempts and expired unused holds release capacity safely. A timeout is not proof that payment failed; reconcile unknown outcomes. Valid committed stock/consumed usage is protected from stale expiry/release. Verified late payment follows the combined stock/promotion recovery below.
 
 Once an order has successfully paid, its use stays consumed through later cancellation or refund, including a complete refund. Do not restore global capacity or rewrite usage history. Repeated payment/refund notifications must not consume another use or return a consumed use to the available pool. This differs from releasing an unused unpaid reservation. Administrator rule changes do not themselves authorize deleting historical uses.
 
@@ -81,7 +84,7 @@ For a normal purchase, the calculation order is:
 
 For example, $100.00 of items with a ten-percent item discount produces $90.00 net items. With $5.00 customer-paid delivery, illustrative test tax is $7.60 and the total is $102.60. This example does not choose a cent-rounding or per-unit allocation algorithm.
 
-Do not produce negative item amounts or charge client-supplied totals. Detailed time boundaries/product mapping, promotion-hold duration, late-payment quota recovery, zero-total payment handling, cent rounding, per-unit remainder allocation, and repeat/exchange eligibility remain open. Minimum-spend basis and normal reserve/consume/release/no-restoration behavior are confirmed. Tax/discount rules are shared product behavior and do not select a paid service or provider.
+Do not produce negative item amounts or charge client-supplied totals. Detailed code time boundaries/product mapping, rule-edit and partial recovery races, cent rounding, per-unit remainder allocation, and repeat/exchange eligibility remain open. Shared expiry, late-quota recovery/compensation, and zero-total acceptance are confirmed alongside the minimum and normal promotion lifecycle. Tax/discount rules are shared product behavior and do not select a paid service or provider.
 
 ### Refund and exchange implications
 
@@ -99,7 +102,7 @@ Preconditions: a customer has a basket and a synthetic destination within the co
 4. On final Place order confirmation, revalidate the reviewed purchase and enforce all-or-nothing stock admission together with any limited promotion reservation.
 5. If a line has insufficient stock, reject the attempt, release provisional partial holds safely, preserve the basket, and identify what needs revision. Do not charge.
 6. If the reviewed prices no longer match the accepted pricing decision, require another review rather than silently revising the charge.
-7. After successful admission, retain the confirmed commercial snapshot and associated reservations, then proceed with test payment processing under the final payment lifecycle.
+7. After successful admission, retain the confirmed commercial snapshot and reservations. A positive total proceeds with test payment processing; an authoritatively zero total follows WF-CHK-004 without a provider charge.
 
 If the promotion cannot be admitted, preserve shopping intent and require review of any changed purchase instead of silently dropping the code. Failed stock/promotion admission must release provisional resources safely without charging.
 
@@ -109,24 +112,26 @@ The business admission decision must remain coherent across retries and failures
 
 Use test payments. A browser success screen is not the sole authority for recording payment success. Verify provider outcomes and make state changes and repeated delivery safe. A timeout or missing callback is an unknown outcome requiring reconciliation, not permission to charge again or abandon reserved stock blindly.
 
-The pending-payment stock window is fifteen minutes from reservation creation. Refresh does not renew it. At its deadline, the unpaid hold expires under the inventory rules; an unknown payment remains subject to reconciliation rather than being declared failed merely because time elapsed. Inventory committed to a verified paid order is not an unpaid hold and must not be released by a stale expiry job.
+The pending-payment stock and promotion window shares the original checkout reservation deadline of fifteen minutes. Refresh does not renew it. At the deadline, unused holds expire under their admission rules; an unknown payment remains subject to reconciliation rather than being declared failed merely because time elapsed. Stock/usage committed to a verified paid or accepted zero-total order is not an unused hold and must not be released by stale expiry work.
 
 ## WF-CHK-002: recover verified late payment
 
-Trigger: payment is verified successful after the pending-payment stock hold has been released. A delayed event alone does not prove stock was released; first inspect the recorded payment and allocation outcome.
+Trigger: payment is verified successful after pending-payment stock or promotion capacity was released. A delayed event alone does not prove release; first inspect recorded payment, allocation, and promotion outcomes.
 
 1. Match the verified payment to its existing order and attempt; reconcile amount/currency and previous outcomes.
-2. If success and allocation were already committed, handle repeated notification without another stock change, charge, or refund.
-3. If this is eligible reservation-expiry recovery, attempt all-or-nothing reacquisition of the original variants/quantities for that order. Preserve the confirmed commercial snapshot and do not create another charge.
-4. If all stock is reacquired, commit the paid order's allocation and allow normal fulfillment.
-5. If full recovery definitively fails, release provisional recovery holds, cancel fulfillment, and route the payment to technical compensation.
+2. If success, stock, and applicable promotion usage were already committed, handle repeated notification without another stock/use change, charge, or refund. Reuse a valid already-recorded order use rather than consuming another one.
+3. For eligible reservation-expiry recovery, recover the exact original variants/quantities and the original promotion use when applicable. Preserve the accepted snapshot; do not charge again, drop the discount, substitute items, or exceed the promotion limit.
+4. Commit fulfillment only when all required stock and promotion recovery succeeds coherently. No promotion is required for an order that originally had none.
+5. If stock or original promotion capacity definitively cannot be recovered, release provisional recovery resources safely, cancel fulfillment, and route captured funds to the qualifying compensation policy. Do not leave stock allocated for a purchase being compensated.
 6. If payment, stock, or prior compensation is uncertain or conflicts with another recorded outcome, reconcile or require review before proceeding.
 
 Reservation expiry is distinct from an explicit customer/staff cancellation or a definitive payment decline. Do not use this recovery rule to revive an intentionally cancelled or definitively declined order, an already compensated order, or a purchase already committed to a conflicting terminal outcome. Enforce one coherent fulfillment/compensation outcome under concurrent callbacks and jobs. Exact states and cancellation interactions require the final lifecycle specification.
 
 ## Qualified automatic compensation
 
-DEC-049 creates a narrow exception to human refund approval. The checkout qualifying scenario is verified late payment for an order whose original stock cannot be fully reacquired and whose fulfillment is cancelled. DEC-068 additionally permits compensation limited to late exchange extra payment when exact eligible replacement recovery cannot be performed; the original returned-item value is accounted for separately. See [late exchange extra-payment recovery](returns-and-exchanges.md#wf-exc-003-recover-late-exchange-extra-payment). Other technical-failure categories require explicit definition before automatic processing; do not interpret every exception or timeout as qualifying.
+DEC-049 creates a narrow exception to human refund approval. Checkout qualifying scenarios are verified late payment with failed exact stock recovery or, under DEC-087, failed original promotion-capacity recovery, with fulfillment cancelled. The eligible captured purchase amount is refunded without increasing its accepted price or bypassing the promotion limit. If a use was already consumed, compensation does not restore it; if no use could be recovered/consumed, do not invent a successful redemption or exceed the cap to record the refund.
+
+DEC-068 separately permits compensation limited to late exchange extra payment when exact eligible replacement recovery cannot be performed; the original returned-item value is accounted for separately. See [late exchange extra-payment recovery](returns-and-exchanges.md#wf-exc-003-recover-late-exchange-extra-payment). Further technical-failure categories require explicit definition; do not interpret every exception or timeout as qualifying.
 
 Determine eligibility from verified payment, order, inventory, and compensation records. A caller's label or reason alone cannot authorize the exception. Limit compensation to the eligible, captured and not-already-refunded payment amount. Preserve duplicate protection under retries and uncertainty, and record the system actor, policy/reason, related records, requested amount, provider outcome, and reconciliation status without secrets.
 
@@ -143,6 +148,15 @@ Detailed payment/order states, allocation timing, and any additional compensatio
 5. Only after a new final confirmation, create the new order and its own fixed fifteen-minute reservation using normal admission rules.
 
 Repeated delivery of a decline must not create another order. A repeated request belonging to the original purchase is not evidence of a new customer confirmation. If later verified evidence conflicts with the recorded decline, reconcile and require review rather than reopening the old order for payment or silently fulfilling both purchases. Exact provider outcome classification and attempt correlation belong to implementation design.
+
+## WF-CHK-004: accept a zero-total purchase
+
+1. Derive the final zero total from authoritative prices, the eligible single promotion, delivery, and illustrative tax. A client flag or altered amount cannot choose this path.
+2. Apply normal customer/guest authorization, verified-account gate when applicable, region/delivery eligibility, current quote review, and complete stock/promotion admission.
+3. On successful acceptance, preserve the zero-value commercial snapshot, consume applicable promotion use once, and commit stock without waiting for payment. Record no payment required; do not create a provider charge or fabricate a provider transaction/success callback.
+4. Permit normal authorized fulfillment. Replays must resume the same accepted outcome rather than create another order, stock allocation, or promotion use. Partial/unknown admission must be reconciled or safely released without leaving an invented completed order.
+
+Stale unpaid-hold cleanup cannot release an accepted zero-total order's committed stock or consumed use. Cancellation/return permissions and inspection rules remain applicable. With no captured funds, do not invent a monetary refund or provider payout; preserve nonfinancial case and stock outcomes separately. Exact state names, technical coordination, and any later exchange settlement require design.
 
 ## Cancellation boundary
 
@@ -185,7 +199,12 @@ The following are planned cases, not executed tests:
 - **TV-CHK-027:** Partial/full cancellation and partial/full refunds after successful payment leave the promotion use consumed.
 - **TV-CHK-028:** A minimum-spend check includes only eligible pre-code item amounts; ineligible lines, delivery, and illustrative tax cannot satisfy it. Later partial cancellation/refund does not reprice retained items.
 - **TV-CHK-029:** A stock/promotion admission failure leaves no failed-attempt provisional holds or charge; limited capacity cannot leak across demonstration workspaces or be silently bypassed by late-payment stock recovery.
+- **TV-CHK-030:** Stock/promotion expiry shares the original fixed fifteen-minute deadline despite refresh, replay, or staggered work; stale release cannot undo committed stock or consumed usage.
+- **TV-CHK-031:** Verified late payment recovers both original stock and required promotion use without price increases or cap bypass; duplicate events reuse valid recorded usage.
+- **TV-CHK-032:** Failed late promotion recovery cancels fulfillment, releases provisional resources, and compensates only eligible captured funds once; it cannot invent a redemption or both fulfill and compensate.
+- **TV-CHK-033:** A server-derived zero total passes normal admission, commits stock, and consumes applicable promotion use once without any provider charge or fabricated transaction.
+- **TV-CHK-034:** Client amount manipulation, retry, unknown admission, or stale expiry cannot bypass zero-total gates, duplicate acceptance, or release its committed resources; no captured funds means no fabricated monetary refund.
 
 ## Next decisions
 
-Define payment/order states, recovery races, quote validity, exact promotion time boundaries/product mapping, promotion-hold duration and late quota recovery, zero-total orders, monetary allocations, stock consumption, return evidence/exceptions, and exchange tax/settlement. Final-confirmation promotion reservation, payment consumption, unpaid release, no paid-use restoration, and pre-code eligible-item minimum are confirmed alongside existing rules. Additional automatic-compensation reasons require explicit rules. Concrete provider behavior belongs on implementation branches after validation.
+Define detailed states, rule-edit/partial recovery races, quote validity, exact promotion time/product mapping, monetary allocations, stock consumption, return evidence/exceptions, and exchange tax/settlement. Shared fifteen-minute expiry, combined late stock/promotion recovery and qualified compensation, and zero-total acceptance are confirmed alongside existing rules. Further compensation reasons require explicit policy. Concrete provider behavior belongs on implementation branches after validation.
