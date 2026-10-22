@@ -31,6 +31,8 @@ The sample catalog supplies the evidence for [search interpretation and evaluati
 
 At sign-in, matching-variant guest and saved-account quantities are added for review under DEC-133 / PQA-146. This changes requested basket quantities, not inventory availability or reservations. Follow the [basket continuity workflow](access-and-identity.md#basket-continuity-at-sign-in-wf-acc-001) for merge rules and remaining conflict/retry details.
 
+DEC-136 / PQA-149 saves a successful merge once to the account and retires the guest basket only after that save succeeds. Failed saving preserves recoverable originals; uncertain/repeated attempts cannot apply the same guest quantities again. This persistence rule does not reserve stock or remove checkout review/validation gates.
+
 If the merged request exceeds available stock, DEC-134 / PQA-147 keeps the requested quantity visible with a shortage flag and permits customer edit/removal. Block checkout while the quantity remains unavailable; do not silently reduce it or delete the line to fit inventory. The basket still holds no stock, and final checkout validates current availability.
 
 For a variant no longer offered for sale, DEC-135 / PQA-148 retains an explained unavailable line after merge and requires customer removal before checkout. Do not substitute another variant or silently remove the selection. Stock availability does not override saleability. This does not specify broader product visibility, deletion, or historical-data retention.
