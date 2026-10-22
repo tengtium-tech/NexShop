@@ -63,6 +63,10 @@ Verify no-card signup, activation, deployment, and continued use for every hosti
 
 Research checked in October 2026: [Render's free-service documentation](https://render.com/docs/free) describes idle sleep after fifteen minutes, about one minute to start again, and 750 monthly free instance-hours shared per workspace. It describes free-service suspension on bandwidth exhaustion without a payment method. These are documented constraints, not account/deployment verification; their implications for multiple services and the sixty-second target still need testing.
 
+### Provider composition
+
+DEC-121 / PQA-124 allows hosting and data dependencies to span multiple providers. The existing candidate list remains a proposal, not an approved deployment. Verify no-card/$0 eligibility for each dependency and test the assembled combination for connectivity, transfer/operation limits, end-to-end latency, sleep/suspension recovery, and the sixty-second startup target. Several microservices may use one provider while preserving independent deployment and data ownership; a different provider per service is not required.
+
 ### Startup acceptance target: not measured
 
 The shared DEC-118 / PQA-121 target is a usable authorized demonstration visit within sixty seconds from the visitor's startup action, with visible progress and retry if that target is exceeded. No candidate above has been deployed or measured against this target. Validate end-to-end readiness, including service wake-up and isolated sample-state initialization, under the strict $0 constraints; a frontend page alone does not prove the visit is usable.
