@@ -66,6 +66,8 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | FR-ACC-040 | When sign-in merges a guest basket and saved account basket, add quantities for the same sellable variant and show the combined basket for review. Different variants remain distinct; checkout stock validation still applies. |
 | FR-ACC-041 | If a merged basket requests more stock than currently available, retain the requested quantity and flag the shortage. Allow customer edit/removal and block checkout while that quantity is unavailable; never silently reduce or remove the line to fit stock. |
 | FR-ACC-042 | Retain a variant no longer offered for sale as an unavailable merged-basket line with an explanation. Require customer removal before checkout; do not silently remove the line or substitute a different variant. |
+| FR-ACC-043 | Save the combined account basket once when merge succeeds, without requiring an extra acceptance action before saving, then present it for review. Retire the guest basket only after the account save succeeds. |
+| FR-ACC-044 | A failed save must not lose the original baskets. Reconcile uncertain or repeated merge attempts before reapplying guest quantities; never add the same guest contribution twice or claim a save succeeded without confirmation. |
 
 ## Initial journey catalog
 
@@ -93,7 +95,11 @@ DEC-134 / PQA-147 selects retaining the requested quantity when stock is insuffi
 
 DEC-135 / PQA-148 selects retaining a variant no longer offered for sale as an unavailable line. Explain why it cannot be purchased and require the customer to remove it before checkout. Do not silently drop the selection or replace it with another color, layout, or variant. Existing stock does not make an unsellable variant eligible for purchase. This rule concerns basket review; broader catalog visibility and retention design are not selected here.
 
-The customer must be able to review resulting items, quantities, current prices, and availability before checkout. Stock validation is still required; a combined quantity is shopping intent, not proof of availability or a stock reservation. Do not silently lose a guest basket or silently complete a purchase. Concurrent basket updates, replay handling, merge persistence, and when the consumed guest basket is cleared remain open. Addition describes one merge's result, not permission to apply the guest quantity again on retries.
+DEC-136 / PQA-149 selects saving the combined account basket once when the merge succeeds, then showing it for review. No separate Accept merged basket action is required before persistence. Retire the source guest basket only after confirmed successful saving to the account. Retirement means it cannot contribute again to a repeated merge; exact storage cleanup is a later design detail.
+
+If saving definitively fails, preserve the original baskets for recovery and do not report the combined basket as saved. If the result is uncertain, reconcile the authoritative outcome before reapplying guest quantities; a lost response does not prove the merge failed. Retrying or signing in again must not add the same guest contribution twice. Detailed concurrent-edit behaviour, operation/version contracts, reconciliation, and cleanup remain under OPEN-013.
+
+The customer must be able to review resulting items, quantities, current prices, and availability before checkout. Saving the merged basket does not itself satisfy that review or place an order. Stock validation is still required; a combined quantity is shopping intent, not proof of availability or a stock reservation. Preserve normal account ownership and demonstration-workspace isolation throughout merging and recovery.
 
 ## Guest order verification: WF-ACC-002
 
@@ -285,11 +291,14 @@ The following are planned acceptance cases, not executed tests:
 - **TV-ACC-042:** With the frontend reachable and the backend unavailable, the project overview and valid documentation/source links remain accessible, the live demo is labeled unavailable, and retry is offered without requiring backend initialization to render the fallback.
 - **TV-ACC-043:** The fallback does not claim a usable visit or a met startup target, promise recovery from retry, replay commerce actions, reset existing visits, or imply availability during frontend failure; verify intended audience access to linked resources.
 
-- **TV-ACC-044:** Matching-variant guest quantity two and account quantity three produce requested quantity five for review; distinct variants stay separate. The merged basket does not reserve stock, freeze prices, place an order, or bypass checkout stock checks. Retry/concurrent-merge acceptance details remain pending under OPEN-013.
+- **TV-ACC-044:** Matching-variant guest quantity two and account quantity three produce requested quantity five for review; distinct variants stay separate. The merged basket does not reserve stock, freeze prices, place an order, or bypass checkout stock checks. TV-ACC-047 through TV-ACC-048 cover the confirmed save/retry invariants; detailed concurrent-edit/recovery design remains under OPEN-013.
 
 - **TV-ACC-045:** A merged request for five units with only three available retains five and flags the shortage. The customer may edit/remove the line; checkout remains blocked while a requested quantity is unavailable. No silent quantity reduction/removal, reservation, charge, or order occurs, and later stock changes require normal current-stock validation.
 
 - **TV-ACC-046:** A no-longer-sold variant remains visible as an explained unavailable line after merge, blocks checkout until customer removal, and is neither silently dropped nor replaced by another variant. Available stock alone cannot bypass its unsellable state; other basket lines remain intact.
+
+- **TV-ACC-047:** A successful merge saves the combined account basket once and presents it for review without an extra acceptance action. The guest basket is retired only after saving; repeated attempts or later sign-in cannot apply that same guest contribution again.
+- **TV-ACC-048:** A definitive save failure leaves the original baskets recoverable and does not display false success. An uncertain response is reconciled before reapplying guest quantities, without duplicate addition, loss of ownership, or cross-workspace access; detailed recovery mechanics remain to be designed.
 
 ## Next decisions
 
