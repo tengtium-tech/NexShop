@@ -101,6 +101,8 @@ This rule concerns an ambiguous possible constraint; it does not establish that 
 
 The baseline requires a judged query set and comparison with keyword search. Record queries, catalog/variant evidence, expected constraints, relevance judgments, active mode, and actual outcomes when evaluation is implemented. Separate hard-filter correctness from ranking quality: a constraint violation cannot be justified by a strong relevance score.
 
+Use the confirmed [initial sample catalog](catalog-and-inventory.md#initial-sample-catalog): twenty-four fictional products across keyboards, mice, headsets, webcams, USB hubs, and chargers, with variants counted separately. Interpret and explain against its stored sample facts; do not present those specifications as measured real-product claims. Exact product/attribute data, evaluation queries, and judgments still need preparation. Catalog size alone does not prove ranking quality or search coverage.
+
 The exact query set, judgment scale, ranking metrics, result count, no-match threshold, latency/startup targets, and release acceptance thresholds remain open. Do not publish improvements or performance figures before measurement. Concrete model/runtime research and free deployment verification belong to the implementation branch.
 
 ## Verification catalog
