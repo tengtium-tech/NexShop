@@ -95,6 +95,9 @@ Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. This registe
 | PQA-089 | How long does an unpaid limited promotion reservation last? | Share the checkout stock reservation's original fixed fifteen-minute deadline. Refresh does not extend it; unpaid expiry releases the promotion hold. |
 | PQA-090 | What if verified late payment cannot recover original promotion capacity? | Try to recover both the exact stock and the original promotion use. If capacity cannot be recovered, cancel and automatically refund the captured payment as an explicit technical-compensation case, with duplicate protection and an audit record. Do not increase the accepted price or bypass the global limit. |
 | PQA-091 | Can checkout accept a zero final total? | Yes. Validate normal admission, record a zero-value order, consume any applicable promotion use once on acceptance, and commit stock without a payment-provider charge or invented provider transaction. |
+| PQA-092 | Can natural-language requests become visible search filters? | Yes. Extract supported category, price, and catalog-attribute filters, show the interpretation for review/editing, and enforce confirmed filters as hard constraints. |
+| PQA-093 | What happens when semantic search is temporarily unavailable? | Automatically use a clearly labeled keyword fallback while preserving the same hard filters and the strict $0 budget. Show the active mode rather than presenting fallback as semantic results. |
+| PQA-094 | What happens when no products match the hard filters? | Explain the empty result and offer editable filters. The shopper explicitly changes constraints; never relax them silently or insert outside-filter alternatives as matches. |
 
 ## Baseline and outstanding detail
 

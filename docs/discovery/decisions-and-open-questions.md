@@ -94,6 +94,9 @@ Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. Confirmed re
 | DEC-086 | Unpaid promotion and stock reservations share the checkout's original fixed fifteen-minute deadline without refresh extension; expiry releases the unused promotion hold | PQA-089 |
 | DEC-087 | Verified late checkout payment requires exact stock and original promotion-use recovery; unrecoverable promotion capacity cancels fulfillment and permits audited, duplicate-protected automatic captured-payment compensation without increasing price or bypassing the limit | PQA-090 |
 | DEC-088 | Accept zero-total orders after normal admission, consume applicable promotion use once on acceptance, and commit stock without a provider charge or fabricated provider transaction | PQA-091 |
+| DEC-089 | Extract supported natural-language category, price, and catalog-attribute filters visibly for review/editing; confirmed filters are hard constraints | PQA-092 |
+| DEC-090 | When semantic search is temporarily unavailable, automatically use clearly labeled keyword fallback with the same hard filters and no paid dependency | PQA-093 |
+| DEC-091 | Empty filtered search explains no matches and offers editable constraints; relaxation requires the shopper's explicit change, without outside-filter alternatives presented as matches | PQA-094 |
 
 ## Proposed technical direction, not finalized
 
@@ -133,7 +136,7 @@ These checks apply to every implementation. Provider names, research links, and 
 | OPEN-005 | What staff review, detailed allocation, and payment/inventory adjustments apply to cancellation? | Whole/partial scope, original-method refunds, original net item amounts/test tax, retained delivery while items remain, and full-paid-amount whole-order pre-dispatch refunds are confirmed. Rounding/discount allocation, prior adjustments, allocation release, pending-payment changes, and concurrency details remain open |
 | OPEN-006 | What return handling, exception, and exchange recovery details remain? | Thirty-elapsed-day inclusive request/report deadlines, fourteen-day authorized-return handover, standard/fault refund components, whole/partial quantities, shipping responsibility, exchange rules, and operations/admin authority are confirmed. Delivery correction and handover proof/exception handling, fault evidence/overrides, instructions/receipt handling, resale criteria/disposition, detailed tax/quote/quantity allocation, and recovery transitions remain open |
 | OPEN-007 | What shipping origin, supported services, quote validity, parcel assumptions, and tracking transitions are used? | Test quotes/labeled simulator fallback and contiguous-US/DC destination scope are confirmed; detailed address/service validation, exact rates, post-acceptance failures, and fulfillment details remain open |
-| OPEN-008 | What queries and relevance criteria evaluate semantic search? | Makes search relevance engineering measurable |
+| OPEN-008 | What search vocabulary, presentation, and evaluation rules remain? | Visible supported filter extraction, hard confirmed constraints, labeled keyword fallback, and explicit no-match editing are confirmed. Price basis, result grouping, ambiguous interpretation, supported attributes/operators, sample judgments, relevance thresholds, and latency targets remain open |
 | OPEN-009 | What startup delay and unavailable-provider behavior are acceptable for recruiters? | Determines deployment acceptance rather than merely successful provisioning |
 | OPEN-010 | Which completed capabilities define each public release? | Keeps phased delivery honest while preserving the full requested scope |
 | OPEN-011 | What expiry/attempt limits and linking eligibility rules apply to guest orders? | Email-code proof, opt-in linking, and account-only access after linking are confirmed; changed-email and already-linked-order cases remain open |
@@ -146,6 +149,8 @@ These checks apply to every implementation. Provider names, research links, and 
 Select identity behavior, service/data boundaries, observability requirements, and notification behavior during shared design. Concrete implementation choices belong to implementation branches and must remain consistent with the shared baseline. The first [implementation branch](https://github.com/tengtium-tech/NexShop/tree/nexshop-react-csharp) has been created for documentation and future code. Repository and Project visibility remain private. Future public visibility, additional variants, and detailed versions/configuration remain open. Record actual resources and URLs only after creation.
 
 ## History
+
+22 October 2026: Documented visible natural-language filters, hard constraint enforcement, labeled keyword fallback, and no-match editing without silent relaxation (DEC-089 through DEC-091).
 
 22 October 2026: Documented shared checkout stock/promotion expiry, compensation for failed late promotion recovery, and zero-total acceptance without provider charges (DEC-086 through DEC-088).
 

@@ -1,6 +1,6 @@
 # NexShop documentation
 
-Baseline v0.1 | 21 October 2026
+Baseline v0.1 | 21 October 2026 | Updated: 22 October 2026
 
 **Implementation branch:** React frontend and C# backend. Start with the [implementation profile](technical/implementation-profile.md) for branch-specific technology, provider candidates, and verification status. The shared product baseline remains on [main](https://github.com/tengtium-tech/NexShop/tree/main).
 
@@ -20,6 +20,7 @@ This is the shared record for NexShop's discovery, confirmed decisions, delivery
 8. [Shipping and fulfillment specification](product/shipping-and-fulfillment.md) — test quotes, labeled simulator fallback, and fulfillment boundaries; details in progress
 9. [Cancellation and refunds specification](product/cancellation-and-refunds.md) — whole/partial cancellation and standard refund components; detailed allocations and fault cases pending
 10. [Returns and exchanges specification](product/returns-and-exchanges.md) — standard returns and exchange reservation, item valuation, and dispatch gates; detailed recovery and handling in progress
+11. [Search and discovery specification](product/search-and-discovery.md) — visible query filters, hard constraints, labeled keyword fallback, and no-match behavior; evaluation details in progress
 
 Return to the [project overview](../README.md).
 
@@ -28,7 +29,7 @@ Return to the [project overview](../README.md).
 | Artifact | Status |
 | --- | --- |
 | Project brief and discovery baseline | Documented project requirements |
-| Product behavior and acceptance specifications | Access/identity, catalog/inventory, checkout/payment, shipping/fulfillment, cancellation/refund, and return/exchange specifications in progress; remaining workflows and detailed acceptance rules pending |
+| Product behavior and acceptance specifications | Access/identity, catalog/inventory, checkout/payment, shipping/fulfillment, cancellation/refund, return/exchange, and search/discovery specifications in progress; remaining workflows and detailed acceptance rules pending |
 | Service boundaries and contracts | Candidate design; not finalized |
 | Free hosting feasibility | Not verified by an actual deployment |
 | GitHub repository | `tengtium-tech/NexShop`, initially private |
