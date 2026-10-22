@@ -86,7 +86,7 @@ Before implementing message exchange, specify the participating roles, inbound/o
 
 **TV-DAT-001 (planned):** Validate representative supported messages against the selected profile and check their mapping to authoritative commerce data. Include invalid required fields, identifiers, quantities/totals and duplicate messages where applicable. Publish validation evidence before describing the supported scope as conformant. An illustrative file or field mapping alone is insufficient evidence.
 
-Candidate research references: [X12 transaction sets](https://x12.org/products/transaction-sets), [X12 licensing program](https://x12.org/products/licensing-program), and [UN/EDIFACT overview](https://unece.org/trade/documents/2023/10/executive-guide-unedifact). These describe potential standards; no candidate or paid license is selected. Verify applicable access, usage and publication terms within the $0 budget before committing to one.
+The [EDI standards evaluation](../technical/edi-standards-evaluation.md) compares X12, UN/EDIFACT and UBL against documentation access, licensing and validation needs. DEC-141 / PQA-154 confirms there is no required standard or partner guide. UBL 2.4 is the researched recommendation for review; no candidate or paid license is selected. Verify applicable access, usage and publication terms within the $0 budget before committing to one.
 
 ## Proposed screen inventory
 
