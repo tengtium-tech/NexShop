@@ -2,7 +2,7 @@
 
 Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-060, DEC-063, DEC-064, DEC-068, DEC-074 through DEC-078, DEC-084, DEC-087, DEC-088, DEC-102 through DEC-104; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-063, PQA-066, PQA-067, PQA-071, PQA-077 through PQA-081, PQA-087, PQA-090, PQA-091, PQA-105 through PQA-107. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
+References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-060, DEC-063, DEC-064, DEC-068, DEC-074 through DEC-078, DEC-084, DEC-087, DEC-088, DEC-102 through DEC-104, DEC-110, DEC-111; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-063, PQA-066, PQA-067, PQA-071, PQA-077 through PQA-081, PQA-087, PQA-090, PQA-091, PQA-105 through PQA-107, PQA-113, PQA-114. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
 
 ## Confirmed cancellation boundary
 
@@ -11,6 +11,8 @@ Customers may cancel the whole order, individual items, or part of an item's qua
 Standard return requests have a fixed inclusive deadline of recorded delivery plus thirty times twenty-four hours, independent of visitor timezone. Opened items may qualify after reasonable tryout if inspection finds them undamaged with required accessories. Defect and delivery-damage cases use separate evidence/review under the same report cutoff. Authorized return shipments require recorded carrier handover within fourteen days of authorization. See [returns and exchanges](returns-and-exchanges.md). Item/delivery refund components are confirmed below; detailed allocations and exchange settlement still require specification.
 
 Every action requires ownership and role authorization. Unlinked guest orders use the selected email-code access flow; linked orders require the owning account. An order reference alone cannot authorize cancellation or reveal protected data. See [access and identity](access-and-identity.md).
+
+An accepted original order's address remains fixed (DEC-110 / PQA-113). A customer needing a different address uses eligible cancellation and a new reviewed purchase; this does not extend the packing/dispatch cutoff, make a pending refund complete, or transfer the old purchase's stock/price/promotion entitlement. See [accepted delivery address](shipping-and-fulfillment.md#accepted-delivery-address). Communicate actual cancellation and refund progress through [customer notifications](customer-notifications.md), keeping approval and verified refund completion distinct.
 
 ## Requirements
 

@@ -115,6 +115,8 @@ Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. Confirmed re
 | DEC-107 | With no delivery recorded, accept non-delivery reports at or before recorded carrier handover plus sixty elapsed days; timely reporting starts investigation without inventing delivery evidence | PQA-110 |
 | DEC-108 | Operations staff or an administrator may confirm loss/non-receipt after evidence review, recording the finding, evidence, and actor in an audit record; ordinary refund approval remains separate | PQA-111 |
 | DEC-109 | Late arrival after a refund/replacement has started requires a recorded staff review before further action, preventing further duplicate remedies where possible without automatically charging the customer | PQA-112 |
+| DEC-110 | Keep an accepted order's delivery address fixed; use cancellation under existing cutoffs/refund rules and a separately admitted new order for a different address | PQA-113 |
+| DEC-111 | Provide authoritative order/case progress plus in-app and email milestone updates; route demonstration messages only to the visit's private synthetic inbox, with normal email delivery unverified at $0 | PQA-114 |
 
 ## Proposed technical direction, not finalized
 
@@ -139,7 +141,7 @@ The first branch has a separate private [implementation Project](https://github.
 | VERIFY-007 | semantic search runtime | Compact model licensing, resource use, query latency, deployment fit, relevance evaluation, and truthful keyword fallback |
 | VERIFY-008 | Optional free hosted inference | Current free quota, account prerequisites, no paid overage, privacy, and fallback behavior |
 | VERIFY-009 | Test payment integration | Account eligibility, usable test credentials, signed callback delivery after cold start, and test refund behavior |
-| VERIFY-010 | Normal customer email delivery | Free account access, sender validation, quotas, delivery/retry behavior, verification/recovery usability, and separation from synthetic sample inboxes |
+| VERIFY-010 | Normal customer email delivery | Free account access, sender validation, quotas, delivery/retry behavior, verification/recovery and commerce-update usability, and separation from synthetic sample inboxes |
 
 These checks apply to every implementation. Provider names, research links, and candidate-specific findings belong in the [implementation profile](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/technical/implementation-profile.md). Published quotas alone do not establish deployment feasibility or guarantee future free access. Record dated official sources and actual deployment results on the implementation branch when verification occurs. Do not copy unverified limits into service acceptance promises.
 
@@ -161,6 +163,7 @@ These checks apply to every implementation. Provider names, research links, and 
 | OPEN-012 | What proof/session limits, enrollment details, identity checks, and last-administrator recovery procedure apply? | Customer email-code verification/recovery, staff factor/recovery codes, and different-administrator emergency authorization are confirmed; detailed timing, owner procedure, and session invalidation remain open |
 | OPEN-013 | How are duplicate basket lines and concurrent sign-in merges reconciled? | Combine-and-review is confirmed; quantity combination, conflict handling, and replay/concurrency rules require specification |
 | OPEN-014 | What detailed promotion recovery and monetary allocation rules apply? | Rule types/capping, administrator management, pre-code minimum, shared fifteen-minute hold, normal/zero-total consumption, unpaid release, no paid-use restoration, and failed late-quota compensation are confirmed. Exact code time/product mapping, rule-edit/partial recovery races, cent/unit allocations, and exchange adjustments remain open |
+| OPEN-015 | What notification events, recipients, templates, timing, and recovery rules apply? | Order/case pages remain authoritative; in-app and email milestone updates and isolated synthetic demo messages are confirmed. Exact event list, contact changes, content, deduplication, retry limits, retention, and customer controls need design; real delivery at $0 remains unverified |
 
 ## Open implementation and publication decisions
 
