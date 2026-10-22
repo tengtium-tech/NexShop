@@ -126,6 +126,12 @@ DEC-123 / PQA-126 sets the initial verification target at three simultaneous ind
 
 DEC-124 / PQA-127 selects a busy message and retry for new demonstration startup during detected temporary overload, without a waiting queue. Detailed detection/admission thresholds and retry reconciliation remain open. Distinguish temporary overload from exhausted quotas, outages, uncertain initialization, and commerce-action recovery; neither this decision nor the three-visitor target authorizes resetting existing visits or changing the sixty-second startup target.
 
+### Backend-unavailable overview: not implemented
+
+DEC-128 / PQA-136 requires the reachable frontend to retain the project overview and valid documentation/source links, clearly mark the live demo unavailable, and offer retry when the backend is unavailable. Verify that the static frontend candidate can render this fallback without successful backend calls under VERIFY-001 and VERIFY-002. Links must be accessible to their intended audience; current private repository/Project access is not public recruiter access.
+
+Follow FR-ACC-039 and planned TV-ACC-042 through TV-ACC-043 in the [shared access specification](../product/access-and-identity.md#backend-unavailable-overview). A visible fallback does not count as a usable visit, satisfy the sixty-second target, authorize commerce replay/reset, or promise uptime if frontend hosting fails. Status detection, retry reconciliation, and actual hosting behaviour remain unverified. No fallback or deployment has been created.
+
 ## Provider research references
 
 Existing research pointers, carried forward in October 2026; recheck current terms during account and deployment validation:
