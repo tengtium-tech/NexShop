@@ -44,7 +44,7 @@ These preserve the existing implementation candidates without imposing them on f
 
 | Check | Candidate | Required evidence |
 | --- | --- | --- |
-| VERIFY-001 | Cloudflare Pages for the static frontend | Account access, build limits, deployment, and usable public entry point |
+| VERIFY-001 | Cloudflare Pages for the static frontend | No-card eligibility, build limits, deployment, assigned host-provided hostname, public secure access, and a usable entry point without domain purchase |
 | VERIFY-002 | Separate Render Free web services | Account service limits, shared running-hour allowance, memory, cold starts, authenticated service calls, worker wake/catch-up, and suspension behavior without payment method |
 | VERIFY-003 | Neon Free PostgreSQL | Storage/compute/transfer quotas, per-service access, connection budget, sleep, and export/restore |
 | VERIFY-004 | Upstash Free Redis | Free account access, operation/bandwidth/storage quotas, compatibility, expiry, and quota-exhaustion behavior |
@@ -62,6 +62,10 @@ All hosting choices remain unverified candidates. A shipping-provider account ha
 Verify no-card signup, activation, deployment, and continued use for every hosting dependency. Exclude candidates requiring a payment card for any required step, even on a free plan. Published no-payment-method quota behavior alone does not prove that this account can activate a usable deployment without a card.
 
 Research checked in October 2026: [Render's free-service documentation](https://render.com/docs/free) describes idle sleep after fifteen minutes, about one minute to start again, and 750 monthly free instance-hours shared per workspace. It describes free-service suspension on bandwidth exhaustion without a payment method. These are documented constraints, not account/deployment verification; their implications for multiple services and the sixty-second target still need testing.
+
+### Public demonstration address
+
+DEC-122 / PQA-125 selects the chosen host's supplied address for the first public demonstration, without a domain purchase. No concrete hostname is assigned or reserved here. Confirm the actual address, public secure access, and usable entry point during deployment under VERIFY-001, then publish the verified link in recruiter instructions. This choice does not select the frontend candidate or prove the backend/dependencies are deployed.
 
 ### Provider composition
 
