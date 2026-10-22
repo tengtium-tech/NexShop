@@ -65,7 +65,20 @@ Research checked in October 2026: [Render's free-service documentation](https://
 
 ### Normal email: Brevo feasibility
 
-DEC-126 through DEC-127 / PQA-129 through PQA-130 record no available owned domain and a request to evaluate Brevo for normal customer email. The website remains on its future host-provided address. Brevo is a candidate for verification/recovery and commerce notifications, not an approved or integrated delivery service. Account existence, activation, sender verification, and successful external delivery have not been established.
+DEC-126 through DEC-127 / PQA-129 through PQA-130 record no available owned domain and a request to evaluate Brevo for normal customer email. The website remains on its future host-provided address. Brevo is a candidate for verification/recovery and commerce notifications, not an approved or integrated delivery service. An existing account and one verified sender mailbox are now confirmed by authenticated dashboard inspection (PQA-131); transactional sending readiness, no-domain delivery suitability, and external delivery remain unverified.
+
+#### Account inspection evidence: October 2026
+
+| Area | Observed status | Limit of the evidence |
+| --- | --- | --- |
+| Account access | An authenticated account dashboard was accessible. | No private account identifier or mailbox address is published here. |
+| Plan/allowance | The Campaign usage and plan panel displayed Free plan with 300 emails remaining. | This does not establish transactional activation, actual sending, or whether a payment method was previously attached; no billing change was made. |
+| Sender | The Senders page contained one verified public-mailbox sender and a sender-requirements warning. | Mailbox verification is not authenticated ownership of its public domain, proof of compliant inbox delivery, or evidence of the actual rewritten From address. |
+| Sending prerequisite | The dashboard explicitly required phone verification before the first campaign or messages. | Completion is pending; no phone number or verification code is stored here. |
+| Transactional setup | Transactional Email / Real time opened the Configuration and Verification setup flow. | No explicit activated/sending-ready outcome or successful send was observed. |
+| External-delivery proof | No controlled delivery test was performed during the read-only inspection. | VERIFY-010 remains open; credentials, keys, recipients, and message content were not published or configured by this inspection. |
+
+Complete the required phone verification directly in Brevo before investigating remaining activation/setup. Then verify a controlled recipient and actual delivered message, including displayed sender and spam handling. Do not treat this partial account evidence as a completed integration or permanent no-domain delivery solution.
 
 Published-source research checked in October 2026:
 
@@ -78,7 +91,7 @@ Published-source research checked in October 2026:
 | Quotas and branding | The daily allowance resets without rollover. The Free-plan FAQ describes a transactional retry queue of up to 1,000 additional messages and provider branding. [Free-plan limits](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan) | Queue/delay behavior, quota accounting, actual message appearance, and handling of expired verification/recovery codes. No paid quota increase is permitted. |
 | Integration route | The transactional HTTPS endpoint supports sending and returns message identifiers for tracking. [API reference](https://developers.brevo.com/reference/send-transac-email) | A server-side controlled proof, actual inbox outcomes, duplicate/unknown-result handling, delivery events, and compatibility with the selected host. API acceptance is not proof of inbox delivery. |
 
-Start verification with an owned test mailbox and the actual Free account settings; record outcomes without publishing mailbox addresses, credentials, codes, or message bodies containing secrets. The requested investigation does not establish that an account or API credential already exists. Keep keys server-side and outside source control when configuration becomes necessary.
+Continue verification with an owned test mailbox and the actual account settings; record outcomes without publishing mailbox addresses, credentials, codes, or message bodies containing secrets. An existing account is confirmed; integration credentials and successful sending remain unverified. Keep keys server-side and outside source control when configuration becomes necessary.
 
 Normal codes remain subject to their purpose and expiry even if provider queues delay mail; a late message cannot silently extend proof validity. Demonstration personas continue using only their visit's private synthetic inbox and do not consume real-email sends. Exact expiry/retry/quota handling still needs shared design. VERIFY-010 remains open until no-card eligibility, no-domain sending suitability, and real delivery/recovery evidence are recorded. If the candidate cannot meet these conditions, record the finding without buying a domain or claiming synthetic inbox operation proves normal email works.
 
