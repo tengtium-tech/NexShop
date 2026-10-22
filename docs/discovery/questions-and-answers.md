@@ -112,7 +112,10 @@ Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. This registe
 | PQA-106 | Which remedies follow staff-confirmed loss or non-receipt? | Offer replacement of the same items when stock permits, or an eligible refund. Refunds retain the established preparation and distinct-administrator approval rules. |
 | PQA-107 | What is refunded after an entire original parcel is confirmed lost or not received? | For an approved refund, return the full remaining amount paid for affected items, original delivery, and associated illustrative tax. Deduct prior refunds and reconcile pending refunds to prevent paying twice. |
 | PQA-108 | Who pays for a confirmed non-delivery replacement? | The store covers replacement of the same purchased variants and quantities, with no extra item charge or replacement delivery charge to the customer. |
-| PQA-109 | When must a delivered-but-not-received claim be reported? | Accept reports at or before recorded delivery plus thirty elapsed days. Staff still investigates; parcels with no recorded delivery need a separate rule. |
+| PQA-109 | When must a delivered-but-not-received claim be reported? | Accept reports at or before recorded delivery plus thirty elapsed days. Staff still investigates; timing without a delivery record is covered separately by PQA-110. |
+| PQA-110 | When must non-delivery be reported if no delivery is recorded? | Accept reports at or before recorded carrier handover plus sixty elapsed days. Timely submission starts investigation rather than automatically confirming loss; do not invent a delivery date. |
+| PQA-111 | Who may confirm loss or non-receipt after reviewing evidence? | Operations staff or a store administrator may record the finding and supporting evidence with an audit record. Refunds retain their separate distinct-administrator approval. |
+| PQA-112 | What if the original parcel arrives after a refund or replacement has started? | Record the late arrival and route it for staff review before further action. Prevent further duplicate remedies where possible and decide resolution without automatically charging the customer. |
 
 ## Baseline and outstanding detail
 
