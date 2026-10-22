@@ -57,6 +57,8 @@ This is a layout proposal, not a finalized service design or a request for empty
 
 ## Documentation sequence
 
+Current work under DEC-132 / PQA-145 is documentation and specification completion. Planning/executing the small deployment proof is deferred to later work. Continue product rules, workflows, state models, acceptance scenarios, and provider-independent architecture drafts; keep provider-dependent technical choices provisional and hosting feasibility unverified. The [specification completeness review](specification-completeness-review.md) records coverage and remaining work.
+
 1. Record discovery, questions, confirmed decisions, open details, audience, and constraints.
 2. Specify actors, permissions, product rules, complete workflows, state models, and acceptance scenarios.
 3. Prove free deployment and integration access with minimal executable slices; measure cold starts and recovery.
@@ -64,7 +66,7 @@ This is a layout proposal, not a finalized service design or a request for empty
 5. Convert accepted scope into dependent issues, milestones, and board views.
 6. Implement slices and update the specification with dated verification evidence.
 
-Identity implementation and inventory timing rules remain open. Stock reservations themselves are confirmed. Technical choices must not replace unanswered business rules with hidden defaults.
+Identity implementation and detailed inventory/payment recovery transitions remain open. Reservation admission and fixed checkout/exchange hold deadlines are already confirmed; do not reopen them as unanswered choices. Technical choices must not replace remaining unanswered business rules with hidden defaults.
 
 ## Workflow standard and initial catalog
 
