@@ -4,7 +4,7 @@ Version 0.1 | October 2026 | Status: scope established; detailed specification i
 
 ## Assessment
 
-NexShop follows the agreed documentation and repository structure. Discovery and the main product scope are established, and eight product specifications contain confirmed requirements, workflows, and planned verification scenarios. They are working specifications, not a completed implementation-ready baseline. The decision register still tracks fifteen open topic groups, each of which may contain several unresolved details.
+NexShop follows the agreed documentation and repository structure. Discovery and the main product scope are established. The [consolidated product specification](../product/product-specification.md) now provides a first draft covering scope, actors, main journeys, login-first sample-account entry, proposed screens/state outline and CAP-001 through CAP-010 release acceptance scenarios. Eight detailed domain specifications retain confirmed requirements, workflows and planned verification scenarios. These are working specifications, not a completed implementation-ready baseline. The decision register still tracks fifteen open topic groups, including engineering details that do not require individual discovery questions.
 
 This review summarizes existing records; it does not introduce new business rules, reopen confirmed decisions, claim agreement on draft designs, or report executed tests. DEC-132 / PQA-145 defers planning/executing the small deployment proof while documentation continues. Hosting and runtime acceptance remain unverified.
 
@@ -15,7 +15,7 @@ An open topic is not a count of questions requiring individual owner answers. Se
 | Layer | Current record | Assessment |
 | --- | --- | --- |
 | Project overview and discovery | Root overview, documentation index, discovery brief, Q&A, decision register | Present; confirmed scope and constraints are recorded |
-| Product specification | Eight domain documents under `docs/product/` | Present and in progress; detailed rules, transitions, and coverage remain |
+| Product specification | Consolidated first draft plus eight domain documents under `docs/product/` | Main screen/journey and acceptance outline present for review; detailed rules, transitions, and coverage remain |
 | Technical design and contracts | Shared ownership principles and branch-specific implementation profile | Candidate direction; finalized service boundaries, data models, API/event contracts, and architecture decisions are still needed |
 | Delivery management | Documentation plan, milestones, repository issues, shared Project, first implementation Project | Initial structure exists; detailed implementation tasks depend on completed specifications |
 | Operations and evidence | Hosting verification register and partial account observations | Account evidence exists; deployment/runbooks, operational recovery, executed acceptance results, and release evidence are pending |
@@ -41,6 +41,8 @@ The proposed `docs/technical/`, `docs/adr/`, `docs/operations/`, `docs/evidence/
 Startup/readiness measurement and recovery detail remain under OPEN-009. Release capability boundaries remain under OPEN-010. These do not erase the confirmed sixty-second startup target, three-visitor verification target, complete post-purchase scope, or $0/no-card constraint.
 
 ## Documentation work order
+
+Review the consolidated draft as one coherent outline. Its login-first entry is confirmed by DEC-139 / PQA-152; the proposed layout, guide sequence and state vocabulary are clearly labeled for grouped review. Use the following as design work areas rather than a sequence of individual user questions.
 
 1. Complete customer/staff permissions, account/session/proof rules, and the isolated demo lifecycle.
 2. Write connected order, payment, stock, shipment, cancellation, return, exchange, and refund state models, with allowed actors, guards, timers, failures, and recovery.

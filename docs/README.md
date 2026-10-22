@@ -6,6 +6,8 @@ This is the shared record for NexShop's discovery, confirmed decisions, delivery
 
 ## Reading order
 
+Start with the [consolidated product specification](product/product-specification.md): confirmed scope, login-first sample-account access, main journeys, proposed screen/state outline and release acceptance catalog. It is a first draft for review; detailed domain documents below retain their requirements and workflow identifiers.
+
 1. [Concept and project discovery](discovery/concept-and-project-discovery.md)
 2. [Questions and answers](discovery/questions-and-answers.md)
 3. [Decisions and open questions](discovery/decisions-and-open-questions.md)
@@ -26,6 +28,7 @@ Return to the [project overview](../README.md).
 | Artifact | Status |
 | --- | --- |
 | Project brief and discovery baseline | Documented project requirements |
+| Consolidated product specification | First draft for review; confirmed behavior distinguished from proposed layout, guide and state labels |
 | Product behavior and acceptance specifications | Access/identity, catalog/inventory, checkout/payment, shipping/fulfillment, cancellation/refund, return/exchange, search/discovery, and customer notifications specifications in progress; remaining workflows and detailed acceptance rules pending |
 | Service boundaries and contracts | Candidate design; not finalized |
 | Free hosting feasibility | Not verified by an actual deployment |

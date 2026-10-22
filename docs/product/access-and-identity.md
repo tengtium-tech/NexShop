@@ -70,6 +70,7 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | FR-ACC-044 | A failed save must not lose the original baskets. Reconcile uncertain or repeated merge attempts before reapplying guest quantities; never add the same guest contribution twice or claim a save succeeded without confirmation. |
 | FR-ACC-045 | If another device changes the account basket before merge saving, recalculate against its latest state and retry without overwriting newer edits. Save the successful result once and show it for review; reconcile an uncertain previous merge before any new addition. |
 | FR-ACC-046 | If sign-in succeeds but basket merging cannot finish, keep the customer signed in and allow browsing. Show the merge problem and retry, preserve recoverable data, and block checkout until the merge is resolved. |
+| FR-ACC-047 | Present a login-first public demonstration entry with visible default or suggested sample credentials. Keep guest browsing, Guided demo and About this project accessible; sample-account access must preserve visitor isolation and normal account access rules. |
 
 ## Initial journey catalog
 
@@ -196,6 +197,14 @@ Demonstration access expires at the earlier of `last qualifying activity + 2 hou
 
 Define what counts as qualifying visitor activity and how role views share the activity clock. Access expiry is distinct from physical deletion: specify how pending test payments, queued events, reconciliation, and stored records are settled or retired before cleanup. No immediate destructive cleanup behavior is selected by the access-lifetime decision.
 
+### Login-first recruiter entry
+
+DEC-139 / PQA-152 revises the preceding storefront-first preference. Open the public demonstration on a login screen with clearly labeled sample accounts and visible default or suggested credentials, allowing recruiters to explore without creating an account. Keep Browse as guest, Guided demo and About this project easy to find. Guest browsing remains available without sign-in; the entry screen does not make registration mandatory.
+
+Provide sample access for the confirmed two customers, one operations persona and two administrators. Publicly displayed sample credentials grant access only within the visitor's isolated synthetic workspace; they are not normal customer/staff credentials or authority to enter another visitor's records. Normal email/password sign-in, registration and recovery remain available separately. Normal staff authenticator requirements remain in force.
+
+Proposed presentation: show a compact sample-account selector and a Copy or Fill credentials action, clearly separate from normal account sign-in. Exact labels, sample values, staff-factor demonstration and session initialization are design work. A sample-account selection must not itself approve refunds or perform other commerce actions. See the [consolidated product draft](product-specification.md) for the proposed screen outline.
+
 ### Guided walkthrough and free exploration
 
 Offer an optional guided path through shopping, fulfillment, and post-purchase work, while allowing independent browsing and switching among permitted personas. Following the guide and exploring freely use the same visit's synthetic records and authorized workspace. Leaving the guide does not itself reset the visit or bypass its expiry.
@@ -309,6 +318,8 @@ The following are planned acceptance cases, not executed tests:
 - **TV-ACC-049:** If account quantity three changes to four on another device before merge saving, guest quantity two is recalculated to six using the latest account state and saved once if successful. An uncertain earlier result is reconciled before addition; retries cannot duplicate the contribution or overwrite newer edits with an old saved result. Existing stock/saleability and checkout-review gates remain in force.
 
 - **TV-ACC-050:** If sign-in succeeds while merge completion fails or remains uncertain, the customer stays signed in and can browse, sees the merge problem/retry, and cannot check out until resolution. Recovery preserves data, reconciles unknown outcomes, and cannot add the guest contribution twice or silently use the old saved basket as a checkout fallback.
+
+- **TV-ACC-051:** The public entry presents sample-account credentials and the guest/guide/project links. A recruiter can enter a sample persona without registration; the resulting access stays within that visit and preserves customer ownership, distinct refund-approval identities and demo restrictions. Normal accounts retain their own sign-in and staff-factor requirements. This is a planned verification scenario, not an executed result.
 
 ## Next decisions
 
