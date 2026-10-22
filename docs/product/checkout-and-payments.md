@@ -8,6 +8,8 @@ References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-053, DEC-056
 
 Customers can use guest checkout or sign in. Account-based checkout requires verified email; guest checkout follows its separate ownership/access rules. See [access and identity](access-and-identity.md).
 
+Under DEC-138 / PQA-151, an unresolved sign-in basket merge keeps the customer signed in for browsing and retry but blocks account checkout until resolved. Do not silently use only the old saved basket as a fallback. Resolution still requires the ordinary basket review, verified-email gate, and current price/stock checks; it does not place an order.
+
 Browsing, basket changes, and entering checkout do not reserve stock. Reserve only when the customer submits final Place order confirmation, after reviewing the purchase, and before completing payment. Each basket/order line identifies its selected variant. See [catalog and inventory](catalog-and-inventory.md).
 
 Checkout uses current authoritative prices. Show any changed line prices and totals for review and confirmation; a browser's old basket amount is not authoritative. If the reviewed purchase changes before acceptance, return it for review rather than silently charging a different amount. No price-lock duration is selected. Once an order is accepted, its confirmed commercial snapshot is not rewritten by a later catalog-price edit.

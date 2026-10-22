@@ -69,6 +69,7 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | FR-ACC-043 | Save the combined account basket once when merge succeeds, without requiring an extra acceptance action before saving, then present it for review. Retire the guest basket only after the account save succeeds. |
 | FR-ACC-044 | A failed save must not lose the original baskets. Reconcile uncertain or repeated merge attempts before reapplying guest quantities; never add the same guest contribution twice or claim a save succeeded without confirmation. |
 | FR-ACC-045 | If another device changes the account basket before merge saving, recalculate against its latest state and retry without overwriting newer edits. Save the successful result once and show it for review; reconcile an uncertain previous merge before any new addition. |
+| FR-ACC-046 | If sign-in succeeds but basket merging cannot finish, keep the customer signed in and allow browsing. Show the merge problem and retry, preserve recoverable data, and block checkout until the merge is resolved. |
 
 ## Initial journey catalog
 
@@ -101,6 +102,8 @@ DEC-136 / PQA-149 selects saving the combined account basket once when the merge
 DEC-137 / PQA-150 selects recalculation using the latest account basket if another device changes it before merge saving. For example, guest quantity two plus an account quantity changed from three to four becomes six, saved once if successful and shown for review. Preserve the newer account edit rather than overwriting it with a result calculated from the old quantity. Revalidate the recalculated basket's current prices, availability, and saleability under the existing review rules.
 
 If saving definitively fails, preserve the original baskets for recovery and do not report the combined basket as saved. If the result is uncertain, reconcile the authoritative outcome before reapplying guest quantities; a lost response does not prove the merge failed. Retrying or signing in again must not add the same guest contribution twice or overwrite edits made after a successful merge by replaying its old result. Recalculation concerns a contribution not already committed. Detailed retry/failure presentation, retry bounds, operation/version contracts, guest-source changes during merging, reconciliation, and cleanup remain under OPEN-013.
+
+DEC-138 / PQA-151 keeps successful sign-in valid when the basket merge cannot finish. Allow browsing, explain the merge problem, and offer retry. Block account checkout until the merge is resolved; do not silently continue with only the old saved basket. Preserve recoverable data and reconcile uncertain outcomes before retrying. Detailed retry bounds and recovery mechanisms are technical-design work under OPEN-013.
 
 The customer must be able to review resulting items, quantities, current prices, and availability before checkout. Saving the merged basket does not itself satisfy that review or place an order. Stock validation is still required; a combined quantity is shopping intent, not proof of availability or a stock reservation. Preserve normal account ownership and demonstration-workspace isolation throughout merging and recovery.
 
@@ -304,6 +307,8 @@ The following are planned acceptance cases, not executed tests:
 - **TV-ACC-048:** A definitive save failure leaves the original baskets recoverable and does not display false success. An uncertain response is reconciled before reapplying guest quantities, without duplicate addition, loss of ownership, or cross-workspace access; detailed recovery mechanics remain to be designed.
 
 - **TV-ACC-049:** If account quantity three changes to four on another device before merge saving, guest quantity two is recalculated to six using the latest account state and saved once if successful. An uncertain earlier result is reconciled before addition; retries cannot duplicate the contribution or overwrite newer edits with an old saved result. Existing stock/saleability and checkout-review gates remain in force.
+
+- **TV-ACC-050:** If sign-in succeeds while merge completion fails or remains uncertain, the customer stays signed in and can browse, sees the merge problem/retry, and cannot check out until resolution. Recovery preserves data, reconciles unknown outcomes, and cannot add the guest contribution twice or silently use the old saved basket as a checkout fallback.
 
 ## Next decisions
 
