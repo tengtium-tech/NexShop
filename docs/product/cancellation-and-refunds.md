@@ -2,7 +2,7 @@
 
 Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-060, DEC-063, DEC-064, DEC-068, DEC-074 through DEC-078, DEC-084, DEC-087, DEC-088, DEC-102, DEC-103; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-063, PQA-066, PQA-067, PQA-071, PQA-077 through PQA-081, PQA-087, PQA-090, PQA-091, PQA-105, PQA-106. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
+References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-060, DEC-063, DEC-064, DEC-068, DEC-074 through DEC-078, DEC-084, DEC-087, DEC-088, DEC-102 through DEC-104; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-063, PQA-066, PQA-067, PQA-071, PQA-077 through PQA-081, PQA-087, PQA-090, PQA-091, PQA-105 through PQA-107. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
 
 ## Confirmed cancellation boundary
 
@@ -31,6 +31,7 @@ Every action requires ownership and role authorization. Unlinked guest orders us
 | FR-RFD-006 | Partial pre-dispatch cancellation refunds cancelled units at original net paid prices plus associated test tax. Retain original delivery while items remain and do not reprice retained items. |
 | FR-RFD-007 | Accepted change-of-mind returns refund the accepted items at original net paid amounts plus associated test tax; retain original outbound delivery, even if all items are returned under that policy. |
 | FR-RFD-008 | Approved confirmed-fault refunds use affected original net paid item amounts plus associated test tax; retain original outbound delivery for partial fault refunds and refund it in full only if all purchased items qualify, reconciling prior refunds. |
+| FR-RFD-009 | For an approved whole-original-parcel loss/non-receipt refund, include remaining affected item, original outbound delivery, and associated illustrative-tax amounts actually paid; reconcile prior/pending refunds and retain ordinary distinct-administrator approval. |
 
 ## WF-CAN-001: cancel before packing
 
@@ -71,7 +72,9 @@ For an accepted post-delivery change-of-mind return, DEC-060 refunds accepted re
 
 For an approved confirmed-fault refund, DEC-074 uses affected items' original net paid amounts plus associated test tax. Retain original outbound delivery for partial fault refunds and refund it in full only if all purchased items qualify. All-selected case lines, all remaining lines, or mixed fault/change-of-mind reasons do not by themselves establish that condition. Reconcile earlier item/delivery refunds so staged cases cannot refund the same component twice. Store-covered return postage remains a separate component; detailed tax/rounding and mixed/prior-adjustment allocation still require design.
 
-These calculations do not waive operations preparation, required inspection for ordinary returns, or distinct-administrator approval. Detailed unit-level discount/test-tax allocations, rounding, prior-adjustment reconciliation, and multiple payment records still need explicit design. Never substitute current catalog prices or an undiscounted list total for original net paid amounts. Unpaid or uncaptured amounts are not refundable captured funds; cancellation/payment adjustment before capture remains separate lifecycle work.
+For an approved whole-original-parcel loss/non-receipt refund, DEC-104 / PQA-107 includes the full remaining amount actually paid for affected items, original outbound delivery, and associated illustrative tax. Use accepted net paid component amounts and reconcile previous, pending, and uncertain refunds; neither earlier item refunds nor a later whole-parcel case can duplicate delivery or tax reimbursement. This rule does not establish refund amounts for partial missing contents or loss of a replacement parcel. Staff confirmation of non-delivery is separate from refund preparation/approval. See the [delivery-problem workflow](shipping-and-fulfillment.md#wf-shp-003-report-and-resolve-loss-or-non-receipt).
+
+These calculations do not waive operations preparation, required inspection for ordinary returns, or distinct-administrator approval. Non-receipt does not require returning goods never received. Detailed unit-level discount/test-tax allocations, rounding, prior-adjustment reconciliation, and multiple payment records still need explicit design. Never substitute current catalog prices or an undiscounted list total for original net paid amounts. Unpaid or uncaptured amounts are not refundable captured funds; cancellation/payment adjustment before capture remains separate lifecycle work.
 
 Accepted amounts use the illustrative eight-percent tax on net items after the order's single item-discount code and on customer-paid outbound delivery. Preserve original discount and component-tax allocations. Refund associated accepted tax with the eligible refunded component; retaining original delivery retains its associated tax. Do not recalculate a promotion threshold or a later edited rule to reprice retained items. Detailed unit rounding and exchange tax offsets remain open. See [checkout totals](checkout-and-payments.md#demonstration-totals-and-promotion-codes).
 
@@ -106,6 +109,7 @@ These are planned cases, not executed tests:
 - **TV-RFD-007:** Accepted change-of-mind returns refund original net item amounts and associated test tax without outbound delivery, even when every item is returned; fault cases are not silently assigned this policy.
 - **TV-RFD-008:** Approved partial fault refunds retain original delivery; if all purchased items qualify for fault refund, refund original delivery in full once alongside eligible original item amounts and associated test tax.
 - **TV-RFD-009:** Mixed reasons, staged claims, or prior cancellations/refunds cannot falsely establish whole-order fault eligibility, duplicate delivery refunds, or exceed eligible paid amounts.
+- **TV-RFD-010:** An approved whole-original-parcel non-delivery refund includes the remaining actual paid item, original delivery, and associated illustrative-tax amounts, retaining distinct-administrator approval and reconciling prior/pending refunds without requiring receipt of missing goods or fabricating uncaptured funds.
 
 ## Next decisions
 

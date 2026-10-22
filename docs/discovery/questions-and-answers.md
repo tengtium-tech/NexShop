@@ -110,6 +110,9 @@ Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. This registe
 | PQA-104 | How should an original order ship in the first release? | One parcel per order, packing and dispatching all remaining purchased items together. No split shipments initially; exchange replacements and returns are separate journeys. |
 | PQA-105 | Which event marks dispatch? | Recorded carrier handover, using test or simulated evidence in the public demonstration. Label creation alone does not mean dispatch. |
 | PQA-106 | Which remedies follow staff-confirmed loss or non-receipt? | Offer replacement of the same items when stock permits, or an eligible refund. Refunds retain the established preparation and distinct-administrator approval rules. |
+| PQA-107 | What is refunded after an entire original parcel is confirmed lost or not received? | For an approved refund, return the full remaining amount paid for affected items, original delivery, and associated illustrative tax. Deduct prior refunds and reconcile pending refunds to prevent paying twice. |
+| PQA-108 | Who pays for a confirmed non-delivery replacement? | The store covers replacement of the same purchased variants and quantities, with no extra item charge or replacement delivery charge to the customer. |
+| PQA-109 | When must a delivered-but-not-received claim be reported? | Accept reports at or before recorded delivery plus thirty elapsed days. Staff still investigates; parcels with no recorded delivery need a separate rule. |
 
 ## Baseline and outstanding detail
 
