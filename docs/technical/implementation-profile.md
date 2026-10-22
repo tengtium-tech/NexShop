@@ -57,6 +57,12 @@ These preserve the existing implementation candidates without imposing them on f
 
 All hosting choices remain unverified candidates. A shipping-provider account has been created externally as reported above; no test API calls or no-charge prerequisites are verified by that report. No hosting deployment, database, broker, or paid resource has been provisioned by this documentation. The budget is strictly $0; prefer no-payment-method services and do not enable automatic billable overages. Published free allowances do not prove a usable end-to-end demo or guarantee future free access. Record actual measurements and dated provider terms before accepting a deployment.
 
+### Startup acceptance target: not measured
+
+The shared DEC-118 / PQA-121 target is a usable authorized demonstration visit within sixty seconds from the visitor's startup action, with visible progress and retry if that target is exceeded. No candidate above has been deployed or measured against this target. Validate end-to-end readiness, including service wake-up and isolated sample-state initialization, under the strict $0 constraints; a frontend page alone does not prove the visit is usable.
+
+Follow the [shared startup acceptance target](../delivery/documentation-and-github-plan.md#startup-acceptance-target) and record actual conditions, timings, failures, and original/retry attempts as evidence for VERIFY-002. Exact readiness probes and repeated-run acceptance criteria remain open under OPEN-009. This target does not verify any candidate's current free limits, cold-start behavior, or suitability.
+
 ## Provider research references
 
 Existing research pointers, carried forward on 21 October 2026; recheck current terms during account and deployment validation:
