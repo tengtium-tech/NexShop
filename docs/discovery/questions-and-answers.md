@@ -128,6 +128,7 @@ Version 0.1 | October 2026. This register captures product decisions and their r
 | PQA-122 | May hosting require a payment card? | No. Use only hosting services available without adding a payment card; accept suspension when free limits are reached. The $0 budget remains fixed, and no provider's actual eligibility or deployment fit is established by this decision. |
 | PQA-123 | May backend services sleep after inactivity? | Yes. Allow idle sleep with visible startup progress while retaining the sixty-second startup target. Actual deployment tests must verify that target; permission to sleep is not evidence that a candidate qualifies. |
 | PQA-124 | May hosting and data services span several providers? | Yes. Multiple providers are allowed, for example separate storefront, backend, and database hosting. Accept the extra accounts to evaluate more free plans; each selected service still needs $0/no-card verification and the combined deployment must meet the startup target. Payment and shipping test integrations remain separate either way. |
+| PQA-125 | Which address should the first public demonstration use? | Use the hostname supplied by the selected free host, with no domain purchase. Confirm the actual address and public usability during deployment; no hostname is reserved or live by this decision. |
 
 ## Baseline and outstanding detail
 

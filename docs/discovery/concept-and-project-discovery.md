@@ -42,6 +42,8 @@ The recurring budget is strictly $0. Do not select paid resources, automatic bil
 
 Hosting and data services may use multiple providers (DEC-121 / PQA-124), while every dependency remains subject to the same $0/no-card gate and the combined deployment to the sixty-second startup target. This allows more candidate combinations without selecting a provider or changing microservice deployment/data ownership requirements.
 
+Use a host-provided address for the first public demonstration, without a domain purchase (DEC-122 / PQA-125). The actual hostname and public usability still require deployment verification.
+
 A public complete demo is the target. Free-tier sleeping, cold starts, quotas, and delayed background processing must be evaluated against recruiter usability. No production availability guarantee or acceptable startup-time measurement has been established.
 
 Each implementation branch owns its hosting and provider candidates. Refer to the first [implementation profile](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/technical/implementation-profile.md) for concrete choices. No hosting arrangement is verified or guaranteed to fit the free limits until its deployment proof succeeds. Validate resource use for each implementation variant. See the [decision register](decisions-and-open-questions.md) for shared feasibility requirements.
