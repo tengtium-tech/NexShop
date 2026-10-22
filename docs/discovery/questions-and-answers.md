@@ -130,6 +130,7 @@ Version 0.1 | October 2026. This register captures product decisions and their r
 | PQA-124 | May hosting and data services span several providers? | Yes. Multiple providers are allowed, for example separate storefront, backend, and database hosting. Accept the extra accounts to evaluate more free plans; each selected service still needs $0/no-card verification and the combined deployment must meet the startup target. Payment and shipping test integrations remain separate either way. |
 | PQA-125 | Which address should the first public demonstration use? | Use the hostname supplied by the selected free host, with no domain purchase. Confirm the actual address and public usability during deployment; no hostname is reserved or live by this decision. |
 | PQA-126 | How many simultaneous visitors should the initial public demo be tested to support? | Three independent visitors in isolated visits, using shopping and staff workflows while checking responsiveness and the existing startup target. This is a deployment verification target, not proven capacity or an automatic visitor cap. |
+| PQA-127 | How should new demonstration startup behave during detected temporary overload? | Explain that a new visit cannot start yet and offer retry, without maintaining a waiting queue. The three-visitor testing target is not an automatic cap, and the sixty-second startup target remains unchanged. |
 
 ## Baseline and outstanding detail
 
