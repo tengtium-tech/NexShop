@@ -129,6 +129,8 @@ DEC-116 and DEC-117 / PQA-119 and PQA-120 confirm two customer personas with sep
 
 ### Startup acceptance target
 
+Hosting eligibility requires no payment card under DEC-119 / PQA-122. Free-limit suspension is accepted; verify that it stops or blocks service without paid fallback, automatic billable overages, or card-required activation. This is a candidate-selection gate rather than a verified property of any proposed provider. Keep the complete public-demo scope and sixty-second startup target visible when recording quota-related unavailability and deployment findings.
+
 DEC-118 / PQA-121 confirms up to sixty seconds from the visitor's action to start a demonstration visit until it is usable, with visible startup progress and retry when the target is exceeded. A rendered landing page or successful health response alone is not evidence that the authorized personas and prepared records are usable. Preserve truthful unavailable/test/simulated labels while dependencies initialize.
 
 This is a deployment acceptance target, not verified performance, uptime, or a promise that a proposed free provider can meet it. Verify end-to-end timing under actual deployment conditions, including startup after service sleep and initialization of an isolated visit, while preserving the strict $0 budget. Record environment, date, start/readiness timestamps, conditions, failures and exceeded attempts; do not hide an earlier miss by timing only a retry or a warmed request. Exact functional readiness checks, repetition/aggregation criteria, network conditions, and dependency/retry recovery remain under OPEN-009. No measurements or successful deployment are recorded here.
