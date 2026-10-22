@@ -65,6 +65,7 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | FR-ACC-039 | When the frontend remains reachable but the live demo backend is unavailable, keep the project overview and valid documentation/source links visible, clearly label the live demo unavailable, and offer retry. A visible fallback is not a ready visit. |
 | FR-ACC-040 | When sign-in merges a guest basket and saved account basket, add quantities for the same sellable variant and show the combined basket for review. Different variants remain distinct; checkout stock validation still applies. |
 | FR-ACC-041 | If a merged basket requests more stock than currently available, retain the requested quantity and flag the shortage. Allow customer edit/removal and block checkout while that quantity is unavailable; never silently reduce or remove the line to fit stock. |
+| FR-ACC-042 | Retain a variant no longer offered for sale as an unavailable merged-basket line with an explanation. Require customer removal before checkout; do not silently remove the line or substitute a different variant. |
 
 ## Initial journey catalog
 
@@ -90,7 +91,9 @@ DEC-133 / PQA-146 selects addition for matching sellable variants: guest quantit
 
 DEC-134 / PQA-147 selects retaining the requested quantity when stock is insufficient. If the merged basket requests five keyboards and only three are currently available, show five and flag the shortage. Let the customer edit or remove the line, without silently capping it at three or removing it. Block checkout while any requested quantity is unavailable. If availability changes, normal current-stock validation still applies; the earlier shortage does not reserve stock or permanently invalidate the basket.
 
-The customer must be able to review resulting items, quantities, current prices, and availability before checkout. Stock validation is still required; a combined quantity is shopping intent, not proof of availability or a stock reservation. Do not silently lose a guest basket or silently complete a purchase. Deleted/no-longer-sellable variant presentation, concurrent basket updates, replay handling, and when the consumed guest basket is cleared remain open. Addition describes one merge's result, not permission to apply the guest quantity again on retries.
+DEC-135 / PQA-148 selects retaining a variant no longer offered for sale as an unavailable line. Explain why it cannot be purchased and require the customer to remove it before checkout. Do not silently drop the selection or replace it with another color, layout, or variant. Existing stock does not make an unsellable variant eligible for purchase. This rule concerns basket review; broader catalog visibility and retention design are not selected here.
+
+The customer must be able to review resulting items, quantities, current prices, and availability before checkout. Stock validation is still required; a combined quantity is shopping intent, not proof of availability or a stock reservation. Do not silently lose a guest basket or silently complete a purchase. Concurrent basket updates, replay handling, merge persistence, and when the consumed guest basket is cleared remain open. Addition describes one merge's result, not permission to apply the guest quantity again on retries.
 
 ## Guest order verification: WF-ACC-002
 
@@ -285,6 +288,8 @@ The following are planned acceptance cases, not executed tests:
 - **TV-ACC-044:** Matching-variant guest quantity two and account quantity three produce requested quantity five for review; distinct variants stay separate. The merged basket does not reserve stock, freeze prices, place an order, or bypass checkout stock checks. Retry/concurrent-merge acceptance details remain pending under OPEN-013.
 
 - **TV-ACC-045:** A merged request for five units with only three available retains five and flags the shortage. The customer may edit/remove the line; checkout remains blocked while a requested quantity is unavailable. No silent quantity reduction/removal, reservation, charge, or order occurs, and later stock changes require normal current-stock validation.
+
+- **TV-ACC-046:** A no-longer-sold variant remains visible as an explained unavailable line after merge, blocks checkout until customer removal, and is neither silently dropped nor replaced by another variant. Available stock alone cannot bypass its unsellable state; other basket lines remain intact.
 
 ## Next decisions
 
