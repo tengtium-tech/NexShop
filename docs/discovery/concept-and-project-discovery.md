@@ -1,6 +1,6 @@
 # NexShop: concept and project discovery
 
-Version 0.1 | 21 October 2026 | Status: confirmed discovery baseline, detailed product rules pending.
+Version 0.1 | October 2026 | Status: confirmed discovery baseline, detailed product rules pending.
 
 ## Purpose and audience
 

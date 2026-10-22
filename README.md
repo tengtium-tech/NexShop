@@ -2,7 +2,7 @@
 
 A microservices commerce platform for a tech-accessories retailer, with a customer storefront, staff operations dashboard, and natural-language product search.
 
-**Stage:** Discovery baseline v0.1, recorded 21 October 2026. Documentation only; application development and cloud deployment have not started in this repository.
+**Stage:** Discovery baseline v0.1, recorded October 2026. Documentation only; application development and cloud deployment have not started in this repository.
 
 **Project organization:** Keep NexShop documentation and future source code together in this repository.
 

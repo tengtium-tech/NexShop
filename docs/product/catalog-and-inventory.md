@@ -1,6 +1,6 @@
 # Catalog and inventory
 
-Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
+Version 0.1 | October 2026 | Status: specification in progress, not implementation evidence.
 
 References: DEC-005, DEC-010, DEC-041 through DEC-050, DEC-053, DEC-062, DEC-064 through DEC-069, DEC-086 through DEC-088, DEC-092, DEC-093, DEC-098 through DEC-100; PQA-008, PQA-015, PQA-043 through PQA-053, PQA-056, PQA-065, PQA-067 through PQA-072, PQA-089 through PQA-091, PQA-095, PQA-096, PQA-101 through PQA-103. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [catalog, basket, and staff stock](https://github.com/tengtium-tech/NexShop/issues/9).
 

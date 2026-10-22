@@ -1,6 +1,6 @@
 # NexShop product questions and answers
 
-Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. This register captures product decisions and their rationale. Detailed workflow specifications are in progress.
+Version 0.1 | October 2026. This register captures product decisions and their rationale. Detailed workflow specifications are in progress.
 
 | ID | Product question | Decision and rationale |
 | --- | --- | --- |

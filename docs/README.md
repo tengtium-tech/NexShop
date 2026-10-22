@@ -1,6 +1,6 @@
 # NexShop documentation
 
-Baseline v0.1 | 21 October 2026 | Updated: 22 October 2026
+Baseline v0.1 | October 2026
 
 This is the shared record for NexShop's discovery, confirmed decisions, delivery proposals, and future specifications. Documentation separates product discovery from technical design and implementation evidence.
 

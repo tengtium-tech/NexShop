@@ -1,6 +1,6 @@
 # Shipping and fulfillment
 
-Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
+Version 0.1 | October 2026 | Status: specification in progress, not implementation evidence.
 
 References: DEC-009, DEC-012, DEC-042, DEC-051, DEC-052, DEC-072, DEC-073, DEC-075 through DEC-079, DEC-101 through DEC-111; PQA-044, PQA-054, PQA-055, PQA-075, PQA-076, PQA-078 through PQA-082, PQA-104 through PQA-114. Delivery tasks: [search and shipping workflows](https://github.com/tengtium-tech/NexShop/issues/4) and [shipping implementation](https://github.com/tengtium-tech/NexShop/issues/12).
 

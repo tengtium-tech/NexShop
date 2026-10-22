@@ -1,6 +1,6 @@
 # Cancellation and refunds
 
-Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
+Version 0.1 | October 2026 | Status: specification in progress, not implementation evidence.
 
 References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-060, DEC-063, DEC-064, DEC-068, DEC-074 through DEC-078, DEC-084, DEC-087, DEC-088, DEC-102 through DEC-104, DEC-110, DEC-111; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-063, PQA-066, PQA-067, PQA-071, PQA-077 through PQA-081, PQA-087, PQA-090, PQA-091, PQA-105 through PQA-107, PQA-113, PQA-114. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
 

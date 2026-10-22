@@ -1,6 +1,6 @@
 # Checkout and payments
 
-Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
+Version 0.1 | October 2026 | Status: specification in progress, not implementation evidence.
 
 References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-053, DEC-056, DEC-057, DEC-059, DEC-060, DEC-068, DEC-074, DEC-077 through DEC-088, DEC-110, DEC-111; PQA-047 through PQA-056, PQA-059, PQA-060, PQA-062, PQA-063, PQA-071, PQA-077, PQA-080 through PQA-091, PQA-113, PQA-114. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
 

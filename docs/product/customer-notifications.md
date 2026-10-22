@@ -1,6 +1,6 @@
 # Customer notifications
 
-Version 0.1 | 22 October 2026 | Status: specification in progress, not implementation evidence.
+Version 0.1 | October 2026 | Status: specification in progress, not implementation evidence.
 
 References: DEC-006, DEC-009, DEC-020, DEC-034, DEC-111 through DEC-113, DEC-117; PQA-013, PQA-014, PQA-022, PQA-036, PQA-114 through PQA-116, PQA-120; OPEN-015 and VERIFY-010. Delivery task: [reliable asynchronous workflows](https://github.com/tengtium-tech/NexShop/issues/11).
 
