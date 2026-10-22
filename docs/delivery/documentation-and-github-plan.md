@@ -131,6 +131,8 @@ DEC-116 and DEC-117 / PQA-119 and PQA-120 confirm two customer personas with sep
 
 Hosting eligibility requires no payment card under DEC-119 / PQA-122. Free-limit suspension is accepted; verify that it stops or blocks service without paid fallback, automatic billable overages, or card-required activation. This is a candidate-selection gate rather than a verified property of any proposed provider. Keep the complete public-demo scope and sixty-second startup target visible when recording quota-related unavailability and deployment findings.
 
+DEC-121 / PQA-124 permits multiple hosting/data providers. Evaluate both individual no-card/free eligibility and the assembled deployment, including inter-provider connectivity, latency, transfer/operation quotas, and sleep/suspension recovery. This does not mandate one provider per microservice or approve the proposed combination; service deployment and data ownership boundaries remain in force.
+
 DEC-118 / PQA-121 confirms up to sixty seconds from the visitor's action to start a demonstration visit until it is usable, with visible startup progress and retry when the target is exceeded. A rendered landing page or successful health response alone is not evidence that the authorized personas and prepared records are usable. Preserve truthful unavailable/test/simulated labels while dependencies initialize.
 
 DEC-120 / PQA-123 explicitly allows backend services to sleep after inactivity. Evaluate sleeping-service candidates under the same sixty-second end-to-end target, including dependent-service wake-up and isolated visit initialization. This does not approve any provider or establish that its published wake-up estimate meets the full demonstration's target.

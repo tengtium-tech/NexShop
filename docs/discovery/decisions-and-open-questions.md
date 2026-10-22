@@ -126,6 +126,7 @@ Version 0.1 | October 2026. Confirmed requirements, proposals, and verification 
 | DEC-118 | Target a usable demonstration visit within sixty seconds of the visitor starting it, with visible startup progress and retry after exceeding the target; actual $0 deployment performance remains unverified | PQA-121 |
 | DEC-119 | Hosting must work without adding a payment card. Accept suspension when free limits are reached, without paid fallback or automatic billable overages; actual provider eligibility and deployment suitability still require verification | PQA-122 |
 | DEC-120 | Backend services may sleep after inactivity, with visible startup progress on return. Keep the sixty-second startup target and require actual deployment measurements; allowing sleep does not verify candidate suitability | PQA-123 |
+| DEC-121 | Hosting/data services may span multiple providers; verify each dependency against $0/no-card requirements and test the complete deployment against the sixty-second target. A separate provider per microservice is not required | PQA-124 |
 
 ## Proposed technical direction, not finalized
 
@@ -155,6 +156,8 @@ The first branch has a separate private [implementation Project](https://github.
 These checks apply to every implementation. Provider names, research links, and candidate-specific findings belong in the [implementation profile](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/technical/implementation-profile.md). Published quotas alone do not establish deployment feasibility or guarantee future free access. Record dated official sources and actual deployment results on the implementation branch when verification occurs. Do not copy unverified limits into service acceptance promises.
 
 DEC-119 requires checking no-card eligibility for account activation, deployment, and continued use of every selected hosting dependency. Exclude a candidate if any required step needs a payment card, including a nominally free plan or trial. Verify that free-limit exhaustion suspends or blocks service rather than creating a bill. Acceptance of suspension does not prove the sixty-second startup target is met or authorize changing the public-demo scope.
+
+DEC-121 permits combining providers for hosting and data services. Permission to use several accounts does not select or approve any candidate. Verify dependencies individually and together, including connectivity, inter-provider latency, transfer/operation limits, and recovery after sleep or suspension. Preserve independent service deployment and explicit data ownership; placing several services with one provider does not itself merge their ownership. Payment and shipping test providers remain separate integrations rather than a restriction on hosting-provider count.
 
 ## Open product decisions
 
