@@ -2,13 +2,30 @@
 
 Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-005, DEC-010, DEC-041 through DEC-050, DEC-053, DEC-062, DEC-064 through DEC-069, DEC-086 through DEC-088, DEC-092, DEC-093; PQA-008, PQA-015, PQA-043 through PQA-053, PQA-056, PQA-065, PQA-067 through PQA-072, PQA-089 through PQA-091, PQA-095, PQA-096. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [catalog, basket, and staff stock](https://github.com/tengtium-tech/NexShop/issues/9).
+References: DEC-005, DEC-010, DEC-041 through DEC-050, DEC-053, DEC-062, DEC-064 through DEC-069, DEC-086 through DEC-088, DEC-092, DEC-093, DEC-098 through DEC-100; PQA-008, PQA-015, PQA-043 through PQA-053, PQA-056, PQA-065, PQA-067 through PQA-072, PQA-089 through PQA-091, PQA-095, PQA-096, PQA-101 through PQA-103. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [catalog, basket, and staff stock](https://github.com/tengtium-tech/NexShop/issues/9).
 
 ## Product model
 
-NexShop is one retailer selling physical tech accessories. Group related configurations on a product page and let the shopper select a sellable variant. Examples include keyboard color/layout or a headset's configuration; the exact seed catalog and attributes remain to be specified.
+NexShop is one retailer selling physical tech accessories. Group related configurations on a product page and let the shopper select a sellable variant. Examples include keyboard color/layout or a headset's configuration; exact product specifications and variant attributes remain to be specified.
 
 Each variant has its own stable sellable identifier, price, and stock. A product-page grouping is not a shared stock balance: selecting a different variant can change the price and availability. Basket and order lines must identify the selected variant so another configuration's stock is never consumed accidentally. Customer-facing identifier format and product-level price presentation remain open.
+
+## Initial sample catalog
+
+Use twenty-four fictional products with fictional brands across these six categories:
+
+- Keyboards
+- Mice
+- Headsets
+- Webcams
+- USB hubs
+- Chargers
+
+Count distinct product-page groupings, not sellable variants. Variant configurations add to the number of purchasable choices; twenty-four variants distributed among fewer products would not meet this baseline. All six categories must be represented, but an equal four-product allocation per category has not been selected.
+
+Clearly identify these as fictional sample products in the demonstration. Keep specifications, prices, and images consistent across browse cards, product pages, selected variants, and search evidence. A fictional specification is a property of the sample catalog, not a measured claim about an actual manufactured product. Images must correspond to the represented sample product/options; a sample label does not establish image ownership or permission. Exact names, category counts, attribute values, assets and their permitted use, prices, variant counts, and starting stock remain preparation work. No product dataset or image assets have been created by this decision.
+
+The sample catalog supplies the evidence for [search interpretation and evaluation](search-and-discovery.md#evidence-and-evaluation-direction). Match details may use stored sample attributes and satisfied filters, but must not invent absent qualities. The initial count describes the prepared baseline; administrator edits during an isolated demonstration do not redefine that baseline or change another visitor's catalog.
 
 ## First-release stock model
 
@@ -26,6 +43,8 @@ Do not accept backorders. Keep out-of-stock product information visible, but blo
 | FR-CAT-002 | Each sellable variant has its own identifier, price, and stock. |
 | FR-CAT-003 | Preserve the selected variant identity through basket and order processing. |
 | FR-CAT-004 | Revalidate authoritative prices during checkout and show changed prices/totals for customer review before confirmation; do not silently use revised amounts. |
+| FR-CAT-005 | Prepare twenty-four fictional sample products across keyboards, mice, headsets, webcams, USB hubs, and chargers; count products separately from their sellable variants. |
+| FR-CAT-006 | Clearly label fictional sample products and keep their specifications, prices, and images consistent with the represented product and variant across catalog and search views. |
 | FR-INV-001 | Use one stock location/pool for the first release, with separate variant balances. |
 | FR-INV-002 | Reserve stock at final Place order confirmation before completing payment, and prevent competing requests from overselling it. Checkout entry does not hold stock. |
 | FR-INV-003 | Release unpaid reservations after applicable failed-payment outcomes or at the fixed fifteen-minute deadline. Do not expire stock already committed to a verified paid order as though it were unpaid. |
@@ -91,6 +110,8 @@ These are planned cases, not executed tests:
 - **TV-INV-006:** Entering checkout creates no stock hold; final confirmation reserves only the validated purchase.
 - **TV-INV-007:** A shortage on one line prevents the entire purchase, releases provisional partial holds, preserves the basket, and does not charge.
 - **TV-CAT-003:** A changed price is shown for review and reconfirmation; no stale browser amount or silently changed total is charged.
+- **TV-CAT-004:** The prepared baseline contains twenty-four distinct products and represents all six confirmed categories; extra variants do not inflate the product count.
+- **TV-CAT-005:** Fictional sample labeling is visible and specifications, prices, images, and selected variant agree across browse, detail, and search views; missing evidence cannot become an asserted product quality.
 - **TV-INV-008:** Refresh, delayed cleanup, or a sleeping worker cannot extend a pending-payment reservation beyond fifteen minutes.
 - **TV-INV-009:** A stale expiry/release action cannot release inventory committed to a paid order or a later recovery allocation.
 - **TV-INV-010:** Late-payment reacquisition is all-or-nothing under concurrency; a failed reacquisition leaves no provisional partial allocation and proceeds to the compensation path.
@@ -99,4 +120,4 @@ These are planned cases, not executed tests:
 
 ## Next decisions
 
-Define detailed payment/compensation races; basket merge conflicts; seed catalog; general stock adjustments and paid-allocation consumption; resale criteria/disposition; exchange decline and expired-approval recovery transitions. Operations/admin resale-restocking authority, exchange stock limits, late-extra-payment recovery, and shortage choices are confirmed. Shipping and post-purchase states will connect these workflows to the order lifecycle.
+Define detailed payment/compensation races; basket merge conflicts; exact fictional catalog contents, category distribution, attributes, images, prices, variant counts and starting quantities; general stock adjustments and paid-allocation consumption; resale criteria/disposition; exchange decline and expired-approval recovery transitions. The twenty-four-product, six-category fictional catalog baseline is confirmed alongside operations/admin resale-restocking authority, exchange stock limits, late-extra-payment recovery, and shortage choices. Shipping and post-purchase states will connect these workflows to the order lifecycle.

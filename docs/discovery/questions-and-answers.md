@@ -104,6 +104,9 @@ Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. This registe
 | PQA-098 | What if a possible query constraint is ambiguous and no explicit filter resolves it? | Preserve the query and confirmed filters, and ask the shopper to clarify that constraint rather than guessing its value. |
 | PQA-099 | Should search explain why a product matches? | Yes. Show catalog-backed details using stored attributes and satisfied filters, without inventing product qualities. |
 | PQA-100 | Which sorting choices does search offer? | Relevance, price low to high, and price high to low. Keep hard filters and one card per product; price sorting uses the qualifying variant price shown on the card. |
+| PQA-101 | Should the sample catalog use fictional or real branded products? | Fictional brands and products, clearly labeled as samples, with consistent specifications, prices, and images. |
+| PQA-102 | Which categories belong in the initial demonstration catalog? | Keyboards, mice, headsets, webcams, USB hubs, and chargers. |
+| PQA-103 | How large is the initial sample catalog? | Twenty-four products. Selectable variants add further purchasable configurations; the count is products rather than variants. |
 
 ## Baseline and outstanding detail
 
