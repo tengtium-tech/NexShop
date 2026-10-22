@@ -19,7 +19,7 @@ Defective, damaged-on-arrival, and incorrect-item reports have a thirty-day wind
 | FR-RET-001 | Accept authorized standard return requests submitted at or before recorded delivery plus thirty times twenty-four hours, independently of visitor timezone. |
 | FR-RET-002 | Evaluate the request's submission time separately from later receipt/inspection; staff processing delay alone must not turn a timely request into a late submission. |
 | FR-RET-003 | Permit opened items after reasonable tryout when inspection finds them undamaged with all required accessories; opening alone does not make them ineligible. |
-| FR-RET-004 | Record inspection findings before an ordinary return refund is approved; operations prepares the proposal and a different administrator approves it. |
+| FR-RET-004 | Record inspection findings before an ordinary return refund is approved; operations staff or an administrator prepares the proposal and a different administrator approves it. |
 | FR-RET-005 | Enforce owning-account or unlinked-guest proof and demonstration-workspace isolation across requests, inspection, and refunds. |
 | FR-RET-006 | Keep requests, receipt, inspection, refund authorization, provider completion, and stock disposition distinct; one does not prove the others occurred. |
 | FR-RET-007 | Assign change-of-mind return postage to the customer; the store covers confirmed defective, damaged-on-arrival, or incorrect-item cases. |
@@ -124,7 +124,7 @@ This credit is valuation within the exchange, not a spendable store-credit balan
 2. Present the selected same-product variant and replacement quote with the item-value credit, any item-price difference, and separately determined test-tax/delivery components. Obtain customer acceptance. If the quote changes before commitment, require review again.
 3. Reserve the accepted replacement stock under authoritative inventory controls. Do not collect extra payment while stock admission is unknown or unsuccessful. At a definitive shortage, offer the customer's same-product alternative/refund choice above. Selection or return authorization before inspection does not hold stock.
 4. If extra payment is due, collect and verify its test-payment outcome. A timeout or a browser success screen is not verified payment; reconcile uncertainty without another independent charge.
-5. If a difference refund is due, operations prepares the proposal and a different administrator approves it under the existing rules. Approval must match the current proposal; a material change requires fresh approval.
+5. If a difference refund is due, operations staff or an administrator prepares the proposal and a different administrator approves it under the existing rules. Approval must match the current proposal; a material change requires fresh approval.
 6. Permit dispatch only when inspection has passed, replacement stock is committed, any required extra payment is verified, and any required difference refund is approved. Recheck the authoritative case, allocation, and settlement outcomes rather than trusting a stale page.
 7. If the refund is approved but incomplete, track it as outstanding while allowing otherwise eligible dispatch. Provider failure or uncertainty must enter reconciliation/review; dispatch does not mark the refund complete or remove the customer's pending refund.
 

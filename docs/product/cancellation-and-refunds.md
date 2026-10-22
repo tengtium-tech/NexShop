@@ -25,7 +25,7 @@ An accepted original order's address remains fixed (DEC-110 / PQA-113). A custom
 | FR-CAN-005 | Keep cancellation and refund outcomes separate. A cancelled paid order can still have a pending refund. |
 | FR-CAN-006 | Support whole-order, selected-item, and partial-quantity cancellation; preserve the uncancelled purchase and prevent cancellation beyond the remaining eligible quantities. |
 | FR-CAN-007 | Repeated or competing quantity-level requests cannot release stock, cancel units, or refund value more than once; preserve original purchase history and recorded adjustments. |
-| FR-RFD-001 | Ordinary cancellation/return refunds require operations preparation and a different administrator's approval; no self-approval. |
+| FR-RFD-001 | Ordinary cancellation/return refunds may be prepared by operations staff or an administrator and require a different administrator's approval; no self-approval. |
 | FR-RFD-002 | Apply automatic technical compensation only under explicitly qualifying policy, with duplicate protection and an audit record; ordinary customer cancellation is not itself that exception. |
 | FR-RFD-003 | Verify payment/refund outcomes and reconcile uncertainty without duplicate refunds or refunds beyond the eligible unrefunded amount. |
 | FR-RFD-004 | Refund approved amounts through the original test payment to its original payment method; do not issue store credit or redirect refunds to a caller-supplied destination. |

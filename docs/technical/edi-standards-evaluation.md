@@ -2,9 +2,11 @@
 
 Version 0.1 | October 2026 | Status: researched proposal; no standard selected or conformance tested.
 
+**Scope clarification — DEC-143:** Service data exchange uses JSON, while applicable shared domain-model business fields and meanings must align with EDI. Complete the shared business rules/workflows first. The document-exchange examples below remain research history, not approved import/export, partner-integration or transport scope. No UBL choice was accepted. Later evaluation must address the clarified semantic-model requirement; see the [current product requirement](../product/product-specification.md#edi-conformance-requirement).
+
 ## Requirement and decision boundary
 
-DEC-140 requires EDI conformance for applicable commerce exchanges. DEC-141 confirms there is no required standard or partner guide: compare options against the strict $0 budget before proposing a profile. The [product requirement](../product/product-specification.md#edi-conformance-requirement) remains authoritative. OPEN-016 tracks selection, message scope and evidence.
+DEC-140 introduced EDI conformance; DEC-143 clarifies domain-model alignment alongside JSON service exchange. DEC-141 confirms there is no required standard or partner guide. The [product requirement](../product/product-specification.md#edi-conformance-requirement) remains authoritative. OPEN-016 tracks semantic-profile selection, mappings and evidence. The original comparison below is not an approved technical design.
 
 This comparison concerns shared business-document standards, independent of an implementation language or hosting provider. Public documentation access is evidence of availability, rather than proof of a tested integration or unrestricted redistribution.
 

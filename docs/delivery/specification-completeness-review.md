@@ -4,7 +4,7 @@ Version 0.1 | October 2026 | Status: scope established; detailed specification i
 
 ## Assessment
 
-NexShop follows the agreed documentation and repository structure. Discovery and the main product scope are established. The [consolidated product specification](../product/product-specification.md) now provides a first draft covering scope, actors, main journeys, login-first sample-account entry, proposed screens/state outline and CAP-001 through CAP-010 release acceptance scenarios. Eight detailed domain specifications retain confirmed requirements, workflows and planned verification scenarios. These are working specifications, not a completed implementation-ready baseline. The decision register tracks open topics through OPEN-016, including engineering details that do not require individual discovery questions and the newly required EDI conformance profile.
+NexShop follows the agreed documentation and repository structure. Discovery and the main scope are established. The [consolidated product specification](../product/product-specification.md) connects to the new [business rules](../product/business-rules.md), [workflow catalog and diagrams](../product/workflow-catalog.md) and [acceptance scenarios](../product/acceptance-scenarios.md). These consolidate confirmed policies as BR-001 through BR-046, BW-001 through BW-013 and AS-001 through AS-030. Eight domain specifications retain their detailed FR/WF/TV references. The shared business draft is ready for review; technical design, remaining policy gates and executed evidence are separate unfinished work. OPEN-016 now concerns the EDI semantic profile for the shared domain model, with JSON service exchange separately selected by DEC-143.
 
 This review summarizes existing records; it does not introduce new business rules, reopen confirmed decisions, claim agreement on draft designs, or report executed tests. DEC-132 / PQA-145 defers planning/executing the small deployment proof while documentation continues. Hosting and runtime acceptance remain unverified.
 
@@ -15,7 +15,7 @@ An open topic is not a count of questions requiring individual owner answers. Se
 | Layer | Current record | Assessment |
 | --- | --- | --- |
 | Project overview and discovery | Root overview, documentation index, discovery brief, Q&A, decision register | Present; confirmed scope and constraints are recorded |
-| Product specification | Consolidated first draft plus eight domain documents under `docs/product/` | Main screen/journey and acceptance outline present for review; detailed rules, transitions, and coverage remain |
+| Product specification | Consolidated overview, business rules, workflows/diagrams, acceptance scenarios and eight domain documents | Connected shared business draft present for review; remaining policy gates and detailed technical transitions/coverage remain explicit |
 | Technical design and contracts | Shared ownership principles and branch-specific implementation profile | Candidate direction; finalized service boundaries, data models, API/event contracts, and architecture decisions are still needed |
 | Delivery management | Documentation plan, milestones, repository issues, shared Project, first implementation Project | Initial structure exists; detailed implementation tasks depend on completed specifications |
 | Operations and evidence | Hosting verification register and partial account observations | Account evidence exists; deployment/runbooks, operational recovery, executed acceptance results, and release evidence are pending |
@@ -42,16 +42,18 @@ Startup/readiness measurement and recovery detail remain under OPEN-009. Release
 
 ## Documentation work order
 
-DEC-140 / PQA-153 requires EDI conformance. Select the standard/profile and supported exchange scope under OPEN-016 before fixing EDI mappings and validation contracts. FR-DAT-001 and planned TV-DAT-001 in the [consolidated draft](../product/product-specification.md#edi-conformance-requirement) track the requirement. No message conformance or $0 licensing feasibility is verified.
+DEC-142 / PQA-155 prioritizes reviewing the shared business catalogs before architecture and data contracts. They reuse confirmed policies rather than reopening discovery. The diagrams illustrate written rules; AS scenarios link rules, journeys, release coverage and delivery issues without claiming execution.
+
+DEC-143 / PQA-156 clarifies JSON service exchange alongside EDI-aligned domain-model business properties/meanings. OPEN-016 tracks the later semantic-profile/mapping choice; FR-DAT-001 and planned TV-DAT-001 are clarified in the [product requirement](../product/product-specification.md#edi-conformance-requirement). No UBL choice, external EDI file-transfer scope or semantic conformance is established.
 
 Review the consolidated draft as one coherent outline. Its login-first entry is confirmed by DEC-139 / PQA-152; the proposed layout, guide sequence and state vocabulary are clearly labeled for grouped review. Use the following as design work areas rather than a sequence of individual user questions.
 
-1. Complete customer/staff permissions, account/session/proof rules, and the isolated demo lifecycle.
-2. Write connected order, payment, stock, shipment, cancellation, return, exchange, and refund state models, with allowed actors, guards, timers, failures, and recovery.
-3. Resolve shared quantity and monetary allocation rules so checkout, promotions, partial cancellations, refunds, and exchanges agree.
-4. Complete catalog content, shipping rules, search evaluation, notification mappings, and the customer/staff screen and journey coverage needed to demonstrate them.
-5. Consolidate acceptance coverage and trace each applicable requirement and workflow to scenarios and delivery issues. Resolve or explicitly gate implementation-affecting open decisions.
-6. Develop architecture diagrams, service/data ownership, data models, API/event contracts, reliability/security/observability design, and draft operations documentation. Keep implementation choices on their branch and provider-dependent decisions provisional until later verification.
+1. Review the shared business rules, main workflows/diagrams and linked acceptance scenarios as a coherent batch.
+2. Resolve material policy gaps only when they affect the next implementation work; keep detailed identity limits, money allocation and exceptions explicit rather than inventing defaults.
+3. Draft shared domain concepts, EDI semantic mappings and service/data ownership after business review; keep format, business meaning and internal storage distinct.
+4. Develop detailed state/contract/recovery designs and complete sample content, search evaluation and notification mappings as their work areas are designed.
+5. Extend traceability to applicable detailed verification cases and record actual results during implementation; deployment proof and measurements remain deferred.
+6. Keep framework/provider-specific architecture, setup and operations on implementation branches, with unresolved hosting assumptions provisional until verified.
 
 Maintain the existing documents rather than replacing confirmed policies with another discovery exercise. Use diagrams to explain written rules; a diagram alone must not introduce a new requirement. Keep unresolved choices explicit.
 

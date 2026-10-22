@@ -8,6 +8,8 @@ NexShop demonstrates a complete tech-accessories store: shopping, reliable check
 
 This document brings the confirmed scope into one reading path. The linked domain specifications retain detailed requirements, workflow and planned-verification identifiers. Proposed screen groupings, guide steps and state labels below are drafts, rather than newly accepted business policies. Resolve disagreements against the [decision register](../discovery/decisions-and-open-questions.md) and update affected documents together.
 
+The shared business reading path is [business rules](business-rules.md), [workflow catalog and diagrams](workflow-catalog.md), then [acceptance scenarios](acceptance-scenarios.md). DEC-142 makes this the current phase for all implementation branches; detailed architecture, domain-model fields and contracts follow the business review.
+
 ## Confirmed scope and constraints
 
 | Area | Product baseline |
@@ -78,15 +80,15 @@ Exact cent allocation and connected recovery mechanics remain design tasks; this
 
 ## EDI conformance requirement
 
-DEC-140 / PQA-153 adds EDI conformance to the product baseline. **FR-DAT-001:** Applicable commerce data exchanges must conform to the selected EDI standard, version/release and implementation profile. Selection and exchange scope are pending under OPEN-016; this requirement does not establish conformance today.
+DEC-140 / PQA-153 adds EDI conformance to the product baseline. DEC-143 / PQA-156 clarifies its scope: JSON is the service exchange format, while common business properties and meanings in the shared domain model must align with EDI. **FR-DAT-001 (clarified):** Map applicable commerce domain concepts to the selected EDI standard/profile and preserve those semantics across service exchanges. Selection and mappings remain pending under OPEN-016; no conformance is established today.
 
-The data dictionary must identify the commerce fields required by the selected messages and document their mappings: business and line references, party/product identifiers, quantities and units, prices/currency, dates, shipment references and applicable monetary components. Exact field constraints come from the chosen profile. EDI exchange requirements and internal service-owned storage remain separate design concerns; no requirement to store every database record in EDI syntax is established here.
+The later shared data dictionary must identify applicable commerce fields and their EDI mappings: business and line references, party/product identifiers, quantities and units, prices/currency, dates, shipment references and monetary components. Exact field names, constraints and validation come from the chosen profile and accepted domain design. A familiar database column name alone does not establish semantic conformance. This does not require storing records in EDI syntax.
 
-Before implementing message exchange, specify the participating roles, inbound/outbound directions, supported business documents, envelope/control references, validation errors, acknowledgment behavior where required, and duplicate handling. Record whether the demonstration uses a synthetic partner rather than implying a live trading-partner connection. A checkout order is not automatically an EDI purchase order without a defined mapping and business context.
+This clarification does not add an external trading-partner connection, EDI file import/export, document envelopes or acknowledgment workflow. Such an integration would need its own agreed scope. Finish shared business rules/workflows first; serialization details, payload schemas and database columns belong to the later design phase.
 
-**TV-DAT-001 (planned):** Validate representative supported messages against the selected profile and check their mapping to authoritative commerce data. Include invalid required fields, identifiers, quantities/totals and duplicate messages where applicable. Publish validation evidence before describing the supported scope as conformant. An illustrative file or field mapping alone is insufficient evidence.
+**TV-DAT-001 (clarified, planned):** Once the EDI profile and shared domain mapping are selected, verify applicable required fields, identifiers, units, quantities and monetary meanings against authoritative commerce records and the profile constraints. Check that service exchanges preserve the agreed meanings. Publish evidence before claiming conformance; a format choice, sample file or mapping table alone is insufficient.
 
-The [EDI standards evaluation](../technical/edi-standards-evaluation.md) compares X12, UN/EDIFACT and UBL against documentation access, licensing and validation needs. DEC-141 / PQA-154 confirms there is no required standard or partner guide. UBL 2.4 is the researched recommendation for review; no candidate or paid license is selected. Verify applicable access, usage and publication terms within the $0 budget before committing to one.
+The earlier [EDI standards evaluation](../technical/edi-standards-evaluation.md) compares candidate business-document standards. DEC-141 / PQA-154 confirms there is no required standard or partner guide. Its UBL proposal is not selected; the proposed document-exchange scope is not active scope under DEC-143. Later profile evaluation must focus on domain-model semantic alignment while preserving the $0 budget.
 
 ## Proposed screen inventory
 
@@ -149,6 +151,6 @@ These proposals do not alter the confirmed product scope or authorize bypassing 
 
 ## Next documentation step
 
-Review the consolidated screen/journey outline, then draft service boundaries/data ownership, a shared data dictionary with EDI mappings, and the main API/event and EDI exchange contracts. Keep shared, technology-neutral requirements and accepted contracts on main; put implementation-specific architecture and tools on the relevant implementation branch. Resolve genuinely blocking policy choices in grouped reviews; design routine concurrency, retry and storage mechanisms under the accepted behavior. Keep exact financial allocations explicit before implementing adjustments.
+Current work is the shared [business rules](business-rules.md), [workflow catalog](workflow-catalog.md) and [acceptance scenarios](acceptance-scenarios.md) under DEC-142. Review those before detailed architecture, data dictionaries, EDI semantic mappings and service contracts. Keep shared requirements and accepted contracts on main; put implementation-specific architecture/tools on their branch. Resolve blocking policy choices in grouped reviews and keep exact financial allocations explicit before implementing adjustments.
 
 The [completeness review](../delivery/specification-completeness-review.md) tracks remaining detail. [Issue #5](https://github.com/tengtium-tech/NexShop/issues/5) stays open until the baseline and acceptance traceability are reviewed. Deployment proof remains deferred; no code, passed acceptance test or live demo is claimed by this draft.
