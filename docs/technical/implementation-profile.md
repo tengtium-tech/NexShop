@@ -81,7 +81,9 @@ Follow the [shared startup acceptance target](../delivery/documentation-and-gith
 
 ### Concurrent visitor target: not measured
 
-DEC-123 / PQA-126 sets the initial verification target at three simultaneous independent visitors using isolated shopping and staff workflows, while checking responsiveness and the existing sixty-second startup target. Count visitors rather than personas or services. Record each visit's actual results; no deployment capacity has been measured. Exact workload, response criteria, cold/warm conditions, and repeated-run protocol remain open under OPEN-009. This target does not impose a three-visit admission cap or establish support for larger loads; overload/admission behavior remains a separate decision.
+DEC-123 / PQA-126 sets the initial verification target at three simultaneous independent visitors using isolated shopping and staff workflows, while checking responsiveness and the existing sixty-second startup target. Count visitors rather than personas or services. Record each visit's actual results; no deployment capacity has been measured. Exact workload, response criteria, cold/warm conditions, and repeated-run protocol remain open under OPEN-009. This target does not impose a three-visit admission cap or establish support for larger loads.
+
+DEC-124 / PQA-127 selects a busy message and retry for new demonstration startup during detected temporary overload, without a waiting queue. Detailed detection/admission thresholds and retry reconciliation remain open. Distinguish temporary overload from exhausted quotas, outages, uncertain initialization, and commerce-action recovery; neither this decision nor the three-visitor target authorizes resetting existing visits or changing the sixty-second startup target.
 
 ## Provider research references
 
