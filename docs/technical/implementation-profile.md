@@ -209,6 +209,10 @@ Research checked in October 2026: [Cloudflare Pages branch controls](https://dev
 
 [Cloudflare's Pages product page](https://www.cloudflare.com/products/pages/) advertises free entry without a credit card. Account access and a Free Workers plan are now observed under PQA-138; actual Pages deployment eligibility, assigned hostname, site-specific limits, and backend-independent fallback still require verification under VERIFY-001. Published terms and partial account inspection do not establish a working deployment or validate the other hosting dependencies.
 
+### Publication timing: not published
+
+DEC-131 / PQA-144 plans publication of the reviewed repository source/documentation and both Project boards alongside the first recruiter-ready working demo. Keep current visibility unchanged during preparation. Apply the [shared publication prerequisites](../delivery/documentation-and-github-plan.md#publication-prerequisites), verify release readiness and the working demo, and record actual publication/public-reader access when completed. This record changes no visibility and does not establish a deployed or recruiter-ready application.
+
 ## Provider research references
 
 Existing research pointers, carried forward in October 2026; recheck current terms during account and deployment validation:
