@@ -31,6 +31,8 @@ The sample catalog supplies the evidence for [search interpretation and evaluati
 
 At sign-in, matching-variant guest and saved-account quantities are added for review under DEC-133 / PQA-146. This changes requested basket quantities, not inventory availability or reservations. Follow the [basket continuity workflow](access-and-identity.md#basket-continuity-at-sign-in-wf-acc-001) for merge rules and remaining conflict/retry details.
 
+If the merged request exceeds available stock, DEC-134 / PQA-147 keeps the requested quantity visible with a shortage flag and permits customer edit/removal. Block checkout while the quantity remains unavailable; do not silently reduce it or delete the line to fit inventory. The basket still holds no stock, and final checkout validates current availability.
+
 Use one stock location and inventory pool. Track inventory separately for each sellable variant within that location and, for isolated demonstration data, within its authorized workspace. Do not add cross-warehouse allocation, transfers, or multi-location shipment logic to this first-release baseline.
 
 Limited stock and concurrency-safe checkout reservations are already required. Availability is the quantity of saleable on-hand stock not committed to active reservations or paid-order allocations. Basket contents are shopping intent and do not themselves reserve stock. A stock check alone is not a reservation; the authoritative reservation operation must enforce availability under competing requests.
