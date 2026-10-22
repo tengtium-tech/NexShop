@@ -116,6 +116,8 @@ Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. This registe
 | PQA-110 | When must non-delivery be reported if no delivery is recorded? | Accept reports at or before recorded carrier handover plus sixty elapsed days. Timely submission starts investigation rather than automatically confirming loss; do not invent a delivery date. |
 | PQA-111 | Who may confirm loss or non-receipt after reviewing evidence? | Operations staff or a store administrator may record the finding and supporting evidence with an audit record. Refunds retain their separate distinct-administrator approval. |
 | PQA-112 | What if the original parcel arrives after a refund or replacement has started? | Record the late arrival and route it for staff review before further action. Prevent further duplicate remedies where possible and decide resolution without automatically charging the customer. |
+| PQA-113 | May an accepted order's delivery address be changed? | Keep the accepted address fixed. Cancel under the existing packing cutoff and refund rules, then place a new order that rechecks delivery, current prices, and stock. |
+| PQA-114 | How do customers receive order, delivery, and return/refund updates? | Show authoritative progress on the order/case page and send key milestone notifications in-app and by email. Demonstration messages remain in the visit's private synthetic inbox; normal email delivery still requires verification at $0. |
 
 ## Baseline and outstanding detail
 

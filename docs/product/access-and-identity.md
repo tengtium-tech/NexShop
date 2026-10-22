@@ -2,7 +2,7 @@
 
 Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-006, DEC-008, DEC-020 through DEC-040, DEC-049, DEC-067, DEC-070, DEC-082, DEC-108; PQA-022 through PQA-042, PQA-052, PQA-070, PQA-073, PQA-085, PQA-111. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
+References: DEC-006, DEC-008, DEC-020 through DEC-040, DEC-049, DEC-067, DEC-070, DEC-082, DEC-108, DEC-111; PQA-022 through PQA-042, PQA-052, PQA-070, PQA-073, PQA-085, PQA-111, PQA-114. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
 
 ## Product intent
 
@@ -169,7 +169,7 @@ Preserve isolation while retiring pending work. Older callbacks and queued event
 
 ### Private synthetic inbox
 
-Each demonstration visit has a private in-app inbox for its synthetic verification and recovery messages. It is part of the same isolated workspace, not a global mailbox. Demonstration-persona flows do not send real email. Normal customer and staff messages or codes must never be copied into this inbox, even if a request attempts to label a normal identity as a demonstration identity.
+Each demonstration visit has a private in-app inbox for its synthetic verification, recovery, and commerce-update messages (DEC-111 / PQA-114; [customer notifications](customer-notifications.md)). It is part of the same isolated workspace, not a global mailbox. Demonstration-persona flows do not send real email. Normal customer and staff messages or codes must never be copied into this inbox, even if a request attempts to label a normal identity as a demonstration identity.
 
 Use the inbox to demonstrate proof entry and expiry rather than pretending an external email was delivered. The application must determine message scope from the authorized identity/workspace. Authentication-factor demonstration details remain open; an authenticator-app factor must not be represented as a normal customer email-code factor.
 

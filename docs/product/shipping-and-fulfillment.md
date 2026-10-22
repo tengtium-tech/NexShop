@@ -2,7 +2,7 @@
 
 Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-009, DEC-012, DEC-042, DEC-051, DEC-052, DEC-072, DEC-073, DEC-075 through DEC-079, DEC-101 through DEC-109; PQA-044, PQA-054, PQA-055, PQA-075, PQA-076, PQA-078 through PQA-082, PQA-104 through PQA-112. Delivery tasks: [search and shipping workflows](https://github.com/tengtium-tech/NexShop/issues/4) and [shipping implementation](https://github.com/tengtium-tech/NexShop/issues/12).
+References: DEC-009, DEC-012, DEC-042, DEC-051, DEC-052, DEC-072, DEC-073, DEC-075 through DEC-079, DEC-101 through DEC-111; PQA-044, PQA-054, PQA-055, PQA-075, PQA-076, PQA-078 through PQA-082, PQA-104 through PQA-114. Delivery tasks: [search and shipping workflows](https://github.com/tengtium-tech/NexShop/issues/4) and [shipping implementation](https://github.com/tengtium-tech/NexShop/issues/12).
 
 ## Confirmed direction
 
@@ -33,6 +33,7 @@ First-release synthetic destinations are limited to the contiguous US and Washin
 | FR-SHP-015 | With no delivery recorded, accept non-delivery reports at or before recorded carrier handover plus sixty elapsed days, independent of visitor timezone; timely reporting starts investigation rather than automatically confirming loss. |
 | FR-SHP-016 | Permit operations staff or an administrator to confirm loss/non-receipt after evidence review, with an audit record of the finding, supporting evidence, and actor; confirmation does not authorize a refund. |
 | FR-SHP-017 | Record late arrival after a refund/replacement has started and require staff review before further action; prevent further duplicate remedies where possible without automatically charging the customer. |
+| FR-SHP-018 | Keep an accepted original order's delivery address fixed. A different address requires cancellation under existing cutoffs/refund rules and a new order with fresh delivery, price, and stock admission; staff or demonstration roles cannot bypass this through an in-place edit. |
 
 ## WF-SHP-001: select delivery
 
@@ -48,6 +49,14 @@ Do not assume test-provider and simulator identifiers are interchangeable. Their
 The reviewed customer-paid outbound delivery amount is subject to the illustrative eight-percent test tax and is not discounted by an item promotion code. Preserve accepted delivery and associated test-tax components for later refund rules. Test-provider or simulated rates are inputs to the shared review, not authority to override the illustrative tax policy or original accepted totals. See [checkout totals](checkout-and-payments.md#demonstration-totals-and-promotion-codes).
 
 ## Fulfillment boundaries
+
+### Accepted delivery address
+
+DEC-110 / PQA-113 fixes the accepted original order's delivery address. Before final acceptance, an address edit still requires destination validation, refreshed delivery options/totals, and review. After acceptance, changing an address in an account profile or submitting a staff edit must not rewrite the order's accepted address or silently reroute its parcel.
+
+For a different address, cancel the old order under the existing packing cutoff, staff-review boundary, payment reconciliation, and refund rules, then place a separately reviewed new order. A request alone is not cancellation; an unknown payment outcome is not a verified refund. The new order must pass current address/service eligibility, prices, stock, and applicable promotion admission. It does not inherit the old order's stock hold or promise its previous price/discount. After dispatch, this rule does not reopen cancellation or authorize carrier redirection. Return and replacement destination rules still require separate design.
+
+### Packing and dispatch
 
 Operations staff handle fulfillment under the access specification. Packing start ends customer self-service cancellation. Requests after that point require staff review before dispatch. After dispatch, received items use the return process; missing or undelivered parcels use the delivery-problem process below. Cancellation, packing, and dispatch must not produce contradictory recorded outcomes when processed concurrently. See [cancellation and refunds](cancellation-and-refunds.md).
 
@@ -118,7 +127,8 @@ These are planned cases, not executed tests:
 - **TV-SHP-020:** With no delivery recorded, a report at exactly recorded handover plus sixty times twenty-four hours is timely; a later report is outside the standard window regardless of visitor timezone. Refresh, label creation, and repeated tracking callbacks cannot reset that deadline.
 - **TV-SHP-021:** Only an authorized operations/admin identity in the case's workspace can record evidence-based loss/non-receipt confirmation; the audited finding cannot bypass distinct-administrator refund approval.
 - **TV-SHP-022:** Late-arrival reports after a refund/replacement starts enter staff review, preserve actual prior/in-flight outcomes, prevent further duplicate remedies where possible, and never automatically charge the customer or invent a completed stop/reversal/restock.
+- **TV-SHP-023:** An accepted original-order address cannot be changed by customer/profile edits, staff, or demonstration roles; a new destination uses eligible cancellation and fresh order admission without silently transferring holds, prices, or promotion entitlement.
 
 ## Next decisions
 
-Specify origin, detailed address/service validation within the selected region, one-parcel weights/dimensions and admission limits, quote expiry, rate/rounding rules, provider-failure behavior, handover evidence validation, tracking, and notifications. Define investigation/evidence and corrected-delivery handling, partial-content/replacement-parcel cases, replacement admission, and detailed late-arrival resolution. Both inclusive reporting windows, operations/admin audited confirmation, and staff review of late arrival without automatic charges are confirmed alongside refund amounts, replacement costs, parcel/dispatch and destination scope. Free integration access and actual service coverage still require evidence on each implementation branch.
+Specify origin, detailed address/service validation within the selected region, one-parcel weights/dimensions and admission limits, quote expiry, rate/rounding rules, provider-failure behavior, handover evidence validation, and tracking. Define investigation/evidence and corrected-delivery handling, partial-content/replacement-parcel cases, replacement admission/destinations, and detailed late-arrival resolution. Both inclusive reporting windows, operations/admin confirmation, staff review of late arrival, and fixed accepted original-order addresses are confirmed alongside refund amounts, replacement costs, parcel/dispatch and destination scope. Follow [customer notifications](customer-notifications.md) for the confirmed update channels and remaining notification design. Free integration access and actual service coverage still require evidence on each implementation branch.

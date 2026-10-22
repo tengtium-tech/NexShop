@@ -2,7 +2,7 @@
 
 Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-053, DEC-056, DEC-057, DEC-059, DEC-060, DEC-068, DEC-074, DEC-077 through DEC-088; PQA-047 through PQA-056, PQA-059, PQA-060, PQA-062, PQA-063, PQA-071, PQA-077, PQA-080 through PQA-091. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
+References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-053, DEC-056, DEC-057, DEC-059, DEC-060, DEC-068, DEC-074, DEC-077 through DEC-088, DEC-110, DEC-111; PQA-047 through PQA-056, PQA-059, PQA-060, PQA-062, PQA-063, PQA-071, PQA-077, PQA-080 through PQA-091, PQA-113, PQA-114. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
 
 ## Confirmed checkout behavior
 
@@ -11,6 +11,8 @@ Customers can use guest checkout or sign in. Account-based checkout requires ver
 Browsing, basket changes, and entering checkout do not reserve stock. Reserve only when the customer submits final Place order confirmation, after reviewing the purchase, and before completing payment. Each basket/order line identifies its selected variant. See [catalog and inventory](catalog-and-inventory.md).
 
 Checkout uses current authoritative prices. Show any changed line prices and totals for review and confirmation; a browser's old basket amount is not authoritative. If the reviewed purchase changes before acceptance, return it for review rather than silently charging a different amount. No price-lock duration is selected. Once an order is accepted, its confirmed commercial snapshot is not rewritten by a later catalog-price edit.
+
+DEC-110 / PQA-113 also fixes the accepted order's delivery address. Before acceptance, address changes require fresh delivery validation/quotes and review; afterwards, use eligible cancellation and a separately admitted new order rather than an in-place address edit. The new purchase rechecks current delivery, prices, stock, and applicable promotion rules without inheriting a reservation or guaranteed discount. See [accepted delivery address](shipping-and-fulfillment.md#accepted-delivery-address). Order and payment updates follow [customer notifications](customer-notifications.md); a message never establishes payment success by itself.
 
 Stock admission is all-or-nothing for the confirmed purchase. If any requested line lacks stock, reject the entire attempt, do not charge, release any provisional partial reservations, identify unavailable items, and preserve the basket for revision. Do not substitute variants, reduce quantities, or create a partial purchase automatically.
 
@@ -47,6 +49,7 @@ Stock admission is all-or-nothing for the confirmed purchase. If any requested l
 | FR-CHK-027 | Unpaid stock and promotion reservations share the original checkout deadline of fifteen minutes; refresh, replay, or staggered reservation work cannot extend it. |
 | FR-CHK-028 | Late checkout payment must recover exact stock and original promotion capacity at accepted prices; failed promotion recovery cancels fulfillment and permits qualified captured-payment compensation without exceeding the limit. |
 | FR-CHK-029 | Accept an authoritatively zero-total purchase after normal admission; consume applicable promotion use once, commit stock, and record no payment required without a provider charge or fabricated transaction. |
+| FR-CHK-030 | Preserve the accepted original-order delivery address. A different address requires eligible cancellation and a separately reviewed/admitted new order, rather than modifying the accepted purchase or transferring its holds and terms. |
 
 ## Demonstration totals and promotion codes
 
@@ -204,6 +207,7 @@ The following are planned cases, not executed tests:
 - **TV-CHK-032:** Failed late promotion recovery cancels fulfillment, releases provisional resources, and compensates only eligible captured funds once; it cannot invent a redemption or both fulfill and compensate.
 - **TV-CHK-033:** A server-derived zero total passes normal admission, commits stock, and consumes applicable promotion use once without any provider charge or fabricated transaction.
 - **TV-CHK-034:** Client amount manipulation, retry, unknown admission, or stale expiry cannot bypass zero-total gates, duplicate acceptance, or release its committed resources; no captured funds means no fabricated monetary refund.
+- **TV-CHK-035:** A changed address before acceptance refreshes delivery eligibility and totals for review; after acceptance, profile/staff edits cannot change that order, and cancel/reorder must pass existing cutoffs and new admission without duplicate payment or inherited holds.
 
 ## Next decisions
 
