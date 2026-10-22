@@ -21,7 +21,7 @@ This is the shared record for NexShop's discovery, confirmed decisions, delivery
 9. [Cancellation and refunds specification](product/cancellation-and-refunds.md) — whole/partial cancellation and standard refund components; detailed allocations and fault cases pending
 10. [Returns and exchanges specification](product/returns-and-exchanges.md) — standard returns and exchange reservation, item valuation, and dispatch gates; detailed recovery and handling in progress
 11. [Search and discovery specification](product/search-and-discovery.md) — visible query filters, hard constraints, labeled keyword fallback, and no-match behavior; evaluation details in progress
-12. [Customer notifications specification](product/customer-notifications.md) — authoritative order/case progress, in-app/email channels, and private synthetic demo messages; event and delivery details in progress
+12. [Customer notifications specification](product/customer-notifications.md) — selected key milestones, in-app progress, initially enabled commerce emails with mute controls, and private synthetic demo messages; event mapping and delivery details in progress
 
 Return to the [project overview](../README.md).
 
