@@ -136,6 +136,7 @@ Version 0.1 | October 2026. Confirmed requirements, proposals, and verification 
 | DEC-128 | When the frontend remains reachable during backend unavailability, retain the project overview and valid documentation/source links, show the live demo as unavailable, and offer retry. Verify this fallback without counting it as a ready visit or changing the full-demo scope | PQA-136 |
 | DEC-129 | Use explicit manual releases of a chosen revision after required checks pass for the first implementation's public demo; ordinary commits must not publish changes. Release tooling, host configuration, and verification remain pending; future variants require their own release policy | PQA-137 |
 | DEC-130 | Initially plan one hosted public-demo environment for the first implementation, with development/checks locally or in CI and manual release followed by deployed verification; no separate hosted staging copy. This does not reduce microservice independence, full scope, or acceptance targets; no environment is provisioned | PQA-143 |
+| DEC-131 | Plan publication of the reviewed repository source/documentation and both Project boards alongside the first recruiter-ready working demo. Keep current visibility unchanged during preparation; this is publication timing, not a visibility change or release-readiness claim | PQA-144 |
 
 ## Proposed technical direction, not finalized
 
@@ -192,7 +193,7 @@ DEC-125 permits shared database hosting with enforced service-owned storage and 
 
 ## Open implementation and publication decisions
 
-Select identity behavior, service/data boundaries, observability requirements, and notification behavior during shared design. Concrete implementation choices belong to implementation branches and must remain consistent with the shared baseline. The first [implementation branch](https://github.com/tengtium-tech/NexShop/tree/nexshop-react-csharp) has been created for documentation and future code. Repository and Project visibility remain private. Future public visibility, additional variants, and detailed versions/configuration remain open. Record actual resources and URLs only after creation.
+Select identity behavior, service/data boundaries, observability requirements, and notification behavior during shared design. Concrete implementation choices belong to implementation branches and must remain consistent with the shared baseline. The first [implementation branch](https://github.com/tengtium-tech/NexShop/tree/nexshop-react-csharp) has been created for documentation and future code. Repository and Project visibility remain private. DEC-131 sets their publication target alongside the first recruiter-ready working demo after content review; exact readiness, review, and publication execution remain pending. Additional variants and detailed versions/configuration remain open. Record actual resources and URLs only after creation.
 
 ## History
 
