@@ -53,7 +53,7 @@ These preserve the existing implementation candidates without imposing them on f
 | VERIFY-007 | Compact semantic-search runtime | Model/license suitability, measured resource use and query latency, relevance, and honest fallback |
 | VERIFY-008 | Optional free hosted inference | Free quota, account prerequisites, no paid overage, privacy, and fallback |
 | VERIFY-009 | Stripe test access | Test credentials, signed webhook delivery after service wake-up, and test refunds |
-| VERIFY-010 | Normal customer email delivery; provider not selected | Free access, sender activation, quotas, delivery/retries, verification/recovery usability, and separation from synthetic inboxes |
+| VERIFY-010 | Brevo Free: user-requested normal-email candidate, not verified | No-card account/transactional activation, no-owned-domain sender eligibility and displayed identity, quotas/queue expiry, delivery/retries, proof-flow usability, and separation from synthetic inboxes |
 
 All hosting choices remain unverified candidates. A shipping-provider account has been created externally as reported above; no test API calls or no-charge prerequisites are verified by that report. No hosting deployment, database, broker, or paid resource has been provisioned by this documentation. The budget is strictly $0 and hosting must work without adding a payment card; suspension at free limits is accepted under DEC-119 / PQA-122. Do not enable automatic billable overages. Published free allowances do not prove a usable end-to-end demo or guarantee future free access. Record actual measurements and dated provider terms before accepting a deployment.
 
@@ -62,6 +62,25 @@ All hosting choices remain unverified candidates. A shipping-provider account ha
 Verify no-card signup, activation, deployment, and continued use for every hosting dependency. Exclude candidates requiring a payment card for any required step, even on a free plan. Published no-payment-method quota behavior alone does not prove that this account can activate a usable deployment without a card.
 
 Research checked in October 2026: [Render's free-service documentation](https://render.com/docs/free) describes idle sleep after fifteen minutes, about one minute to start again, and 750 monthly free instance-hours shared per workspace. It describes free-service suspension on bandwidth exhaustion without a payment method. These are documented constraints, not account/deployment verification; their implications for multiple services and the sixty-second target still need testing.
+
+### Normal email: Brevo feasibility
+
+DEC-126 through DEC-127 / PQA-129 through PQA-130 record no available owned domain and a request to evaluate Brevo for normal customer email. The website remains on its future host-provided address. Brevo is a candidate for verification/recovery and commerce notifications, not an approved or integrated delivery service. Account existence, activation, sender verification, and successful external delivery have not been established.
+
+Published-source research checked in October 2026:
+
+| Topic | Published finding | What still needs actual verification |
+| --- | --- | --- |
+| Free/no-card terms | Brevo lists a $0 Free plan with 300 daily sends, no card requirement, and no time limit. [Pricing-plan documentation](https://help.brevo.com/hc/en-us/articles/208589409-About-Brevo-s-pricing-plans) | Actual signup, continued free access, account restrictions, and no paid features/credits enabled. |
+| Sender setup | An unauthenticated sender address can be verified using a code sent to its mailbox. This is sender-address verification, not authentication of a domain the project does not own. [Sender setup](https://help.brevo.com/hc/en-us/articles/208836149-Create-a-new-sender-From-name-and-From-email) | Control of the chosen mailbox, account-specific acceptance, displayed sender/reply behavior, and recipient delivery. |
+| No-owned-domain limitation | Brevo documents replacing free-address or unauthenticated senders with a provider-controlled address and explicitly describes this as temporary. [Sender requirements](https://help.brevo.com/hc/en-us/articles/14925263522578-Comply-with-Gmail-Yahoo-and-Microsoft-s-requirements-for-email-senders) | Eligibility without a purchased domain, actual rewritten sender, delivery/spam results, and whether this route remains permitted/suitable. Do not claim permanent no-domain support. |
+| Transactional activation | Transactional sending requires activation separately from account signup; support-assisted activation may be required for a new account. [Activation troubleshooting](https://help.brevo.com/hc/en-us/articles/115000188150-Troubleshooting-Issues-with-Brevo-SMTP) | Account-specific activation and restrictions; signup or a created sender is not sending proof. |
+| Quotas and branding | The daily allowance resets without rollover. The Free-plan FAQ describes a transactional retry queue of up to 1,000 additional messages and provider branding. [Free-plan limits](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan) | Queue/delay behavior, quota accounting, actual message appearance, and handling of expired verification/recovery codes. No paid quota increase is permitted. |
+| Integration route | The transactional HTTPS endpoint supports sending and returns message identifiers for tracking. [API reference](https://developers.brevo.com/reference/send-transac-email) | A server-side controlled proof, actual inbox outcomes, duplicate/unknown-result handling, delivery events, and compatibility with the selected host. API acceptance is not proof of inbox delivery. |
+
+Start verification with an owned test mailbox and the actual Free account settings; record outcomes without publishing mailbox addresses, credentials, codes, or message bodies containing secrets. The requested investigation does not establish that an account or API credential already exists. Keep keys server-side and outside source control when configuration becomes necessary.
+
+Normal codes remain subject to their purpose and expiry even if provider queues delay mail; a late message cannot silently extend proof validity. Demonstration personas continue using only their visit's private synthetic inbox and do not consume real-email sends. Exact expiry/retry/quota handling still needs shared design. VERIFY-010 remains open until no-card eligibility, no-domain sending suitability, and real delivery/recovery evidence are recorded. If the candidate cannot meet these conditions, record the finding without buying a domain or claiming synthetic inbox operation proves normal email works.
 
 ### Shared database hosting with service-owned isolation
 
