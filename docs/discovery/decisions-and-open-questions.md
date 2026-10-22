@@ -130,6 +130,7 @@ Version 0.1 | October 2026. Confirmed requirements, proposals, and verification 
 | DEC-122 | Use a host-provided address for the first public demonstration, without purchasing a domain; assign and verify the actual public hostname during deployment | PQA-125 |
 | DEC-123 | Test the initial deployment with three simultaneous independent visitors using isolated shopping/staff workflows, checking responsiveness and the existing startup target; this is unverified capacity and does not set an automatic visitor cap | PQA-126 |
 | DEC-124 | During detected temporary overload, show a busy message and retry for new demonstration startup without a waiting queue; retain the sixty-second target and do not turn the three-visitor test target into an automatic cap | PQA-127 |
+| DEC-125 | Services may share database hosting with separate service-owned databases/schemas, credentials, and enforced access permissions; no direct access to another service's private data. Provider fit and exact isolation design remain unverified | PQA-128 |
 
 ## Proposed technical direction, not finalized
 
@@ -147,7 +148,7 @@ The first branch has a separate private [implementation Project](https://github.
 | --- | --- | --- |
 | VERIFY-001 | Frontend hosting | Free/no-card eligibility, build limits, deployment, assigned host-provided hostname, public secure access, and a usable entry point without domain purchase |
 | VERIFY-002 | Independent backend hosting | Services allowed per account, running-hour budget, memory, cold starts, service calls, suspension behavior without payment method, worker wake/recovery, and measured contribution to the end-to-end sixty-second startup target |
-| VERIFY-003 | Durable service-owned data | Storage/compute/transfer limits, access boundaries, sleep behavior, connection budget, and export/restore |
+| VERIFY-003 | Durable service-owned data | Storage/compute/transfer limits, separate service-owned databases/schemas and credentials, enforced cross-service access denial, shared-host capacity/failure behavior, sleep, connection budget, and export/restore preserving ownership |
 | VERIFY-004 | Basket/cache storage | Account access, operation/bandwidth/storage quotas, compatibility, expiry, and quota-exhaustion behavior |
 | VERIFY-005 | Reliable message delivery | Free account access, connections, capacity limits, inactive-resource deletion, queue behavior, and reconnection |
 | VERIFY-006 | Test shipping integration | Account prerequisites, test credentials at $0, available test carriers, labels, tracking callbacks, and simulator parity |
@@ -161,6 +162,8 @@ These checks apply to every implementation. Provider names, research links, and 
 DEC-119 requires checking no-card eligibility for account activation, deployment, and continued use of every selected hosting dependency. Exclude a candidate if any required step needs a payment card, including a nominally free plan or trial. Verify that free-limit exhaustion suspends or blocks service rather than creating a bill. Acceptance of suspension does not prove the sixty-second startup target is met or authorize changing the public-demo scope.
 
 DEC-121 permits combining providers for hosting and data services. Permission to use several accounts does not select or approve any candidate. Verify dependencies individually and together, including connectivity, inter-provider latency, transfer/operation limits, and recovery after sleep or suspension. Preserve independent service deployment and explicit data ownership; placing several services with one provider does not itself merge their ownership. Payment and shipping test providers remain separate integrations rather than a restriction on hosting-provider count.
+
+DEC-125 permits shared database hosting with enforced service-owned storage and separate credentials. Sharing a host does not authorize one service to read/write another service's private data or combine ownership through shared application credentials. Cross-service access uses the owner's contracts rather than direct private-data access. Exact database-versus-schema arrangement, permission/migration design, aggregate capacity, shared failure recovery, and export/restore need verification under VERIFY-003 and the $0/no-card gate. No database resource or isolation test has been implemented by this decision.
 
 ## Open product decisions
 
