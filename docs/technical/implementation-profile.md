@@ -46,7 +46,7 @@ These preserve the existing implementation candidates without imposing them on f
 | --- | --- | --- |
 | VERIFY-001 | Cloudflare Pages for the static frontend | Partial account evidence in PQA-138: authenticated access, a current Free Workers plan, and Pages setup entry. Verify no-card deployment, Pages-specific build limits, manual-release controls, assigned hostname, public secure access, and backend-independent fallback |
 | VERIFY-002 | Separate Render Free web services | Partial account evidence in PQA-139: Hobby workspace, no card on file, shared free-hour allowance, and source setup entry. Verify actual Free-instance deployment, service/resource limits, manual releases, authenticated calls, cold starts, worker recovery, and suspension behaviour |
-| VERIFY-003 | Neon Free PostgreSQL | Storage/compute/transfer quotas, separate service-owned databases/schemas and credentials, enforced cross-service access denial, aggregate connection/capacity limits, sleep/shared-host recovery, and export/restore preserving ownership |
+| VERIFY-003 | Neon Free PostgreSQL | Partial account evidence in PQA-140: current Free plan, displayed allowances, and creation form. Verify no-card provisioning, service-owned data/credentials and enforced isolation, connectivity, aggregate quotas, sleep/recovery, and export/restore |
 | VERIFY-004 | Upstash Free Redis | Free account access, operation/bandwidth/storage quotas, compatibility, expiry, and quota-exhaustion behavior |
 | VERIFY-005 | CloudAMQP Little Lemur RabbitMQ | Free account access, connections, capacity, inactivity deletion, queue behavior, and reconnect/replay |
 | VERIFY-006 | EasyPost test environment | Signup reported complete; verify remaining account prerequisites, free test credentials, available carriers, labels, tracking callbacks, and simulator parity |
@@ -62,6 +62,20 @@ All hosting choices remain unverified candidates. A shipping-provider account ha
 Verify no-card signup, activation, deployment, and continued use for every hosting dependency. Exclude candidates requiring a payment card for any required step, even on a free plan. Published no-payment-method quota behavior alone does not prove that this account can activate a usable deployment without a card.
 
 Research checked in October 2026: [Render's free-service documentation](https://render.com/docs/free) describes idle sleep after fifteen minutes, about one minute to start again, and 750 monthly free instance-hours shared per workspace. It describes free-service suspension on bandwidth exhaustion without a payment method. These are documented constraints, not account/deployment verification; their implications for multiple services and the sixty-second target still need testing.
+
+### Durable database account inspection: October 2026
+
+PQA-140 confirms an existing Neon account made available for read-only inspection. Private organization/account identifiers, contact details, and screenshots remain outside the repository.
+
+| Area | Observed status | Limit of the evidence |
+| --- | --- | --- |
+| Account and plan | The authenticated console was accessible. Billing marked Free Plan as Current plan at $0 per month. | No plan was changed. Card attachment/history was not established by this panel, and completed no-card provisioning remains unverified. |
+| Displayed allowances | Billing listed 1 GB storage, 100 compute hours, autoscaling to 2 CU, and 10 branches per project. | These are displayed plan allowances, not measured NexShop capacity, connection limits, or proof of service data isolation. |
+| Project list | The console showed no projects before and after inspection. | No database was available for connection, permission, sleep/recovery, or export/restore tests. |
+| Creation form | New project opened fields for project name, provider/region, database settings, and optional services. Database settings displayed version 18 by default, and the free-plan summary described idle scale-to-zero. | No field was filled or selection confirmed. Defaults do not select the project's database version, region, isolation layout, or optional services. |
+| Changes and provisioning | The creation form was closed without submission. No project, database, credential, integration, or billing change was created. | Actual no-card provisioning, backend connectivity, permissions, migrations, quota behaviour, and restore remain unverified under VERIFY-003. |
+
+The observed Free plan supports further evaluation of this candidate; it is not a provisioned or verified storage solution. Apply DEC-125's service-owned database/schema and separate-credential requirements during technical design, then test cross-service access denial and export/restore preserving ownership. Do not treat database branches as proven service isolation or the shared-host permission boundary. Keep the $0/no-card gate and existing startup target.
 
 ### Backend account inspection: October 2026
 
