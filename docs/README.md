@@ -46,6 +46,8 @@ The [specification completeness review](delivery/specification-completeness-revi
 
 Record answers with stable PQA identifiers and confirmed decisions with DEC identifiers. Preserve the context and any qualification. Mark unanswered product rules as OPEN rather than choosing them silently. A proposal becomes a decision only when accepted; an implemented capability requires code and evidence.
 
+Develop remaining specifications in coherent, reviewable batches. Distinguish material product choices from engineering mechanisms that can be designed under accepted behaviour. Label proposed defaults clearly, group related business questions, and avoid treating every retry/locking/storage detail as a separate prerequisite for the product baseline.
+
 Expand discovery into product actors, rules, permissions, workflows, and acceptance scenarios. Each written workflow should describe normal, alternative, failure, timer, authorization, idempotency, concurrency, and recovery behavior. Use diagrams when they clarify the written specification; a rule must not exist only in a diagram.
 
 Validate free account access and deployment behavior before finalizing infrastructure assumptions. Then document architecture decisions, service-owned data, APIs, events, security, observability, testing, operations, and recovery. Link requirements and verification cases to GitHub issues and pull requests as they exist.

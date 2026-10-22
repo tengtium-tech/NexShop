@@ -8,6 +8,8 @@ NexShop follows the agreed documentation and repository structure. Discovery and
 
 This review summarizes existing records; it does not introduce new business rules, reopen confirmed decisions, claim agreement on draft designs, or report executed tests. DEC-132 / PQA-145 defers planning/executing the small deployment proof while documentation continues. Hosting and runtime acceptance remain unverified.
 
+An open topic is not a count of questions requiring individual owner answers. Separate remaining business choices from engineering design tasks, draft related sections together, and label proposed defaults for review. Technical mechanisms can remain pending without reopening already accepted product behaviour.
+
 ## Alignment with the agreed structure
 
 | Layer | Current record | Assessment |
