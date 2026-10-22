@@ -1,6 +1,6 @@
 # NexShop documentation and GitHub delivery plan
 
-Version 0.1 | 21 October 2026. Initial delivery baseline. Repository: `tengtium-tech/NexShop`, initially private. The linked Project tracks planning and delivery; application development and deployment remain pending.
+Version 0.1 | October 2026. Initial delivery baseline. Repository: `tengtium-tech/NexShop`, initially private. The linked Project tracks planning and delivery; application development and deployment remain pending.
 
 ## Baseline and ownership
 

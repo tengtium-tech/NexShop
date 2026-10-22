@@ -4,7 +4,7 @@ The React frontend and C# backend implementation of NexShop, a microservices com
 
 **Branch:** `nexshop-react-csharp` — NexShop — React / C#.
 
-**Stage:** Initial implementation documentation, 21 October 2026. Application source code, framework versions, and deployment are pending; this branch does not yet contain a runnable application.
+**Stage:** Initial implementation documentation, October 2026. Application source code, framework versions, and deployment are pending; this branch does not yet contain a runnable application.
 
 **Project organization:** Keep NexShop documentation and future source code together in this repository.
 

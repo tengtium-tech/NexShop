@@ -1,6 +1,6 @@
 # NexShop — React / C# implementation profile
 
-Branch: `nexshop-react-csharp` | Created 21 October 2026 | Status: documentation and planning only.
+Branch: `nexshop-react-csharp` | Created October 2026 | Status: documentation and planning only.
 
 ## Selected implementation
 
@@ -36,7 +36,7 @@ These preserve the existing implementation candidates without imposing them on f
 ## Payments, shipping, and search
 
 - **Stripe test mode** is the payment integration direction. Verify account/test-key access, signed webhooks, safe retries, reconciliation, duplicate processing, and test refunds. Do not process live money or store raw card details.
-- **EasyPost test mode** plus a clearly labeled simulator is the shipping direction. Account signup was reported complete on 21 October 2026. Test-key access, wallet/ship-from prerequisites, no-charge eligibility, and API calls have not been verified. Demonstrate rates, test labels, and tracking only to the extent supported by the validated test account. Test labels are not usable postage. No account identifiers or credentials are stored in this document.
+- **EasyPost test mode** plus a clearly labeled simulator is the shipping direction. Account signup was reported complete in October 2026. Test-key access, wallet/ship-from prerequisites, no-charge eligibility, and API calls have not been verified. Demonstrate rates, test labels, and tracking only to the extent supported by the validated test account. Test labels are not usable postage. No account identifiers or credentials are stored in this document.
 - **Natural-language search** starts without a paid inference dependency. Evaluate a compact query runtime and precomputed product indexing against keyword search. The model, license, execution location, resource use, and evaluation set remain open. Optional free hosted inference is a later candidate, subject to no-charge verification.
 - **Identity-provider selection** remains open. Implement the [shared access specification](../product/access-and-identity.md): customer email/password, verification gates, email-code password recovery, staff password/authenticator sign-in, and isolated demonstration personas with a private synthetic inbox. Customer/staff views within a demonstration visit must reference the same isolated records. Concrete provider and factor-presentation choices remain pending.
 
@@ -65,7 +65,7 @@ Follow the [shared startup acceptance target](../delivery/documentation-and-gith
 
 ## Provider research references
 
-Existing research pointers, carried forward on 21 October 2026; recheck current terms during account and deployment validation:
+Existing research pointers, carried forward in October 2026; recheck current terms during account and deployment validation:
 
 - [Render free service behavior](https://render.com/docs/free)
 - [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/)

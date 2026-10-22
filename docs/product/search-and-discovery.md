@@ -1,6 +1,6 @@
 # Search and discovery
 
-Version 0.1 | 22 October 2026 | Status: specification in progress, not implementation evidence.
+Version 0.1 | October 2026 | Status: specification in progress, not implementation evidence.
 
 References: DEC-004, DEC-005, DEC-007, DEC-014, DEC-020, DEC-041, DEC-043, DEC-089 through DEC-097; PQA-005, PQA-008, PQA-009, PQA-017, PQA-043, PQA-045, PQA-092 through PQA-100. Delivery tasks: [search evaluation and shipping workflows](https://github.com/tengtium-tech/NexShop/issues/4) and [search implementation](https://github.com/tengtium-tech/NexShop/issues/14).
 

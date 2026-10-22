@@ -1,6 +1,6 @@
 # Access and identity
 
-Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
+Version 0.1 | October 2026 | Status: specification in progress, not implementation evidence.
 
 References: DEC-006, DEC-008, DEC-020 through DEC-040, DEC-049, DEC-067, DEC-070, DEC-082, DEC-108, DEC-111, DEC-114 through DEC-118; PQA-022 through PQA-042, PQA-052, PQA-070, PQA-073, PQA-085, PQA-111, PQA-114, PQA-117 through PQA-121. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
 

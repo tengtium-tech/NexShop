@@ -1,6 +1,6 @@
 # NexShop decisions and open questions
 
-Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. Confirmed requirements, proposals, and verification tasks are explicitly separate.
+Version 0.1 | October 2026. Confirmed requirements, proposals, and verification tasks are explicitly separate.
 
 ## Confirmed decisions
 
@@ -178,16 +178,16 @@ Select identity behavior, service/data boundaries, observability requirements, a
 
 ## History
 
-22 October 2026: Documented visible natural-language filters, hard constraint enforcement, labeled keyword fallback, and no-match editing without silent relaxation (DEC-089 through DEC-091).
+October 2026: Documented visible natural-language filters, hard constraint enforcement, labeled keyword fallback, and no-match editing without silent relaxation (DEC-089 through DEC-091).
 
-22 October 2026: Documented shared checkout stock/promotion expiry, compensation for failed late promotion recovery, and zero-total acceptance without provider charges (DEC-086 through DEC-088).
+October 2026: Documented shared checkout stock/promotion expiry, compensation for failed late promotion recovery, and zero-total acceptance without provider charges (DEC-086 through DEC-088).
 
-21 October 2026: Saved discovery v0.1 with stock reservations, the operations dashboard, natural-language search, test shipping plus a simulator, session isolation, and the complete post-purchase scope.
+October 2026: Saved discovery v0.1 with stock reservations, the operations dashboard, natural-language search, test shipping plus a simulator, session isolation, and the complete post-purchase scope.
 
-21 October 2026: Revised the shared baseline to be technology-neutral and support multiple implementation branches (DEC-017). Stack choices are now variant-specific.
+October 2026: Revised the shared baseline to be technology-neutral and support multiple implementation branches (DEC-017). Stack choices are now variant-specific.
 
-21 October 2026: Moved concrete provider, tooling, and deployment candidates to the first implementation branch (DEC-018). Shared documents retain capability requirements and link to branch-specific details.
+October 2026: Moved concrete provider, tooling, and deployment candidates to the first implementation branch (DEC-018). Shared documents retain capability requirements and link to branch-specific details.
 
-21 October 2026: Created the first dedicated implementation Project while retaining the shared overview (DEC-019).
+October 2026: Created the first dedicated implementation Project while retaining the shared overview (DEC-019).
 
 Related: [Q&A](questions-and-answers.md), [discovery brief](concept-and-project-discovery.md), [delivery plan](../delivery/documentation-and-github-plan.md).

@@ -1,6 +1,6 @@
 # Returns and exchanges
 
-Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
+Version 0.1 | October 2026 | Status: specification in progress, not implementation evidence.
 
 References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-052, DEC-054 through DEC-076, DEC-103 through DEC-109; PQA-025 through PQA-029, PQA-038, PQA-055, PQA-057 through PQA-079, PQA-106 through PQA-112. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
 
