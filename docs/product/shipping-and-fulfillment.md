@@ -1,8 +1,8 @@
 # Shipping and fulfillment
 
-Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
+Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-009, DEC-012, DEC-042, DEC-051, DEC-052, DEC-072, DEC-073, DEC-075 through DEC-079; PQA-044, PQA-054, PQA-055, PQA-075, PQA-076, PQA-078 through PQA-082. Delivery tasks: [search and shipping workflows](https://github.com/tengtium-tech/NexShop/issues/4) and [shipping implementation](https://github.com/tengtium-tech/NexShop/issues/12).
+References: DEC-009, DEC-012, DEC-042, DEC-051, DEC-052, DEC-072, DEC-073, DEC-075 through DEC-079, DEC-101 through DEC-103; PQA-044, PQA-054, PQA-055, PQA-075, PQA-076, PQA-078 through PQA-082, PQA-104 through PQA-106. Delivery tasks: [search and shipping workflows](https://github.com/tengtium-tech/NexShop/issues/4) and [shipping implementation](https://github.com/tengtium-tech/NexShop/issues/12).
 
 ## Confirmed direction
 
@@ -24,6 +24,9 @@ First-release synthetic destinations are limited to the contiguous US and Washin
 | FR-SHP-006 | Treat packing start and dispatch as authoritative fulfillment milestones for cancellation checks; a stale page cannot authorize cancellation after the applicable boundary. |
 | FR-SHP-007 | Show customer-paid change-of-mind replacement outbound delivery in the accepted exchange quote; the store covers confirmed faulty, arrival-damaged, or incorrect-item replacement delivery. Keep return postage and original outbound delivery separate. |
 | FR-SHP-008 | Limit first-release synthetic shipping destinations to the contiguous US and Washington, DC, including when using simulator fallback; regional eligibility does not prove test-provider service coverage. |
+| FR-SHP-009 | Pack and dispatch all remaining purchased items of an original order together in one parcel; do not split its items or quantities into separate shipments. Returns and replacement shipments are separate journeys. |
+| FR-SHP-010 | Mark dispatch at recorded carrier handover, with test or simulated evidence in the demonstration; label creation alone does not establish dispatch. |
+| FR-SHP-011 | After staff confirms loss or non-receipt, offer the same purchased items as a replacement when stock permits or an eligible refund following the established preparation and distinct-administrator approval rules. |
 
 ## WF-SHP-001: select delivery
 
@@ -40,13 +43,32 @@ The reviewed customer-paid outbound delivery amount is subject to the illustrati
 
 ## Fulfillment boundaries
 
-Operations staff handle fulfillment under the access specification. Packing start ends customer self-service cancellation. Requests after that point require staff review before dispatch. Once dispatched, the customer follows the return process. Cancellation, packing, and dispatch must not produce contradictory recorded outcomes when processed concurrently. See [cancellation and refunds](cancellation-and-refunds.md).
+Operations staff handle fulfillment under the access specification. Packing start ends customer self-service cancellation. Requests after that point require staff review before dispatch. After dispatch, received items use the return process; missing or undelivered parcels use the delivery-problem process below. Cancellation, packing, and dispatch must not produce contradictory recorded outcomes when processed concurrently. See [cancellation and refunds](cancellation-and-refunds.md).
 
-Exact dispatch evidence, test-label creation/voiding, carrier handoff simulation, tracking transitions, delivery notifications, failed-delivery handling, and stock consumption timing remain open. A label being created is not yet a selected definition of dispatch.
+Dispatch means recorded carrier handover, using test or simulated evidence in the public demonstration. Label creation, a delivery quote, or packing alone cannot establish that milestone. Exact evidence validation, test-label creation/voiding, handover simulation, tracking transitions, delivery notifications, failed-delivery handling, and stock consumption timing remain open.
 
 Exchange replacement delivery is customer-paid for change of mind and store-covered for confirmed defective, damaged-on-arrival, or incorrect-item cases, using test/simulated costs. Any customer-paid charge belongs in the accepted replacement quote; item-price difference and delivery are separate components. See [returns and exchanges](returns-and-exchanges.md).
 
-Delivered-item fault reports have an inclusive deadline of recorded delivery plus thirty times twenty-four hours, independent of visitor timezone, with fault-specific review. Authorized returns require recorded carrier handover within fourteen days of authorization; later transit, receipt, or inspection does not make on-time handover late. Label creation alone is not carrier handover. Missing or undelivered parcels require a separate delivery-problem workflow with its own still-open investigation, reporting, and remedy rules. Do not invent a delivery record to apply the delivered-item window.
+Delivered-item fault reports have an inclusive deadline of recorded delivery plus thirty times twenty-four hours, independent of visitor timezone, with fault-specific review. Authorized returns require recorded carrier handover within fourteen days of authorization; later transit, receipt, or inspection does not make on-time handover late. Label creation alone is not carrier handover. Missing or undelivered parcels use WF-SHP-003, with reporting and investigation details still open. Do not invent a delivery record to apply the delivered-item window.
+
+## WF-SHP-002: pack and hand over one original-order parcel
+
+1. Inspect the authoritative remaining purchase, excluding quantities whose cancellation was committed. Prepare all remaining items and quantities together in one parcel. An entirely cancelled order has nothing to dispatch.
+2. Apply the order's payment/admission and fulfillment gates. The one-parcel rule cannot authorize shipping unpaid, cancelled, or unallocated items, or bypass concurrent cancellation checks.
+3. Keep label preparation separate from dispatch. Record the parcel's authorized test or simulated carrier handover before showing the order as dispatched, preserving the source of that evidence.
+4. Reconcile repeated handover actions and callbacks against the same original shipment; replay must not create another parcel, consume stock twice, or commit contradictory cancellation/dispatch outcomes.
+
+No initial split shipments are permitted, including splitting a line's quantity. Exact one-parcel weights/dimensions and service limits remain design work. If a purchase cannot satisfy the eventual one-parcel rules, do not silently split it or invent carrier eligibility; admission and recovery behavior require specification. Returns, exchange replacements, and approved non-delivery replacements are separate journeys rather than a split of original-order fulfillment.
+
+## WF-SHP-003: report and resolve loss or non-receipt
+
+1. Verify customer access to the order using the existing account or guest ownership flow. Record the report and available shipment evidence within the authorized workspace; an order reference alone is insufficient.
+2. Route the report for staff investigation. A customer report is not itself confirmed loss. A carrier delivery scan does not by itself resolve a claim that the parcel was not received. Reporting deadlines, evidence requirements, investigation timing, and detailed staff authority remain open.
+3. After staff confirms loss or non-receipt, offer replacement of the same purchased variants/quantities when stock permits, or an eligible refund. Do not substitute another product or variant silently, promise unavailable stock, or introduce backorders. Replacement stock admission and reservation timing still need design.
+4. Route an ordinary refund through operations preparation and approval by an administrator distinct from its preparer, using the original test payment method and reconciling prior adjustments. Staff confirmation of non-delivery is not refund approval and does not create a new automatic technical-compensation exception.
+5. Record the chosen remedy and its actual progress. Repeated reports, conflicting callbacks, and competing actions must not duplicate a replacement or refund the same eligible value twice. Keep replacement and refund accounting coherent rather than both completing the same remedy entitlement independently.
+
+No receipt/inspection of goods the customer did not receive is a prerequisite borrowed from the standard return workflow. Exact refund components, replacement delivery cost responsibility, decision deadlines, later recovery/delivery after a remedy, and cancellation/change of an accepted remedy remain open. An approved remedy is not proof of completed dispatch or provider refund. All shipping and monetary processing remain test-only/simulated under the $0 constraint.
 
 ## Verification catalog
 
@@ -62,7 +84,12 @@ These are planned cases, not executed tests:
 - **TV-SHP-008:** Missing/undelivered parcel reports remain distinct from delivered-item fault/return windows and cannot create false delivery evidence.
 - **TV-SHP-009:** An authorized return's recorded handover within fourteen days remains timely despite later transit/receipt/inspection; label creation or replayed notices alone cannot prove carrier handover.
 - **TV-SHP-010:** Outside-boundary destinations are rejected consistently by test-provider and simulator paths; an eligible region alone cannot establish address validity or service availability.
+- **TV-SHP-011:** All remaining original-order items/quantities dispatch in one parcel, excluding committed cancellations; entirely cancelled purchases and unsupported parcel sizes cannot silently produce split shipments.
+- **TV-SHP-012:** Label creation or packing alone cannot mark dispatch. Valid recorded test/simulated handover preserves its source, while replay/concurrent cancellation cannot create another shipment or consume stock twice.
+- **TV-SHP-013:** Authorized customer reports require staff confirmation before a loss/non-receipt remedy; a delivery scan alone cannot dismiss non-receipt or force the standard return workflow.
+- **TV-SHP-014:** Confirmed non-delivery offers same-item replacement subject to stock or an eligible original-method refund; no silent substitution, backorder, self-approved refund, or automatic compensation is inferred.
+- **TV-SHP-015:** Repeated reports, competing remedies, and callbacks cannot duplicate the same replacement/refund entitlement or falsely report remedy completion; detailed recovery cases remain to be specified.
 
 ## Next decisions
 
-Specify origin, detailed address/service validation within the selected region, parcel weights/dimensions, quote expiry, rate/rounding rules, provider-failure behavior, label/dispatch evidence, tracking, and notifications. Destination scope is confirmed; free integration access and actual service coverage still require evidence on each implementation branch.
+Specify origin, detailed address/service validation within the selected region, one-parcel weights/dimensions and admission limits, quote expiry, rate/rounding rules, provider-failure behavior, handover evidence validation, tracking, and notifications. Define delivery-problem reporting/investigation, remedy refund components and delivery costs, replacement admission, and later-delivery/recovery handling. One original-order parcel, recorded handover as dispatch, and replacement/refund choices after confirmed non-delivery are confirmed alongside destination scope. Free integration access and actual service coverage still require evidence on each implementation branch.

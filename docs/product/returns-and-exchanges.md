@@ -1,8 +1,8 @@
 # Returns and exchanges
 
-Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
+Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-052, DEC-054 through DEC-076; PQA-025 through PQA-029, PQA-038, PQA-055, PQA-057 through PQA-079. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
+References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-052, DEC-054 through DEC-076, DEC-103; PQA-025 through PQA-029, PQA-038, PQA-055, PQA-057 through PQA-079, PQA-106. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
 
 ## Confirmed standard return policy
 
@@ -66,7 +66,7 @@ Accept defective, damaged-on-arrival, or incorrect-item reports at or before rec
 
 Record the fault reason and assess it under fault-specific evidence and review. A selected reason alone is not confirmation, refund approval, a passed resale check, or permission for a live shipping operation. The change-of-mind requirement that an item be undamaged cannot be used as the sole reason to reject an arrival-damage report. Fault refund components are confirmed below; detailed evidence, confirmation criteria, disputed findings, and exception/override handling remain open.
 
-Missing or undelivered parcels use a separately specified delivery-problem workflow. A parcel reported missing may already have a carrier delivery record; a delivery scan alone does not resolve the customer's missing-parcel report. Do not invent a delivery timestamp or silently classify that report as a standard return. Delivery-problem reporting deadlines, investigation, and remedies remain open.
+Missing or undelivered parcels use the [delivery-problem workflow](shipping-and-fulfillment.md#wf-shp-003-report-and-resolve-loss-or-non-receipt). A parcel reported missing may already have a carrier delivery record; a delivery scan alone does not resolve the customer's missing-parcel report. Do not invent a delivery timestamp or silently classify that report as a standard return. Staff-confirmed loss/non-receipt offers same-item replacement when stock permits or an eligible refund under the established approval rules (DEC-103 / PQA-106). Reporting deadlines, investigation, detailed remedy components/costs, and recovery remain open; standard return receipt/inspection must not be required for goods the customer did not receive.
 
 ## Authorized-return carrier handover
 
