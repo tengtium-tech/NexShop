@@ -53,6 +53,8 @@ Develop remaining specifications in coherent, reviewable batches. Distinguish ma
 
 Next design documents: service boundaries/data ownership, a shared data dictionary with EDI field mappings, then main API/event and EDI exchange contracts. DEC-140 requires EDI conformance; OPEN-016 tracks the standard/profile, message scope and $0 feasibility. Keep shared standards/contracts technology-neutral and implementation-specific architecture/tools on their branch.
 
+The [EDI standards evaluation](technical/edi-standards-evaluation.md) compares three options under DEC-141. Its recommendation and proposed message scope await review; it is not a selected standard or validated implementation.
+
 Expand discovery into product actors, rules, permissions, workflows, and acceptance scenarios. Each written workflow should describe normal, alternative, failure, timer, authorization, idempotency, concurrency, and recovery behavior. Use diagrams when they clarify the written specification; a rule must not exist only in a diagram.
 
 Validate free account access and deployment behavior before finalizing infrastructure assumptions. Then document architecture decisions, service-owned data, APIs, events, security, observability, testing, operations, and recovery. Link requirements and verification cases to GitHub issues and pull requests as they exist.

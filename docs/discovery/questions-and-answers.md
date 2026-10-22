@@ -157,6 +157,7 @@ Version 0.1 | October 2026. This register captures product decisions and their r
 | PQA-151 | What if sign-in succeeds but the basket merge cannot finish? | Keep the customer signed in and allow browsing. Explain the merge problem and offer retry, but block checkout until the merge is resolved. Preserve recoverable basket data and reconcile uncertain results before retrying without duplicate addition. |
 | PQA-152 | What should recruiters see first, and how should demo access be presented? | Revised the initial storefront-first answer to a login-first entry like a typical demonstration app, with visible default or suggested sample credentials. Retain guest browsing and clear Guided demo and About this project links. Sample identities remain confined to each visitor's isolated workspace; exact credential presentation and layout are design proposals. |
 | PQA-153 | Must NexShop's data conform to an EDI standard? | Yes. EDI conformance is required. The standard family, version/release, message types, exchange direction and implementation guide have not been selected. The strict $0 budget remains in force; no conformance or licensing feasibility has been verified. |
+| PQA-154 | Is a specific EDI standard or trading-partner guide required? | No specific standard is required. Evaluate a $0-compatible option by comparing standards, documentation access and licensing before proposing one. No candidate is selected by this answer. |
 
 ## Baseline and outstanding detail
 

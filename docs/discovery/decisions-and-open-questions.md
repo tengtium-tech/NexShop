@@ -146,6 +146,7 @@ Version 0.1 | October 2026. Confirmed requirements, proposals, and verification 
 | DEC-138 | If a basket merge cannot finish after successful sign-in, retain signed-in browsing, show the merge problem and retry, and block checkout until resolution; preserve recoverable data and reconcile uncertain results without duplicate addition | PQA-151 |
 | DEC-139 | Open the public demo on a login screen with visible default or suggested sample credentials. This replaces the preceding storefront-first preference. Preserve guest browsing, Guided demo and About this project access, and visitor-isolated sample accounts; exact screen layout and credential presentation remain design work | PQA-152 |
 | DEC-140 | Require EDI conformance for applicable commerce data exchange. Select the standard, version/release, message scope and implementation guide during data-contract design; preserve the $0 budget and do not claim conformance before validation | PQA-153 |
+| DEC-141 | No preselected EDI standard or trading-partner guide is required; evaluate standards, documentation access and licensing against the $0 budget before recommending a profile. Selection remains open | PQA-154 |
 
 ## Proposed technical direction, not finalized
 
