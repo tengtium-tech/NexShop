@@ -131,6 +131,8 @@ DEC-114 and DEC-115 / PQA-117 and PQA-118 confirm an optional guided journey thr
 
 DEC-116 and DEC-117 / PQA-119 and PQA-120 confirm two customer personas with separate purchase ownership and clearly labeled initial sample orders/cases for fulfillment, delivery, returns, exchanges, and refunds. New purchases remain available alongside prepared scenarios. The same-visit ownership boundary complements isolation between visitors; sample records must not masquerade as current-visitor actions or actual external transactions. Exact sample data, dates, counts, and initialization remain pending in [initial sample orders and cases](../product/access-and-identity.md#initial-sample-orders-and-cases).
 
+DEC-139 / PQA-152 selects a login-first demo entry with visible default or suggested sample credentials, replacing the preceding storefront-first preference. Retain Browse as guest, Guided demo and About this project links. Sample-account access is restricted to the visitor's isolated workspace; normal registration/sign-in and staff factors remain separate product journeys. The [consolidated product draft](../product/product-specification.md) proposes the screen/navigation outline. FR-ACC-047 and planned TV-ACC-051 track this entry requirement; no screen is implemented yet.
+
 ### Backend-unavailable entry point
 
 DEC-128 / PQA-136 requires keeping the project overview and valid documentation/source links visible when the frontend remains reachable but the live demo backend is temporarily unavailable. Clearly label the live demo as unavailable and offer retry. Links must point to actual destinations with the intended audience's access; the current private repository and Projects are not yet publicly accessible recruiter resources.

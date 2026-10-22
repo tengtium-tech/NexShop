@@ -41,6 +41,7 @@ For the selected stack, integrations, hosting candidates, and setup status, refe
 | Document | Purpose |
 | --- | --- |
 | [Documentation index](docs/README.md) | Reading order, document status, and maintenance workflow |
+| [Consolidated product specification](docs/product/product-specification.md) | Confirmed scope and main journeys, login-first demo entry, proposed screens/state outline, and release acceptance catalog |
 | [Concept and project discovery](docs/discovery/concept-and-project-discovery.md) | Product purpose, audience, scope, constraints, and success criteria |
 | [Questions and answers](docs/discovery/questions-and-answers.md) | Discovery answers and the context behind decisions |
 | [Decisions and open questions](docs/discovery/decisions-and-open-questions.md) | Confirmed decisions, proposed architecture, and unresolved details |

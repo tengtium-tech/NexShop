@@ -144,6 +144,7 @@ Version 0.1 | October 2026. Confirmed requirements, proposals, and verification 
 | DEC-136 | Persist the combined account basket once when merge succeeds, then present it for review. Retire the guest basket only after successful saving; preserve recoverable originals on failure and reconcile uncertain/repeated attempts without adding guest quantities twice | PQA-149 |
 | DEC-137 | If the account basket changes before merge saving, recalculate against its latest state and retry, preserving newer edits; save the successful result once for review. Reconcile uncertain earlier results before reapplying any guest contribution | PQA-150 |
 | DEC-138 | If a basket merge cannot finish after successful sign-in, retain signed-in browsing, show the merge problem and retry, and block checkout until resolution; preserve recoverable data and reconcile uncertain results without duplicate addition | PQA-151 |
+| DEC-139 | Open the public demo on a login screen with visible default or suggested sample credentials. This replaces the preceding storefront-first preference. Preserve guest browsing, Guided demo and About this project access, and visitor-isolated sample accounts; exact screen layout and credential presentation remain design work | PQA-152 |
 
 ## Proposed technical direction, not finalized
 
