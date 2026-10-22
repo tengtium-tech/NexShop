@@ -57,6 +57,10 @@ This is a layout proposal, not a finalized service design or a request for empty
 
 ## Documentation sequence
 
+DEC-142 / PQA-155 prioritizes shared business documentation on main before detailed architecture and contracts. The [business rules](../product/business-rules.md), [workflow catalog and diagrams](../product/workflow-catalog.md), and [acceptance scenarios](../product/acceptance-scenarios.md) are now review drafts linked to existing domain specifications and delivery issues. They apply to every implementation branch and do not represent executed tests or implemented features.
+
+DEC-143 / PQA-156 distinguishes JSON service exchange from EDI-aligned shared domain-model business meanings. Finish the business review first; exact fields, mappings, schemas and architecture follow later. This does not add an external EDI import/export or partner-connection workflow.
+
 Current work under DEC-132 / PQA-145 is documentation and specification completion. Planning/executing the small deployment proof is deferred to later work. Continue product rules, workflows, state models, acceptance scenarios, and provider-independent architecture drafts; keep provider-dependent technical choices provisional and hosting feasibility unverified. The [specification completeness review](specification-completeness-review.md) records coverage and remaining work.
 
 1. Record discovery, questions, confirmed decisions, open details, audience, and constraints.
@@ -70,7 +74,9 @@ Identity implementation and detailed inventory/payment recovery transitions rema
 
 ## Workflow standard and initial catalog
 
-For each workflow record its ID, purpose, owning domain, actors, trigger, preconditions, normal steps, branches, failure paths, timers, permissions, resulting states, business rules, data exposure, commands/queries, APIs/events, idempotency/concurrency behavior, audit needs, and verification cases. Add business flow diagrams and technical sequence/state diagrams when they aid implementation. Written rules remain authoritative.
+For the shared business phase, record each workflow's ID, purpose/domain, actors, trigger, preconditions, normal steps, main alternatives/failures, applicable timers, authorization, observable outcomes, rules and acceptance coverage. The consolidated catalog supplies the connected reading path; domain specifications retain detailed FR/WF/TV references. Written rules remain authoritative.
+
+During later technical design, attach owned data, commands/queries, API/event contracts, concrete states, idempotency/concurrency mechanisms and technical sequence diagrams. These details remain pending without making the business catalog a claim of completed technical design. Preserve existing audit, ownership, money and duplicate-effect safeguards while designing them.
 
 The initial workflow catalog must cover:
 

@@ -10,7 +10,7 @@ This is the shared record for NexShop's discovery, confirmed decisions, delivery
 
 ## Reading order
 
-Start with the [consolidated product specification](product/product-specification.md): confirmed scope, login-first sample-account access, main journeys, proposed screen/state outline and release acceptance catalog. It is a first draft for review; detailed domain documents below retain their requirements and workflow identifiers.
+Start with the [consolidated product specification](product/product-specification.md), then read the [business rules](product/business-rules.md), [workflows and diagrams](product/workflow-catalog.md), and [acceptance scenarios](product/acceptance-scenarios.md). These shared drafts apply to every implementation branch. Detailed domain documents below retain their requirement/workflow/verification identifiers.
 
 1. [Concept and project discovery](discovery/concept-and-project-discovery.md)
 2. [Questions and answers](discovery/questions-and-answers.md)
@@ -33,6 +33,7 @@ Return to the [project overview](../README.md).
 | --- | --- |
 | Project brief and discovery baseline | Documented project requirements |
 | Consolidated product specification | First draft for review; confirmed behavior distinguished from proposed layout, guide and state labels |
+| Shared business catalogs | BR-001 through BR-046 rules, BW-001 through BW-013 workflows with diagrams, and AS-001 through AS-030 planned acceptance scenarios; business review precedes detailed technical design |
 | Product behavior and acceptance specifications | Access/identity, catalog/inventory, checkout/payment, shipping/fulfillment, cancellation/refund, return/exchange, search/discovery, and customer notifications specifications in progress; remaining workflows and detailed acceptance rules pending |
 | Service boundaries and contracts | Candidate design; not finalized |
 | Free hosting feasibility | Not verified by an actual deployment |
@@ -51,9 +52,9 @@ Record answers with stable PQA identifiers and confirmed decisions with DEC iden
 
 Develop remaining specifications in coherent, reviewable batches. Distinguish material product choices from engineering mechanisms that can be designed under accepted behaviour. Label proposed defaults clearly, group related business questions, and avoid treating every retry/locking/storage detail as a separate prerequisite for the product baseline.
 
-Next design documents: service boundaries/data ownership, a shared data dictionary with EDI field mappings, then main API/event and EDI exchange contracts. DEC-140 requires EDI conformance; OPEN-016 tracks the standard/profile, message scope and $0 feasibility. Keep shared standards/contracts technology-neutral and implementation-specific architecture/tools on their branch.
+DEC-142 makes the shared business phase the current work: review the rules, workflows/diagrams and acceptance scenarios first. After that review, design service boundaries/data ownership, shared domain concepts/data dictionary and service contracts. Keep implementation-specific architecture/tools on their branch.
 
-The [EDI standards evaluation](technical/edi-standards-evaluation.md) compares three options under DEC-141. Its recommendation and proposed message scope await review; it is not a selected standard or validated implementation.
+DEC-143 clarifies that JSON is for service exchange while shared domain-model business properties/meanings remain EDI-aligned. Exact EDI semantic profile/mapping is later shared design under OPEN-016. The earlier [EDI standards evaluation](technical/edi-standards-evaluation.md) is research only; its proposed external document-exchange scope is not active scope, and no UBL choice or conformance is established.
 
 Expand discovery into product actors, rules, permissions, workflows, and acceptance scenarios. Each written workflow should describe normal, alternative, failure, timer, authorization, idempotency, concurrency, and recovery behavior. Use diagrams when they clarify the written specification; a rule must not exist only in a diagram.
 

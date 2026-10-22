@@ -42,6 +42,9 @@ For the selected stack, integrations, hosting candidates, and setup status, refe
 | --- | --- |
 | [Documentation index](docs/README.md) | Reading order, document status, and maintenance workflow |
 | [Consolidated product specification](docs/product/product-specification.md) | Confirmed scope and main journeys, login-first demo entry, proposed screens/state outline, and release acceptance catalog |
+| [Business rules catalog](docs/product/business-rules.md) | Shared policies for access, shopping, money, fulfillment and post-purchase work |
+| [Business workflows and diagrams](docs/product/workflow-catalog.md) | Connected customer, operations and administrator journeys |
+| [Shared acceptance scenarios](docs/product/acceptance-scenarios.md) | Business outcomes linked to rules, workflows, release coverage and delivery issues |
 | [Concept and project discovery](docs/discovery/concept-and-project-discovery.md) | Product purpose, audience, scope, constraints, and success criteria |
 | [Questions and answers](docs/discovery/questions-and-answers.md) | Discovery answers and the context behind decisions |
 | [Decisions and open questions](docs/discovery/decisions-and-open-questions.md) | Confirmed decisions, proposed architecture, and unresolved details |
@@ -57,4 +60,4 @@ The [repository](https://github.com/tengtium-tech/NexShop), [shared overview](ht
 
 Plan to publish the reviewed source, documentation, and both boards alongside the first recruiter-ready working demo. This publication target does not change current visibility or establish release readiness.
 
-Current work: complete the detailed product specifications, state models, and acceptance coverage. Planning/executing the deployment proof is deferred; provider-dependent technical designs and free deployment feasibility remain unverified.
+Current work: review the shared business rules, workflows/diagrams and acceptance scenarios before detailed architecture, domain-model fields and contracts. JSON service exchange and EDI-aligned business semantics are recorded directions for later shared design. Planning/executing the deployment proof is deferred; provider-dependent technical designs and free deployment feasibility remain unverified.
