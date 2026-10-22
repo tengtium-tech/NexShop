@@ -122,6 +122,8 @@ Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. This registe
 | PQA-116 | Can customers mute commerce emails? | Yes. Enable commerce email updates initially and allow muting them while retaining authoritative order/case progress and in-app updates. Requested verification/recovery messages remain separate. |
 | PQA-117 | Which staff personas does each isolated demonstration visit provide? | One operations persona and two administrators with distinct identities. Customer and guest shopping remain available. Demonstrate operations-prepared refunds and administrator-prepared proposals approved by the other administrator; no self-approval. |
 | PQA-118 | How should a recruiter explore the demonstration? | Offer both an optional guided walkthrough through shopping, fulfillment, and post-purchase work and free exploration with independent browsing and role switching. |
+| PQA-119 | What records should a new demonstration visit start with? | Include clearly labeled sample orders and cases for fulfillment, delivery, returns, exchanges, and refunds so recruiters can explore immediately. New purchases remain available alongside those records. |
+| PQA-120 | How many demonstration customer personas are provided? | Two customer personas, alongside guest checkout and the confirmed staff personas. Each customer can access only their own purchases, including within the same visit. |
 
 ## Baseline and outstanding detail
 

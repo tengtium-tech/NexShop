@@ -2,7 +2,7 @@
 
 Version 0.1 | 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-006, DEC-009, DEC-020, DEC-034, DEC-111 through DEC-113; PQA-013, PQA-014, PQA-022, PQA-036, PQA-114 through PQA-116; OPEN-015 and VERIFY-010. Delivery task: [reliable asynchronous workflows](https://github.com/tengtium-tech/NexShop/issues/11).
+References: DEC-006, DEC-009, DEC-020, DEC-034, DEC-111 through DEC-113, DEC-117; PQA-013, PQA-014, PQA-022, PQA-036, PQA-114 through PQA-116, PQA-120; OPEN-015 and VERIFY-010. Delivery task: [reliable asynchronous workflows](https://github.com/tengtium-tech/NexShop/issues/11).
 
 ## Confirmed direction
 
@@ -25,6 +25,8 @@ Normal customer email delivery remains subject to actual $0 verification. Option
 | FR-NTF-007 | Notify the selected key milestone groups: order acceptance, verified payment outcome, dispatch/delivery, confirmed cancellation, return/exchange decisions, and refund completion or failure. |
 | FR-NTF-008 | Enable commerce email updates initially and permit authorized customer muting while retaining authoritative pages and in-app updates; requested verification/recovery messages remain separate. |
 | FR-NTF-009 | Apply the commerce email preference to normal sending and its demonstration synthetic-email equivalent without hiding in-app progress; notification retry cannot bypass the preference or change business state. Exact queued/in-flight boundaries still need design. |
+
+The two demonstration customer personas retain separate purchase ownership even within one visit (DEC-117 / PQA-120). Customer notification content and links must respect the active persona's ownership rather than treating a shared visit as permission to read the other customer's purchases. Staff views retain their separately authorized role scope; see [access and identity](access-and-identity.md#optional-demonstration-role-boundary-wf-acc-006).
 
 ## Selected milestone groups
 

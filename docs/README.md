@@ -10,7 +10,7 @@ This is the shared record for NexShop's discovery, confirmed decisions, delivery
 2. [Questions and answers](discovery/questions-and-answers.md)
 3. [Decisions and open questions](discovery/decisions-and-open-questions.md)
 4. [Documentation and GitHub plan](delivery/documentation-and-github-plan.md)
-5. [Access and identity specification](product/access-and-identity.md) — actor/account rules, one operations/two administrator demo personas, and optional guide plus free exploration; details in progress
+5. [Access and identity specification](product/access-and-identity.md) — actor/account rules, two customer/one operations/two administrator demo personas, labeled sample orders/cases, and optional guide plus free exploration; details in progress
 6. [Catalog and inventory specification](product/catalog-and-inventory.md) — twenty-four fictional products across six categories and confirmed variant/stock direction; exact sample data and reservation details in progress
 7. [Checkout and payments specification](product/checkout-and-payments.md) — checkout admission, illustrative tax, one-code item discounts, and payments; detailed allocations/lifecycle in progress
 8. [Shipping and fulfillment specification](product/shipping-and-fulfillment.md) — test quotes, one original-order parcel, dispatch at recorded handover, and confirmed non-delivery remedy choices; details in progress
