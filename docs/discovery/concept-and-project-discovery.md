@@ -40,6 +40,8 @@ Use microservices from the start with independently runnable services and explic
 
 The recurring budget is strictly $0. Do not select paid resources, automatic billable overages, or a short-lived credit offer as the long-term operating foundation. Hosting must work without adding a payment card (DEC-119 / PQA-122); suspension when free limits are reached is accepted. Verify actual no-card signup/activation, deployment, continued-use eligibility, quota exhaustion, test access, and hosting limits before commitment. This does not establish that any candidate can deliver the full public demonstration or meet its startup target.
 
+Hosting and data services may use multiple providers (DEC-121 / PQA-124), while every dependency remains subject to the same $0/no-card gate and the combined deployment to the sixty-second startup target. This allows more candidate combinations without selecting a provider or changing microservice deployment/data ownership requirements.
+
 A public complete demo is the target. Free-tier sleeping, cold starts, quotas, and delayed background processing must be evaluated against recruiter usability. No production availability guarantee or acceptable startup-time measurement has been established.
 
 Each implementation branch owns its hosting and provider candidates. Refer to the first [implementation profile](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/technical/implementation-profile.md) for concrete choices. No hosting arrangement is verified or guaranteed to fit the free limits until its deployment proof succeeds. Validate resource use for each implementation variant. See the [decision register](decisions-and-open-questions.md) for shared feasibility requirements.
