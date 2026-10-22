@@ -107,6 +107,9 @@ Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. This registe
 | PQA-101 | Should the sample catalog use fictional or real branded products? | Fictional brands and products, clearly labeled as samples, with consistent specifications, prices, and images. |
 | PQA-102 | Which categories belong in the initial demonstration catalog? | Keyboards, mice, headsets, webcams, USB hubs, and chargers. |
 | PQA-103 | How large is the initial sample catalog? | Twenty-four products. Selectable variants add further purchasable configurations; the count is products rather than variants. |
+| PQA-104 | How should an original order ship in the first release? | One parcel per order, packing and dispatching all remaining purchased items together. No split shipments initially; exchange replacements and returns are separate journeys. |
+| PQA-105 | Which event marks dispatch? | Recorded carrier handover, using test or simulated evidence in the public demonstration. Label creation alone does not mean dispatch. |
+| PQA-106 | Which remedies follow staff-confirmed loss or non-receipt? | Offer replacement of the same items when stock permits, or an eligible refund. Refunds retain the established preparation and distinct-administrator approval rules. |
 
 ## Baseline and outstanding detail
 

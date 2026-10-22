@@ -2,11 +2,11 @@
 
 Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-060, DEC-063, DEC-064, DEC-068, DEC-074 through DEC-078, DEC-084, DEC-087, DEC-088; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-063, PQA-066, PQA-067, PQA-071, PQA-077 through PQA-081, PQA-087, PQA-090, PQA-091. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
+References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-060, DEC-063, DEC-064, DEC-068, DEC-074 through DEC-078, DEC-084, DEC-087, DEC-088, DEC-102, DEC-103; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-063, PQA-066, PQA-067, PQA-071, PQA-077 through PQA-081, PQA-087, PQA-090, PQA-091, PQA-105, PQA-106. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
 
 ## Confirmed cancellation boundary
 
-Customers may cancel the whole order, individual items, or part of an item's quantity while preserving the remaining purchase. Self-service is available before operations starts packing. After packing starts and before dispatch, submit a request for staff review. After dispatch, use the return process. Selecting fewer items does not grant a later cancellation cutoff or permission to cancel dispatched quantities.
+Customers may cancel the whole order, individual items, or part of an item's quantity while preserving the remaining purchase. Self-service is available before operations starts packing. After packing starts and before dispatch, submit a request for staff review. Dispatch occurs at recorded test/simulated carrier handover, not label creation. After dispatch, received items use the return process; loss or non-receipt uses the [delivery-problem workflow](shipping-and-fulfillment.md#wf-shp-003-report-and-resolve-loss-or-non-receipt). Selecting fewer items does not grant a later cancellation cutoff or permission to cancel dispatched quantities.
 
 Standard return requests have a fixed inclusive deadline of recorded delivery plus thirty times twenty-four hours, independent of visitor timezone. Opened items may qualify after reasonable tryout if inspection finds them undamaged with required accessories. Defect and delivery-damage cases use separate evidence/review under the same report cutoff. Authorized return shipments require recorded carrier handover within fourteen days of authorization. See [returns and exchanges](returns-and-exchanges.md). Item/delivery refund components are confirmed below; detailed allocations and exchange settlement still require specification.
 
@@ -18,7 +18,7 @@ Every action requires ownership and role authorization. Unlinked guest orders us
 | --- | --- |
 | FR-CAN-001 | Allow authorized customer self-service cancellation only while packing has not started. |
 | FR-CAN-002 | After packing starts and before dispatch, route customer cancellation requests to staff review; a request alone does not establish cancellation. |
-| FR-CAN-003 | After dispatch, direct the customer to the return workflow under its eventual eligibility rules. |
+| FR-CAN-003 | After dispatch, direct received-item cases to the return workflow and missing/undelivered parcels to the delivery-problem workflow; do not treat non-receipt as a standard return. |
 | FR-CAN-004 | Recheck authoritative fulfillment state when committing a cancellation; prevent contradictory cancellation, packing, or dispatch outcomes under retries/concurrency. |
 | FR-CAN-005 | Keep cancellation and refund outcomes separate. A cancelled paid order can still have a pending refund. |
 | FR-CAN-006 | Support whole-order, selected-item, and partial-quantity cancellation; preserve the uncancelled purchase and prevent cancellation beyond the remaining eligible quantities. |
@@ -37,7 +37,7 @@ Every action requires ownership and role authorization. Unlinked guest orders us
 1. Verify the customer's access to the purchase and inspect its recorded fulfillment/payment context.
 2. Present the cancellation action only when eligible and let the customer select the whole order, items, or quantities. Validate selections against the remaining eligible quantities. A visible button is not authoritative permission.
 3. On submission, recheck that packing has not started and commit an outcome coherent with competing packing/dispatch work.
-4. If packing already started, explain the changed state and offer staff review while the order remains undispatched. After dispatch, use returns.
+4. If packing already started, explain the changed state and offer staff review while the order remains undispatched. After dispatch, use returns for received items or the delivery-problem workflow for loss/non-receipt.
 5. On confirmed cancellation, stop only the cancelled fulfillment work and arrange safe release of its applicable stock under the final inventory lifecycle. Preserve uncancelled items and quantities. Repeated requests must not release stock twice or recreate a refund case.
 6. For a verified paid purchase, start the ordinary refund-proposal workflow. Show cancellation separately from refund pending/completed status. Apply the whole/partial amount rules below; detailed allocation and timing remain open.
 
@@ -89,7 +89,7 @@ These are planned cases, not executed tests:
 
 - **TV-CAN-001:** An authorized customer can cancel before packing; an order reference or another visitor's session cannot grant access.
 - **TV-CAN-002:** A stale pre-packing screen cannot bypass a newly committed packing start; the request follows staff review before dispatch.
-- **TV-CAN-003:** After dispatch, cancellation is unavailable and the return path remains subject to its eligibility policy.
+- **TV-CAN-003:** After recorded carrier handover establishes dispatch, cancellation is unavailable; received-item returns retain their eligibility policy and non-receipt follows the delivery-problem workflow rather than requiring returned goods.
 - **TV-CAN-004:** Concurrent cancellation, packing, and dispatch cannot produce contradictory commitments; replay cannot double-release stock or duplicate refund proposals.
 - **TV-CAN-005:** Paid cancellation displays refund pending until the approved test refund is verified complete.
 - **TV-CAN-006:** A customer cancellation cannot bypass distinct-administrator refund approval through the technical-compensation path.
