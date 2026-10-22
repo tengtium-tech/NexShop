@@ -79,6 +79,10 @@ DEC-120 / PQA-123 permits backend idle sleep while keeping that sixty-second tar
 
 Follow the [shared startup acceptance target](../delivery/documentation-and-github-plan.md#startup-acceptance-target) and record actual conditions, timings, failures, and original/retry attempts as evidence for VERIFY-002. Exact readiness probes and repeated-run acceptance criteria remain open under OPEN-009. This target does not verify any candidate's current free limits, cold-start behavior, or suitability.
 
+### Concurrent visitor target: not measured
+
+DEC-123 / PQA-126 sets the initial verification target at three simultaneous independent visitors using isolated shopping and staff workflows, while checking responsiveness and the existing sixty-second startup target. Count visitors rather than personas or services. Record each visit's actual results; no deployment capacity has been measured. Exact workload, response criteria, cold/warm conditions, and repeated-run protocol remain open under OPEN-009. This target does not impose a three-visit admission cap or establish support for larger loads; overload/admission behavior remains a separate decision.
+
 ## Provider research references
 
 Existing research pointers, carried forward in October 2026; recheck current terms during account and deployment validation:
