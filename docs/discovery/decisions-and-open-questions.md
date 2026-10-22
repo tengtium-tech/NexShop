@@ -127,6 +127,7 @@ Version 0.1 | October 2026. Confirmed requirements, proposals, and verification 
 | DEC-119 | Hosting must work without adding a payment card. Accept suspension when free limits are reached, without paid fallback or automatic billable overages; actual provider eligibility and deployment suitability still require verification | PQA-122 |
 | DEC-120 | Backend services may sleep after inactivity, with visible startup progress on return. Keep the sixty-second startup target and require actual deployment measurements; allowing sleep does not verify candidate suitability | PQA-123 |
 | DEC-121 | Hosting/data services may span multiple providers; verify each dependency against $0/no-card requirements and test the complete deployment against the sixty-second target. A separate provider per microservice is not required | PQA-124 |
+| DEC-122 | Use a host-provided address for the first public demonstration, without purchasing a domain; assign and verify the actual public hostname during deployment | PQA-125 |
 
 ## Proposed technical direction, not finalized
 
@@ -142,7 +143,7 @@ The first branch has a separate private [implementation Project](https://github.
 
 | ID | Capability | Required verification before commitment |
 | --- | --- | --- |
-| VERIFY-001 | Frontend hosting | Free account eligibility, build limits, deployment, and usable public entry point |
+| VERIFY-001 | Frontend hosting | Free/no-card eligibility, build limits, deployment, assigned host-provided hostname, public secure access, and a usable entry point without domain purchase |
 | VERIFY-002 | Independent backend hosting | Services allowed per account, running-hour budget, memory, cold starts, service calls, suspension behavior without payment method, worker wake/recovery, and measured contribution to the end-to-end sixty-second startup target |
 | VERIFY-003 | Durable service-owned data | Storage/compute/transfer limits, access boundaries, sleep behavior, connection budget, and export/restore |
 | VERIFY-004 | Basket/cache storage | Account access, operation/bandwidth/storage quotas, compatibility, expiry, and quota-exhaustion behavior |
