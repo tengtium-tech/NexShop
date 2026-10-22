@@ -132,6 +132,14 @@ DEC-128 / PQA-136 requires the reachable frontend to retain the project overview
 
 Follow FR-ACC-039 and planned TV-ACC-042 through TV-ACC-043 in the [shared access specification](../product/access-and-identity.md#backend-unavailable-overview). A visible fallback does not count as a usable visit, satisfy the sixty-second target, authorize commerce replay/reset, or promise uptime if frontend hosting fails. Status detection, retry reconciliation, and actual hosting behaviour remain unverified. No fallback or deployment has been created.
 
+### Manual releases: not configured
+
+DEC-129 / PQA-137 selects manual releases for this branch's future public demo. Explicitly choose a tested revision after its required checks pass; ordinary commits must not update the live demo. The [shared release policy](../delivery/documentation-and-github-plan.md#manual-releases-for-the-first-implementation) records required verification. Release tooling, check selection, component-version coordination, credentials, and rollback/data-migration procedures remain pending. No workflow or host setting has been created or changed.
+
+Research checked in October 2026: [Cloudflare Pages branch controls](https://developers.cloudflare.com/pages/configuration/branch-build-controls/) document separate controls to disable automatic production deployments and automatic preview builds. This is a candidate configuration route, not an implemented manual-release process. Verify that host integration and release workflows deploy only the chosen revision after required checks; source pushes must not bypass the policy. The exact upload/integration route remains undecided.
+
+[Cloudflare's Pages product page](https://www.cloudflare.com/products/pages/) advertises free entry without a credit card. Actual account access, plan eligibility, static-site deployment, assigned hostname, free limits, and backend-independent fallback still require verification under VERIFY-001. Published terms do not establish a working deployment or validate the other hosting dependencies.
+
 ## Provider research references
 
 Existing research pointers, carried forward in October 2026; recheck current terms during account and deployment validation:
