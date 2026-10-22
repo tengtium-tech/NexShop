@@ -132,6 +132,8 @@ Version 0.1 | October 2026. This register captures product decisions and their r
 | PQA-126 | How many simultaneous visitors should the initial public demo be tested to support? | Three independent visitors in isolated visits, using shopping and staff workflows while checking responsiveness and the existing startup target. This is a deployment verification target, not proven capacity or an automatic visitor cap. |
 | PQA-127 | How should new demonstration startup behave during detected temporary overload? | Explain that a new visit cannot start yet and offer retry, without maintaining a waiting queue. The three-visitor testing target is not an automatic cap, and the sixty-second startup target remains unchanged. |
 | PQA-128 | May services share database hosting? | Yes. Evaluate shared hosting with separate service-owned databases or schemas, credentials, and access permissions. Services cannot directly access each other's private data. This permits fewer hosting resources without selecting a provider or proving that its free plan supports the required isolation. |
+| PQA-129 | Is an owned domain available for normal customer email? | No owned domain is available for this purpose. Keep the first public demo on its host-provided address and investigate email without a domain purchase. |
+| PQA-130 | What should be evaluated for normal email delivery next? | Investigate the requested transactional-email provider recorded on the implementation branch. Account activation, no-domain sender eligibility, no-card access, actual delivery, and quota/recovery behavior remain unverified. This does not replace normal email flows with the private synthetic demo inbox. |
 
 ## Baseline and outstanding detail
 
