@@ -184,6 +184,8 @@ Exact guide screens, step sequence, sample record contents, progress persistence
 
 From the visitor's action to start the demonstration, target a usable authorized visit within sixty seconds, including access to the prepared personas and sample records for interaction. Show factual startup progress. If the target is exceeded, explain that startup has not met the target and offer retry instead of claiming readiness. This is a confirmed acceptance target, not measured performance or a verified free-hosting capability.
 
+DEC-120 / PQA-123 permits backend services to sleep after inactivity. A returning visitor may see startup progress while dependencies wake, but the end-to-end target remains sixty seconds. Include startup after idle sleep in actual deployment verification; permission to sleep does not establish readiness, extend the timing target, or relax authorization, stock/payment reconciliation, and visit-expiry rules.
+
 Retry must preserve ownership/workspace boundaries and reconcile any startup already in progress; a timeout does not prove initialization never completed. It must not replay purchases, payments, or other commerce actions. Exact retry/resume and initialization behavior remains design work. Keep original attempt timings so retry cannot conceal an earlier target miss. See the [startup acceptance protocol](../delivery/documentation-and-github-plan.md#startup-acceptance-target) for evidence still required under OPEN-009.
 
 ### Initial sample orders and cases
