@@ -1,8 +1,8 @@
 # Access and identity
 
-Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
+Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-006, DEC-008, DEC-020 through DEC-040, DEC-049, DEC-067, DEC-070, DEC-082; PQA-022 through PQA-042, PQA-052, PQA-070, PQA-073, PQA-085. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
+References: DEC-006, DEC-008, DEC-020 through DEC-040, DEC-049, DEC-067, DEC-070, DEC-082, DEC-108; PQA-022 through PQA-042, PQA-052, PQA-070, PQA-073, PQA-085, PQA-111. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
 
 ## Product intent
 
@@ -14,7 +14,7 @@ NexShop is a complete commerce product with normal customer and staff journeys. 
 | --- | --- | --- |
 | Guest | Browse, search, prepare a basket, check out without an account, and prove unlinked guest-order ownership with an emailed code | Basket merge conflicts, code/session limits, and eligible post-purchase actions; linked orders require account access |
 | Signed-in customer | Use email/password and email-code password recovery; verify email before account checkout or linking guest orders; combine and review baskets at sign-in | Proof/session limits and detailed linking/merge eligibility |
-| Operations staff | Invited password/authenticator setup with single-use recovery codes; fulfillment, audited return/exchange request authorization and inspection, refund-proposal preparation, and eligible returned-goods restocking after a separate resale check | Emergency recovery, exception overrides, other cancellation/fulfillment/stock-adjustment actions; cannot authorize ordinary refunds independently |
+| Operations staff | Invited password/authenticator setup with single-use recovery codes; fulfillment, audited return/exchange request authorization and inspection, evidence-based audited loss/non-receipt confirmation, refund-proposal preparation, and eligible returned-goods restocking after a separate resale check | Emergency recovery, exception overrides, other cancellation/fulfillment/stock-adjustment actions; cannot authorize ordinary refunds independently |
 | Store administrator | Invited password/authenticator setup; staff responsibilities plus catalog, prices, stock, audited promotion creation/change/activation/disabling, staff access management, and refund authorization; no self-approval | Initial administrator setup, emergency recovery, suspension, and other privileged restrictions |
 | Demonstration participant | Explore customer, operations, and administrator roles in isolated data until two hours idle or one day from creation; no real staff invitations, global settings, or cross-visitor access | Reset/cleanup, session linkage, persona counts, and privileged-action simulation |
 
@@ -52,6 +52,7 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | FR-ACC-026 | Operations staff or administrators may restock eligible received returns after a separate resale check with audited condition, saleability, quantity, and staff identity. This does not grant operations unrelated stock, pricing, or catalog powers. |
 | FR-ACC-027 | Operations staff or administrators may authorize return/exchange requests and record inspection results with an audit record. This does not grant policy-override authority or bypass ordinary distinct-administrator refund approval. |
 | FR-ACC-028 | Only store administrators create, change, activate, or disable promotion codes/rules, with an audit record. Operations may view applied discounts on authorized orders but cannot manage promotions. |
+| FR-ACC-029 | Operations staff or an administrator may confirm loss/non-receipt after evidence review within the authorized workspace, auditing the finding, evidence, and actor. Confirmation does not bypass ordinary distinct-administrator refund approval; see the [delivery-problem workflow](shipping-and-fulfillment.md#wf-shp-003-report-and-resolve-loss-or-non-receipt). |
 
 ## Initial journey catalog
 
@@ -205,6 +206,7 @@ The following are planned acceptance cases, not executed tests:
 - **TV-ACC-025:** Only valid account/purpose-scoped email-verification proof satisfies the account checkout/linking gate; recovery and guest-order codes do not.
 - **TV-ACC-026:** Emergency factor recovery requires a different authorized administrator and auditable identity checks; affected staff cannot authorize their own recovery, and the normal flow does not bypass last-administrator safeguards.
 - **TV-ACC-027:** Confirmed Start fresh affects only the current visit; old workspace access is retired and old callbacks/events cannot mutate new or unrelated workspace data.
+- **TV-ACC-028:** Loss/non-receipt confirmation requires an authorized operations/admin identity, evidence, and an audit record within the case's workspace; a customer identity, another workspace, or the finding alone cannot authorize an ordinary refund.
 
 ## Next decisions
 

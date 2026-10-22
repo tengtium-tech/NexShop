@@ -2,7 +2,7 @@
 
 Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-009, DEC-012, DEC-042, DEC-051, DEC-052, DEC-072, DEC-073, DEC-075 through DEC-079, DEC-101 through DEC-106; PQA-044, PQA-054, PQA-055, PQA-075, PQA-076, PQA-078 through PQA-082, PQA-104 through PQA-109. Delivery tasks: [search and shipping workflows](https://github.com/tengtium-tech/NexShop/issues/4) and [shipping implementation](https://github.com/tengtium-tech/NexShop/issues/12).
+References: DEC-009, DEC-012, DEC-042, DEC-051, DEC-052, DEC-072, DEC-073, DEC-075 through DEC-079, DEC-101 through DEC-109; PQA-044, PQA-054, PQA-055, PQA-075, PQA-076, PQA-078 through PQA-082, PQA-104 through PQA-112. Delivery tasks: [search and shipping workflows](https://github.com/tengtium-tech/NexShop/issues/4) and [shipping implementation](https://github.com/tengtium-tech/NexShop/issues/12).
 
 ## Confirmed direction
 
@@ -30,6 +30,9 @@ First-release synthetic destinations are limited to the contiguous US and Washin
 | FR-SHP-012 | An approved refund for an entire original parcel confirmed lost/not received includes the remaining affected item, original delivery, and associated illustrative-tax amounts actually paid, reconciled against previous/pending refunds. |
 | FR-SHP-013 | The store covers same-purchased-variant/quantity replacement after confirmed loss or non-receipt; charge the customer no additional item or replacement delivery amount. |
 | FR-SHP-014 | Accept delivered-but-not-received reports submitted at or before recorded delivery plus thirty elapsed days, independent of visitor timezone; keep investigation distinct from timely submission and do not invent a delivery timestamp for other cases. |
+| FR-SHP-015 | With no delivery recorded, accept non-delivery reports at or before recorded carrier handover plus sixty elapsed days, independent of visitor timezone; timely reporting starts investigation rather than automatically confirming loss. |
+| FR-SHP-016 | Permit operations staff or an administrator to confirm loss/non-receipt after evidence review, with an audit record of the finding, supporting evidence, and actor; confirmation does not authorize a refund. |
+| FR-SHP-017 | Record late arrival after a refund/replacement has started and require staff review before further action; prevent further duplicate remedies where possible without automatically charging the customer. |
 
 ## WF-SHP-001: select delivery
 
@@ -52,7 +55,7 @@ Dispatch means recorded carrier handover, using test or simulated evidence in th
 
 Exchange replacement delivery is customer-paid for change of mind and store-covered for confirmed defective, damaged-on-arrival, or incorrect-item cases, using test/simulated costs. Any customer-paid charge belongs in the accepted replacement quote; item-price difference and delivery are separate components. See [returns and exchanges](returns-and-exchanges.md).
 
-Delivered-item fault reports have an inclusive deadline of recorded delivery plus thirty times twenty-four hours, independent of visitor timezone, with fault-specific review. Authorized returns require recorded carrier handover within fourteen days of authorization; later transit, receipt, or inspection does not make on-time handover late. Label creation alone is not carrier handover. Missing or undelivered parcels use WF-SHP-003. Delivered-but-not-received reports have the separate confirmed reporting rule below; timing for parcels without a delivery record and investigation details remain open. Do not invent a delivery record to apply a delivery-based window.
+Delivered-item fault reports have an inclusive deadline of recorded delivery plus thirty times twenty-four hours, independent of visitor timezone, with fault-specific review. Authorized returns require recorded carrier handover within fourteen days of authorization; later transit, receipt, or inspection does not make on-time handover late. Label creation alone is not carrier handover. Missing or undelivered parcels use the two separate reporting rules in WF-SHP-003. Investigation details remain open; do not invent a delivery record to apply a delivery-based window.
 
 ## WF-SHP-002: pack and hand over one original-order parcel
 
@@ -66,12 +69,28 @@ No initial split shipments are permitted, including splitting a line's quantity.
 ## WF-SHP-003: report and resolve loss or non-receipt
 
 1. Verify customer access to the order using the existing account or guest ownership flow. Record the report and available shipment evidence within the authorized workspace; an order reference alone is insufficient.
-2. For delivered-but-not-received claims, accept submission at or before the recorded delivery timestamp plus thirty times twenty-four hours, independent of visitor timezone. Route timely reports for staff investigation; investigation or approval need not finish within that submission window. A customer report is not itself confirmed loss. A carrier delivery scan does not by itself resolve non-receipt. Timing without a delivery record, corrected delivery evidence, evidence requirements, investigation timing, and detailed staff authority remain open.
+2. Apply the appropriate report deadline below and route timely reports for staff investigation; investigation or approval need not finish within that submission window. A customer report is not itself confirmed loss, and a carrier delivery scan does not by itself resolve non-receipt. Operations staff or an administrator may confirm loss/non-receipt after reviewing evidence, auditing the finding, supporting evidence, and actor. Evidence requirements, investigation timing, and corrected delivery/handover handling remain open.
 3. After staff confirms loss or non-receipt, offer replacement of the same purchased variants/quantities when stock permits, or an eligible refund. The store covers the replacement without an extra item or replacement delivery charge to the customer; a current price change does not authorize such a charge. Do not substitute another product or variant silently, promise unavailable stock, or introduce backorders. Replacement stock admission and reservation timing still need design.
 4. Route an ordinary refund through operations preparation and approval by an administrator distinct from its preparer, using the original test payment method and reconciling prior adjustments. For an entire original parcel confirmed lost/not received, refund the full remaining amount actually paid for affected items, original outbound delivery, and associated illustrative tax. Use accepted net paid amounts, deduct previous refunds, and reconcile pending/uncertain refunds so items, delivery, and tax cannot be paid twice. Staff confirmation of non-delivery is not refund approval and does not create a new automatic technical-compensation exception. See [refund amount rules](cancellation-and-refunds.md#refund-destination-and-amount-rules).
 5. Record the chosen remedy and its actual progress. Repeated reports, conflicting callbacks, and competing actions must not duplicate a replacement or refund the same eligible value twice. Keep replacement and refund accounting coherent rather than both completing the same remedy entitlement independently.
 
-No receipt/inspection of goods the customer did not receive is a prerequisite borrowed from the standard return workflow. The whole-original-parcel refund rule does not decide partial missing-content or replacement-parcel refund accounting. Timing without recorded delivery, decision deadlines, later recovery/delivery after a remedy, and cancellation/change of an accepted remedy remain open. An approved remedy is not proof of completed dispatch or provider refund. All shipping and monetary processing remain test-only/simulated under the $0 constraint. No captured funds means no invented monetary payout; any replacement entitlement still follows its separate eligibility and stock gates.
+No receipt/inspection of goods the customer did not receive is a prerequisite borrowed from the standard return workflow. The whole-original-parcel refund rule does not decide partial missing-content or replacement-parcel refund accounting. Investigation/decision deadlines, detailed late-arrival resolution, and cancellation/change of an accepted remedy remain open. An approved remedy is not proof of completed dispatch or provider refund. All shipping and monetary processing remain test-only/simulated under the $0 constraint. No captured funds means no invented monetary payout; any replacement entitlement still follows its separate eligibility and stock gates.
+
+### Non-delivery report deadlines
+
+| Evidence at report submission | Inclusive standard reporting deadline |
+| --- | --- |
+| Recorded delivery, but customer reports non-receipt | Recorded delivery plus thirty times twenty-four hours |
+| Recorded carrier handover with no delivery recorded | Recorded carrier handover plus sixty times twenty-four hours |
+
+Use elapsed time independent of visitor timezone and retain the submission time and evidence used. A timely report starts investigation; the reporting deadline is not an automatic declaration of loss, refund approval, or investigation completion deadline. Do not invent delivery evidence to apply the thirty-day rule, substitute label creation for handover, or move the handover deadline on repeated callbacks or page refresh. Missing/corrected evidence and later tracking changes need detailed reconciliation rules; do not silently erase an already timely report when evidence changes.
+
+## WF-SHP-004: review late arrival after a remedy starts
+
+1. Record the late-arrival report/evidence against the original parcel and existing case in its authorized workspace. A new tracking message is evidence to review rather than an automatic charge or proof that every earlier action was wrong.
+2. Before further remedy action, route the case for staff review and reconcile current refund, replacement, and shipment outcomes. Prevent further duplicate remedies where possible; an operation already completed or in flight must not be represented as safely stopped without verified evidence.
+3. Preserve the history of completed refunds, dispatches, and staff findings. Do not automatically recharge the customer, reverse a recorded refund, create another replacement, or silently treat goods as returned/restocked merely because the original parcel arrived.
+4. Record the staff resolution and any authorized next steps. Detailed return-versus-retention policy, remedy cancellation feasibility, carrier interception, and handling when both parcels arrived remain open; the review decision does not bypass ordinary refund approval or resale checks.
 
 ## Verification catalog
 
@@ -96,7 +115,10 @@ These are planned cases, not executed tests:
 - **TV-SHP-017:** A confirmed non-delivery replacement uses the same purchased variants/quantities with no extra customer item or replacement delivery charge; stock shortages cannot silently create substitutions or backorders.
 - **TV-SHP-018:** Delivered-but-not-received submission at exactly recorded delivery plus thirty times twenty-four hours is timely; later submission is outside the standard window regardless of visitor timezone. Timely submission is not lost merely because investigation finishes later.
 - **TV-SHP-019:** A parcel without recorded delivery cannot receive an invented delivery timestamp/deadline; a delivery scan alone cannot prove receipt or bypass investigation, ownership, refund approval, or duplicate-remedy checks.
+- **TV-SHP-020:** With no delivery recorded, a report at exactly recorded handover plus sixty times twenty-four hours is timely; a later report is outside the standard window regardless of visitor timezone. Refresh, label creation, and repeated tracking callbacks cannot reset that deadline.
+- **TV-SHP-021:** Only an authorized operations/admin identity in the case's workspace can record evidence-based loss/non-receipt confirmation; the audited finding cannot bypass distinct-administrator refund approval.
+- **TV-SHP-022:** Late-arrival reports after a refund/replacement starts enter staff review, preserve actual prior/in-flight outcomes, prevent further duplicate remedies where possible, and never automatically charge the customer or invent a completed stop/reversal/restock.
 
 ## Next decisions
 
-Specify origin, detailed address/service validation within the selected region, one-parcel weights/dimensions and admission limits, quote expiry, rate/rounding rules, provider-failure behavior, handover evidence validation, tracking, and notifications. Define no-delivery-record timing, investigation/evidence and corrected-delivery handling, partial-content/replacement-parcel cases, replacement admission, and later-delivery recovery. Whole-original-parcel refund components, store-covered same-item replacement, and the inclusive thirty-elapsed-day delivered-but-not-received reporting window are confirmed alongside parcel/dispatch, remedy choices, and destination scope. Free integration access and actual service coverage still require evidence on each implementation branch.
+Specify origin, detailed address/service validation within the selected region, one-parcel weights/dimensions and admission limits, quote expiry, rate/rounding rules, provider-failure behavior, handover evidence validation, tracking, and notifications. Define investigation/evidence and corrected-delivery handling, partial-content/replacement-parcel cases, replacement admission, and detailed late-arrival resolution. Both inclusive reporting windows, operations/admin audited confirmation, and staff review of late arrival without automatic charges are confirmed alongside refund amounts, replacement costs, parcel/dispatch and destination scope. Free integration access and actual service coverage still require evidence on each implementation branch.
