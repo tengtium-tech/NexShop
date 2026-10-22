@@ -131,6 +131,8 @@ Version 0.1 | October 2026. Confirmed requirements, proposals, and verification 
 | DEC-123 | Test the initial deployment with three simultaneous independent visitors using isolated shopping/staff workflows, checking responsiveness and the existing startup target; this is unverified capacity and does not set an automatic visitor cap | PQA-126 |
 | DEC-124 | During detected temporary overload, show a busy message and retry for new demonstration startup without a waiting queue; retain the sixty-second target and do not turn the three-visitor test target into an automatic cap | PQA-127 |
 | DEC-125 | Services may share database hosting with separate service-owned databases/schemas, credentials, and enforced access permissions; no direct access to another service's private data. Provider fit and exact isolation design remain unverified | PQA-128 |
+| DEC-126 | No owned domain is available for normal email; evaluate a no-domain sending route without a domain purchase and retain the host-provided public demo address | PQA-129 |
+| DEC-127 | Investigate the requested normal-email provider documented on the implementation branch as a candidate, with activation, sender eligibility, no-card access, delivery and quota/recovery still unverified | PQA-130 |
 
 ## Proposed technical direction, not finalized
 
@@ -155,7 +157,7 @@ The first branch has a separate private [implementation Project](https://github.
 | VERIFY-007 | semantic search runtime | Compact model licensing, resource use, query latency, deployment fit, relevance evaluation, and truthful keyword fallback |
 | VERIFY-008 | Optional free hosted inference | Current free quota, account prerequisites, no paid overage, privacy, and fallback behavior |
 | VERIFY-009 | Test payment integration | Account eligibility, usable test credentials, signed callback delivery after cold start, and test refund behavior |
-| VERIFY-010 | Normal customer email delivery | Free account access, sender validation, quotas, delivery/retry behavior, verification/recovery and commerce-update usability, and separation from synthetic sample inboxes |
+| VERIFY-010 | Normal customer email delivery | Free/no-card access, transactional activation, no-owned-domain sender eligibility and displayed identity, quotas/queued-mail expiry, actual delivery/retry outcomes, verification/recovery and commerce updates, and separation from synthetic sample inboxes |
 
 These checks apply to every implementation. Provider names, research links, and candidate-specific findings belong in the [implementation profile](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/technical/implementation-profile.md). Published quotas alone do not establish deployment feasibility or guarantee future free access. Record dated official sources and actual deployment results on the implementation branch when verification occurs. Do not copy unverified limits into service acceptance promises.
 
