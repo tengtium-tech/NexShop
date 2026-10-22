@@ -1,6 +1,6 @@
 # NexShop product questions and answers
 
-Version 0.1 | 21 October 2026. This register captures product decisions and their rationale. Detailed workflow specifications remain pending.
+Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. This register captures product decisions and their rationale. Detailed workflow specifications are in progress.
 
 | ID | Product question | Decision and rationale |
 | --- | --- | --- |
@@ -92,6 +92,9 @@ Version 0.1 | 21 October 2026. This register captures product decisions and thei
 | PQA-086 | When is limited promotion capacity reserved and consumed? | Reserve at final Place order confirmation with purchase admission before payment. Browsing and entering checkout do not hold a use. Completed payment consumes the reserved use; unpaid failures/expiry release it, while unknown payment outcomes require reconciliation. |
 | PQA-087 | Does cancellation or refund restore a paid promotion use? | No. A successfully paid order's use stays consumed after cancellation or refund; do not restore global capacity or rewrite usage history. Temporary holds for failed unpaid attempts are handled separately. |
 | PQA-088 | How is a promotion's minimum eligible item spend measured? | Compare the current eligible item subtotal before this code's discount with the configured minimum, excluding delivery and illustrative tax. Apply the code after that check. |
+| PQA-089 | How long does an unpaid limited promotion reservation last? | Share the checkout stock reservation's original fixed fifteen-minute deadline. Refresh does not extend it; unpaid expiry releases the promotion hold. |
+| PQA-090 | What if verified late payment cannot recover original promotion capacity? | Try to recover both the exact stock and the original promotion use. If capacity cannot be recovered, cancel and automatically refund the captured payment as an explicit technical-compensation case, with duplicate protection and an audit record. Do not increase the accepted price or bypass the global limit. |
+| PQA-091 | Can checkout accept a zero final total? | Yes. Validate normal admission, record a zero-value order, consume any applicable promotion use once on acceptance, and commit stock without a payment-provider charge or invented provider transaction. |
 
 ## Baseline and outstanding detail
 

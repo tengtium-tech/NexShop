@@ -1,8 +1,8 @@
 # Catalog and inventory
 
-Version 0.1 | 21 October 2026 | Status: specification in progress, not implementation evidence.
+Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-005, DEC-010, DEC-041 through DEC-050, DEC-053, DEC-062, DEC-064 through DEC-069; PQA-008, PQA-015, PQA-043 through PQA-053, PQA-056, PQA-065, PQA-067 through PQA-072. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [catalog, basket, and staff stock](https://github.com/tengtium-tech/NexShop/issues/9).
+References: DEC-005, DEC-010, DEC-041 through DEC-050, DEC-053, DEC-062, DEC-064 through DEC-069, DEC-086 through DEC-088; PQA-008, PQA-015, PQA-043 through PQA-053, PQA-056, PQA-065, PQA-067 through PQA-072, PQA-089 through PQA-091. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [catalog, basket, and staff stock](https://github.com/tengtium-tech/NexShop/issues/9).
 
 ## Product model
 
@@ -39,6 +39,7 @@ Do not accept backorders. Keep out-of-stock product information visible, but blo
 | FR-INV-011 | Exchange stock awaiting extra payment has a fixed fifteen-minute hold from creation without refresh extension; expiry releases unpaid stock, keeps the case open, and cannot release valid committed allocation. |
 | FR-INV-012 | Permit operations/admin restocking only for eligible received goods after a separate resale check; audit condition, saleability, quantity, and staff identity and prevent duplicate stock credit. |
 | FR-INV-013 | With no extra payment due, exchange stock awaiting required refund approval has a fixed twenty-four-hour limit from reservation, without refresh extension; release expired stock and keep the case open without completing a refund. |
+| FR-INV-014 | Protect accepted zero-total stock commitments from stale unpaid expiry; late paid checkout recovery must satisfy both exact stock and required promotion admission, or release provisional resources before qualifying compensation. |
 
 ## Actors and ownership
 
@@ -69,6 +70,8 @@ This is an all-or-nothing business outcome, not a promise of a cross-service dat
 After verified payment and stock commitment, the order's allocation must not be released by an old unpaid-reservation expiry operation. For eligible reservation-expiry recovery after verified late payment and release, try to reacquire all original stock without creating a new purchase or overselling. Partial recovery does not permit partial fulfillment: release those provisional holds and route cancellation/refund if complete recovery is impossible. Do not both commit fulfillment and compensate the same payment. An explicitly cancelled or definitively declined order cannot be silently revived by this path; conflicting evidence requires reconciliation/review. See [checkout and payments](checkout-and-payments.md).
 
 Whole-order, selected-item, and partial-quantity cancellations are supported under the confirmed fulfillment cutoffs. Release only applicable cancelled allocations and preserve the remaining purchase; duplicate requests must not credit stock twice. Late-payment recovery must not restore explicitly cancelled quantities. Exact partial-cancellation payment/allocation transitions remain open. A physically returned item does not become saleable merely because it was received; inspection and disposition rules are still required. See [cancellation and refunds](cancellation-and-refunds.md) and [returns and exchanges](returns-and-exchanges.md).
+
+Checkout stock and limited promotion holds share the original fifteen-minute deadline. Late paid recovery requires both exact stock and applicable original promotion capacity; failed quota recovery cannot leave a compensated purchase allocated for fulfillment. Accepted zero-total orders commit stock after normal admission without a provider charge; stale unpaid expiry cannot release that allocation. See [checkout and payments](checkout-and-payments.md).
 
 For exchanges, reserve replacement stock only after return inspection passes and the customer accepts the replacement quote, before collecting extra payment. Earlier selection does not hold stock. A hold awaiting extra payment lasts fifteen minutes from creation without refresh extension; expiry releases unpaid stock and leaves the case open. Verified payment coordinated with the valid hold commits stock, protected against stale expiry. With no extra payment due, stock awaiting required difference-refund approval has a fixed twenty-four-hour limit from reservation, without refresh extension; expiry releases stock and keeps the case open. Dispatch requires valid stock and the settlement gates. At shortage, offer customer choice of another available same-product variant or an eligible refund. Verified late extra payment first tries exact accepted replacement recovery for an eligible case; otherwise compensate only that late extra payment, preserving original-item accounting. See [exchange confirmation and dispatch](returns-and-exchanges.md#wf-exc-002-confirm-reserve-settle-and-dispatch) and [late extra-payment recovery](returns-and-exchanges.md#wf-exc-003-recover-late-exchange-extra-payment).
 
