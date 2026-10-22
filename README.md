@@ -45,6 +45,7 @@ For the selected stack, integrations, hosting candidates, and setup status, refe
 | [Questions and answers](docs/discovery/questions-and-answers.md) | Discovery answers and the context behind decisions |
 | [Decisions and open questions](docs/discovery/decisions-and-open-questions.md) | Confirmed decisions, proposed architecture, and unresolved details |
 | [Documentation and GitHub plan](docs/delivery/documentation-and-github-plan.md) | Repository structure, milestones, issue standard, and board workflow |
+| [Specification completeness review](docs/delivery/specification-completeness-review.md) | Confirmed coverage, remaining product/design work, and documentation completion criteria |
 | [Access and identity](docs/product/access-and-identity.md) | Actors, customer accounts, checkout access, and permission decisions in progress |
 | [Catalog and inventory](docs/product/catalog-and-inventory.md) | Product variants, stock ownership, availability, and reservation decisions in progress |
 | [Checkout and payments](docs/product/checkout-and-payments.md) | Final confirmation, reviewed prices, stock admission, and payment recovery decisions in progress |
@@ -55,4 +56,4 @@ The [repository](https://github.com/tengtium-tech/NexShop), [shared overview](ht
 
 Plan to publish the reviewed source, documentation, and both boards alongside the first recruiter-ready working demo. This publication target does not change current visibility or establish release readiness.
 
-Next work: clarify customer and staff workflows, then produce product specifications and verify free deployment feasibility before finalizing service-level technical designs.
+Current work: complete the detailed product specifications, state models, and acceptance coverage. Planning/executing the deployment proof is deferred; provider-dependent technical designs and free deployment feasibility remain unverified.

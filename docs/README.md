@@ -42,6 +42,8 @@ Return to the [project overview](../README.md).
 
 ## Documentation workflow
 
+The [specification completeness review](delivery/specification-completeness-review.md) distinguishes the confirmed scope from unfinished product rules, architecture, and evidence. DEC-132 / PQA-145 makes documentation the current work; deployment-proof planning/execution is deferred. Its verification requirements remain in force.
+
 Record answers with stable PQA identifiers and confirmed decisions with DEC identifiers. Preserve the context and any qualification. Mark unanswered product rules as OPEN rather than choosing them silently. A proposal becomes a decision only when accepted; an implemented capability requires code and evidence.
 
 Expand discovery into product actors, rules, permissions, workflows, and acceptance scenarios. Each written workflow should describe normal, alternative, failure, timer, authorization, idempotency, concurrency, and recovery behavior. Use diagrams when they clarify the written specification; a rule must not exist only in a diagram.

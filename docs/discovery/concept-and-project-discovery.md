@@ -24,13 +24,13 @@ The product is one retailer selling physical tech accessories such as keyboards,
 | Post-purchase | Tracking, cancellation, refunds, returns, and exchanges are all in the requested project scope |
 | Search | Natural-language product search; no paid inference dependency first, optional free hosted inference later |
 
-The complete post-purchase scope is required. Delivery may be phased, but returns and exchanges must not be silently removed from the documented product. Their eligibility rules and implementation milestones remain to be specified.
+The complete post-purchase scope is required. Delivery may be phased, but returns and exchanges must not be silently removed from the documented product. Baseline eligibility, refund components, exchange rules, and proposed milestones are documented in the product specifications and delivery plan; detailed state transitions, allocations, exceptions, and recovery remain in progress.
 
 ## Demo experience
 
 The product supports normal customer journeys as well as optional demonstration access. Customers can browse and prepare a basket without signing in, then choose guest or signed-in checkout. Registration and account recovery are part of the specification. The public portfolio entry point should also explain how to try the application with pre-created identities and synthetic data. The staff view should make operational behavior visible. Within an isolated demonstration visit, customer and staff views must be able to inspect that visit's purchase journey without exposing or changing another visitor's data.
 
-Shared credentials are the accepted optional demonstration access model, alongside normal customer account and guest journeys. Separate demonstration-session data is also accepted. The technical mechanism connecting shared credentials and isolation remains open. Session lifetime, reset behavior, guest ownership, account linking, and cross-device continuity need explicit rules. See the [access and identity specification](../product/access-and-identity.md).
+Shared credentials are the accepted optional demonstration access model, alongside normal customer account and guest journeys. Separate demonstration-session data is also accepted. Confirmed rules include two-hour idle and one-day maximum visit lifetime, confirmed own-visit reset, email-code guest-order proof, optional linking to a verified account, and account-only access after linking. The technical mechanism connecting personas and isolated visits, detailed cleanup, recovery, and cross-device continuity remain open. See the [access and identity specification](../product/access-and-identity.md).
 
 Use synthetic data, test payments, and test shipping in the recruiter demo. Test labels must not be described as usable postage. A clearly labeled simulator should support repeatable shipping demonstrations when provider-backed testing is unavailable.
 
@@ -46,7 +46,7 @@ Hosting and data services may use multiple providers (DEC-121 / PQA-124), while 
 
 Use a host-provided address for the first public demonstration, without a domain purchase (DEC-122 / PQA-125). The actual hostname and public usability still require deployment verification.
 
-A public complete demo is the target. Free-tier sleeping, cold starts, quotas, and delayed background processing must be evaluated against recruiter usability. No production availability guarantee or acceptable startup-time measurement has been established.
+A public complete demo is the target. Free-tier sleeping, cold starts, quotas, and delayed background processing must be evaluated against recruiter usability. A usable visit within sixty seconds is the confirmed startup target; actual deployment performance and availability have not been measured, and no production availability guarantee is established.
 
 Each implementation branch owns its hosting and provider candidates. Refer to the first [implementation profile](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/technical/implementation-profile.md) for concrete choices. No hosting arrangement is verified or guaranteed to fit the free limits until its deployment proof succeeds. Validate resource use for each implementation variant. See the [decision register](decisions-and-open-questions.md) for shared feasibility requirements.
 
@@ -64,6 +64,6 @@ These are intended acceptance outcomes. Detailed thresholds and scenario specifi
 
 ## Next discovery topics
 
-Clarify customer and staff permissions, session lifecycle, product variants, reservation/payment timing, cancellations, refunds, return eligibility, exchange fulfillment, shipping quote/label/tracking behavior, and search evaluation. Resolve these as written workflows before final API and data contracts.
+Complete the remaining permission matrix, session/proof and cleanup details, exact sample catalog, order/payment/stock and post-purchase state transitions, monetary allocations, shipping evidence/quote rules, notification behaviour, and search evaluation criteria. Preserve already confirmed variant, reservation, eligibility, and refund policies. Resolve or explicitly gate the remaining details before treating the product baseline as implementation-ready. See the [specification completeness review](../delivery/specification-completeness-review.md) for coverage and the documentation backlog.
 
 Related records: [Q&A](questions-and-answers.md), [decisions and open questions](decisions-and-open-questions.md), and [delivery plan](../delivery/documentation-and-github-plan.md).
