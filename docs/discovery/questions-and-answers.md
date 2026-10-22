@@ -126,6 +126,7 @@ Version 0.1 | October 2026. This register captures product decisions and their r
 | PQA-120 | How many demonstration customer personas are provided? | Two customer personas, alongside guest checkout and the confirmed staff personas. Each customer can access only their own purchases, including within the same visit. |
 | PQA-121 | How long may a recruiter wait for demonstration startup? | Up to sixty seconds after starting a visit, with visible startup progress and a retry option if the target is exceeded. This is a deployment acceptance target; free hosting has not been verified against it. |
 | PQA-122 | May hosting require a payment card? | No. Use only hosting services available without adding a payment card; accept suspension when free limits are reached. The $0 budget remains fixed, and no provider's actual eligibility or deployment fit is established by this decision. |
+| PQA-123 | May backend services sleep after inactivity? | Yes. Allow idle sleep with visible startup progress while retaining the sixty-second startup target. Actual deployment tests must verify that target; permission to sleep is not evidence that a candidate qualifies. |
 
 ## Baseline and outstanding detail
 
