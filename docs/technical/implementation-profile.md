@@ -55,7 +55,13 @@ These preserve the existing implementation candidates without imposing them on f
 | VERIFY-009 | Stripe test access | Test credentials, signed webhook delivery after service wake-up, and test refunds |
 | VERIFY-010 | Normal customer email delivery; provider not selected | Free access, sender activation, quotas, delivery/retries, verification/recovery usability, and separation from synthetic inboxes |
 
-All hosting choices remain unverified candidates. A shipping-provider account has been created externally as reported above; no test API calls or no-charge prerequisites are verified by that report. No hosting deployment, database, broker, or paid resource has been provisioned by this documentation. The budget is strictly $0; prefer no-payment-method services and do not enable automatic billable overages. Published free allowances do not prove a usable end-to-end demo or guarantee future free access. Record actual measurements and dated provider terms before accepting a deployment.
+All hosting choices remain unverified candidates. A shipping-provider account has been created externally as reported above; no test API calls or no-charge prerequisites are verified by that report. No hosting deployment, database, broker, or paid resource has been provisioned by this documentation. The budget is strictly $0 and hosting must work without adding a payment card; suspension at free limits is accepted under DEC-119 / PQA-122. Do not enable automatic billable overages. Published free allowances do not prove a usable end-to-end demo or guarantee future free access. Record actual measurements and dated provider terms before accepting a deployment.
+
+### No-card hosting eligibility
+
+Verify no-card signup, activation, deployment, and continued use for every hosting dependency. Exclude candidates requiring a payment card for any required step, even on a free plan. Published no-payment-method quota behavior alone does not prove that this account can activate a usable deployment without a card.
+
+Research checked in October 2026: [Render's free-service documentation](https://render.com/docs/free) describes idle sleep after fifteen minutes, about one minute to start again, and 750 monthly free instance-hours shared per workspace. It describes free-service suspension on bandwidth exhaustion without a payment method. These are documented constraints, not account/deployment verification; their implications for multiple services and the sixty-second target still need testing.
 
 ### Startup acceptance target: not measured
 
