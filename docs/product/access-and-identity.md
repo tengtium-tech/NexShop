@@ -2,7 +2,7 @@
 
 Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-006, DEC-008, DEC-020 through DEC-040, DEC-049, DEC-067, DEC-070, DEC-082, DEC-108, DEC-111, DEC-114 through DEC-117; PQA-022 through PQA-042, PQA-052, PQA-070, PQA-073, PQA-085, PQA-111, PQA-114, PQA-117 through PQA-120. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
+References: DEC-006, DEC-008, DEC-020 through DEC-040, DEC-049, DEC-067, DEC-070, DEC-082, DEC-108, DEC-111, DEC-114 through DEC-118; PQA-022 through PQA-042, PQA-052, PQA-070, PQA-073, PQA-085, PQA-111, PQA-114, PQA-117 through PQA-121. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
 
 ## Product intent
 
@@ -58,6 +58,8 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | FR-ACC-032 | Guided progress and free exploration use the same authorized visit and business rules; navigation or skipping instructions cannot bypass ownership, payment, stock, refund approval, expiry, or reset boundaries. |
 | FR-ACC-033 | Initialize each demonstration visit with clearly labeled sample orders/cases covering fulfillment, delivery, returns, exchanges, and refunds, while allowing new purchases under the same product rules. |
 | FR-ACC-034 | Provide two distinct customer personas and enforce purchase ownership within the visit as well as across visits; shared workspace membership or knowledge of another customer's order reference does not grant customer access. |
+| FR-ACC-035 | Target a usable authorized demonstration visit within sixty seconds from the visitor's startup action; showing a page alone does not establish that the visit is ready. Actual deployment performance must be measured. |
+| FR-ACC-036 | Show factual startup progress and offer retry when the sixty-second target is exceeded; do not falsely label an unavailable or still-initializing visit as ready. |
 
 ## Initial journey catalog
 
@@ -178,6 +180,12 @@ Guide instructions must reflect actual recorded outcomes and preserve the underl
 
 Exact guide screens, step sequence, sample record contents, progress persistence, scenario recovery, and staff-factor presentation remain design work. In particular, distinguish prepared synthetic scenarios from actions completed by the current visitor; no sample order or walkthrough has been implemented by this decision. See the [recruiter delivery plan](../delivery/documentation-and-github-plan.md#recruiter-entry-point).
 
+### Demonstration startup target
+
+From the visitor's action to start the demonstration, target a usable authorized visit within sixty seconds, including access to the prepared personas and sample records for interaction. Show factual startup progress. If the target is exceeded, explain that startup has not met the target and offer retry instead of claiming readiness. This is a confirmed acceptance target, not measured performance or a verified free-hosting capability.
+
+Retry must preserve ownership/workspace boundaries and reconcile any startup already in progress; a timeout does not prove initialization never completed. It must not replay purchases, payments, or other commerce actions. Exact retry/resume and initialization behavior remains design work. Keep original attempt timings so retry cannot conceal an earlier target miss. See the [startup acceptance protocol](../delivery/documentation-and-github-plan.md#startup-acceptance-target) for evidence still required under OPEN-009.
+
 ### Initial sample orders and cases
 
 Start each visit with clearly labeled sample orders and cases for fulfillment, delivery, returns, exchanges, and refunds. These complement the confirmed sample product catalog and new shopping rather than requiring recruiters to create every earlier order before exploring post-purchase work. Associate each purchase with its customer or unlinked guest ownership and keep editable records isolated from other visits.
@@ -238,6 +246,9 @@ The following are planned acceptance cases, not executed tests:
 - **TV-ACC-032:** A prepared visit includes labeled sample orders/cases for all five confirmed areas and permits new shopping; sample provenance, coherent history, and normal eligibility/approval gates remain intact.
 - **TV-ACC-033:** The two customer personas cannot access each other's purchases, cases, or protected purchase content within one visit; switching the selected persona cannot transfer ownership, bypass guest proof, or grant cross-visitor access.
 - **TV-ACC-034:** Sample initialization and Start fresh preserve visit isolation and do not reuse mutable records from another visitor or claim provider transactions/current-visitor actions that did not occur; exact fixture/retry cases await design.
+- **TV-ACC-035:** Measure end-to-end startup from the visitor's start action to a usable authorized visit with prepared personas/sample records; at or below sixty seconds meets the selected timing target, while a rendered shell alone does not prove readiness.
+- **TV-ACC-036:** Startup beyond sixty seconds shows the exceeded/unready state and retry with factual progress; failed dependencies and delayed responses cannot falsely claim readiness or expose another visit.
+- **TV-ACC-037:** Retrying uncertain initialization reconciles the authorized visit without replaying commerce actions, violating expiry/reset boundaries, or erasing the original attempt's measured timing; exact recovery cases await design.
 
 ## Next decisions
 

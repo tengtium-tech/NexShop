@@ -127,6 +127,14 @@ DEC-114 and DEC-115 / PQA-117 and PQA-118 confirm an optional guided journey thr
 
 DEC-116 and DEC-117 / PQA-119 and PQA-120 confirm two customer personas with separate purchase ownership and clearly labeled initial sample orders/cases for fulfillment, delivery, returns, exchanges, and refunds. New purchases remain available alongside prepared scenarios. The same-visit ownership boundary complements isolation between visitors; sample records must not masquerade as current-visitor actions or actual external transactions. Exact sample data, dates, counts, and initialization remain pending in [initial sample orders and cases](../product/access-and-identity.md#initial-sample-orders-and-cases).
 
+### Startup acceptance target
+
+DEC-118 / PQA-121 confirms up to sixty seconds from the visitor's action to start a demonstration visit until it is usable, with visible startup progress and retry when the target is exceeded. A rendered landing page or successful health response alone is not evidence that the authorized personas and prepared records are usable. Preserve truthful unavailable/test/simulated labels while dependencies initialize.
+
+This is a deployment acceptance target, not verified performance, uptime, or a promise that a proposed free provider can meet it. Verify end-to-end timing under actual deployment conditions, including startup after service sleep and initialization of an isolated visit, while preserving the strict $0 budget. Record environment, date, start/readiness timestamps, conditions, failures and exceeded attempts; do not hide an earlier miss by timing only a retry or a warmed request. Exact functional readiness checks, repetition/aggregation criteria, network conditions, and dependency/retry recovery remain under OPEN-009. No measurements or successful deployment are recorded here.
+
+FR-ACC-035 through FR-ACC-036 and planned TV-ACC-035 through TV-ACC-037 connect this target to [demonstration startup](../product/access-and-identity.md#demonstration-startup-target). Attach actual evidence to the [free-deployment proof](https://github.com/tengtium-tech/NexShop/issues/7) and [recruiter release](https://github.com/tengtium-tech/NexShop/issues/15) before claiming acceptance. Retry must reconcile authorized initialization without replaying commerce actions; it is not an implicit Start fresh reset or evidence that previous work failed.
+
 ## Publication prerequisites
 
 GitHub owner: `tengtium-tech`; repository: `NexShop`; repository and both Project visibilities: private. Both Projects are linked to the repository. Public visibility can be enabled later for recruiter review. Repository and Project publication do not provision infrastructure or implement application features.

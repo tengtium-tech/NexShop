@@ -124,6 +124,7 @@ Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. This registe
 | PQA-118 | How should a recruiter explore the demonstration? | Offer both an optional guided walkthrough through shopping, fulfillment, and post-purchase work and free exploration with independent browsing and role switching. |
 | PQA-119 | What records should a new demonstration visit start with? | Include clearly labeled sample orders and cases for fulfillment, delivery, returns, exchanges, and refunds so recruiters can explore immediately. New purchases remain available alongside those records. |
 | PQA-120 | How many demonstration customer personas are provided? | Two customer personas, alongside guest checkout and the confirmed staff personas. Each customer can access only their own purchases, including within the same visit. |
+| PQA-121 | How long may a recruiter wait for demonstration startup? | Up to sixty seconds after starting a visit, with visible startup progress and a retry option if the target is exceeded. This is a deployment acceptance target; free hosting has not been verified against it. |
 
 ## Baseline and outstanding detail
 
