@@ -61,6 +61,7 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | FR-ACC-035 | Target a usable authorized demonstration visit within sixty seconds from the visitor's startup action; showing a page alone does not establish that the visit is ready. Actual deployment performance must be measured. |
 | FR-ACC-036 | Show factual startup progress and offer retry when the sixty-second target is exceeded; do not falsely label an unavailable or still-initializing visit as ready. |
 | FR-ACC-037 | Verify the initial deployment with three simultaneous independent visitors using isolated shopping/staff workflows, checking responsiveness, ownership, and the existing sixty-second startup target. Do not present this testing target as measured capacity or an automatic visitor cap. |
+| FR-ACC-038 | During detected temporary overload, explain that a new demonstration visit cannot start yet and offer retry without a waiting queue; preserve the sixty-second target and do not infer an admission cap from the three-visitor test target. |
 
 ## Initial journey catalog
 
@@ -187,9 +188,15 @@ From the visitor's action to start the demonstration, target a usable authorized
 
 DEC-120 / PQA-123 permits backend services to sleep after inactivity. A returning visitor may see startup progress while dependencies wake, but the end-to-end target remains sixty seconds. Include startup after idle sleep in actual deployment verification; permission to sleep does not establish readiness, extend the timing target, or relax authorization, stock/payment reconciliation, and visit-expiry rules.
 
-DEC-123 / PQA-126 sets the initial verification target at three simultaneous independent visitors, each with an isolated visit. Exercise shopping and staff workflows while checking responsiveness and the existing startup target. Count visitors rather than personas, browser views, services, or providers. This does not establish measured capacity or impose a three-visit admission limit; exact workload, response criteria, overload behavior, and repeat-run protocol remain design work under OPEN-009.
+DEC-123 / PQA-126 sets the initial verification target at three simultaneous independent visitors, each with an isolated visit. Exercise shopping and staff workflows while checking responsiveness and the existing startup target. Count visitors rather than personas, browser views, services, or providers. This does not establish measured capacity or impose a three-visit admission limit; exact workload, response criteria, overload detection/admission thresholds, and repeat-run protocol remain design work under OPEN-009.
 
 Retry must preserve ownership/workspace boundaries and reconcile any startup already in progress; a timeout does not prove initialization never completed. It must not replay purchases, payments, or other commerce actions. Exact retry/resume and initialization behavior remains design work. Keep original attempt timings so retry cannot conceal an earlier target miss. See the [startup acceptance protocol](../delivery/documentation-and-github-plan.md#startup-acceptance-target) for evidence still required under OPEN-009.
+
+### Temporary overload during new-visit startup
+
+DEC-124 / PQA-127 selects a clear busy message and retry when detected temporary overload prevents starting a new demonstration visit. Do not maintain a waiting queue, silently show an unready visit as usable, or promise a queue position. The detection/admission criteria need design and measurement; the three-visitor testing target does not make a fourth visitor automatically ineligible.
+
+This rule concerns new demonstration startup, not checkout/payment retry or an automatic reset/eviction of existing visits. A known rejected startup and an uncertain initialization outcome require different reconciliation; retry must not duplicate a visit or replay commerce actions. Keep the sixty-second target and truthful attempt outcomes. Distinguish temporary overload from a provider outage or exhausted free quota; a retry is an option, not a promise that quota or service availability has recovered.
 
 ### Initial sample orders and cases
 
@@ -256,6 +263,8 @@ The following are planned acceptance cases, not executed tests:
 - **TV-ACC-037:** Retrying uncertain initialization reconciles the authorized visit without replaying commerce actions, violating expiry/reset boundaries, or erasing the original attempt's measured timing; exact recovery cases await design.
 - **TV-ACC-038:** Three simultaneous independent visits can be exercised through the selected shopping/staff workload while preserving per-visit isolation, within-visit customer ownership, staff approval identities, and ordinary business gates; record actual outcomes rather than claiming capacity from configuration alone.
 - **TV-ACC-039:** Record each concurrent visitor's startup and responsiveness outcomes, including original misses/retries and cold versus warm conditions; exact workload/response thresholds await design, and a target of three cannot silently become an admission cap or a claim about untested larger loads.
+- **TV-ACC-040:** Detected temporary overload gives new startup a factual busy message and retry without a waiting queue, false readiness/position, or an automatic fourth-visitor rejection derived from the three-visitor target.
+- **TV-ACC-041:** Busy/retry does not reset existing visits, replay checkout/payment actions, duplicate uncertain initialization, or falsely treat an outage/exhausted quota as recovered; detailed detection and reconciliation cases await design.
 
 ## Next decisions
 
