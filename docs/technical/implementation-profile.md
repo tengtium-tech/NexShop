@@ -47,8 +47,8 @@ These preserve the existing implementation candidates without imposing them on f
 | VERIFY-001 | Cloudflare Pages for the static frontend | Partial account evidence in PQA-138: authenticated access, a current Free Workers plan, and Pages setup entry. Verify no-card deployment, Pages-specific build limits, manual-release controls, assigned hostname, public secure access, and backend-independent fallback |
 | VERIFY-002 | Separate Render Free web services | Partial account evidence in PQA-139: Hobby workspace, no card on file, shared free-hour allowance, and source setup entry. Verify actual Free-instance deployment, service/resource limits, manual releases, authenticated calls, cold starts, worker recovery, and suspension behaviour |
 | VERIFY-003 | Neon Free PostgreSQL | Partial account evidence in PQA-140: current Free plan, displayed allowances, and creation form. Verify no-card provisioning, service-owned data/credentials and enforced isolation, connectivity, aggregate quotas, sleep/recovery, and export/restore |
-| VERIFY-004 | Upstash Free Redis | Free account access, operation/bandwidth/storage quotas, compatibility, expiry, and quota-exhaustion behavior |
-| VERIFY-005 | CloudAMQP Little Lemur RabbitMQ | Free account access, connections, capacity, inactivity deletion, queue behavior, and reconnect/replay |
+| VERIFY-004 | Upstash Free Redis | Partial account evidence in PQA-141: authenticated access, no card added, and initial setup form. Verify actual Free-plan provisioning, quotas, compatibility, isolation/expiry, and quota recovery |
+| VERIFY-005 | CloudAMQP Little Lemur RabbitMQ | Partial account evidence in PQA-142: authenticated access, no card found, and available Free RabbitMQ option. Verify free provisioning/region, limits, inactivity deletion, queue delivery, and reconnect/replay |
 | VERIFY-006 | EasyPost test environment | Signup reported complete; verify remaining account prerequisites, free test credentials, available carriers, labels, tracking callbacks, and simulator parity |
 | VERIFY-007 | Compact semantic-search runtime | Model/license suitability, measured resource use and query latency, relevance, and honest fallback |
 | VERIFY-008 | Optional free hosted inference | Free quota, account prerequisites, no paid overage, privacy, and fallback |
@@ -62,6 +62,32 @@ All hosting choices remain unverified candidates. A shipping-provider account ha
 Verify no-card signup, activation, deployment, and continued use for every hosting dependency. Exclude candidates requiring a payment card for any required step, even on a free plan. Published no-payment-method quota behavior alone does not prove that this account can activate a usable deployment without a card.
 
 Research checked in October 2026: [Render's free-service documentation](https://render.com/docs/free) describes idle sleep after fifteen minutes, about one minute to start again, and 750 monthly free instance-hours shared per workspace. It describes free-service suspension on bandwidth exhaustion without a payment method. These are documented constraints, not account/deployment verification; their implications for multiple services and the sixty-second target still need testing.
+
+### Basket/cache account inspection: October 2026
+
+PQA-141 confirms an existing Upstash account provided for read-only inspection. Private account identifiers, contact details, screenshots, and credentials remain outside the repository.
+
+| Area | Observed status | Limit of the evidence |
+| --- | --- | --- |
+| Account and resources | The authenticated Redis listing showed no database before and after inspection. | No current database plan or NexShop cache was available to inspect or test. |
+| Payment method | Personal Billing explicitly showed "No credit card added yet." | No billing change was made; completed no-card Free-plan provisioning remains unverified. |
+| Setup form | Create Database opened name/region fields, an eviction option, and a later plan-selection step. It was cancelled without entering values or advancing. | The account's Free-plan selection and actual limits were not observed; no region, eviction policy, or plan is selected by this inspection. |
+| Changes and verification | No database, token, integration, or billing change was created. | Connectivity, supported commands, basket expiry/versioning, isolation, eviction/loss, and quota/recovery behaviour remain unverified under VERIFY-004. |
+
+Research checked in October 2026: [Upstash Redis pricing](https://upstash.com/pricing/redis) lists a $0 Free plan. Its FAQ says adding a credit card upgrades a database to pay-as-you-go. Keep the no-card requirement; published pricing and an empty account do not establish a provisioned Free database or compatible basket behaviour. Do not use paid-plan budget controls as a substitute for the required $0/no-card eligibility.
+
+### Message-broker account inspection: October 2026
+
+PQA-142 confirms an existing CloudAMQP account provided for read-only inspection. Private identifiers, contact details, screenshots, and credentials remain outside the repository.
+
+| Area | Observed status | Limit of the evidence |
+| --- | --- | --- |
+| Account and resources | The authenticated Instances list showed no instances before and after inspection. | No broker was available for connection, delivery, acknowledgement, or recovery tests. |
+| Payment prerequisites | The creation form reported "No credit card found" and missing billing information, explicitly describing these as prerequisites for paid plans. Paid options were disabled. | This is initial-form evidence, not a completed no-card provisioning result. No card or billing information was entered. |
+| Broker options | The plan field offered Little Lemur (Free) under RabbitMQ shared plans. Its initial default was Loyal Lemming (Free) for LavinMQ. | No selection was changed. The default does not replace the RabbitMQ candidate or establish compatibility; later region/confirmation steps were not completed. |
+| Changes and verification | The form was left without submission; no instance, credentials, integration, or billing change was created. | Actual free provisioning/region eligibility, connection limits, quotas, queue durability, reconnect/replay, and quota/inactivity recovery remain unverified under VERIFY-005. |
+
+Research checked in October 2026: [CloudAMQP plans](https://www.cloudamqp.com/plans/) lists Little Lemur as a free shared RabbitMQ plan and states no card is required to start. It describes deletion of free instances after two months without publishing or consuming messages, following a warning. Verify account-specific eligibility, actual limits, retention/deletion and recovery behaviour before adoption. Published terms and an available plan option do not prove reliable event delivery or worker recovery.
 
 ### Durable database account inspection: October 2026
 
