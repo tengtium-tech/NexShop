@@ -62,6 +62,7 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | FR-ACC-036 | Show factual startup progress and offer retry when the sixty-second target is exceeded; do not falsely label an unavailable or still-initializing visit as ready. |
 | FR-ACC-037 | Verify the initial deployment with three simultaneous independent visitors using isolated shopping/staff workflows, checking responsiveness, ownership, and the existing sixty-second startup target. Do not present this testing target as measured capacity or an automatic visitor cap. |
 | FR-ACC-038 | During detected temporary overload, explain that a new demonstration visit cannot start yet and offer retry without a waiting queue; preserve the sixty-second target and do not infer an admission cap from the three-visitor test target. |
+| FR-ACC-039 | When the frontend remains reachable but the live demo backend is unavailable, keep the project overview and valid documentation/source links visible, clearly label the live demo unavailable, and offer retry. A visible fallback is not a ready visit. |
 
 ## Initial journey catalog
 
@@ -198,6 +199,12 @@ DEC-124 / PQA-127 selects a clear busy message and retry when detected temporary
 
 This rule concerns new demonstration startup, not checkout/payment retry or an automatic reset/eviction of existing visits. A known rejected startup and an uncertain initialization outcome require different reconciliation; retry must not duplicate a visit or replay commerce actions. Keep the sixty-second target and truthful attempt outcomes. Distinguish temporary overload from a provider outage or exhausted free quota; a retry is an option, not a promise that quota or service availability has recovered.
 
+### Backend-unavailable overview
+
+DEC-128 / PQA-136 selects an overview and status fallback when the frontend remains reachable but the live demo backend is unavailable. Keep the project overview and valid documentation/source links accessible, state that the live demo is unavailable, and offer retry. Do not present live shopping or staff workflows as ready based on the overview alone. Publish links with the intended audience's access; currently private repository/Project links do not yet provide public recruiter access.
+
+Verify that the fallback can render without a working backend. Retry retains the existing initialization, ownership, and commerce-reconciliation rules; it is not an automatic reset or replay of an interrupted purchase. This requirement does not promise availability if the frontend is also unreachable or replace the sixty-second usable-visit target. Status detection, wording, and recovery details remain under OPEN-009. See the [delivery fallback requirement](../delivery/documentation-and-github-plan.md#backend-unavailable-entry-point); the fallback has not been implemented or deployed.
+
 ### Initial sample orders and cases
 
 Start each visit with clearly labeled sample orders and cases for fulfillment, delivery, returns, exchanges, and refunds. These complement the confirmed sample product catalog and new shopping rather than requiring recruiters to create every earlier order before exploring post-purchase work. Associate each purchase with its customer or unlinked guest ownership and keep editable records isolated from other visits.
@@ -265,6 +272,9 @@ The following are planned acceptance cases, not executed tests:
 - **TV-ACC-039:** Record each concurrent visitor's startup and responsiveness outcomes, including original misses/retries and cold versus warm conditions; exact workload/response thresholds await design, and a target of three cannot silently become an admission cap or a claim about untested larger loads.
 - **TV-ACC-040:** Detected temporary overload gives new startup a factual busy message and retry without a waiting queue, false readiness/position, or an automatic fourth-visitor rejection derived from the three-visitor target.
 - **TV-ACC-041:** Busy/retry does not reset existing visits, replay checkout/payment actions, duplicate uncertain initialization, or falsely treat an outage/exhausted quota as recovered; detailed detection and reconciliation cases await design.
+
+- **TV-ACC-042:** With the frontend reachable and the backend unavailable, the project overview and valid documentation/source links remain accessible, the live demo is labeled unavailable, and retry is offered without requiring backend initialization to render the fallback.
+- **TV-ACC-043:** The fallback does not claim a usable visit or a met startup target, promise recovery from retry, replay commerce actions, reset existing visits, or imply availability during frontend failure; verify intended audience access to linked resources.
 
 ## Next decisions
 

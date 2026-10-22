@@ -129,6 +129,12 @@ DEC-114 and DEC-115 / PQA-117 and PQA-118 confirm an optional guided journey thr
 
 DEC-116 and DEC-117 / PQA-119 and PQA-120 confirm two customer personas with separate purchase ownership and clearly labeled initial sample orders/cases for fulfillment, delivery, returns, exchanges, and refunds. New purchases remain available alongside prepared scenarios. The same-visit ownership boundary complements isolation between visitors; sample records must not masquerade as current-visitor actions or actual external transactions. Exact sample data, dates, counts, and initialization remain pending in [initial sample orders and cases](../product/access-and-identity.md#initial-sample-orders-and-cases).
 
+### Backend-unavailable entry point
+
+DEC-128 / PQA-136 requires keeping the project overview and valid documentation/source links visible when the frontend remains reachable but the live demo backend is temporarily unavailable. Clearly label the live demo as unavailable and offer retry. Links must point to actual destinations with the intended audience's access; the current private repository and Projects are not yet publicly accessible recruiter resources.
+
+Verify the fallback without a working backend under VERIFY-001 and VERIFY-002. A visible overview is not a usable demonstration visit and does not satisfy the sixty-second startup target. This does not promise availability if the frontend itself is unreachable, authorize replaying commerce actions, or change the complete public-demo scope. Exact status detection, copy, and retry reconciliation remain under OPEN-009. No fallback has been implemented or deployed.
+
 ### Startup acceptance target
 
 Hosting eligibility requires no payment card under DEC-119 / PQA-122. Free-limit suspension is accepted; verify that it stops or blocks service without paid fallback, automatic billable overages, or card-required activation. This is a candidate-selection gate rather than a verified property of any proposed provider. Keep the complete public-demo scope and sixty-second startup target visible when recording quota-related unavailability and deployment findings.
