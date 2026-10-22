@@ -1,12 +1,12 @@
 # EDI standards evaluation
 
-Version 0.1 | October 2026 | Status: researched proposal; no standard selected or conformance tested.
+Version 0.1 | October 2026 | Status: UBL 2.4 selected as semantic reference; detailed mappings and validation pending.
 
-**Scope clarification — DEC-143:** Service data exchange uses JSON, while applicable shared domain-model business fields and meanings must align with EDI. Complete the shared business rules/workflows first. The document-exchange examples below remain research history, not approved import/export, partner-integration or transport scope. No UBL choice was accepted. Later evaluation must address the clarified semantic-model requirement; see the [current product requirement](../product/product-specification.md#edi-conformance-requirement).
+**Selected scope — DEC-144 / PQA-157:** Use UBL 2.4 as the reference for applicable shared order, party, item, quantity, amount and shipment definitions. DEC-143 keeps JSON as the service exchange format. Complete shared business review before detailed field mappings/constraints. The document-exchange examples below remain research history, not approved import/export, partner-integration or transport scope. JSON payloads are not claimed to be conformant UBL documents; see the [current product requirement](../product/product-specification.md#edi-conformance-requirement).
 
 ## Requirement and decision boundary
 
-DEC-140 introduced EDI conformance; DEC-143 clarifies domain-model alignment alongside JSON service exchange. DEC-141 confirms there is no required standard or partner guide. The [product requirement](../product/product-specification.md#edi-conformance-requirement) remains authoritative. OPEN-016 tracks semantic-profile selection, mappings and evidence. The original comparison below is not an approved technical design.
+DEC-140 introduced EDI conformance; DEC-143 clarifies domain-model alignment alongside JSON service exchange. DEC-141 requested evaluation without a preselected partner standard; DEC-144 now selects UBL 2.4 as the semantic reference. The [product requirement](../product/product-specification.md#edi-conformance-requirement) remains authoritative. OPEN-016 retains detailed mappings, constraints and evidence. The comparison records the research basis rather than an implemented technical design.
 
 This comparison concerns shared business-document standards, independent of an implementation language or hosting provider. Public documentation access is evidence of availability, rather than proof of a tested integration or unrestricted redistribution.
 
@@ -20,19 +20,19 @@ This comparison concerns shared business-document standards, independent of an i
 
 Evidence: [X12 transaction sets](https://x12.org/products/transaction-sets), [X12 licensing program](https://x12.org/products/licensing-program), [UNECE introduction](https://unece.org/trade/uncefact/introducing-unedifact), [UNECE directories](https://unece.org/trade/untdid/welcome.htm), and [OASIS UBL 2.4 Standard](https://docs.oasis-open.org/ubl/os-UBL-2.4/UBL-2.4.html), particularly its artifacts, status, conformance and notices sections.
 
-## Recommendation for review
+## Selection and earlier scope proposals
 
-Propose UBL 2.4 as the initial candidate because its published schemas, examples and explicit conformance rules provide a practical basis for local validation. This is an engineering assessment of the reviewed materials, not a selection decision or a guarantee about every dependency. Version 2.4 is a specific reviewed release, not a claim to be the newest release.
+UBL 2.4 was recommended based on its published schemas, examples and explicit conformance rules. DEC-144 accepts it as the shared commerce semantic reference. This does not approve every dependency or the original file-exchange proposals below. Version 2.4 is the selected release, not a claim to be the newest release.
 
 Proposed document scope: Order, OrderResponse, DespatchAdvice, Invoice and CreditNote. Map an accepted synthetic purchase to an explicitly defined buyer/seller exchange; map shipment data to dispatch advice and approved financial adjustments to credit documents as appropriate. A credit document does not itself prove payment-provider refund completion.
 
 Use a synthetic partner profile for the demonstration if accepted. File generation, validation and an import/export walkthrough are a proposed scope; transport, acknowledgments and any incoming-message actions still require definition. No external partner connection, procurement subsystem, paid exchange network or business workflow expansion is approved here.
 
-## Next documentation deliverables
+## Later shared model work
 
-1. **Architecture and ownership:** define which service owns each commerce record and where document translation/validation sits. An integration adapter is a candidate boundary, not an approved additional microservice.
-2. **Data dictionary and mappings:** define references, parties, variant identifiers, quantities/units, currency, prices, discounts, illustrative tax, delivery and adjustment components. Preserve authoritative business values and agreed rounding.
-3. **Exchange profile and contracts:** select the standard/release and supported documents/directions, required fields, constraints, errors, duplicate handling and acknowledgment semantics. Keep ordinary API/event contracts explicit alongside these exchanges.
-4. **Validation evidence:** create valid and intentionally invalid synthetic fixtures, check profile and document rules, and reconcile mapped quantities/totals. Record results before claiming conformance.
+1. **Business review first:** finish the shared rules, workflows/diagrams and acceptance review under DEC-142. No detailed schema is required to record this selection.
+2. **Data dictionary and mappings:** map applicable references, parties, variant identifiers, quantities/units, currency, prices, discounts, illustrative tax, delivery and adjustment concepts to UBL 2.4 definitions. Preserve accepted business values and agreed rounding.
+3. **Profile constraints and contracts:** define required/optional concepts and validation constraints, then preserve those meanings in JSON service contracts. Internal database representations belong to later design; no document transport or partner workflow is added.
+4. **Validation evidence:** review representative and intentionally invalid synthetic domain/exchange data against the agreed mappings and business constraints. Record results before claiming semantic alignment; this is separate from UBL document conformance.
 
 Retain required notices for any included third-party artifacts. No standards files, validator dependencies, credentials or external accounts were added by this evaluation. Hosting proof remains deferred.

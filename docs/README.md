@@ -54,7 +54,7 @@ Develop remaining specifications in coherent, reviewable batches. Distinguish ma
 
 DEC-142 makes the shared business phase the current work: review the rules, workflows/diagrams and acceptance scenarios first. After that review, design service boundaries/data ownership, shared domain concepts/data dictionary and service contracts. Keep implementation-specific architecture/tools on their branch.
 
-DEC-143 clarifies that JSON is for service exchange while shared domain-model business properties/meanings remain EDI-aligned. Exact EDI semantic profile/mapping is later shared design under OPEN-016. The earlier [EDI standards evaluation](technical/edi-standards-evaluation.md) is research only; its proposed external document-exchange scope is not active scope, and no UBL choice or conformance is established.
+DEC-143 keeps JSON for service exchange; DEC-144 selects UBL 2.4 as the semantic reference for shared commerce properties/meanings. Exact field mappings/constraints remain later shared design under OPEN-016. The [EDI standards evaluation](technical/edi-standards-evaluation.md) records the comparison and selected scope. External document-exchange proposals remain outside active scope; no JSON-to-UBL document conformance is claimed.
 
 Expand discovery into product actors, rules, permissions, workflows, and acceptance scenarios. Each written workflow should describe normal, alternative, failure, timer, authorization, idempotency, concurrency, and recovery behavior. Use diagrams when they clarify the written specification; a rule must not exist only in a diagram.
 

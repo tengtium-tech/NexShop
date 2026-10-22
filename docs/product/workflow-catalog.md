@@ -277,7 +277,7 @@ This diagram covers ordinary refunds. Qualified system compensation is the separ
 
 Across these workflows, preserve the meanings of customer/party identity, product variant, order/line reference, requested and resolved quantities, unit, currency, accepted price/discount/tax/delivery, shipment reference and recorded milestone times. These are business concepts, not finalized column names.
 
-DEC-143 separates service-data serialization from EDI-aligned business semantics. The exact EDI profile and field mapping remain later shared domain-model work; no external partner/file-transfer journey is added by this catalog. Architecture, schemas, endpoints, messages and persistence design follow the business review.
+DEC-143 separates service-data serialization from EDI-aligned business semantics. DEC-144 selects UBL 2.4 as the reference for applicable shared commerce definitions. Detailed field mappings and constraints remain later shared domain-model work; no external partner/file-transfer journey or UBL-document conformance is added by this choice. Architecture, schemas, endpoints, messages and persistence design follow the business review.
 
 Use the [acceptance scenarios](acceptance-scenarios.md) to review outcomes now. The [completeness review](../delivery/specification-completeness-review.md) keeps remaining design work and deployment evidence distinct.
 
