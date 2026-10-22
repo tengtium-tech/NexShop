@@ -117,6 +117,8 @@ Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. Confirmed re
 | DEC-109 | Late arrival after a refund/replacement has started requires a recorded staff review before further action, preventing further duplicate remedies where possible without automatically charging the customer | PQA-112 |
 | DEC-110 | Keep an accepted order's delivery address fixed; use cancellation under existing cutoffs/refund rules and a separately admitted new order for a different address | PQA-113 |
 | DEC-111 | Provide authoritative order/case progress plus in-app and email milestone updates; route demonstration messages only to the visit's private synthetic inbox, with normal email delivery unverified at $0 | PQA-114 |
+| DEC-112 | Notify key milestones: order acceptance, verified payment outcome, dispatch/delivery, confirmed cancellation, return/exchange decisions, and refund completion/failure; distinguish refund approval from completion | PQA-115 |
+| DEC-113 | Enable commerce email updates initially and permit customer muting, retaining authoritative pages/in-app updates and separate requested verification/recovery messages | PQA-116 |
 
 ## Proposed technical direction, not finalized
 
@@ -163,7 +165,7 @@ These checks apply to every implementation. Provider names, research links, and 
 | OPEN-012 | What proof/session limits, enrollment details, identity checks, and last-administrator recovery procedure apply? | Customer email-code verification/recovery, staff factor/recovery codes, and different-administrator emergency authorization are confirmed; detailed timing, owner procedure, and session invalidation remain open |
 | OPEN-013 | How are duplicate basket lines and concurrent sign-in merges reconciled? | Combine-and-review is confirmed; quantity combination, conflict handling, and replay/concurrency rules require specification |
 | OPEN-014 | What detailed promotion recovery and monetary allocation rules apply? | Rule types/capping, administrator management, pre-code minimum, shared fifteen-minute hold, normal/zero-total consumption, unpaid release, no paid-use restoration, and failed late-quota compensation are confirmed. Exact code time/product mapping, rule-edit/partial recovery races, cent/unit allocations, and exchange adjustments remain open |
-| OPEN-015 | What notification events, recipients, templates, timing, and recovery rules apply? | Order/case pages remain authoritative; in-app and email milestone updates and isolated synthetic demo messages are confirmed. Exact event list, contact changes, content, deduplication, retry limits, retention, and customer controls need design; real delivery at $0 remains unverified |
+| OPEN-015 | What notification event mappings, recipients, templates, timing, and recovery rules apply? | Authoritative pages, in-app/email channels, key milestone groups, isolated synthetic demo messages, and initially enabled commerce emails with mute controls are confirmed. Exact event/state mapping, guest/account preference scope, contact changes, content, deduplication, retry/in-flight mute behavior, retention, and unmute backlog policy need design; real delivery at $0 remains unverified |
 
 ## Open implementation and publication decisions
 

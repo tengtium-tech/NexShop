@@ -118,6 +118,8 @@ Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. This registe
 | PQA-112 | What if the original parcel arrives after a refund or replacement has started? | Record the late arrival and route it for staff review before further action. Prevent further duplicate remedies where possible and decide resolution without automatically charging the customer. |
 | PQA-113 | May an accepted order's delivery address be changed? | Keep the accepted address fixed. Cancel under the existing packing cutoff and refund rules, then place a new order that rechecks delivery, current prices, and stock. |
 | PQA-114 | How do customers receive order, delivery, and return/refund updates? | Show authoritative progress on the order/case page and send key milestone notifications in-app and by email. Demonstration messages remain in the visit's private synthetic inbox; normal email delivery still requires verification at $0. |
+| PQA-115 | Which commerce milestones generate notifications? | Order acceptance, verified payment outcome, dispatch/delivery, confirmed cancellation, return/exchange decisions, and refund completion or failure. Keep refund approval distinct from completion; do not notify every intermediate staff action by default. |
+| PQA-116 | Can customers mute commerce emails? | Yes. Enable commerce email updates initially and allow muting them while retaining authoritative order/case progress and in-app updates. Requested verification/recovery messages remain separate. |
 
 ## Baseline and outstanding detail
 
