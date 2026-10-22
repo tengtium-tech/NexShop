@@ -53,4 +53,6 @@ For the selected stack, integrations, hosting candidates, and setup status, refe
 
 The [repository](https://github.com/tengtium-tech/NexShop), [shared overview](https://github.com/users/tengtium-tech/projects/2), and [implementation board](https://github.com/users/tengtium-tech/projects/3) are private. The live demo and walkthrough are not yet available. Candidate hosting and integration providers remain subject to account and deployment validation.
 
+Plan to publish the reviewed source, documentation, and both boards alongside the first recruiter-ready working demo. This publication target does not change current visibility or establish release readiness.
+
 Next work: clarify customer and staff workflows, then produce product specifications and verify free deployment feasibility before finalizing service-level technical designs.

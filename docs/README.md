@@ -36,6 +36,7 @@ Return to the [project overview](../README.md).
 | GitHub repository | `tengtium-tech/NexShop`, initially private |
 | GitHub Project | [NexShop](https://github.com/users/tengtium-tech/projects/2), private, with Board and Backlog views |
 | Implementation Project | [First implementation board](https://github.com/users/tengtium-tech/projects/3), private, scoped to its implementation branch |
+| Publication target | Reviewed source, documentation, and both boards alongside the first recruiter-ready working demo; current visibility remains unchanged |
 | GitHub issues and milestones | Initial delivery work is tracked in the linked Project and repository |
 | Application source code and tests | Not implemented by this task |
 

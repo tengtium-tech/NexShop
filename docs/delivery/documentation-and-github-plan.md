@@ -167,4 +167,6 @@ During implementation, ensure hosting integrations and deployment workflows pres
 
 ## Publication prerequisites
 
-GitHub owner: `tengtium-tech`; repository: `NexShop`; repository and both Project visibilities: private. Both Projects are linked to the repository. Public visibility can be enabled later for recruiter review. Repository and Project publication do not provision infrastructure or implement application features.
+GitHub owner: `tengtium-tech`; repository: `NexShop`; repository and both Project visibilities: private. Both Projects are linked to the repository. DEC-131 / PQA-144 selects publication of the reviewed source, documentation, shared overview Project, and first implementation Project alongside the first recruiter-ready working demo. Keep visibility unchanged while preparing that release.
+
+Before publication, review the intended repository and board content against the project's publication requirements, verify release readiness and the working demo, and ensure linked source, documentation, and tasks are suitable for recruiter access. Record actual publication and verify public-reader access to the repository and both boards when it occurs. The timing decision does not change visibility, publish content, provision infrastructure, or establish completed application features; no publication or deployment has occurred by this record.
