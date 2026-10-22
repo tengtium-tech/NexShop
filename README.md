@@ -22,7 +22,7 @@ Normal shopping supports both guest and signed-in checkout, with registration an
 
 Products have selectable variants with separate identifiers, prices, and stock. The first release manages one stock location and blocks purchases of unavailable quantities while keeping out-of-stock products visible.
 
-The operating budget is strictly **$0**, using free resources without automatic billable overages. The system uses independently deployable microservices with explicit data ownership.
+The operating budget is strictly **$0**, using free resources without automatic billable overages or adding a payment card for hosting. Suspension at free limits is accepted; actual provider eligibility and deployment feasibility remain unverified. The system uses independently deployable microservices with explicit data ownership.
 
 ## Implementation approach
 

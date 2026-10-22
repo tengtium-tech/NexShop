@@ -4,7 +4,7 @@ Version 0.1 | October 2026. This register captures product decisions and their r
 
 | ID | Product question | Decision and rationale |
 | --- | --- | --- |
-| PQA-001 | What is the operating budget? | Strictly $0. Use free services without automatic billable overages and prefer accounts without payment methods. |
+| PQA-001 | What is the operating budget? | Strictly $0. Use free services without automatic billable overages. The initial preference for no payment card is now a firm hosting requirement under PQA-122. |
 | PQA-002 | Is local execution sufficient? | A complete public demo is required for recruiter access from LinkedIn or a resume. Local execution and a walkthrough supplement it. |
 | PQA-003 | What is the architectural direction? | Language-neutral microservices from the start, with independent service deployment and explicit data ownership. Technology-specific branches implement the same product baseline. |
 | PQA-004 | How is the project documented and delivered? | Maintain discovery, questions and answers, product workflows, technical specifications, decisions, and implementation evidence. Use GitHub for source, documents, issues, and a Project board. |
@@ -125,6 +125,7 @@ Version 0.1 | October 2026. This register captures product decisions and their r
 | PQA-119 | What records should a new demonstration visit start with? | Include clearly labeled sample orders and cases for fulfillment, delivery, returns, exchanges, and refunds so recruiters can explore immediately. New purchases remain available alongside those records. |
 | PQA-120 | How many demonstration customer personas are provided? | Two customer personas, alongside guest checkout and the confirmed staff personas. Each customer can access only their own purchases, including within the same visit. |
 | PQA-121 | How long may a recruiter wait for demonstration startup? | Up to sixty seconds after starting a visit, with visible startup progress and a retry option if the target is exceeded. This is a deployment acceptance target; free hosting has not been verified against it. |
+| PQA-122 | May hosting require a payment card? | No. Use only hosting services available without adding a payment card; accept suspension when free limits are reached. The $0 budget remains fixed, and no provider's actual eligibility or deployment fit is established by this decision. |
 
 ## Baseline and outstanding detail
 

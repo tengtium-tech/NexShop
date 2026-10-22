@@ -38,7 +38,7 @@ Use synthetic data, test payments, and test shipping in the recruiter demo. Test
 
 Use microservices from the start with independently runnable services and explicit data ownership. The product baseline is language-neutral. Separate implementation branches may use different technology stacks while preserving product behavior, service contracts, security requirements, and acceptance scenarios. Each variant must document its own setup and verification. Exact service count, identity platform, framework versions, and persistence contracts remain technical-design decisions.
 
-The recurring budget is strictly $0. Do not select paid resources, automatic billable overages, or a short-lived credit offer as the long-term operating foundation. No-payment-method plans are preferred. Provider signup eligibility, quota behavior, test access, and hosting limits must be checked before commitment.
+The recurring budget is strictly $0. Do not select paid resources, automatic billable overages, or a short-lived credit offer as the long-term operating foundation. Hosting must work without adding a payment card (DEC-119 / PQA-122); suspension when free limits are reached is accepted. Verify actual no-card signup/activation, deployment, continued-use eligibility, quota exhaustion, test access, and hosting limits before commitment. This does not establish that any candidate can deliver the full public demonstration or meet its startup target.
 
 A public complete demo is the target. Free-tier sleeping, cold starts, quotas, and delayed background processing must be evaluated against recruiter usability. No production availability guarantee or acceptable startup-time measurement has been established.
 

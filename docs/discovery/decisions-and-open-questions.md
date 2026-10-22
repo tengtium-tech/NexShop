@@ -6,7 +6,7 @@ Version 0.1 | October 2026. Confirmed requirements, proposals, and verification 
 
 | ID | Decision | Source |
 | --- | --- | --- |
-| DEC-001 | Strict $0 budget; no paid resources or automatic billable overages; prefer no payment method | PQA-001 |
+| DEC-001 | Strict $0 budget; no paid resources or automatic billable overages; hosting must work without adding a payment card under DEC-119, strengthening the original preference | PQA-001, PQA-122 |
 | DEC-002 | Complete public recruiter demo linked from LinkedIn/resume | PQA-002 |
 | DEC-003 | Language-neutral microservices from the start; technology selection belongs to each implementation branch | PQA-003, PQA-019 |
 | DEC-004 | Demonstrate full-stack, backend, and search relevance engineering | PQA-005 |
@@ -124,6 +124,7 @@ Version 0.1 | October 2026. Confirmed requirements, proposals, and verification 
 | DEC-116 | Initialize each demonstration visit with clearly labeled sample orders/cases for fulfillment, delivery, returns, exchanges, and refunds while retaining new purchases | PQA-119 |
 | DEC-117 | Provide two customer personas alongside guest checkout and the staff personas; enforce each customer's purchase ownership even within the same visit | PQA-120 |
 | DEC-118 | Target a usable demonstration visit within sixty seconds of the visitor starting it, with visible startup progress and retry after exceeding the target; actual $0 deployment performance remains unverified | PQA-121 |
+| DEC-119 | Hosting must work without adding a payment card. Accept suspension when free limits are reached, without paid fallback or automatic billable overages; actual provider eligibility and deployment suitability still require verification | PQA-122 |
 
 ## Proposed technical direction, not finalized
 
@@ -151,6 +152,8 @@ The first branch has a separate private [implementation Project](https://github.
 | VERIFY-010 | Normal customer email delivery | Free account access, sender validation, quotas, delivery/retry behavior, verification/recovery and commerce-update usability, and separation from synthetic sample inboxes |
 
 These checks apply to every implementation. Provider names, research links, and candidate-specific findings belong in the [implementation profile](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/technical/implementation-profile.md). Published quotas alone do not establish deployment feasibility or guarantee future free access. Record dated official sources and actual deployment results on the implementation branch when verification occurs. Do not copy unverified limits into service acceptance promises.
+
+DEC-119 requires checking no-card eligibility for account activation, deployment, and continued use of every selected hosting dependency. Exclude a candidate if any required step needs a payment card, including a nominally free plan or trial. Verify that free-limit exhaustion suspends or blocks service rather than creating a bill. Acceptance of suspension does not prove the sixty-second startup target is met or authorize changing the public-demo scope.
 
 ## Open product decisions
 
