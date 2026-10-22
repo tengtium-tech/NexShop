@@ -45,7 +45,7 @@ These preserve the existing implementation candidates without imposing them on f
 | Check | Candidate | Required evidence |
 | --- | --- | --- |
 | VERIFY-001 | Cloudflare Pages for the static frontend | Partial account evidence in PQA-138: authenticated access, a current Free Workers plan, and Pages setup entry. Verify no-card deployment, Pages-specific build limits, manual-release controls, assigned hostname, public secure access, and backend-independent fallback |
-| VERIFY-002 | Separate Render Free web services | Account service limits, shared running-hour allowance, memory, cold starts, authenticated service calls, worker wake/catch-up, and suspension behavior without payment method |
+| VERIFY-002 | Separate Render Free web services | Partial account evidence in PQA-139: Hobby workspace, no card on file, shared free-hour allowance, and source setup entry. Verify actual Free-instance deployment, service/resource limits, manual releases, authenticated calls, cold starts, worker recovery, and suspension behaviour |
 | VERIFY-003 | Neon Free PostgreSQL | Storage/compute/transfer quotas, separate service-owned databases/schemas and credentials, enforced cross-service access denial, aggregate connection/capacity limits, sleep/shared-host recovery, and export/restore preserving ownership |
 | VERIFY-004 | Upstash Free Redis | Free account access, operation/bandwidth/storage quotas, compatibility, expiry, and quota-exhaustion behavior |
 | VERIFY-005 | CloudAMQP Little Lemur RabbitMQ | Free account access, connections, capacity, inactivity deletion, queue behavior, and reconnect/replay |
@@ -62,6 +62,20 @@ All hosting choices remain unverified candidates. A shipping-provider account ha
 Verify no-card signup, activation, deployment, and continued use for every hosting dependency. Exclude candidates requiring a payment card for any required step, even on a free plan. Published no-payment-method quota behavior alone does not prove that this account can activate a usable deployment without a card.
 
 Research checked in October 2026: [Render's free-service documentation](https://render.com/docs/free) describes idle sleep after fifteen minutes, about one minute to start again, and 750 monthly free instance-hours shared per workspace. It describes free-service suspension on bandwidth exhaustion without a payment method. These are documented constraints, not account/deployment verification; their implications for multiple services and the sixty-second target still need testing.
+
+### Backend account inspection: October 2026
+
+PQA-139 confirms an existing Render account provided for read-only inspection. Workspace/account identifiers, private contact details, and screenshots remain outside the repository.
+
+| Area | Observed status | Limit of the evidence |
+| --- | --- | --- |
+| Account and workspace | An authenticated dashboard was accessible. Billing showed Current Plan: Hobby. | A workspace plan is separate from a service's compute plan; no Free web-service deployment was completed. |
+| Payment method | Billing explicitly showed "No card on file." | No card was added and no billing setting changed. This does not establish that every later activation/deployment step can be completed without a card. |
+| Shared allowance | Monthly Included Usage displayed 0 of 750 free instance-hours, 0 of 25 included services, 0 of 5 GB bandwidth, and 0 of 500 pipeline minutes at inspection. | These are workspace-level, point-in-time displays, not capacity measurements. The included-services count does not establish that 25 Free instances are deployable or that worker service types are free. |
+| Source setup | New Web Service opened source options for Git Provider, Public Git Repository, and Existing Image. The Git Provider panel requested a provider connection. | No provider/repository was connected, no source selected, and no compute plan or region configured. Actual account-specific free deployment eligibility remains unverified. |
+| Changes and deployment | No service, credential, integration, or billing change was created. | Manual-release behaviour, multi-service communication, resource fit, sleep/recovery, and the sixty-second usable-visit target have not been tested. |
+
+The billing page also displayed a generic statement that usage beyond included limits is charged. The published [Free-service documentation](https://render.com/docs/free) describes suspension or disabled builds when applicable allowances are exhausted without a payment method. Preserve this distinction: the account shows no card now; actual no-charge exhaustion/recovery behaviour has not been exercised, and the generic banner is not authorization for paid usage. VERIFY-002 remains open under the strict no-card/$0 requirement. No private-service or background-worker Free entitlement is inferred from a visible creation-menu option.
 
 ### Frontend account inspection: October 2026
 
