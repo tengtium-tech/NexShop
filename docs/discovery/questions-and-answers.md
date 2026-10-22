@@ -101,6 +101,7 @@ Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. This registe
 | PQA-095 | Which price do search budget filters use? | The matching sellable variant's current catalog unit price before illustrative tax, delivery, or promotion codes. Those checkout components do not change search budget eligibility. |
 | PQA-096 | How are matching variants grouped in search? | Show one product card with a qualifying variant's matching price/options and open the product with that variant selected. Every displayed match must satisfy confirmed filters. |
 | PQA-097 | What if inferred query filters conflict with explicit selections? | The shopper's explicit selected filter wins. Show the conflict and retain that value; never silently overwrite it with an inferred value. |
+| PQA-098 | What if a possible query constraint is ambiguous and no explicit filter resolves it? | Preserve the query and confirmed filters, and ask the shopper to clarify that constraint rather than guessing its value. |
 
 ## Baseline and outstanding detail
 

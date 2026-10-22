@@ -2,7 +2,7 @@
 
 Version 0.1 | 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-004, DEC-005, DEC-007, DEC-014, DEC-020, DEC-041, DEC-043, DEC-089 through DEC-094; PQA-005, PQA-008, PQA-009, PQA-017, PQA-043, PQA-045, PQA-092 through PQA-097. Delivery tasks: [search evaluation and shipping workflows](https://github.com/tengtium-tech/NexShop/issues/4) and [search implementation](https://github.com/tengtium-tech/NexShop/issues/14).
+References: DEC-004, DEC-005, DEC-007, DEC-014, DEC-020, DEC-041, DEC-043, DEC-089 through DEC-095; PQA-005, PQA-008, PQA-009, PQA-017, PQA-043, PQA-045, PQA-092 through PQA-098. Delivery tasks: [search evaluation and shipping workflows](https://github.com/tengtium-tech/NexShop/issues/4) and [search implementation](https://github.com/tengtium-tech/NexShop/issues/14).
 
 ## Confirmed product behavior
 
@@ -27,11 +27,12 @@ Use the strict $0 baseline with no paid inference dependency first. An optional 
 | FR-SRC-009 | Evaluate budget filters against the matching sellable variant's current catalog unit price before illustrative tax, delivery, or promotion codes. |
 | FR-SRC-010 | Show one result card per product using a qualifying variant's price/options and open the product with that matching variant selected. |
 | FR-SRC-011 | Keep explicit shopper-selected filter values when they conflict with inferred values and show the conflict; do not silently overwrite them during interpretation, fallback, or delayed responses. |
+| FR-SRC-012 | If a possible query constraint remains ambiguous without an explicit filter resolving it, preserve the query/confirmed filters and ask for clarification before treating it as resolved. |
 
 ## WF-SRC-001: interpret and search
 
 1. Accept the shopper's query and any explicit filter controls in the authorized catalog context.
-2. Interpret supported category, price, and catalog-attribute expressions. Present the interpretation visibly for review/editing. When an inferred value conflicts with an explicitly selected filter, keep the explicit value and show the conflict. Detailed vocabulary, confirmation interaction, and remaining ambiguity rules are open.
+2. Interpret supported category, price, and catalog-attribute expressions. Present the interpretation visibly for review/editing. An explicit selected filter wins over a conflicting inferred value, with the conflict shown. If a possible constraint remains ambiguous without such a selection, use WF-SRC-004 to ask for clarification. Detailed vocabulary and confirmation interactions remain open.
 3. Resolve confirmed constraints against authoritative catalog fields and validate their supported values. Unsupported or uncertain language must not become an invented catalog fact. If a constraint cannot be interpreted reliably, retain existing confirmed filters and seek clarification/manual input rather than claiming it was applied.
 4. Search and rank only within the confirmed constraint boundary, using semantic mode when available or the labeled keyword fallback.
 5. Show results associated with the current query, confirmed filters, and actual mode. An older response or a mode change must not silently replace the current search interpretation.
@@ -51,7 +52,7 @@ Opening the card selects its qualifying variant on the product page. Preserve th
 
 Explicit shopper-selected filters take precedence over conflicting inferred values. Show that conflict and the effective selected value. Retain other compatible confirmed constraints; a conflict in one field does not authorize dropping unrelated filters or broadening results. Inferred values are not all authoritative merely because the query produced them.
 
-Reinterpretation, semantic-to-keyword fallback, and delayed responses must not silently overwrite the explicit selection. A shopper may intentionally edit or clear it through visible controls. Detailed provenance/state handling, unsupported values, multiple explicit conditions, and ambiguous interpretations still require design; the precedence rule does not itself resolve those cases.
+Reinterpretation, semantic-to-keyword fallback, and delayed responses must not silently overwrite the explicit selection. A shopper may intentionally edit or clear it through visible controls. If no explicit selection resolves an ambiguous possible constraint, ask for clarification. Detailed provenance/state handling, unsupported values, and multiple explicit conditions still require design.
 
 ## WF-SRC-002: labeled keyword fallback
 
@@ -66,6 +67,16 @@ Fallback keeps discovery usable; it does not establish that the required semanti
 Explain that the active query and confirmed filters produced no matching results. Keep the query/filters visible and editable. Let the shopper explicitly remove or change a constraint and submit the revised search. Do not silently increase a budget, change a category/attribute, remove availability constraints, or insert related outside-filter alternatives into the matching list.
 
 A genuine empty result differs from a failed service or unavailable interpretation. Do not erase the shopper's intent or describe an outage as proof that nothing matches. Relevance thresholds and exact wording remain open.
+
+## WF-SRC-004: clarify an ambiguous constraint
+
+1. Identify a possible query constraint with unresolved meaning and no explicit filter that already determines the selected value.
+2. Preserve the query and confirmed filters, and ask a focused clarification question about that constraint. Ground any offered choices in supported catalog/filter values rather than inventing attributes.
+3. Keep the clarification state distinct from no matches or service unavailability. Do not guess, silently omit the constraint, or switch search mode to pretend it was resolved.
+4. Bind the response to the current query/filter context. The shopper may clarify the value or explicitly edit/remove the uncertain expression. Show the resulting interpretation and enforce the resulting confirmed constraints when searching.
+5. If the query or explicit filters changed meanwhile, a stale reply cannot overwrite the newer context or select another request's constraint.
+
+This rule concerns an ambiguous possible constraint; it does not establish that every free-text preference must become a hard catalog filter. Exact ambiguity detection, wording, supported negation, and subjective-preference treatment remain design work. Match explanations and result-sorting choices have not yet been selected.
 
 ## Evidence and evaluation direction
 
@@ -92,7 +103,10 @@ These are planned cases, not executed tests:
 - **TV-SRC-013:** Opening a result selects the matching variant; later catalog changes are visible and do not trigger silent variant substitution or stale-price guarantees.
 - **TV-SRC-014:** A conflict keeps the explicit filter and visibly identifies the effective choice while preserving compatible constraints in both modes.
 - **TV-SRC-015:** Query reinterpretation, fallback, replay, and out-of-order responses cannot silently replace explicit selections with conflicting inferred values.
+- **TV-SRC-016:** An ambiguous possible constraint without an explicit resolution triggers clarification while preserving query/confirmed filters; no value is guessed or silently dropped.
+- **TV-SRC-017:** Clarification choices use supported values, remain distinct from empty/unavailable search, and cannot be bypassed through mode changes.
+- **TV-SRC-018:** Clarification resolves only the current query/filter context; stale replies cannot overwrite newer explicit selections or results under a different interpretation.
 
 ## Next decisions
 
-Define supported attributes/operators, ambiguity/negation behavior, within-product qualifying-variant choice, unavailable/deleted-variant presentation, match explanations, query judgments, rank/no-match thresholds, and latency/startup acceptance. Price basis, product grouping/selection, and explicit-filter precedence are confirmed. Confirm the actual free implementation independently of this product specification.
+Define supported attributes/operators, ambiguity-detection/clarification details, negation and subjective preferences, qualifying-variant choice, unavailable/deleted-variant presentation, match explanations, sorting, query judgments, thresholds, and latency/startup acceptance. Clarification for unresolved ambiguous constraints is confirmed alongside price basis, grouping, and explicit-filter precedence. Confirm the actual free implementation independently of this product specification.
