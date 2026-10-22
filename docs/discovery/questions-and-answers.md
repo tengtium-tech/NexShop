@@ -120,6 +120,8 @@ Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. This registe
 | PQA-114 | How do customers receive order, delivery, and return/refund updates? | Show authoritative progress on the order/case page and send key milestone notifications in-app and by email. Demonstration messages remain in the visit's private synthetic inbox; normal email delivery still requires verification at $0. |
 | PQA-115 | Which commerce milestones generate notifications? | Order acceptance, verified payment outcome, dispatch/delivery, confirmed cancellation, return/exchange decisions, and refund completion or failure. Keep refund approval distinct from completion; do not notify every intermediate staff action by default. |
 | PQA-116 | Can customers mute commerce emails? | Yes. Enable commerce email updates initially and allow muting them while retaining authoritative order/case progress and in-app updates. Requested verification/recovery messages remain separate. |
+| PQA-117 | Which staff personas does each isolated demonstration visit provide? | One operations persona and two administrators with distinct identities. Customer and guest shopping remain available. Demonstrate operations-prepared refunds and administrator-prepared proposals approved by the other administrator; no self-approval. |
+| PQA-118 | How should a recruiter explore the demonstration? | Offer both an optional guided walkthrough through shopping, fulfillment, and post-purchase work and free exploration with independent browsing and role switching. |
 
 ## Baseline and outstanding detail
 

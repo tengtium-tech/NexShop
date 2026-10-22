@@ -2,7 +2,7 @@
 
 Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-006, DEC-008, DEC-020 through DEC-040, DEC-049, DEC-067, DEC-070, DEC-082, DEC-108, DEC-111; PQA-022 through PQA-042, PQA-052, PQA-070, PQA-073, PQA-085, PQA-111, PQA-114. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
+References: DEC-006, DEC-008, DEC-020 through DEC-040, DEC-049, DEC-067, DEC-070, DEC-082, DEC-108, DEC-111, DEC-114, DEC-115; PQA-022 through PQA-042, PQA-052, PQA-070, PQA-073, PQA-085, PQA-111, PQA-114, PQA-117, PQA-118. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
 
 ## Product intent
 
@@ -16,7 +16,7 @@ NexShop is a complete commerce product with normal customer and staff journeys. 
 | Signed-in customer | Use email/password and email-code password recovery; verify email before account checkout or linking guest orders; combine and review baskets at sign-in | Proof/session limits and detailed linking/merge eligibility |
 | Operations staff | Invited password/authenticator setup with single-use recovery codes; fulfillment, audited return/exchange request authorization and inspection, evidence-based audited loss/non-receipt confirmation, refund-proposal preparation, and eligible returned-goods restocking after a separate resale check | Emergency recovery, exception overrides, other cancellation/fulfillment/stock-adjustment actions; cannot authorize ordinary refunds independently |
 | Store administrator | Invited password/authenticator setup; staff responsibilities plus catalog, prices, stock, audited promotion creation/change/activation/disabling, staff access management, and refund authorization; no self-approval | Initial administrator setup, emergency recovery, suspension, and other privileged restrictions |
-| Demonstration participant | Explore customer, operations, and administrator roles in isolated data until two hours idle or one day from creation; no real staff invitations, global settings, or cross-visitor access | Reset/cleanup, session linkage, persona counts, and privileged-action simulation |
+| Demonstration participant | Explore customer/guest shopping, one operations persona, and two distinct administrators through an optional guided walkthrough or free exploration; access expires at two hours idle or one day absolute, with no real invitations, global settings, or cross-visitor access | Reset/cleanup, session linkage, customer-persona counts, seed scenarios, walkthrough details, and privileged-action simulation |
 
 These are responsibilities, not a complete permission matrix. Do not infer unrestricted refunds, global account management, or unrestricted access to every visitor's records from a role name. Deployment-owner operations and global secrets are not established storefront/dashboard permissions.
 
@@ -53,6 +53,9 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | FR-ACC-027 | Operations staff or administrators may authorize return/exchange requests and record inspection results with an audit record. This does not grant policy-override authority or bypass ordinary distinct-administrator refund approval. |
 | FR-ACC-028 | Only store administrators create, change, activate, or disable promotion codes/rules, with an audit record. Operations may view applied discounts on authorized orders but cannot manage promotions. |
 | FR-ACC-029 | Operations staff or an administrator may confirm loss/non-receipt after evidence review within the authorized workspace, auditing the finding, evidence, and actor. Confirmation does not bypass ordinary distinct-administrator refund approval; see the [delivery-problem workflow](shipping-and-fulfillment.md#wf-shp-003-report-and-resolve-loss-or-non-receipt). |
+| FR-ACC-030 | Provide one operations persona and two distinct administrator identities in each isolated demonstration visit; role switching cannot turn a proposal's preparer into a different identity or authorize self-approval. |
+| FR-ACC-031 | Offer an optional guided walkthrough through shopping, fulfillment, and post-purchase work alongside free exploration and permitted persona switching. |
+| FR-ACC-032 | Guided progress and free exploration use the same authorized visit and business rules; navigation or skipping instructions cannot bypass ownership, payment, stock, refund approval, expiry, or reset boundaries. |
 
 ## Initial journey catalog
 
@@ -63,7 +66,7 @@ These are responsibilities, not a complete permission matrix. Do not infer unres
 | WF-ACC-003 | Register and sign in as a customer | Email/password, email-code verification, and verification gates confirmed; proof/session limits pending |
 | WF-ACC-004 | Recover account access | Customer email-code password recovery confirmed; limits, session changes, and staff factor recovery pending |
 | WF-ACC-005 | Associate guest orders with an account | Verified-email matching and customer opt-in confirmed; flow below; detailed eligibility and post-link access pending |
-| WF-ACC-006 | Enter and switch roles within an isolated demonstration visit | Role types, restrictions, and idle/absolute expiry confirmed; session linkage, persona counts, and cleanup/reset details pending |
+| WF-ACC-006 | Enter and switch roles within an isolated demonstration visit | Role types, one operations/two administrator staff composition, optional guide plus free exploration, restrictions, and expiry confirmed; session linkage, customer-persona counts, scenario/guide details, and cleanup pending |
 | WF-ACC-007 | Perform staff actions under role permissions | Roles, staff authenticator requirement, and refund approval split confirmed; remaining action matrix and enrollment/recovery pending |
 | WF-ACC-008 | Invite and activate a staff member | Invitation, password setup, and authenticator prerequisites confirmed; invitation proof/expiry and initial administrator setup pending |
 | WF-ACC-009 | Recover and replace a lost staff authenticator | Single-use codes and different-administrator emergency authorization confirmed; identity checks, replacement details, and owner fallback pending |
@@ -153,13 +156,23 @@ Amount calculations, partial refunds, cancellation/return eligibility, and detai
 
 ## Optional demonstration-role boundary: WF-ACC-006
 
-Provide customer, operations, and administrator role types within each visit's isolated synthetic workspace. Its personas must observe the same product permissions and refund preparer/approver checks. The demonstration may let one visitor explore multiple synthetic staff identities; that demonstrates identity-level authorization and does not establish two independent real people.
+Provide customer and guest shopping, one operations persona, and two administrators with distinct staff identities within each visit's isolated synthetic workspace. Customer-persona counts and exact sample identity details remain open. Its personas must observe the same product permissions and refund preparer/approver checks. One visitor can explore multiple synthetic staff identities; that demonstrates identity-level authorization and does not establish two independent real people.
 
-Every demonstration role is denied real staff invitations, global application settings, and access to another visitor's workspace. A demonstration administrator is not a deployment owner or global operator. Choosing a role must not change the workspace scope. Exact persona counts, session linkage, reset/cleanup, and simulated staff-management behavior remain open.
+The staff composition supports an operations-prepared proposal approved by an administrator, and an administrator-prepared proposal approved by the other administrator. Keep the preparer's identity attached to the proposal; changing a role label, reopening a view, or revisiting a guide step cannot make self-approval valid. Both administrators may be tried in the same synthetic visit under its normal restrictions.
+
+Every demonstration role is denied real staff invitations, global application settings, and access to another visitor's workspace. A demonstration administrator is not a deployment owner or global operator. Choosing a role must not change the workspace scope. Session linkage, reset/cleanup, and simulated staff-management behavior remain open; this decision does not change normal staff onboarding or authenticator requirements.
 
 Demonstration access expires at the earlier of `last qualifying activity + 2 hours` and `workspace creation + 1 day`. Activity may extend the idle deadline but not the absolute deadline. A valid visit can resume its isolated data; an expired visit receives a fresh workspace. Expired access must not become valid again merely because another request arrives.
 
 Define what counts as qualifying visitor activity and how role views share the activity clock. Access expiry is distinct from physical deletion: specify how pending test payments, queued events, reconciliation, and stored records are settled or retired before cleanup. No immediate destructive cleanup behavior is selected by the access-lifetime decision.
+
+### Guided walkthrough and free exploration
+
+Offer an optional guided path through shopping, fulfillment, and post-purchase work, while allowing independent browsing and switching among permitted personas. Following the guide and exploring freely use the same visit's synthetic records and authorized workspace. Leaving the guide does not itself reset the visit or bypass its expiry.
+
+Guide instructions must reflect actual recorded outcomes and preserve the underlying workflows: navigating, skipping an instruction, or returning to a completed step cannot itself charge, dispatch, approve a refund, reserve stock, or grant another role. Repeated navigation must not duplicate business actions. Normal and test/simulated behavior must retain their existing labels; guide completion is not executed-test or deployment evidence.
+
+Exact guide screens, step sequence, sample records, customer-persona counts, progress persistence, scenario recovery, and staff-factor presentation remain design work. In particular, distinguish prerecorded synthetic scenarios from actions completed by the current visitor; no sample order or walkthrough has been implemented by this decision. See the [recruiter delivery plan](../delivery/documentation-and-github-plan.md#recruiter-entry-point).
 
 ### Start fresh
 
@@ -207,7 +220,10 @@ The following are planned acceptance cases, not executed tests:
 - **TV-ACC-026:** Emergency factor recovery requires a different authorized administrator and auditable identity checks; affected staff cannot authorize their own recovery, and the normal flow does not bypass last-administrator safeguards.
 - **TV-ACC-027:** Confirmed Start fresh affects only the current visit; old workspace access is retired and old callbacks/events cannot mutate new or unrelated workspace data.
 - **TV-ACC-028:** Loss/non-receipt confirmation requires an authorized operations/admin identity, evidence, and an audit record within the case's workspace; a customer identity, another workspace, or the finding alone cannot authorize an ordinary refund.
+- **TV-ACC-029:** Each prepared visit offers one operations persona and two distinct administrators; operations/admin-prepared proposals require a different administrator's approval, including after role/view switching.
+- **TV-ACC-030:** Optional guided and free exploration operate on the same authorized visit without forcing a reset or changing scope/expiry; navigation cannot impersonate normal staff or access another visitor's records.
+- **TV-ACC-031:** Skipping or replaying guide steps cannot bypass business gates, duplicate actions, or present seeded scenarios as actions actually completed by the visitor; both refund approval examples preserve identity-level separation.
 
 ## Next decisions
 
-Define code/session limits, invitation acceptance details, initial administrator setup, emergency identity checks and owner recovery, and remaining action permissions; account-linking edge cases and basket conflicts; demonstration persona counts, qualifying activity, cleanup, and authenticator presentation. Timing and technical safeguards remain design work; detailed fulfillment, returns, stock changes, and refund eligibility will be resolved with the commerce workflows. Keep concrete provider/framework choices on implementation branches.
+Define code/session limits, invitation acceptance details, initial administrator setup, emergency identity checks and owner recovery, and remaining action permissions; account-linking edge cases and basket conflicts; demonstration customer-persona counts, seed scenarios, guide steps/progress, session linkage, qualifying activity, cleanup, and authenticator presentation. One operations/two administrator staff composition and guided plus free exploration are confirmed. Timing and technical safeguards remain design work; detailed fulfillment, returns, stock changes, and refund eligibility follow the commerce workflows. Keep concrete provider/framework choices on implementation branches.

@@ -123,6 +123,8 @@ Applicable acceptance criteria and security/behavior checks pass; specifications
 
 The root README will present current implementation status, live demo, startup expectations, customer/staff instructions, architecture, engineering highlights backed by evidence, local setup, documentation, Project board, and walkthrough. Add live links only after their destinations exist. Clearly identify test payments, test shipping, and simulated results.
 
+DEC-114 and DEC-115 / PQA-117 and PQA-118 confirm an optional guided journey through shopping, fulfillment, and post-purchase work alongside free exploration and permitted role switching. Each isolated visit provides one operations persona and two distinct administrators, while retaining customer and guest shopping. Include both operations-prepared and administrator-prepared refund examples with a different administrator approving; switching persona views does not waive identity checks or imply two independent real people. Guide navigation must preserve workspace scope, expiry, and business gates. Exact sample records, step sequence, progress/resume behavior, and staff-factor presentation remain design work in [access and identity](../product/access-and-identity.md#guided-walkthrough-and-free-exploration); no public walkthrough or deployed demo is established by this decision.
+
 ## Publication prerequisites
 
 GitHub owner: `tengtium-tech`; repository: `NexShop`; repository and both Project visibilities: private. Both Projects are linked to the repository. Public visibility can be enabled later for recruiter review. Repository and Project publication do not provision infrastructure or implement application features.
