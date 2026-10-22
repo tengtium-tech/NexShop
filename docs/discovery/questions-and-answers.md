@@ -102,6 +102,8 @@ Version 0.1 | Baseline: 21 October 2026 | Updated: 22 October 2026. This registe
 | PQA-096 | How are matching variants grouped in search? | Show one product card with a qualifying variant's matching price/options and open the product with that variant selected. Every displayed match must satisfy confirmed filters. |
 | PQA-097 | What if inferred query filters conflict with explicit selections? | The shopper's explicit selected filter wins. Show the conflict and retain that value; never silently overwrite it with an inferred value. |
 | PQA-098 | What if a possible query constraint is ambiguous and no explicit filter resolves it? | Preserve the query and confirmed filters, and ask the shopper to clarify that constraint rather than guessing its value. |
+| PQA-099 | Should search explain why a product matches? | Yes. Show catalog-backed details using stored attributes and satisfied filters, without inventing product qualities. |
+| PQA-100 | Which sorting choices does search offer? | Relevance, price low to high, and price high to low. Keep hard filters and one card per product; price sorting uses the qualifying variant price shown on the card. |
 
 ## Baseline and outstanding detail
 

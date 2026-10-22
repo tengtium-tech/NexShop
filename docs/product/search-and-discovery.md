@@ -2,7 +2,7 @@
 
 Version 0.1 | 22 October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-004, DEC-005, DEC-007, DEC-014, DEC-020, DEC-041, DEC-043, DEC-089 through DEC-095; PQA-005, PQA-008, PQA-009, PQA-017, PQA-043, PQA-045, PQA-092 through PQA-098. Delivery tasks: [search evaluation and shipping workflows](https://github.com/tengtium-tech/NexShop/issues/4) and [search implementation](https://github.com/tengtium-tech/NexShop/issues/14).
+References: DEC-004, DEC-005, DEC-007, DEC-014, DEC-020, DEC-041, DEC-043, DEC-089 through DEC-097; PQA-005, PQA-008, PQA-009, PQA-017, PQA-043, PQA-045, PQA-092 through PQA-100. Delivery tasks: [search evaluation and shipping workflows](https://github.com/tengtium-tech/NexShop/issues/4) and [search implementation](https://github.com/tengtium-tech/NexShop/issues/14).
 
 ## Confirmed product behavior
 
@@ -28,6 +28,9 @@ Use the strict $0 baseline with no paid inference dependency first. An optional 
 | FR-SRC-010 | Show one result card per product using a qualifying variant's price/options and open the product with that matching variant selected. |
 | FR-SRC-011 | Keep explicit shopper-selected filter values when they conflict with inferred values and show the conflict; do not silently overwrite them during interpretation, fallback, or delayed responses. |
 | FR-SRC-012 | If a possible query constraint remains ambiguous without an explicit filter resolving it, preserve the query/confirmed filters and ask for clarification before treating it as resolved. |
+| FR-SRC-013 | Show match details grounded in stored catalog attributes and satisfied filters for the displayed qualifying variant; do not invent product qualities or unsupported satisfaction claims. |
+| FR-SRC-014 | Offer relevance, price low-to-high, and price high-to-low ordering of matching product cards, preserving hard filters and one-card-per-product grouping. |
+| FR-SRC-015 | Price ordering uses the qualifying variant unit price shown on each card before tax/delivery/codes; changing sort cannot substitute a nonmatching variant or silently alter query/filter context. |
 
 ## WF-SRC-001: interpret and search
 
@@ -35,7 +38,7 @@ Use the strict $0 baseline with no paid inference dependency first. An optional 
 2. Interpret supported category, price, and catalog-attribute expressions. Present the interpretation visibly for review/editing. An explicit selected filter wins over a conflicting inferred value, with the conflict shown. If a possible constraint remains ambiguous without such a selection, use WF-SRC-004 to ask for clarification. Detailed vocabulary and confirmation interactions remain open.
 3. Resolve confirmed constraints against authoritative catalog fields and validate their supported values. Unsupported or uncertain language must not become an invented catalog fact. If a constraint cannot be interpreted reliably, retain existing confirmed filters and seek clarification/manual input rather than claiming it was applied.
 4. Search and rank only within the confirmed constraint boundary, using semantic mode when available or the labeled keyword fallback.
-5. Show results associated with the current query, confirmed filters, and actual mode. An older response or a mode change must not silently replace the current search interpretation.
+5. Apply the selected relevance/price sort to matching product cards, using each card's qualifying variant price for price ordering. Show catalog-backed match details and associate the response with the current query, filters, sort, and actual mode. Older responses or mode changes cannot silently replace that context.
 6. If there are no matching results, follow WF-SRC-003. Opening a result still requires the correct selected-variant and current-price/availability behavior in [catalog and inventory](catalog-and-inventory.md).
 
 Confirmed constraints must be satisfied together by a valid catalog match. Do not claim a product satisfies a price from one variant and an incompatible attribute from another. Use the matching variant's current catalog unit price before tax/delivery/codes and one product card with that variant selected, as detailed below. Visibility is not a promise of stock: out-of-stock policy still applies unless a confirmed availability filter excludes the item.
@@ -47,6 +50,22 @@ Budget filters use current catalog unit price for the qualifying sellable varian
 Group qualifying variants into one result card per product. The card's displayed price/options refer to a variant that satisfies the effective confirmed filters together. Do not display a nonmatching variant's lower price as the selected match. If multiple variants qualify, selecting which one to feature needs a defined ranking/tie rule; it must remain a valid match.
 
 Opening the card selects its qualifying variant on the product page. Preserve the variant identity rather than silently switching to a cheaper or default configuration. If catalog price/options/availability changed since the search response, show current product information and explain the changed condition instead of pretending the old match is still current. Checkout independently revalidates admission. Exact unavailable/deleted-variant presentation and within-product tie-breaking remain open. See [catalog and inventory](catalog-and-inventory.md).
+
+### Catalog-backed match details
+
+Explain matches using stored catalog attributes and satisfied confirmed filters for the displayed qualifying variant. A detail such as a stored wireless attribute or a price within the shopper's confirmed budget must be supported by that variant and effective search context. Do not borrow another variant's attribute, invent a budget the shopper did not confirm, or present the query's requested quality as a verified product fact.
+
+Subjective qualities such as quietness or suitability cannot be asserted merely because semantic ranking returned the product; use only supported catalog evidence. The explanation does not prove every subjective preference is satisfied or guarantee stock, price duration, or final checkout total. Exact presentation and subjective-preference vocabulary remain open.
+
+Keep details consistent with the query, filters, displayed variant, catalog evidence, and actual search mode. Keyword fallback may show supported match facts but cannot claim semantic processing succeeded. Do not invent relevance/performance figures or present an unverified score as evidence of product quality.
+
+### Result sorting
+
+Offer relevance, price low to high, and price high to low. Apply the chosen ordering to the matching product result set while preserving confirmed hard filters and one card per product. In keyword fallback, relevance refers to that active mode's ranking; the mode label remains visible.
+
+Price sorting uses the current qualifying variant catalog unit price actually shown on each card, before illustrative tax, delivery, or codes. Do not use a cheaper nonmatching variant, a possible coupon price, or an estimated checkout total as the sort key. Changing sort does not authorize relaxing filters or inserting unrelated products.
+
+Associate responses with the requested sort as well as query/filter context. Sorting only an already fetched page must not be presented as ordering the entire matching result set. Exact qualifying-variant selection, deterministic ties, pagination, result snapshots during catalog changes, and ranking/no-match thresholds remain design work. Sorting is not evidence of measured semantic relevance improvement.
 
 ### Explicit versus inferred filters
 
@@ -76,7 +95,7 @@ A genuine empty result differs from a failed service or unavailable interpretati
 4. Bind the response to the current query/filter context. The shopper may clarify the value or explicitly edit/remove the uncertain expression. Show the resulting interpretation and enforce the resulting confirmed constraints when searching.
 5. If the query or explicit filters changed meanwhile, a stale reply cannot overwrite the newer context or select another request's constraint.
 
-This rule concerns an ambiguous possible constraint; it does not establish that every free-text preference must become a hard catalog filter. Exact ambiguity detection, wording, supported negation, and subjective-preference treatment remain design work. Match explanations and result-sorting choices have not yet been selected.
+This rule concerns an ambiguous possible constraint; it does not establish that every free-text preference must become a hard catalog filter. Exact ambiguity detection, wording, supported negation, and subjective-preference treatment remain design work. Confirmed match explanations and sorting still require resolved constraints and the selected search context.
 
 ## Evidence and evaluation direction
 
@@ -106,7 +125,11 @@ These are planned cases, not executed tests:
 - **TV-SRC-016:** An ambiguous possible constraint without an explicit resolution triggers clarification while preserving query/confirmed filters; no value is guessed or silently dropped.
 - **TV-SRC-017:** Clarification choices use supported values, remain distinct from empty/unavailable search, and cannot be bypassed through mode changes.
 - **TV-SRC-018:** Clarification resolves only the current query/filter context; stale replies cannot overwrite newer explicit selections or results under a different interpretation.
+- **TV-SRC-019:** Match details are supported by the displayed variant's catalog facts and satisfied confirmed filters; missing evidence, another variant's qualities, or requested subjective traits cannot become invented product claims.
+- **TV-SRC-020:** Explanation, price, selected variant, filters, and actual search mode remain consistent across fallback and catalog/query changes without unmeasured quality/performance claims.
+- **TV-SRC-021:** Relevance and ascending/descending price sorts preserve hard filters and one card per product, using displayed qualifying-variant pre-tax/code/delivery prices for price ordering.
+- **TV-SRC-022:** A changed sort or delayed response cannot silently replace the active context, use a nonmatching variant's price, or misrepresent page-local sorting as ordering the matching result set.
 
 ## Next decisions
 
-Define supported attributes/operators, ambiguity-detection/clarification details, negation and subjective preferences, qualifying-variant choice, unavailable/deleted-variant presentation, match explanations, sorting, query judgments, thresholds, and latency/startup acceptance. Clarification for unresolved ambiguous constraints is confirmed alongside price basis, grouping, and explicit-filter precedence. Confirm the actual free implementation independently of this product specification.
+Define supported attributes/operators, clarification details, negation and subjective preferences, qualifying-variant choice, unavailable/deleted-variant presentation, explanation presentation, deterministic ties/pagination, query judgments, thresholds, and latency/startup acceptance. Catalog-backed match details and relevance/price sorting are confirmed alongside clarification, price basis, grouping, and explicit-filter precedence. Confirm the actual free implementation independently of this product specification.
