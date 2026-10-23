@@ -39,6 +39,10 @@ Each isolated visit provides two customer personas, one operations persona and t
 
 When the frontend is reachable but the backend is unavailable, retain the project overview, valid documentation/source links, truthful status and retry. That overview is not a usable demo and does not satisfy the startup target.
 
+**Confirmed staff structure (DEC-148/149):** keep customer work separate from one staff workspace with role-based sections and shared screens for common tasks. Normal operations staff and administrators use dedicated staff sign-in with password and authenticator proof. Demonstration personas remain isolated and do not turn public sample credentials into normal staff access. Exact demo factor presentation remains open.
+
+The [role and interaction coverage](../experience/role-and-interaction-coverage.md), [permission matrix](../security/role-permission-matrix.md) and [screen catalog](../experience/screen-and-navigation-catalog.md) connect accepted capabilities to UI/UX preparation. DEC-150 requires completing affected workflow/screen details before prototype design, updating specifications from prototype findings, and completing/reviewing required specifications before application coding.
+
 ## Actors and access
 
 | Actor | Confirmed access and boundaries |
@@ -51,7 +55,7 @@ When the frontend is reachable but the backend is unavailable, retain the projec
 
 Normal staff use administrator invitations, password setup and authenticator enrollment; sign-in requires the authenticator. Recovery uses single-use recovery codes or controlled authorization by another administrator. Last-administrator recovery needs a separate owner procedure. A demonstration role switch never grants global operator authority or makes self-approval valid.
 
-The detailed action matrix remains technical/product design work under OPEN-001. Do not infer additional operational overrides from this summary.
+The [action-level permission matrix](../security/role-permission-matrix.md) now records confirmed authority and explicitly unresolved actions under OPEN-001 and related gates. It is not permission to invent operational overrides or treat every management lifecycle as fully specified.
 
 ## Main journeys and business rules
 
@@ -94,15 +98,16 @@ The [EDI standards evaluation](../reference/edi-standards-evaluation.md) records
 
 ## Proposed screen inventory
 
-These groupings describe the first design draft. They are not approved wireframes or new capabilities.
+These groupings describe the first design draft. Dedicated normal staff entry and the shared role-based staff workspace are confirmed, while exact screen grouping/layout remains proposed. The [screen and navigation catalog](../experience/screen-and-navigation-catalog.md) provides the proposed SCR families, business information, actions, feedback and review checklist. These are not approved wireframes or new capabilities.
 
 | Area | Screens or views | Primary next action |
 | --- | --- | --- |
 | Entry | Login and sample accounts; registration; email verification; password recovery | Choose sample access, sign in normally, or browse as guest |
 | Store | Catalog/search and filters; product/variant detail; basket; checkout review and payment outcome | Find and purchase an available variant |
 | Customer | Order history/detail and tracking; guest-order verification/linking; cancellation; return/exchange request and case detail; notification preferences | Follow or resolve the customer's own purchase |
-| Operations | Fulfillment queue/order detail; delivery investigation; return receipt/inspection; exchange handling; refund proposal; resale check | Progress an authorized operational task |
-| Administration | Catalog/variant/price/stock tools; promotion management; refund approval queue; staff access tools | Manage permitted store data or review another identity's refund proposal |
+| Staff entry | Dedicated normal staff sign-in, invited activation and controlled factor recovery | Establish eligible staff identity and factors before workspace access |
+| Shared staff workspace: common work | Fulfillment queue/order detail; delivery investigation; return receipt/inspection; exchange handling; refund proposal; resale check | Progress an authorized operational task using shared role-scoped screens |
+| Shared staff workspace: administrator sections | Catalog/variant/price/stock tools; promotion management; refund approval queue; staff access tools | Manage permitted store data or review another identity's refund proposal |
 | Demo and project | Guided walkthrough; private sample inbox; persona selector; confirmed Start fresh; About this project and availability status | Explore prepared scenarios and understand actual project status |
 
 Real invitations and global settings remain disabled for demonstration personas even if a normal staff-management journey is documented.
@@ -154,5 +159,7 @@ These proposals do not alter the confirmed product scope or authorize bypassing 
 ## Next documentation step
 
 Current work is the shared [business rules](business-rules.md), [workflow catalog](../workflows/workflow-catalog.md) and [acceptance scenarios](../testing/acceptance-scenarios.md) under DEC-142. Review those before detailed architecture, data dictionaries, EDI semantic mappings and service contracts. Keep shared requirements and accepted contracts on main; put implementation-specific architecture/tools on their branch. Resolve blocking policy choices in grouped reviews and keep exact financial allocations explicit before implementing adjustments.
+
+Use the [role-to-screen coverage and gap register](../experience/role-and-interaction-coverage.md) to check each accepted capability before treating the business phase as complete. Close affected workflow and screen-detail gaps before prototype design; complete/review required specifications before application coding under DEC-150.
 
 The [completeness review](../delivery/specification-completeness-review.md) tracks remaining detail. [Issue #5](https://github.com/tengtium-tech/NexShop/issues/5) stays open until the baseline and acceptance traceability are reviewed. Deployment proof remains deferred; no code, passed acceptance test or live demo is claimed by this draft.

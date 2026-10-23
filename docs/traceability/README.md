@@ -8,13 +8,16 @@ Connect decisions, rules, workflow outcomes, diagrams, verification and later se
 
 | Record | Shared coverage |
 | --- | --- |
+| [Role and interaction coverage](../experience/role-and-interaction-coverage.md) | INT-001 through INT-041 map roles, responses, workflow sources and gaps |
+| [Role-permission matrix](../security/role-permission-matrix.md) | PERM-001 through PERM-041 correspond to the same-numbered interactions |
+| [Screen and navigation catalog](../experience/screen-and-navigation-catalog.md) | SCR-001 through SCR-035 trace proposed screen families back to accepted interactions |
 | [Decision register](../project/decisions-and-open-questions.md) | Confirmed decisions and unresolved gates |
 | [Workflow verification matrix](workflow-verification-matrix.md) | Current business traceability and domain-ID crosswalk |
 | [Acceptance catalog](../testing/acceptance-scenarios.md) | Cross-implementation and release-level outcomes |
 
 ## Work still needed
 
-Later area/service ownership, field mappings, API/event and screen references must extend this traceability. Existing identifiers are preserved; do not silently rename a workflow or report an unexecuted case as passed.
+The interaction/permission/screen records extend the existing workflow traceability. Later area/service ownership, field mappings, API/event contracts, detailed screen requirements and executed evidence must extend it further. Existing identifiers are preserved; do not silently rename a workflow or report an unexecuted review/test as passed.
 
 Use the [documentation structure](../project/documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
 
