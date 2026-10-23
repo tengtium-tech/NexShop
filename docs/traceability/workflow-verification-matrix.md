@@ -1,0 +1,103 @@
+# Workflow verification matrix
+
+Version 0.1 | October 2026 | Status: documentation traceability; verification cases are planned, not executed.
+
+## Journey coverage
+
+Each row connects the [individual specification](../workflows/journeys/README.md) to shared rules, existing AS acceptance outcomes and three local VC cases. The first case covers the main outcome; the other two cover material alternatives or failure/authorization/repeated-action behavior. Domain TV catalogs retain their more detailed tests. This matrix is not a claim that thirty-nine cases exhaust technical testing.
+
+| Journey | Rules | Acceptance scenarios | Planned workflow cases | Activity view | Lifecycles | Review gates |
+| --- | --- | --- | --- | --- | --- | --- |
+| [BW-001](../workflows/journeys/bw-001.md) | BR-009, BR-010, BR-011, BR-044 | AS-001, AS-003, AS-004, AS-005, AS-029 | VC-BW-001-01, VC-BW-001-02, VC-BW-001-03 | [DG-BW-001](../workflows/diagrams/bw-001.svg) | LC-001 | OPEN-002, OPEN-009 |
+| [BW-002](../workflows/journeys/bw-002.md) | BR-005, BR-006, BR-007, BR-010 | AS-006 | VC-BW-002-01, VC-BW-002-02, VC-BW-002-03 | [DG-BW-002](../workflows/diagrams/bw-002.svg) | LC-002 | OPEN-011, OPEN-012 |
+| [BW-003](../workflows/journeys/bw-003.md) | BR-007, BR-008, BR-010, BR-024, BR-040 | AS-007, AS-015 | VC-BW-003-01, VC-BW-003-02, VC-BW-003-03 | [DG-BW-003](../workflows/diagrams/bw-003.svg) | LC-002 | OPEN-001, OPEN-003, OPEN-012 |
+| [BW-004](../workflows/journeys/bw-004.md) | BR-003, BR-012, BR-013, BR-014 | AS-002, AS-008 | VC-BW-004-01, VC-BW-004-02, VC-BW-004-03 | [DG-BW-004](../workflows/diagrams/bw-004.svg) | Read/selection only | OPEN-003, OPEN-008 |
+| [BW-005](../workflows/journeys/bw-005.md) | BR-014, BR-015, BR-016 | AS-009 | VC-BW-005-01, VC-BW-005-02, VC-BW-005-03 | [DG-BW-005](../workflows/diagrams/bw-005.svg) | LC-003 | OPEN-013 |
+| [BW-006](../workflows/journeys/bw-006.md) | BR-016 through BR-025 | AS-010, AS-011, AS-012, AS-013, AS-014, AS-015 | VC-BW-006-01, VC-BW-006-02, VC-BW-006-03 | [DG-BW-006](../workflows/diagrams/bw-006.svg) | LC-004, LC-005, LC-006 | OPEN-004, OPEN-014 |
+| [BW-007](../workflows/journeys/bw-007.md) | BR-025, BR-026, BR-027, BR-041 | AS-016, AS-017 | VC-BW-007-01, VC-BW-007-02, VC-BW-007-03 | [DG-BW-007](../workflows/diagrams/bw-007.svg) | LC-007 | OPEN-001, OPEN-007 |
+| [BW-008](../workflows/journeys/bw-008.md) | BR-027, BR-028, BR-029, BR-040 | AS-017, AS-018 | VC-BW-008-01, VC-BW-008-02, VC-BW-008-03 | [DG-BW-008](../workflows/diagrams/bw-008.svg) | LC-007, LC-010 | OPEN-005, OPEN-014 |
+| [BW-009](../workflows/journeys/bw-009.md) | BR-030 through BR-035, BR-040 | AS-019, AS-020, AS-021, AS-022 | VC-BW-009-01, VC-BW-009-02, VC-BW-009-03 | [DG-BW-009](../workflows/diagrams/bw-009.svg) | LC-008, LC-010 | OPEN-006, OPEN-014 |
+| [BW-010](../workflows/journeys/bw-010.md) | BR-032, BR-036 through BR-040 | AS-023, AS-024, AS-025 | VC-BW-010-01, VC-BW-010-02, VC-BW-010-03 | [DG-BW-010](../workflows/diagrams/bw-010.svg) | LC-006, LC-008, LC-009, LC-010 | OPEN-006, OPEN-014 |
+| [BW-011](../workflows/journeys/bw-011.md) | BR-041, BR-042, BR-040 | AS-027 | VC-BW-011-01, VC-BW-011-02, VC-BW-011-03 | [DG-BW-011](../workflows/diagrams/bw-011.svg) | LC-007, LC-010 | OPEN-007 |
+| [BW-012](../workflows/journeys/bw-012.md) | BR-020, BR-021, BR-029, BR-034, BR-038, BR-039, BR-040, BR-042 | AS-018, AS-021, AS-025, AS-026, AS-027 | VC-BW-012-01, VC-BW-012-02, VC-BW-012-03 | [DG-BW-012](../workflows/diagrams/bw-012.svg) | LC-010 | OPEN-004, OPEN-005, OPEN-006, OPEN-014 |
+| [BW-013](../workflows/journeys/bw-013.md) | BR-006, BR-010, BR-043 | AS-028 | VC-BW-013-01, VC-BW-013-02, VC-BW-013-03 | [DG-BW-013](../workflows/diagrams/bw-013.svg) | LC-011 | OPEN-015 |
+
+AS-001 supplies cross-implementation scope/budget coverage; AS-029 is deferred deployment measurement; AS-030 is later UBL semantic-mapping review. Neither the 60-second/three-visitor target nor data-model alignment has been executed or proven by the workflow documents.
+
+## Existing domain workflow crosswalk
+
+Every existing WF identifier remains attached to its original domain document. Several smaller workflows compose one business journey; a mapping does not erase their separate proof, authority or state boundaries.
+
+| Existing domain workflow | Shared journey specification | Original domain source |
+| --- | --- | --- |
+| WF-ACC-006 | [BW-001](../workflows/journeys/bw-001.md) | [Domain requirements and TV cases](../domains/access-and-identity.md) |
+| WF-ACC-002 | [BW-002](../workflows/journeys/bw-002.md) | [Domain requirements and TV cases](../domains/access-and-identity.md) |
+| WF-ACC-003 | [BW-002](../workflows/journeys/bw-002.md) | [Domain requirements and TV cases](../domains/access-and-identity.md) |
+| WF-ACC-004 | [BW-002](../workflows/journeys/bw-002.md) | [Domain requirements and TV cases](../domains/access-and-identity.md) |
+| WF-ACC-005 | [BW-002](../workflows/journeys/bw-002.md) | [Domain requirements and TV cases](../domains/access-and-identity.md) |
+| WF-ACC-007 | [BW-003](../workflows/journeys/bw-003.md) | [Domain requirements and TV cases](../domains/access-and-identity.md) |
+| WF-ACC-008 | [BW-003](../workflows/journeys/bw-003.md) | [Domain requirements and TV cases](../domains/access-and-identity.md) |
+| WF-ACC-009 | [BW-003](../workflows/journeys/bw-003.md) | [Domain requirements and TV cases](../domains/access-and-identity.md) |
+| WF-CAT-002 | [BW-003](../workflows/journeys/bw-003.md) | [Domain requirements and TV cases](../domains/catalog-and-inventory.md) |
+| WF-CAT-001 | [BW-004](../workflows/journeys/bw-004.md) | [Domain requirements and TV cases](../domains/catalog-and-inventory.md) |
+| WF-INV-001 | [BW-004](../workflows/journeys/bw-004.md) | [Domain requirements and TV cases](../domains/catalog-and-inventory.md) |
+| WF-SRC-001 | [BW-004](../workflows/journeys/bw-004.md) | [Domain requirements and TV cases](../domains/search-and-discovery.md) |
+| WF-SRC-002 | [BW-004](../workflows/journeys/bw-004.md) | [Domain requirements and TV cases](../domains/search-and-discovery.md) |
+| WF-SRC-003 | [BW-004](../workflows/journeys/bw-004.md) | [Domain requirements and TV cases](../domains/search-and-discovery.md) |
+| WF-SRC-004 | [BW-004](../workflows/journeys/bw-004.md) | [Domain requirements and TV cases](../domains/search-and-discovery.md) |
+| WF-ACC-001 | [BW-005](../workflows/journeys/bw-005.md) | [Domain requirements and TV cases](../domains/access-and-identity.md) |
+| WF-CHK-001 | [BW-006](../workflows/journeys/bw-006.md) | [Domain requirements and TV cases](../domains/checkout-and-payments.md) |
+| WF-CHK-002 | [BW-006](../workflows/journeys/bw-006.md) | [Domain requirements and TV cases](../domains/checkout-and-payments.md) |
+| WF-CHK-003 | [BW-006](../workflows/journeys/bw-006.md) | [Domain requirements and TV cases](../domains/checkout-and-payments.md) |
+| WF-CHK-004 | [BW-006](../workflows/journeys/bw-006.md) | [Domain requirements and TV cases](../domains/checkout-and-payments.md) |
+| WF-INV-002 | [BW-006](../workflows/journeys/bw-006.md) | [Domain requirements and TV cases](../domains/catalog-and-inventory.md) |
+| WF-INV-003 | [BW-006](../workflows/journeys/bw-006.md) | [Domain requirements and TV cases](../domains/catalog-and-inventory.md) |
+| WF-SHP-001 | [BW-007](../workflows/journeys/bw-007.md) | [Domain requirements and TV cases](../domains/shipping-and-fulfillment.md) |
+| WF-SHP-002 | [BW-007](../workflows/journeys/bw-007.md) | [Domain requirements and TV cases](../domains/shipping-and-fulfillment.md) |
+| WF-CAN-001 | [BW-008](../workflows/journeys/bw-008.md) | [Domain requirements and TV cases](../domains/cancellation-and-refunds.md) |
+| WF-CAN-002 | [BW-008](../workflows/journeys/bw-008.md) | [Domain requirements and TV cases](../domains/cancellation-and-refunds.md) |
+| WF-RET-001 | [BW-009](../workflows/journeys/bw-009.md) | [Domain requirements and TV cases](../domains/returns-and-exchanges.md) |
+| WF-EXC-001 | [BW-010](../workflows/journeys/bw-010.md) | [Domain requirements and TV cases](../domains/returns-and-exchanges.md) |
+| WF-EXC-002 | [BW-010](../workflows/journeys/bw-010.md) | [Domain requirements and TV cases](../domains/returns-and-exchanges.md) |
+| WF-EXC-003 | [BW-010](../workflows/journeys/bw-010.md) | [Domain requirements and TV cases](../domains/returns-and-exchanges.md) |
+| WF-SHP-003 | [BW-011](../workflows/journeys/bw-011.md) | [Domain requirements and TV cases](../domains/shipping-and-fulfillment.md) |
+| WF-SHP-004 | [BW-011](../workflows/journeys/bw-011.md) | [Domain requirements and TV cases](../domains/shipping-and-fulfillment.md) |
+| WF-NTF-001 | [BW-013](../workflows/journeys/bw-013.md) | [Domain requirements and TV cases](../domains/customer-notifications.md) |
+| WF-NTF-002 | [BW-013](../workflows/journeys/bw-013.md) | [Domain requirements and TV cases](../domains/customer-notifications.md) |
+
+BW-012 is the connected ordinary-refund journey across access, cancellation, returns, exchanges and delivery problems. It references existing FR-RFD/FR-ACC and domain verification records without inventing a competing WF-RFD identifier.
+
+## Diagram registry
+
+The sources are repository-native Mermaid files. Rendered SVGs are provided beside them. Diagrams illustrate written specifications and do not add rules. Source/render checks are recorded in the [package review](../delivery/workflow-package-review.md).
+
+| Diagram ID | Kind | Source | Rendered view | Written authority |
+| --- | --- | --- | --- | --- |
+| DG-BW-001 | Activity | [Source](../workflows/diagrams/bw-001.mmd) | [SVG](../workflows/diagrams/bw-001.svg) | [BW-001](../workflows/journeys/bw-001.md) |
+| DG-BW-002 | Activity | [Source](../workflows/diagrams/bw-002.mmd) | [SVG](../workflows/diagrams/bw-002.svg) | [BW-002](../workflows/journeys/bw-002.md) |
+| DG-BW-003 | Activity | [Source](../workflows/diagrams/bw-003.mmd) | [SVG](../workflows/diagrams/bw-003.svg) | [BW-003](../workflows/journeys/bw-003.md) |
+| DG-BW-004 | Activity | [Source](../workflows/diagrams/bw-004.mmd) | [SVG](../workflows/diagrams/bw-004.svg) | [BW-004](../workflows/journeys/bw-004.md) |
+| DG-BW-005 | Activity | [Source](../workflows/diagrams/bw-005.mmd) | [SVG](../workflows/diagrams/bw-005.svg) | [BW-005](../workflows/journeys/bw-005.md) |
+| DG-BW-006 | Activity | [Source](../workflows/diagrams/bw-006.mmd) | [SVG](../workflows/diagrams/bw-006.svg) | [BW-006](../workflows/journeys/bw-006.md) |
+| DG-BW-007 | Activity | [Source](../workflows/diagrams/bw-007.mmd) | [SVG](../workflows/diagrams/bw-007.svg) | [BW-007](../workflows/journeys/bw-007.md) |
+| DG-BW-008 | Activity | [Source](../workflows/diagrams/bw-008.mmd) | [SVG](../workflows/diagrams/bw-008.svg) | [BW-008](../workflows/journeys/bw-008.md) |
+| DG-BW-009 | Activity | [Source](../workflows/diagrams/bw-009.mmd) | [SVG](../workflows/diagrams/bw-009.svg) | [BW-009](../workflows/journeys/bw-009.md) |
+| DG-BW-010 | Activity | [Source](../workflows/diagrams/bw-010.mmd) | [SVG](../workflows/diagrams/bw-010.svg) | [BW-010](../workflows/journeys/bw-010.md) |
+| DG-BW-011 | Activity | [Source](../workflows/diagrams/bw-011.mmd) | [SVG](../workflows/diagrams/bw-011.svg) | [BW-011](../workflows/journeys/bw-011.md) |
+| DG-BW-012 | Activity | [Source](../workflows/diagrams/bw-012.mmd) | [SVG](../workflows/diagrams/bw-012.svg) | [BW-012](../workflows/journeys/bw-012.md) |
+| DG-BW-013 | Activity | [Source](../workflows/diagrams/bw-013.mmd) | [SVG](../workflows/diagrams/bw-013.svg) | [BW-013](../workflows/journeys/bw-013.md) |
+| DG-LC-001 | Business lifecycle | [Source](../workflows/diagrams/lc-001.mmd) | [SVG](../workflows/diagrams/lc-001.svg) | [LC-001](../workflows/business-lifecycles.md#lc-001) |
+| DG-LC-002 | Business lifecycle | [Source](../workflows/diagrams/lc-002.mmd) | [SVG](../workflows/diagrams/lc-002.svg) | [LC-002](../workflows/business-lifecycles.md#lc-002) |
+| DG-LC-003 | Business lifecycle | [Source](../workflows/diagrams/lc-003.mmd) | [SVG](../workflows/diagrams/lc-003.svg) | [LC-003](../workflows/business-lifecycles.md#lc-003) |
+| DG-LC-004 | Business lifecycle | [Source](../workflows/diagrams/lc-004.mmd) | [SVG](../workflows/diagrams/lc-004.svg) | [LC-004](../workflows/business-lifecycles.md#lc-004) |
+| DG-LC-005 | Business lifecycle | [Source](../workflows/diagrams/lc-005.mmd) | [SVG](../workflows/diagrams/lc-005.svg) | [LC-005](../workflows/business-lifecycles.md#lc-005) |
+| DG-LC-006 | Business lifecycle | [Source](../workflows/diagrams/lc-006.mmd) | [SVG](../workflows/diagrams/lc-006.svg) | [LC-006](../workflows/business-lifecycles.md#lc-006) |
+| DG-LC-007 | Business lifecycle | [Source](../workflows/diagrams/lc-007.mmd) | [SVG](../workflows/diagrams/lc-007.svg) | [LC-007](../workflows/business-lifecycles.md#lc-007) |
+| DG-LC-008 | Business lifecycle | [Source](../workflows/diagrams/lc-008.mmd) | [SVG](../workflows/diagrams/lc-008.svg) | [LC-008](../workflows/business-lifecycles.md#lc-008) |
+| DG-LC-009 | Business lifecycle | [Source](../workflows/diagrams/lc-009.mmd) | [SVG](../workflows/diagrams/lc-009.svg) | [LC-009](../workflows/business-lifecycles.md#lc-009) |
+| DG-LC-010 | Business lifecycle | [Source](../workflows/diagrams/lc-010.mmd) | [SVG](../workflows/diagrams/lc-010.svg) | [LC-010](../workflows/business-lifecycles.md#lc-010) |
+| DG-LC-011 | Business lifecycle | [Source](../workflows/diagrams/lc-011.mmd) | [SVG](../workflows/diagrams/lc-011.svg) | [LC-011](../workflows/business-lifecycles.md#lc-011) |
+
+## Review and execution status
+
+All workflow pages are drafted for business review; none is labelled approved or implemented. Specific OPEN gates remain in the pages/register. Proposed lifecycle labels require consistency review and do not decide wire values. Implementation branches must later record actual VC/AS/domain-TV results with revision, environment and evidence. Failed/unknown outcomes cannot be replaced by a planning pass mark.

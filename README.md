@@ -30,36 +30,36 @@ The operating budget is strictly **$0**, using free resources without automatic 
 
 The product specification is independent of any programming language or framework. Different implementation branches can use different technology stacks while following the same product rules, service contracts, security requirements, and acceptance scenarios.
 
-The [default branch](https://github.com/tengtium-tech/NexShop/tree/main) holds the technology-neutral product baseline. This branch owns the React/C# implementation choices, provider candidates, setup, and implementation evidence. See the [implementation profile](docs/technical/implementation-profile.md).
+The [default branch](https://github.com/tengtium-tech/NexShop/tree/main) holds the technology-neutral product baseline. This branch owns the React/C# implementation choices, provider candidates, setup, and implementation evidence. See the [implementation profile](docs/implementation/implementation-profile.md).
 
 | Implementation | Branch | Project | Status |
 | --- | --- | --- | --- |
 | NexShop — React / C# | `nexshop-react-csharp` | [Implementation board](https://github.com/users/tengtium-tech/projects/3) | Initial implementation documentation; application code pending |
 
-For the selected stack, integrations, hosting candidates, and setup status, refer to this branch's [implementation profile](docs/technical/implementation-profile.md).
+For the selected stack, integrations, hosting candidates, and setup status, refer to this branch's [implementation profile](docs/implementation/implementation-profile.md).
 
 ## Documentation
 
 | Document | Purpose |
 | --- | --- |
 | [Documentation index](docs/README.md) | Reading order, document status, and maintenance workflow |
-| [Shared documentation structure](docs/documentation-structure.md) | Numbered sections and modular business-area coverage before detailed design |
+| [Shared documentation structure](docs/project/documentation-structure.md) | Named sections and modular business-area coverage before detailed design |
 | [Whole-system coverage assessment](docs/delivery/documentation-coverage-assessment.md) | Current coverage, remaining specifications and documentation priorities |
-| [Consolidated product specification](docs/product/product-specification.md) | Confirmed scope and main journeys, login-first demo entry, proposed screens/state outline, and release acceptance catalog |
-| [Business rules catalog](docs/product/business-rules.md) | Shared policies for access, shopping, money, fulfillment and post-purchase work |
-| [Business workflows and diagrams](docs/product/workflow-catalog.md) | Connected customer, operations and administrator journeys |
-| [Individual workflow specifications](docs/product/workflows/README.md) | Consistent business specifications for all thirteen journeys, with activity diagrams |
-| [Business lifecycles](docs/product/business-lifecycles.md) | Business status meanings and guarded transitions, with proposed vocabulary marked |
-| [Workflow verification matrix](docs/product/workflow-verification-matrix.md) | Domain workflow crosswalk, planned cases, rules and diagram references |
-| [Shared acceptance scenarios](docs/product/acceptance-scenarios.md) | Business outcomes linked to rules, workflows, release coverage and delivery issues |
-| [Concept and project discovery](docs/discovery/concept-and-project-discovery.md) | Product purpose, audience, scope, constraints, and success criteria |
-| [Questions and answers](docs/discovery/questions-and-answers.md) | Discovery answers and the context behind decisions |
-| [Decisions and open questions](docs/discovery/decisions-and-open-questions.md) | Confirmed decisions, proposed architecture, and unresolved details |
+| [Consolidated product specification](docs/business/product-specification.md) | Confirmed scope and main journeys, login-first demo entry, proposed screens/state outline, and release acceptance catalog |
+| [Business rules catalog](docs/business/business-rules.md) | Shared policies for access, shopping, money, fulfillment and post-purchase work |
+| [Business workflows and diagrams](docs/workflows/workflow-catalog.md) | Connected customer, operations and administrator journeys |
+| [Individual workflow specifications](docs/workflows/journeys/README.md) | Consistent business specifications for all thirteen journeys, with activity diagrams |
+| [Business lifecycles](docs/workflows/business-lifecycles.md) | Business status meanings and guarded transitions, with proposed vocabulary marked |
+| [Workflow verification matrix](docs/traceability/workflow-verification-matrix.md) | Domain workflow crosswalk, planned cases, rules and diagram references |
+| [Shared acceptance scenarios](docs/testing/acceptance-scenarios.md) | Business outcomes linked to rules, workflows, release coverage and delivery issues |
+| [Concept and project discovery](docs/project/concept-and-project-discovery.md) | Product purpose, audience, scope, constraints, and success criteria |
+| [Questions and answers](docs/project/questions-and-answers.md) | Discovery answers and the context behind decisions |
+| [Decisions and open questions](docs/project/decisions-and-open-questions.md) | Confirmed decisions, proposed architecture, and unresolved details |
 | [Documentation and GitHub plan](docs/delivery/documentation-and-github-plan.md) | Repository structure, milestones, issue standard, and board workflow |
 | [Specification completeness review](docs/delivery/specification-completeness-review.md) | Confirmed coverage, remaining product/design work, and documentation completion criteria |
-| [Access and identity](docs/product/access-and-identity.md) | Actors, customer accounts, checkout access, and permission decisions in progress |
-| [Catalog and inventory](docs/product/catalog-and-inventory.md) | Product variants, stock ownership, availability, and reservation decisions in progress |
-| [Checkout and payments](docs/product/checkout-and-payments.md) | Final confirmation, reviewed prices, stock admission, and payment recovery decisions in progress |
+| [Access and identity](docs/domains/access-and-identity.md) | Actors, customer accounts, checkout access, and permission decisions in progress |
+| [Catalog and inventory](docs/domains/catalog-and-inventory.md) | Product variants, stock ownership, availability, and reservation decisions in progress |
+| [Checkout and payments](docs/domains/checkout-and-payments.md) | Final confirmation, reviewed prices, stock admission, and payment recovery decisions in progress |
 
 ## Availability
 

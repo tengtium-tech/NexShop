@@ -4,7 +4,7 @@ Version 0.1 | October 2026. Initial delivery baseline. Repository: `tengtium-tec
 
 ## Baseline and ownership
 
-Keep all NexShop documents and future source in this repository. The authoritative discovery records are the [project brief](../discovery/concept-and-project-discovery.md), [Q&A](../discovery/questions-and-answers.md), and [decision register](../discovery/decisions-and-open-questions.md).
+Keep all NexShop documents and future source in this repository. The authoritative discovery records are the [project brief](../project/concept-and-project-discovery.md), [Q&A](../project/questions-and-answers.md), and [decision register](../project/decisions-and-open-questions.md).
 
 Preserve the strict $0 constraint, microservices architecture, public recruiter demo, customer and staff applications, isolated visitor data, semantic search, inventory reservations, and complete post-purchase scope. Hosting is a candidate until actual free-account and deployment verification succeeds.
 
@@ -12,7 +12,7 @@ Preserve the strict $0 constraint, microservices architecture, public recruiter 
 
 Use one `NexShop` monorepo so documents, contracts, and code changes can be reviewed together. Independent deployment does not require separate repositories. Keep written specifications and diagrams alongside source, use GitHub Issues for actionable work, and use the private [NexShop Project](https://github.com/users/tengtium-tech/projects/2) for status and planning. Link Project items to repository specifications rather than duplicating them.
 
-Keep shared product documentation on the default branch independent of technology. Track variant-specific work by an Implementation field or label, and document each implementation branch's stack, setup, contract compatibility, and verification. Stack substitutions must not silently change business rules. The first [implementation branch](https://github.com/tengtium-tech/NexShop/tree/nexshop-react-csharp) is available for planning; its [implementation profile](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/technical/implementation-profile.md) owns concrete technology and provider choices. Branch creation does not mean application code is complete.
+Keep shared product documentation on the default branch independent of technology. Track variant-specific work by an Implementation field or label, and document each implementation branch's stack, setup, contract compatibility, and verification. Stack substitutions must not silently change business rules. The first [implementation branch](https://github.com/tengtium-tech/NexShop/tree/nexshop-react-csharp) is available for planning; its [implementation profile](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/implementation/implementation-profile.md) owns concrete technology and provider choices. Branch creation does not mean application code is complete.
 
 The `main` branch owns shared product requirements and accepted contract specifications. Implementation branches bring in applicable shared changes, record any compatibility gaps, and pass common acceptance scenarios before claiming conformance. Keep variant-specific setup and deployment notes on the variant branch; do not merge technology choices back into the shared baseline.
 
@@ -24,20 +24,28 @@ Edit shared product documentation in the primary checkout. Edit implementation-s
 
 The parent checkout ignores `implementations/` so nested worktrees are not committed to `main`. The implementation branch owns its own repository-root documentation and future source/test/deployment folders. Create those development folders when substantive implementation work begins. Do not place a new repository or implementation source directly inside shared documentation folders.
 
-Intended structure as substantive work is added:
+The shared documentation uses the named sections below. Source, tests, deployment and automation entries remain proposals for future implementation:
 
 ```text
 README.md
 docs/
   README.md
-  discovery/
-  product/
-  technical/
-  adr/
-  delivery/
+  project/
+  business/
+  workflows/
+    journeys/
+    diagrams/
+  domains/
+  architecture/
+  platform-foundation/
+  data-and-contracts/
+  experience/
+  security/
+  testing/
   operations/
-  evidence/
-  design-journal/
+  delivery/
+  traceability/
+  reference/
 src/
   storefront/
   operations-dashboard/
@@ -53,11 +61,11 @@ deploy/
   workflows/
 ```
 
-This is a layout proposal, not a finalized service design or a request for empty placeholders. Shipping and search code placement will follow the accepted boundaries. Separate staff and customer experiences need not imply separate frontend deployments.
+The documentation placement is established under DEC-147; the source layout is a proposal, not a finalized service design or a request for empty placeholders. An implementation branch additionally maintains `docs/implementation/` for its concrete profile and setup/evidence records. Shipping and search code placement will follow the accepted boundaries. Separate staff and customer experiences need not imply separate frontend deployments.
 
 ## Documentation sequence
 
-DEC-142 / PQA-155 prioritizes shared business documentation on main before detailed architecture and contracts. The [business rules](../product/business-rules.md), [workflow catalog and diagrams](../product/workflow-catalog.md), and [acceptance scenarios](../product/acceptance-scenarios.md) are now review drafts linked to existing domain specifications and delivery issues. They apply to every implementation branch and do not represent executed tests or implemented features.
+DEC-142 / PQA-155 prioritizes shared business documentation on main before detailed architecture and contracts. The [business rules](../business/business-rules.md), [workflow catalog and diagrams](../workflows/workflow-catalog.md), and [acceptance scenarios](../testing/acceptance-scenarios.md) are now review drafts linked to existing domain specifications and delivery issues. They apply to every implementation branch and do not represent executed tests or implemented features.
 
 DEC-143 / PQA-156 distinguishes JSON service exchange from EDI-aligned shared domain-model business meanings. Finish the business review first; exact fields, mappings, schemas and architecture follow later. This does not add an external EDI import/export or partner-connection workflow.
 
@@ -76,7 +84,7 @@ Identity implementation and detailed inventory/payment recovery transitions rema
 
 For the shared business phase, record each workflow's ID, purpose/domain, actors, trigger, preconditions, normal steps, main alternatives/failures, applicable timers, authorization, observable outcomes, rules and acceptance coverage. The consolidated catalog supplies the connected reading path; domain specifications retain detailed FR/WF/TV references. Written rules remain authoritative.
 
-The [individual workflow package](../product/workflows/README.md) now applies that standard to all thirteen business journeys. Its [lifecycle models](../product/business-lifecycles.md) and [verification matrix](../product/workflow-verification-matrix.md) retain proposed vocabulary, domain-ID crosswalk, planned cases and review gates. Source/rendered diagrams illustrate written policy. The [package review](workflow-package-review.md) distinguishes documentation completion from business review, detailed technical design and actual implementation evidence.
+The [individual workflow package](../workflows/journeys/README.md) now applies that standard to all thirteen business journeys. Its [lifecycle models](../workflows/business-lifecycles.md) and [verification matrix](../traceability/workflow-verification-matrix.md) retain proposed vocabulary, domain-ID crosswalk, planned cases and review gates. Source/rendered diagrams illustrate written policy. The [package review](workflow-package-review.md) distinguishes documentation completion from business review, detailed technical design and actual implementation evidence.
 
 During later technical design, attach owned data, commands/queries, API/event contracts, concrete states, idempotency/concurrency mechanisms and technical sequence diagrams. These details remain pending without making the business catalog a claim of completed technical design. Preserve existing audit, ownership, money and duplicate-effect safeguards while designing them.
 
@@ -135,11 +143,11 @@ The root README will present current implementation status, live demo, startup e
 
 DEC-122 / PQA-125 selects the free host's supplied address for the first public demonstration, without buying a domain. Record and test the actual assigned hostname, public secure access, and usable entry point under VERIFY-001 before placing that link in the overview or recruiter instructions. An illustrative address, hosting choice, or hostname alone does not establish a live working demo; no actual hostname has been assigned by this documentation.
 
-DEC-114 and DEC-115 / PQA-117 and PQA-118 confirm an optional guided journey through shopping, fulfillment, and post-purchase work alongside free exploration and permitted role switching. Each isolated visit provides one operations persona and two distinct administrators, while retaining customer and guest shopping. Include both operations-prepared and administrator-prepared refund examples with a different administrator approving; switching persona views does not waive identity checks or imply two independent real people. Guide navigation must preserve workspace scope, expiry, and business gates. Exact sample records, step sequence, progress/resume behavior, and staff-factor presentation remain design work in [access and identity](../product/access-and-identity.md#guided-walkthrough-and-free-exploration); no public walkthrough or deployed demo is established by this decision.
+DEC-114 and DEC-115 / PQA-117 and PQA-118 confirm an optional guided journey through shopping, fulfillment, and post-purchase work alongside free exploration and permitted role switching. Each isolated visit provides one operations persona and two distinct administrators, while retaining customer and guest shopping. Include both operations-prepared and administrator-prepared refund examples with a different administrator approving; switching persona views does not waive identity checks or imply two independent real people. Guide navigation must preserve workspace scope, expiry, and business gates. Exact sample records, step sequence, progress/resume behavior, and staff-factor presentation remain design work in [access and identity](../domains/access-and-identity.md#guided-walkthrough-and-free-exploration); no public walkthrough or deployed demo is established by this decision.
 
-DEC-116 and DEC-117 / PQA-119 and PQA-120 confirm two customer personas with separate purchase ownership and clearly labeled initial sample orders/cases for fulfillment, delivery, returns, exchanges, and refunds. New purchases remain available alongside prepared scenarios. The same-visit ownership boundary complements isolation between visitors; sample records must not masquerade as current-visitor actions or actual external transactions. Exact sample data, dates, counts, and initialization remain pending in [initial sample orders and cases](../product/access-and-identity.md#initial-sample-orders-and-cases).
+DEC-116 and DEC-117 / PQA-119 and PQA-120 confirm two customer personas with separate purchase ownership and clearly labeled initial sample orders/cases for fulfillment, delivery, returns, exchanges, and refunds. New purchases remain available alongside prepared scenarios. The same-visit ownership boundary complements isolation between visitors; sample records must not masquerade as current-visitor actions or actual external transactions. Exact sample data, dates, counts, and initialization remain pending in [initial sample orders and cases](../domains/access-and-identity.md#initial-sample-orders-and-cases).
 
-DEC-139 / PQA-152 selects a login-first demo entry with visible default or suggested sample credentials, replacing the preceding storefront-first preference. Retain Browse as guest, Guided demo and About this project links. Sample-account access is restricted to the visitor's isolated workspace; normal registration/sign-in and staff factors remain separate product journeys. The [consolidated product draft](../product/product-specification.md) proposes the screen/navigation outline. FR-ACC-047 and planned TV-ACC-051 track this entry requirement; no screen is implemented yet.
+DEC-139 / PQA-152 selects a login-first demo entry with visible default or suggested sample credentials, replacing the preceding storefront-first preference. Retain Browse as guest, Guided demo and About this project links. Sample-account access is restricted to the visitor's isolated workspace; normal registration/sign-in and staff factors remain separate product journeys. The [consolidated product draft](../business/product-specification.md) proposes the screen/navigation outline. FR-ACC-047 and planned TV-ACC-051 track this entry requirement; no screen is implemented yet.
 
 ### Backend-unavailable entry point
 
@@ -167,7 +175,7 @@ DEC-124 / PQA-127 selects a busy message with retry for new-visit startup during
 
 This is a deployment acceptance target, not verified performance, uptime, or a promise that a proposed free provider can meet it. Verify end-to-end timing under actual deployment conditions, including startup after service sleep and initialization of an isolated visit, while preserving the strict $0 budget. Record environment, date, start/readiness timestamps, conditions, failures and exceeded attempts; do not hide an earlier miss by timing only a retry or a warmed request. Exact functional readiness checks, repetition/aggregation criteria, network conditions, and dependency/retry recovery remain under OPEN-009. No measurements or successful deployment are recorded here.
 
-FR-ACC-035 through FR-ACC-036 and planned TV-ACC-035 through TV-ACC-037 connect this target to [demonstration startup](../product/access-and-identity.md#demonstration-startup-target). Attach actual evidence to the [free-deployment proof](https://github.com/tengtium-tech/NexShop/issues/7) and [recruiter release](https://github.com/tengtium-tech/NexShop/issues/15) before claiming acceptance. Retry must reconcile authorized initialization without replaying commerce actions; it is not an implicit Start fresh reset or evidence that previous work failed.
+FR-ACC-035 through FR-ACC-036 and planned TV-ACC-035 through TV-ACC-037 connect this target to [demonstration startup](../domains/access-and-identity.md#demonstration-startup-target). Attach actual evidence to the [free-deployment proof](https://github.com/tengtium-tech/NexShop/issues/7) and [recruiter release](https://github.com/tengtium-tech/NexShop/issues/15) before claiming acceptance. Retry must reconcile authorized initialization without replaying commerce actions; it is not an implicit Start fresh reset or evidence that previous work failed.
 
 ## Manual releases for the first implementation
 
