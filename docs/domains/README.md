@@ -1,0 +1,35 @@
+# Business areas and domain models
+
+Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
+
+Organize commerce knowledge into cohesive documentation areas with responsibilities, exclusions, business records and handoffs.
+
+## Current NexShop records
+
+| Record | Shared coverage |
+| --- | --- |
+| [Business-area catalog](domain-catalog.md) | Ten initial documentation groupings mapped to current requirements and workflows |
+| [Business rules](../business/business-rules.md) | Shared policy basis |
+| [Lifecycle meanings](../workflows/business-lifecycles.md) | Existing business-state distinctions |
+
+## Domain specifications
+
+| Specification | Scope |
+| --- | --- |
+| [Access and identity](access-and-identity.md) | Customer/guest access, staff permissions and isolated demonstration visits |
+| [Catalog and inventory](catalog-and-inventory.md) | Products, variants, stock availability and reservations |
+| [Checkout and payments](checkout-and-payments.md) | Purchase admission, promotions, totals and test-payment resolution |
+| [Shipping and fulfillment](shipping-and-fulfillment.md) | Test delivery, packing, handover, tracking and non-delivery |
+| [Cancellation and refunds](cancellation-and-refunds.md) | Cancellation eligibility, financial adjustments and refund approval |
+| [Returns and exchanges](returns-and-exchanges.md) | Claims, inspection, replacements and resale decisions |
+| [Search and discovery](search-and-discovery.md) | Query interpretation, catalog-backed matching, filters and sorting |
+| [Customer notifications](customer-notifications.md) | Milestone messages, preferences and private synthetic inboxes |
+
+These specifications remain drafts with their recorded review/design gates. A document's presence does not establish implementation or deployment.
+
+## Work still needed
+
+These groupings are a documentation scaffold, not an approved count of deployable microservices. Each area still needs reviewed ownership boundaries, glossary/records and later contract/data mappings.
+
+Use the [documentation structure](../project/documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
+

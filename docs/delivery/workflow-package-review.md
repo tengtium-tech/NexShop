@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: structured business draft produced; business review pending.
 
-**Coverage clarification:** This review concerns the structured principal-journey writing task, not complete workflows/contracts for every future microservice. The [whole-system coverage assessment](documentation-coverage-assessment.md) records the missing area ownership, behavior, collaboration, foundation, data/contract and operational detail. The [shared section structure](../documentation-structure.md) now makes that broader documentation scope explicit.
+**Coverage clarification:** This review concerns the structured principal-journey writing task, not complete workflows/contracts for every future microservice. The [whole-system coverage assessment](documentation-coverage-assessment.md) records the missing area ownership, behavior, collaboration, foundation, data/contract and operational detail. The [shared section structure](../project/documentation-structure.md) now makes that broader documentation scope explicit.
 
 ## Delivered documentation
 
@@ -15,7 +15,7 @@ Version 0.1 | October 2026 | Status: structured business draft produced; busines
 | Planned workflow verification | 39 VC cases | Three material given/when/then cases per journey, connected to existing AS/rule/domain-TV coverage |
 | Traceability | Journey/rule/AS/VC/diagram/lifecycle mapping | Direct navigation through the verification matrix and individual specifications |
 
-Start with the [workflow package index](../product/workflows/README.md), [business lifecycles](../product/business-lifecycles.md) and [verification matrix](../product/workflow-verification-matrix.md). The previous journey catalog remains the overview.
+Start with the [workflow package index](../workflows/journeys/README.md), [business lifecycles](../workflows/business-lifecycles.md) and [verification matrix](../traceability/workflow-verification-matrix.md). The previous journey catalog remains the overview.
 
 ## Documentation checks
 

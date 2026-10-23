@@ -1,0 +1,20 @@
+# Delivery management
+
+Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
+
+Keep the shared baseline, implementation work and recruiter publication evidence traceable in the repository and Projects.
+
+## Current NexShop records
+
+| Record | Shared coverage |
+| --- | --- |
+| [Documentation and GitHub plan](documentation-and-github-plan.md) | Milestones, boards, workflow and publication requirements |
+| [Specification completeness](specification-completeness-review.md) | Written coverage versus unfinished business/design/evidence |
+| [Structure and coverage assessment](documentation-coverage-assessment.md) | Current coverage, gaps and scope of the documentation structure |
+
+## Work still needed
+
+Source/docs/boards remain private until the agreed recruiter-ready release. Issues stay open until their actual acceptance requirements are met; a navigation index or diagram is not a delivered application feature.
+
+Use the [documentation structure](../project/documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
+

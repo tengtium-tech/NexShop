@@ -6,7 +6,7 @@ Version 0.1 | October 2026 | Status: coverage and gap assessment; whole-system d
 
 NexShop's current workflow package is a structured draft of the principal commerce journeys. It is not the complete specification for the whole microservices system. Whole-system coverage requires business processes connected to module boundaries, domain records/rules, application behavior, contracts, persistence/security concerns, verification and operations.
 
-The [shared section structure](../documentation-structure.md) and [business-area catalog](../03-domains/domain-catalog.md) now establish that organization at the start of the remaining work. They make current content and gaps navigable; they do not claim that the missing specifications are written.
+The [shared section structure](../project/documentation-structure.md) and [business-area catalog](../domains/domain-catalog.md) now establish that organization at the start of the remaining work. They make current content and gaps navigable; they do not claim that the missing specifications are written.
 
 ## Coverage gap map
 
@@ -25,9 +25,9 @@ A mapped WF identifier proves navigation coverage, not that every participating 
 
 ## Priority from here
 
-The structural pass checked all 54 current shared Markdown documents for local links/anchors and reran the workflow identifier/case/diagram-source checks. Publication, month-only date and shared-neutrality scans passed for all 23 changed/new Markdown files. These are documentation checks, not executed service/application tests.
+The consolidation checks cover all 54 shared Markdown documents, local links/anchors, preserved identifiers, workflow/case mappings and all 24 diagram source/render pairs. Publication, month-only date and shared-neutrality checks apply to the relocated documents. These are documentation checks, not executed service/application tests.
 
-1. Use the numbered shared sections and business-area catalog as the documentation entry structure.
+1. Use the named shared sections and business-area catalog as the documentation entry structure.
 2. Review each area's scope, exclusions, business responsibilities and current workflows; identify genuinely missing accepted behavior before moving to detailed data modeling.
 3. Define shared domain vocabulary/records and UBL semantic mappings, then explicit ownership/collaboration contracts and cross-cutting specifications.
 4. Put runtime/provider-specific implementations on their branches; preserve the $0/no-card budget and deferred hosting proof.
