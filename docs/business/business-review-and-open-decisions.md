@@ -25,12 +25,14 @@ Business writing/review is not complete yet. Existing product choices must be re
 | DEC-166 | No discretionary first-release deadline/condition exceptions; separate fault policy and ordinary refund approval remain. | PQA-179 |
 | DEC-167 | Account-wide customer commerce-email preference; verified guests control only their proved order. | PQA-180 |
 | DEC-168 | Check before sending/retrying; suppress unsent muted commerce updates, re-enable future milestones only without backlog/catch-up, no recall after handoff. | PQA-181 |
+| DEC-169 | Failed-resale goods remain recorded/held as non-saleable with quantity/condition/reason; disposal/repair outside the first release; financial progress separate. | PQA-182 |
+| DEC-170 | Confirmed partial missing contents: store-funded exact-unit replacement when available or ordinary original-net-item/tax refund, retaining original delivery and preventing duplicate remedies. | PQA-183 |
 
 ## Remaining material policy groups
 
 | Group | Remaining decision / specification | Existing source and effect |
 | --- | --- | --- |
-| Return and delivery evidence | Structured evidence/no-upload and no-discretionary-exception policies are selected under DEC-165/166. Detailed evidence validation, factual corrections/disputes, resale criteria/disposition, partial contents/replacement-parcel handling and late-arrival resolution remain. | OPEN-006/007, GAP-EXP-003; staff decisions and customer remedies. |
+| Return and delivery evidence | Structured evidence/no-upload and no-discretionary-exception policies are selected under DEC-165/166. DEC-169/170 additionally select non-saleable hold without disposal/repair and partial missing-unit replacement/refund terms. Detailed evidence validation, factual corrections/disputes, resale criteria, replacement-parcel/mixed-remedy handling and late-arrival resolution remain. | OPEN-006/007, GAP-EXP-003; staff decisions and customer remedies. |
 | Access and recovery | Code/session/attempt policy, exceptional linking, initial staff setup and controlled owner recovery. | OPEN-011/012 and GAP-EXP-002/005; normal identity and lockout journeys. |
 | Notification routing and records | DEC-167/168 fix preference scope, pre-send check and no-backlog resumption. Recipient changes, concrete concurrent handoff contracts and retention still need specification. | OPEN-015, GAP-EXP-009; permitted customer communications. |
 | Demonstration policy and content | Activity/retirement meaning, synthetic scenarios and guide progression; exact sample catalog/stock/assets. | OPEN-002/003 and GAP-EXP-007; repeatable recruiter experience. Content can be drafted without a new decision for each fictional product. |
@@ -45,7 +47,7 @@ Supported search vocabulary/ties and evaluation fixtures, forms/navigation/acces
 ## Completion checklist
 
 - [x] Consolidate the accepted scope, shared business meanings and capability/journey mapping.
-- [x] Record the thirteen answered administration/calculation/cancellation/promotion/exchange/evidence/notification choices and their canonical policies.
+- [x] Record the fifteen answered business-policy choices and their canonical policies.
 - [ ] Resolve remaining material policy groups and update the decision/rule/domain/workflow/permission/screen sources together.
 - [ ] Review normal, denied, pending, success and necessary recovery outcomes, with concrete money/quantity examples.
 - [ ] Complete/review business inputs for UI/UX and shared data/contracts, then satisfy DEC-150 before application coding.

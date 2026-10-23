@@ -50,7 +50,7 @@ The [checkout/payment collaboration draft](../architecture/checkout-and-payment-
 
 The [complete first architecture package](../architecture/README.md) and [coverage review](../architecture/architecture-review-and-completion.md) provide the scoped shared views without claiming whole-project readiness. Complete the explicit business/security/data/screen contracts, review designs and record branch/execution evidence next.
 
-The [business review register](../business/business-review-and-open-decisions.md) now tracks completion of the business phase. DEC-156 through DEC-168 resolve thirteen management/calculation/cancellation/promotion/exchange/evidence/notification choices with canonical policies and BR-047 through BR-059; remaining material business questions are grouped for review.
+The [business review register](../business/business-review-and-open-decisions.md) now tracks completion of the business phase. DEC-156 through DEC-170 resolve fifteen business-policy choices with canonical policies and BR-047 through BR-061; remaining material business questions are grouped for review.
 
 ## Documentation work order
 

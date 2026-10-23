@@ -27,7 +27,7 @@ The [checkout/payment collaboration draft](../architecture/checkout-and-payment-
 
 The [architecture coverage and completion review](../architecture/architecture-review-and-completion.md) records complete first-draft architecture writing for all scoped views and all thirteen journeys. Remaining architecture work is design review and downstream policy/contract/branch/evidence closure, rather than another set of missing overview sections.
 
-The [business completion pass](../business/business-review-and-open-decisions.md) now supplies a glossary/capability map and thirteen confirmed administration/calculation/cancellation/promotion/exchange/evidence/notification policies under DEC-156 through DEC-168. Remaining evidence, access, communication and case-exception choices stay open; no business-completion or executed acceptance claim is made.
+The [business completion pass](../business/business-review-and-open-decisions.md) now supplies a glossary/capability map and fifteen confirmed business policies under DEC-156 through DEC-170. Remaining evidence, access, communication and case-exception choices stay open; no business-completion or executed acceptance claim is made.
 
 ## Priority from here
 

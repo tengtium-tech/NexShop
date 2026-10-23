@@ -185,6 +185,8 @@ Version 0.1 | October 2026. This register captures product decisions and their r
 | PQA-179 | May staff make discretionary exceptions to return deadlines or change-of-mind conditions? | No discretionary exceptions in the first release. Enforce confirmed request/report and authorized-handover deadlines and condition rules. Faults retain their separate policy; refund approval remains separate. |
 | PQA-180 | What does the commerce-email mute setting cover? | Account-wide for registered customers; only the proved guest order for verified guests. Verification/recovery messages remain separate and ownership/visit isolation still apply. |
 | PQA-181 | How does muting and re-enabling commerce email affect sending? | Check before sending; skip unsent updates while muted. Re-enable for future milestones only, without resending a muted backlog or sending a catch-up summary. Messages already handed off cannot be recalled. Keep in-app progress and requested verification/recovery available. |
+| PQA-182 | What happens to returned goods that fail the separate resale check? | Record and hold as non-saleable: preserve quantity, condition and reason and keep them unavailable for purchase. Disposal/repair are outside the first release. Refund and exchange progress remain separate. |
+| PQA-183 | What remedy applies when staff confirms some purchased units are missing from a delivered parcel? | Offer store-funded replacement of the exact missing variants when available or an ordinary approved refund of their original net paid value and associated tax. Retain original delivery charges for a partial missing-content refund and prevent duplicate remedies. |
 
 ## Baseline and outstanding detail
 
