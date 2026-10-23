@@ -18,6 +18,8 @@ The selected frontend/backend pairing defines this branch. The product scope is 
 
 ## Ownership and shared behavior
 
+The shared [DDD and Clean Architecture principles](../architecture/architecture-principles-and-design-approach.md) apply to this branch under DEC-151. Business rules and use cases must remain independent of presentation, persistence and external-provider implementations. Concrete folders, projects, packages and wiring remain branch design work; record their mapping to the shared logical roles and later dependency/business verification. Proportionate separation is permitted for simpler components, without changing accepted rules or ownership. This decision creates no application code or fixed project template.
+
 `main` owns shared product requirements, decision identifiers, business workflows, and accepted service contracts. This branch is intended to implement those requirements; its documentation records technology choices, configuration plans, provider research and any measured results. Bring applicable shared changes into this branch and record compatibility gaps. Do not merge branch-specific technology decisions into the shared baseline.
 
 Candidate service boundaries are Catalog, Basket, Orders, and Payments, with a gateway and supporting background processing. Inventory, shipping, and search ownership still require detailed design. Services own their data; another service must not access it directly. Use explicit contracts for immediate calls and versioned messages for asynchronous business workflows.
