@@ -54,7 +54,7 @@ The [checkout/payment collaboration draft](architecture/checkout-and-payment-col
 
 The [shared architecture package](architecture/README.md) is now a complete first draft for all scoped views and thirteen principal journeys. The [completion review](architecture/architecture-review-and-completion.md) separates adopted ownership from new engineering designs awaiting review and from downstream business/data/security/screen/evidence gates.
 
-Business completion now includes a [glossary](business/business-glossary.md), [capability map](business/business-capability-map.md), confirmed [administration/stock policies](business/administration-and-stock-policies.md) and [money/cancellation policies](business/money-allocation-and-cancellation-policies.md). The [business review](business/business-review-and-open-decisions.md) keeps unanswered material choices distinct from engineering details.
+Business completion now includes a [glossary](business/business-glossary.md), [capability map](business/business-capability-map.md), confirmed [administration/stock policies](business/administration-and-stock-policies.md) and [money/cancellation policies](business/money-allocation-and-cancellation-policies.md). The [return evidence and eligibility policy](business/return-evidence-and-eligibility-policy.md) specifies structured details without uploads and no discretionary exceptions. The [business review](business/business-review-and-open-decisions.md) keeps unanswered material choices distinct from engineering details.
 
 ## Current status
 
@@ -63,10 +63,10 @@ Business completion now includes a [glossary](business/business-glossary.md), [c
 | Project brief and discovery baseline | Documented project requirements |
 | Shared section structure | Named sections contain the authoritative documents; legacy and numbered layouts are consolidated, with identifiers preserved |
 | Consolidated product specification | First draft for review; confirmed behavior distinguished from proposed layout, guide and state labels |
-| Shared business catalogs | BR-001 through BR-052 rules, BW-001 through BW-013 workflows with diagrams, and AS-001 through AS-030 planned acceptance scenarios; business review precedes detailed technical design |
+| Shared business catalogs | BR-001 through BR-057 rules, BW-001 through BW-013 workflows with diagrams, and AS-001 through AS-030 planned acceptance scenarios; business review precedes detailed technical design |
 | Structured workflow package | Thirteen individual business specifications, thirteen activity views, eleven lifecycle models/views, thirty-nine planned workflow cases and all 34 existing domain WF identifiers cross-referenced; business review pending |
 | Role-to-screen coverage | Forty-one interactions/permission records and thirty-five proposed screen families; normal staff entry and shared workspace confirmed, with explicit workflow/permission/screen gaps before prototype design |
-| Business completion pass | DEC-156 through DEC-161 and BR-047 through BR-052 recorded; glossary/capability and management/money policies written, remaining material policy groups open |
+| Business completion pass | DEC-156 through DEC-166 and BR-047 through BR-057 recorded; glossary/capability and management/money and return-evidence/eligibility policies written, remaining material policy groups open |
 | Whole-system coverage | Incomplete; per-area ownership/behavior, cross-service collaboration, foundation, contracts and operational/verification detail remain. See the coverage assessment |
 | Product behavior and acceptance specifications | Access/identity, catalog/inventory, checkout/payment, shipping/fulfillment, cancellation/refund, return/exchange, search/discovery, and customer notifications specifications in progress; remaining workflows and detailed acceptance rules pending |
 | Service boundaries and contracts | [Boundary/ownership baseline](architecture/bounded-contexts-and-service-boundaries.md) adopts twelve contexts, ten service boundaries and all thirteen journey handoffs under DEC-153 through DEC-155; aggregate detail, contracts and implementation evidence remain unfinished |

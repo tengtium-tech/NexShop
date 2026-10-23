@@ -4,7 +4,7 @@ Version 0.1 | October 2026 | Status: business specification completion in progre
 
 ## Current conclusion
 
-The shared business baseline covers all thirteen principal journeys and ten release capabilities. The [glossary](business-glossary.md) and [capability map](business-capability-map.md) consolidate meanings/scope. The [administration policies](administration-and-stock-policies.md) and [money/cancellation policies](money-allocation-and-cancellation-policies.md) close the first six management/calculation/request decisions without reopening the accepted commerce scope.
+The shared business baseline covers all thirteen principal journeys and ten release capabilities. The [glossary](business-glossary.md) and [capability map](business-capability-map.md) consolidate meanings/scope. The [administration policies](administration-and-stock-policies.md) and [money/cancellation policies](money-allocation-and-cancellation-policies.md) record the management/calculation/request decisions, including percentage rounding, exchange settlement and admitted promotion terms. The [return evidence/eligibility policy](return-evidence-and-eligibility-policy.md) additionally specifies structured evidence without uploads and no discretionary deadline/condition exceptions without reopening the accepted commerce scope.
 
 Business writing/review is not complete yet. Existing product choices must be resolved where they change permission, eligibility, customer value, accepted outcomes or demonstration behavior. Routine retries, storage/version representation and branch patterns are engineering work rather than more discovery questions.
 
@@ -18,14 +18,17 @@ Business writing/review is not complete yet. Existing product choices must be re
 | DEC-159 | Proportional eligible-item discount allocation, largest fractional remainder for leftover cents and preserved unit allocations. | PQA-172 |
 | DEC-160 | Illustrative tax rounded per net item line and delivery component, nearest cent/half-up, with preserved unit/component totals. | PQA-173 |
 | DEC-161 | Protect an eligible cancellation request and pause fulfillment during payment reconciliation; no new charge, ordinary paid refund approval remains. | PQA-174 |
+| DEC-162 | Percentage-discount target rounds nearest cent/half-up before cap and proportional allocation. | PQA-175 |
+| DEC-163 | Exchange credit includes original net item/tax; identical replacement retains values, alternate variant uses current price/new tax, no new exchange promotion. | PQA-176 |
+| DEC-164 | Promotion changes affect new admission; valid holds and eligible late recovery honor admitted rules within current capacity; consumed-plus-held limit floor. | PQA-177 |
+| DEC-165 | Structured return/fault reason, items/quantities and description, with staff inspection findings and no file uploads. | PQA-178 |
+| DEC-166 | No discretionary first-release deadline/condition exceptions; separate fault policy and ordinary refund approval remain. | PQA-179 |
 
 ## Remaining material policy groups
 
 | Group | Remaining decision / specification | Existing source and effect |
 | --- | --- | --- |
-| Calculation and replacement terms | Percentage-discount target rounding; exchange credit/tax/delivery settlement and replacement promotion eligibility. | OPEN-005/006/014, GAP-EXP-004; final checkout/exchange/refund examples and accepted amounts. |
-| Promotion changes | Effect of edits/disabling on admitted holds and late recovery; global-limit changes versus consumed/reserved capacity. | OPEN-014; management workflow and purchase recovery. |
-| Return and delivery evidence | Required evidence, inspection exceptions/disposition, corrections, partial contents/replacement-parcel handling and late-arrival resolution. | OPEN-006/007, GAP-EXP-003; staff decisions and customer remedies. |
+| Return and delivery evidence | Structured evidence/no-upload and no-discretionary-exception policies are selected under DEC-165/166. Detailed evidence validation, factual corrections/disputes, resale criteria/disposition, partial contents/replacement-parcel handling and late-arrival resolution remain. | OPEN-006/007, GAP-EXP-003; staff decisions and customer remedies. |
 | Access and recovery | Code/session/attempt policy, exceptional linking, initial staff setup and controlled owner recovery. | OPEN-011/012 and GAP-EXP-002/005; normal identity and lockout journeys. |
 | Notification preferences | Guest/account scope, in-flight mute, changed recipient and unmute/backlog/retention behavior. | OPEN-015, GAP-EXP-009; permitted customer communications. |
 | Demonstration policy and content | Activity/retirement meaning, synthetic scenarios and guide progression; exact sample catalog/stock/assets. | OPEN-002/003 and GAP-EXP-007; repeatable recruiter experience. Content can be drafted without a new decision for each fictional product. |
@@ -40,7 +43,7 @@ Supported search vocabulary/ties and evaluation fixtures, forms/navigation/acces
 ## Completion checklist
 
 - [x] Consolidate the accepted scope, shared business meanings and capability/journey mapping.
-- [x] Record the six answered administration/calculation/cancellation choices and their canonical policies.
+- [x] Record the eleven answered administration/calculation/cancellation/promotion/exchange/evidence choices and their canonical policies.
 - [ ] Resolve remaining material policy groups and update the decision/rule/domain/workflow/permission/screen sources together.
 - [ ] Review normal, denied, pending, success and necessary recovery outcomes, with concrete money/quantity examples.
 - [ ] Complete/review business inputs for UI/UX and shared data/contracts, then satisfy DEC-150 before application coding.

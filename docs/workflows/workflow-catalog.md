@@ -208,7 +208,7 @@ flowchart TD
 
 **Actors and preconditions:** customer accepts a replacement after authorized return and passed inspection; operations/admin coordinates the case.
 
-1. Offer same-product variants. Present original net paid credit, replacement value and separate delivery/tax components for review.
+1. Offer same-product variants. Present original net paid item and recorded tax credit, replacement item/tax and separate customer-paid delivery/tax for review under DEC-163; accept no new promotion.
 2. Obtain customer quote acceptance, then reserve the exact replacement before collecting extra payment.
 3. If extra payment is due, verify it within the fixed 15-minute hold. If no extra payment is due but difference-refund approval is required, use the fixed 24-hour hold.
 4. Commit stock and verify any required extra payment; obtain different-administrator approval of any required difference refund.

@@ -88,7 +88,7 @@ Standard change-of-mind returns retain original outbound delivery and customer-p
 
 Exchange holds last 15 minutes when extra payment is due, or 24 hours when no extra payment is due but difference-refund approval is required. Expiry releases the uncommitted replacement stock and keeps the case open. An approved difference refund can complete separately after replacement dispatch gates are satisfied. Late extra-payment compensation covers only that extra payment when the exact replacement cannot be recovered. Returned goods enter saleable stock only after a separate audited resale check.
 
-Exact cent allocation and connected recovery mechanics remain design tasks; this summary introduces no new rounding rule.
+Discount/tax cent allocation and percentage-target rounding follow DEC-159/160/162; first-exchange settlement follows DEC-163 and admitted promotion terms follow DEC-164. Connected execution/recovery contracts remain design tasks.
 
 ## EDI conformance requirement
 
@@ -162,7 +162,7 @@ Review these related presentation choices together rather than opening an indivi
 
 These proposals do not alter the confirmed product scope or authorize bypassing normal account/staff controls. Exact sample credentials, assets, record contents and guide progress can be drafted during design.
 
-DEC-156 through DEC-161 now select catalog lifecycle, administrator ordinary stock authority, controlled other-staff management, proportional discount distribution, per-line/delivery tax rounding and protected unresolved-payment cancellation. Follow the [business completion review](business-review-and-open-decisions.md), [management policies](administration-and-stock-policies.md) and [money/cancellation policies](money-allocation-and-cancellation-policies.md). Remaining policy choices are explicit; the business phase is not yet complete.
+DEC-156 through DEC-161 now select catalog lifecycle, administrator ordinary stock authority, controlled other-staff management, proportional discount distribution, per-line/delivery tax rounding and protected unresolved-payment cancellation. Follow the [business completion review](business-review-and-open-decisions.md), [management policies](administration-and-stock-policies.md) and [money/cancellation policies](money-allocation-and-cancellation-policies.md). DEC-162 through DEC-164 additionally fix percentage discount-target rounding, original item/tax exchange credit without new promotions, and admitted promotion eligibility during edits/late recovery within current capacity. DEC-165/166 add [structured return evidence without file uploads and no discretionary deadline/condition exceptions](return-evidence-and-eligibility-policy.md). Remaining policy choices are explicit; the business phase is not yet complete.
 
 ## Next documentation step
 

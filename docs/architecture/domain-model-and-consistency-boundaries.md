@@ -52,7 +52,7 @@ The coordinator records its next required action before sending it, associates r
 | Eligibility and financial value | Ordering/After-sales establish eligible components; Payments separately reserves the remaining refundable value against prior and pending operations. Rounding/component allocation requires the shared dictionary, not an invented arithmetic default. |
 | Business outcome and notification | Owner decision/publication intent is durable together; delayed or failed notification never reverses the business outcome. |
 
-The [shared business money/cancellation policy](../business/money-allocation-and-cancellation-policies.md) now defines accepted discount/unit distribution, line/delivery tax rounding and protected unresolved-payment cancellation under DEC-159 through DEC-161. Percentage-target/exchange amounts and concrete schemas/contracts remain separate.
+The [shared business money/cancellation policy](../business/money-allocation-and-cancellation-policies.md) now defines accepted discount/unit distribution, line/delivery tax rounding and protected unresolved-payment cancellation under DEC-159 through DEC-161. DEC-162/163 now select percentage-target rounding and first-exchange item/tax/no-new-code policy; DEC-164 preserves admitted promotion eligibility within capacity. Concrete schemas/contracts and repeat-adjustment lineage remain separate.
 
 ## Persistence and lifecycle distinctions
 

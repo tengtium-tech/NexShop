@@ -65,7 +65,7 @@ Use these meanings consistently across workflows, screens and implementation bra
 | Inspection | Recorded condition/evidence assessment of received goods. | Refund eligibility and separate resale eligibility are distinct findings. |
 | Resale check | Separate audited decision that eligible returned units may re-enter saleable stock. | Operations/admin may perform this narrow action; it is not ordinary stock-management authority. |
 | Exchange | Same-product variant replacement following accepted inspection/quote/stock/financial gates. | No unrelated-product swap or store-credit balance. |
-| Original-item credit | Original net paid item value used in exchange valuation. | Not new payment, a new promotion or reusable wallet credit. |
+| Original-item credit | Original eligible net paid item value plus its recorded tax used in exchange settlement; keep both components visible. | Not new payment, a new promotion or reusable wallet credit. |
 | Delivery finding | Staff's evidence-based conclusion about loss/non-receipt. | A timely customer report alone is not confirmation. |
 | Remedy | Authorized replacement/refund resolution for an eligible case. | Prior/pending remedies must prevent duplicate quantities/value. |
 | Commerce notification | Recipient-scoped message about an actual recorded milestone. | Failed delivery never completes or repeats the commerce action. |

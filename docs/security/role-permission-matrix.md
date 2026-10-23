@@ -65,7 +65,7 @@ Technical compensation is a separate system policy with narrowly defined eligibi
 | PERM-030 | Manage products/variants | Read public facts only | Read public facts only | No editing grant | Create/edit draft, activate, archive/restore scoped catalog | DEC-156 selects lifecycle; no permanent deletion. Forms/assets/data details remain GAP-EXP-001/006; INT-030, WF-CAT-002. |
 | PERM-031 | Manage prices/availability | Read public facts only | Read public facts only | No editing grant | Manage current catalog/prices and confirmed lifecycle | Accepted terms preserved; DEC-156 lifecycle applies; no permanent deletion; INT-031, FR-CAT-004. |
 | PERM-032 | General stock management | View public availability only | View public availability only | No general adjustment grant; PERM-026 is narrow | Ordinary stock receipts/corrections with reason/audit (DEC-157) | No bypass of reservations or double restocking; INT-032, OPEN-001/003; separate resale scope retained. |
-| PERM-033 | Manage promotion codes/rules | Apply one eligible code at checkout | Same | View applied discounts on scoped orders only | Create/change/activate/disable with audit | Supported rules/history only; exact edit/usage transitions remain open; INT-033, FR-ACC-028. |
+| PERM-033 | Manage promotion codes/rules | Apply one eligible code at checkout | Same | View applied discounts on scoped orders only | Create/change/activate/disable with audit | Supported rules/history only; DEC-164 preserves admitted eligibility and consumed-plus-held capacity; exact edit/admission contracts remain open; INT-033, FR-ACC-028. |
 | PERM-034 | Manage staff access | Invitee journey only | Invitee journey only | No management grant | Invite and manage other staff roles/suspension/restoration (DEC-158) | Real demo invitations disabled; no self role/suspension change or last-active-admin removal; owner recovery remains separate; INT-034, FR-ACC-020. |
 | PERM-035 | Last-administrator lockout recovery | No application grant | No application grant | No application grant | No self-authorized bypass | Separate deployment-owner procedure missing; no new dashboard role/screen; INT-035, FR-ACC-024. |
 
@@ -81,6 +81,8 @@ Technical compensation is a separate system policy with narrowly defined eligibi
 | PERM-041 | Inspect startup/status and retry | Project/status links and reconciled own-visit initialization only; no replay of purchase/refund actions or false readiness. INT-041. |
 
 Every demo role is barred from real staff invitations, global settings and other visits. Any later simulation of staff activation must be specified as synthetic; this matrix does not approve an invitation bypass or normal-staff authenticator bypass for demonstration access.
+
+DEC-165/166 require structured return/fault details without file uploads and deny discretionary return-policy deadline/condition exceptions to both staff roles. Staff authorization/inspection and different-administrator refund approval remain separate. See [return eligibility policy](../business/return-evidence-and-eligibility-policy.md).
 
 ## Authorization review checks
 

@@ -54,6 +54,8 @@ Stock admission is all-or-nothing for the confirmed purchase. If any requested l
 | FR-CHK-030 | Preserve the accepted original-order delivery address. A different address requires eligible cancellation and a separately reviewed/admitted new order, rather than modifying the accepted purchase or transferring its holds and terms. |
 | FR-CHK-031 | Preserve proportional eligible-item discount allocations, largest-remainder leftover cents/deterministic order and accepted per-unit shares under DEC-159. |
 | FR-CHK-032 | Apply illustrative 8% tax and round each net item line/customer-paid delivery separately to nearest cent with half cents up; preserve component/unit totals for refunds under DEC-160. |
+| FR-CHK-033 | Round the percentage item-discount target to nearest cent with exact half cents up, cap at eligible subtotal and apply the preserved proportional allocation under DEC-162. |
+| FR-CHK-034 | Promotion edits/disabling apply to new admission; valid holds keep original terms/deadlines. Eligible late recovery honors admitted eligibility only within current capacity. Reject limits below consumed plus active-held uses; failed late capacity follows qualifying compensation (DEC-164). |
 
 ## Demonstration totals and promotion codes
 
@@ -69,7 +71,7 @@ Support optional start/end times, minimum eligible item spend, eligible products
 
 Store administrators alone create, change, activate, or disable codes and their rules. Audit the administrator, affected promotion, action, changes, and outcome without secrets. Operations may view applied discounts on authorized orders but cannot manage promotions, even by changing a role label or submitting a management request directly. Demonstration administration stays within the visitor's authorized synthetic workspace and cannot affect another visit or global settings. See [access and identity](access-and-identity.md).
 
-Revalidate configured rules at authoritative purchase admission, including when concurrent purchases compete for a limited code. Promotion edits do not erase accepted order snapshots or recorded usage/audit history. Detailed late-payment and rule-edit recovery remains separate from normal admission.
+Revalidate configured rules at authoritative purchase admission, including when concurrent purchases compete for a limited code. Promotion edits do not erase accepted order snapshots or recorded usage/audit history. DEC-164 preserves admitted eligibility for valid holds and eligible late recovery while new admissions use current rules. A limit change cannot fall below consumed uses plus active holds. See [promotion changes and admitted terms](../business/money-allocation-and-cancellation-policies.md#promotion-changes-and-admitted-terms).
 
 ### Limited redemption lifecycle
 
@@ -89,15 +91,15 @@ For a normal purchase, the calculation order is:
 4. Calculate illustrative test tax on those components and present item subtotal, item discount, net items, delivery, test tax, and final USD total for review.
 5. On acceptance, preserve component amounts and allocations for the matching test payment and later adjustments.
 
-For example, $100.00 of items with a ten-percent item discount produces $90.00 net items. With $5.00 customer-paid delivery, illustrative test tax is $7.60 and the total is $102.60. This example does not choose a cent-rounding or per-unit allocation algorithm.
+For example, $100.00 of items with a ten-percent item discount produces $90.00 net items. With $5.00 customer-paid delivery, illustrative test tax is $7.60 and the total is $102.60. DEC-159/160/162 specify proportional allocation and separate line/delivery tax rounding, including half-up percentage target rounding before distribution.
 
-Do not produce negative item amounts or charge client-supplied totals. Detailed code time boundaries/product mapping, rule-edit and partial recovery races, cent rounding, per-unit remainder allocation, and repeat/exchange eligibility remain open. Shared expiry, late-quota recovery/compensation, and zero-total acceptance are confirmed alongside the minimum and normal promotion lifecycle. Tax/discount rules are shared product behavior and do not select a paid service or provider.
+Do not produce negative item amounts or charge client-supplied totals. Exact code time boundaries/product mapping, concurrent edit/admission contracts, partial recovery and repeat-exchange lineage remain open. DEC-159/160/162 through DEC-164 now select rounding/allocation, first-exchange settlement and admitted promotion terms. Shared expiry, late-quota recovery/compensation, and zero-total acceptance are confirmed alongside the minimum and normal promotion lifecycle. Tax/discount rules are shared product behavior and do not select a paid service or provider.
 
 ### Refund and exchange implications
 
 Use accepted original net item, discount, delivery, and associated test-tax amounts when refunding eligible components. Refund associated accepted tax when its component is refunded; retaining original delivery also retains its associated tax. Do not re-run current catalog prices, promotion thresholds, or edited rules to increase retained items' prices or invent an original refund amount. Prior refunds and per-unit allocations must prevent duplicate value/tax credits.
 
-Replacement quotes use the illustrative policy and the confirmed customer/store delivery responsibility. Original-item credit is exchange valuation, not another promotion or a store-credit balance. Detailed exchange tax offsets, replacement promotion eligibility, and unit-level rounding require explicit design before implementation. See [cancellation and refunds](cancellation-and-refunds.md) and [returns and exchanges](returns-and-exchanges.md).
+Replacement quotes use the illustrative policy and the confirmed customer/store delivery responsibility. Original-item credit is exchange valuation, not another promotion or a store-credit balance. DEC-163 credits original eligible net item value plus recorded tax, retains identical-variant item/tax values and uses current price/new illustrative tax for another same-product variant. No new code or repeated original discount applies. Original outbound delivery stays outside this item credit; replacement delivery/tax follows confirmed responsibility. See the [reviewed settlement examples](../business/money-allocation-and-cancellation-policies.md#exchange-quote-and-settlement). See [cancellation and refunds](cancellation-and-refunds.md) and [returns and exchanges](returns-and-exchanges.md).
 
 ## WF-CHK-001: review and confirm a purchase
 
@@ -171,7 +173,7 @@ Customer self-service cancellation ends when packing starts. Later requests requ
 
 Whole-order, selected-item, and partial-quantity cancellation are supported under the same cutoffs. Preserve uncancelled quantities and the purchase history. The original full-order late-payment recovery path must not restore explicitly cancelled quantities. Exact partial-cancellation payment adjustments and recovery eligibility remain open; reconcile conflicting outcomes rather than guessing a revised payment or fulfillment.
 
-Approved refunds use the original test payment method, with no store credit. Approved whole-order cancellation before dispatch refunds the full actual paid amount, including original delivery and associated test tax, without a cancellation fee. Partial pre-dispatch cancellation refunds cancelled units at original net paid prices plus associated test tax, retaining delivery while items remain and preserving retained prices. Accepted change-of-mind returns refund original net paid item amounts and associated test tax without outbound delivery. Confirmed-fault refunds use affected original net item amounts and associated test tax, refunding original delivery only if all purchased items qualify. Reconcile prior refunds and preserve the ordinary approval workflow. Detailed allocation remains open; see [cancellation and refunds](cancellation-and-refunds.md).
+Approved refunds use the original test payment method, with no store credit. Approved whole-order cancellation before dispatch refunds the full actual paid amount, including original delivery and associated test tax, without a cancellation fee. Partial pre-dispatch cancellation refunds cancelled units at original net paid prices plus associated test tax, retaining delivery while items remain and preserving retained prices. Accepted change-of-mind returns refund original net paid item amounts and associated test tax without outbound delivery. Confirmed-fault refunds use affected original net item amounts and associated test tax, refunding original delivery only if all purchased items qualify. Reconcile prior refunds and preserve the ordinary approval workflow. Accepted allocation follows DEC-159/160/162/163; detailed execution and remaining case lineage still require design; see [cancellation and refunds](cancellation-and-refunds.md).
 
 ## Verification catalog
 
@@ -213,10 +215,14 @@ The following are planned cases, not executed tests:
 - **TV-CHK-034:** Client amount manipulation, retry, unknown admission, or stale expiry cannot bypass zero-total gates, duplicate acceptance, or release its committed resources; no captured funds means no fabricated monetary refund.
 - **TV-CHK-035:** A changed address before acceptance refreshes delivery eligibility and totals for review; after acceptance, profile/staff edits cannot change that order, and cancel/reorder must pass existing cutoffs and new admission without duplicate payment or inherited holds.
 
+- **TV-CHK-036:** Percentage target half-up rounding precedes cap/distribution: 10% of $0.05 accepts a $0.01 discount, preserving net/unit sums.
+- **TV-CHK-037:** Editing/disabling preserves valid admitted holds and original deadlines; new admission uses changed rules, and late recovery honors admitted eligibility only with current capacity and no protected-cancellation conflict.
+- **TV-CHK-038:** Reject a limit below consumed uses plus active holds, including competing changes; exhausted late capacity cannot increase the accepted price, exceed the limit or both fulfill and compensate.
+
 The shared [checkout/payment collaboration draft](../architecture/checkout-and-payment-collaboration.md) maps BW-006 and these requirements to adopted service owners, three sequence views, recovery checkpoints and planned verification. It preserves the confirmed rules above; OPEN-004/014, detailed contracts and actual execution remain unfinished.
 
-The [shared money/cancellation policy](../business/money-allocation-and-cancellation-policies.md) now fixes discount distribution, line/delivery tax rounding and protected pending-payment cancellation under DEC-159 through DEC-161. Remaining percentage target, promotion-edit and exchange component choices are identified separately rather than treating every allocation as unresolved.
+The [shared money/cancellation policy](../business/money-allocation-and-cancellation-policies.md) now fixes discount distribution, line/delivery tax rounding and protected pending-payment cancellation under DEC-159 through DEC-161. DEC-162 through DEC-164 now close percentage target rounding, first-exchange item/tax/no-new-code policy and admitted promotion terms; detailed contracts and remaining case exceptions stay explicit.
 
 ## Next decisions
 
-Define detailed states, rule-edit/partial recovery races, quote validity, exact promotion time/product mapping, monetary allocations, stock consumption, return evidence/exceptions, and exchange tax/settlement. Shared fifteen-minute expiry, combined late stock/promotion recovery and qualified compensation, and zero-total acceptance are confirmed alongside existing rules. Further compensation reasons require explicit policy. Concrete provider behavior belongs on implementation branches after validation.
+Define detailed states, concurrent edit/admission and partial recovery contracts, quote validity, exact promotion time/product mapping, stock consumption, return evidence/exceptions and repeat-exchange/payment lineage. Shared fifteen-minute expiry, combined late stock/promotion recovery and qualified compensation, and zero-total acceptance are confirmed alongside existing rules. Further compensation reasons require explicit policy. Concrete provider behavior belongs on implementation branches after validation.
