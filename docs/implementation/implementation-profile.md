@@ -4,7 +4,7 @@ Branch: `nexshop-react-csharp` | Created October 2026 | Status: documentation an
 
 ## Selected implementation
 
-React is the selected frontend and C# the selected backend for the first NexShop implementation. This profile records technology choices, candidate services and verification evidence. Application development and deployment remain pending.
+React is the selected frontend and C# the selected backend for the first NexShop implementation. This profile records technology choices, the shared service baseline and verification evidence. Application development and deployment remain pending.
 
 | Area | Selection | Status |
 | --- | --- | --- |
@@ -24,9 +24,9 @@ Component architecture choices remain pending; Clean Architecture is not automat
 
 `main` owns shared product requirements, decision identifiers, business workflows, and accepted service contracts. This branch is intended to implement those requirements; its documentation records technology choices, configuration plans, provider research and any measured results. Bring applicable shared changes into this branch and record compatibility gaps. Do not merge branch-specific technology decisions into the shared baseline.
 
-The shared [bounded-context and service-boundary draft](../architecture/bounded-contexts-and-service-boundaries.md) replaces the earlier abbreviated candidate list with twelve proposed contexts grouped into ten candidate services. It maps authoritative ownership and all thirteen journey handoffs; the grouping, coordinators and purchase-unit/financial guards remain under review. This branch has not committed to ten hosted resources, a gateway/worker topology or a provider allocation. Verify the reviewed microservices design against the strict $0/no-card and startup/capacity requirements during the deferred hosting proof. Internal component architecture choices remain pending under DEC-152.
+The shared [bounded-context and service-boundary baseline](../architecture/bounded-contexts-and-service-boundaries.md) adopts twelve contexts grouped into ten independently deployable service responsibilities under DEC-153 through DEC-155. Catalog/discovery share SVC-003 and ordering/promotions share SVC-006 while preserving distinct context models. Authoritative ownership, coordinators and purchase-unit/financial guard responsibilities are adopted; their detailed algorithms, invariants and contracts remain unfinished. A later boundary split or merge requires an updated shared decision. This branch has not committed to ten hosted resources, a gateway/worker topology or a provider allocation. Verify the microservices design against the strict $0/no-card and startup/capacity requirements during the deferred hosting proof. Internal component architecture choices remain pending under DEC-152.
 
-Services own their data; another service must not access it directly. Shared contracts must define immediate decisions, versioned asynchronous facts and recovery behavior before implementation. Neither this profile nor the boundary draft creates those contracts or verifies service isolation.
+Services own their data; another service must not access it directly. Shared contracts must define immediate decisions, versioned asynchronous facts and recovery behavior before implementation. Neither this profile nor acceptance of the boundary baseline creates those contracts or verifies service isolation.
 
 ## Supporting technology candidates
 
