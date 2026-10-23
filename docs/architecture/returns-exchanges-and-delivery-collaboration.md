@@ -33,11 +33,11 @@ sequenceDiagram
     end
 ```
 
-Use the inclusive 30 elapsed days from recorded delivery for standard requests and delivered-item fault reports. Authorized return carrier handover is within 14 days of authorization; later transit does not make timely handover late. Preserve handover, receipt and inspection as distinct evidence. Deadline boundaries use authoritative recorded instants, not the visitor's timezone. Correction/exception evidence remains OPEN-006/007 rather than an implicit override.
+Use the inclusive 30 elapsed days from recorded delivery for standard requests and delivered-item fault reports. Authorized return carrier handover is within 14 days of authorization; later transit does not make timely handover late. Preserve handover, receipt and inspection as distinct evidence. Deadline boundaries use authoritative recorded instants, not the visitor's timezone. DEC-165 requires structured reason/items/quantities/description and staff findings without file uploads; DEC-166 permits no discretionary deadline/condition exception. Controlled factual corrections and evidence validation remain OPEN-006/007.
 
 Standard change-of-mind inspection permits reasonable tryout when undamaged with required accessories; confirmed faults use their own evidence/condition rules. Customer bears standard return postage; the store bears confirmed-fault return postage. Refund components and original delivery treatment follow the existing [return/refund policies](../domains/returns-and-exchanges.md), not current catalog prices. Accepted resolution routes to an ordinary refund or exchange; no live return-label purchase is introduced.
 
-After-sales records the separate resale decision; Inventory conditionally credits eligible quantity once against that decision/reference. Repeated receipt/inspection/resale facts cannot each credit stock. Unsaleable disposition, inspection exceptions and exact evidence requirements remain business inputs. A failed adjustment acknowledgement is reconciled with Inventory rather than reissued as a new receipt.
+After-sales records the separate resale decision; Inventory conditionally credits eligible quantity once against that decision/reference. Repeated receipt/inspection/resale facts cannot each credit stock. Unsaleable disposition, detailed resale criteria and evidence validation/correction remain business inputs. DEC-165/166 fix structured evidence and no discretionary deadline/condition exceptions. A failed adjustment acknowledgement is reconciled with Inventory rather than reissued as a new receipt.
 
 ## Exchange admission, settlement and dispatch
 
@@ -68,7 +68,7 @@ sequenceDiagram
     C-->>Customer: Actual replacement and separate refund progress
 ```
 
-These success-path arrows are conditional: no dispatch from an unknown or expired allocation, unverified extra payment or unapproved required refund. Same variant has no item-price difference; another variant of the same product credits original net paid item value against the accepted replacement price. Customer-paid replacement delivery for change of mind and store-covered confirmed-fault delivery remain separate accepted quote components. Tax offsets, exact allocations and quote validity remain OPEN-006/014.
+These success-path arrows are conditional: no dispatch from an unknown or expired allocation, unverified extra payment or unapproved required refund. Same variant has no item-price difference; another variant of the same product credits original net paid item value against the accepted replacement price. Customer-paid replacement delivery for change of mind and store-covered confirmed-fault delivery remain separate accepted quote components. DEC-163 adds recorded original item tax to the credit, retains identical-variant item/tax values and applies new illustrative tax to another variant, with no new promotion. See the [settlement policy](../business/money-allocation-and-cancellation-policies.md#exchange-quote-and-settlement). Quote validity, repeat lineage and concrete contracts remain OPEN-006/014.
 
 | Settlement path | Hold / gate | Recovery boundary |
 | --- | --- | --- |
@@ -119,4 +119,4 @@ If the original arrives late, record it and stop additional duplicate remedy wor
 
 Use the existing BW-009/010/011 VC cases, domain TV requirements and LC-006 through LC-009/011 mappings in the [verification matrix](../traceability/workflow-verification-matrix.md). Required fault-injection scenarios include overlapping partial claims, duplicate receipt/restock, changed quote, expired/partially committed replacement, late extra payment, distinct refund approver, lost dispatch/refund acknowledgement and late original arrival. These are planned checks, not executed tests.
 
-Concrete evidence validation, inspection/override rules, quote/tax allocations, exact exceptional lineage and permitted staff corrections remain GAP-EXP-003/004 and OPEN-006/007/014. [Reliability](messaging-reliability-and-recovery.md), [refund collaboration](refund-and-notification-collaboration.md) and [consistency boundaries](domain-model-and-consistency-boundaries.md) specify the common protocol without inventing those policies.
+First-exchange monetary policy follows DEC-163. DEC-165/166 fix structured evidence without uploads and no discretionary deadline/condition exceptions. Concrete evidence validation/correction, quote fields, exact exceptional lineage and permitted staff corrections remain GAP-EXP-003/004 and OPEN-006/007/014. [Reliability](messaging-reliability-and-recovery.md), [refund collaboration](refund-and-notification-collaboration.md) and [consistency boundaries](domain-model-and-consistency-boundaries.md) specify the common protocol without inventing those policies.
