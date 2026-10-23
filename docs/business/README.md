@@ -1,6 +1,6 @@
 # Business requirements
 
-Version 0.1 | October 2026 | Status: business completion in progress; eleven administration/calculation/cancellation/promotion/exchange/evidence choices recorded, remaining material policies awaiting decisions.
+Version 0.1 | October 2026 | Status: business completion in progress; thirteen administration/calculation/cancellation/promotion/exchange/evidence/notification choices recorded, remaining material policies awaiting decisions.
 
 This area answers how the store operates independently of runtime, database, deployment or transport details.
 
@@ -13,7 +13,8 @@ This area answers how the store operates independently of runtime, database, dep
 | [Administration and stock policies](administration-and-stock-policies.md) | Confirmed lifecycle, ordinary stock authority and controlled staff management tasks |
 | [Money allocation and cancellation policies](money-allocation-and-cancellation-policies.md) | Confirmed discount/tax rounding and allocation, exchange settlement, admitted promotion terms and protected unresolved-payment cancellation |
 | [Return evidence and eligibility](return-evidence-and-eligibility-policy.md) | Structured submission/inspection information, no uploads and no discretionary policy exceptions |
-| [Business review and open decisions](business-review-and-open-decisions.md) | Current completion status, eleven decisions and remaining material policy groups |
+| [Customer notification policy](../domains/customer-notifications.md#preference-scope-and-sending-boundary) | Account-wide customer/per-order guest commerce preferences, pre-send checks and no catch-up on re-enable |
+| [Business review and open decisions](business-review-and-open-decisions.md) | Current completion status, thirteen decisions and remaining material policy groups |
 | [Product specification](product-specification.md) | Actors, commerce scope, entry experience and confirmed requirements |
 | [Business rules](business-rules.md) | Shared policies for shopping, money, stock and post-purchase work |
 | [Business-area catalog](../domains/domain-catalog.md) | Documentation grouping and current coverage for each commerce area |

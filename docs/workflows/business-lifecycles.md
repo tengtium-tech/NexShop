@@ -232,7 +232,7 @@ Workflows: [BW-013](journeys/bw-013.md).
 | Failed / uncertain notification | Notification reconciliation | Bounded future delivery design | Never replay payment/refund/dispatch to recreate an update. |
 | Any notification link | Current authorized business progress | Customer access check | Late content cannot regress the authoritative state. |
 
-No guaranteed delivery time or read receipt is claimed. Event/recipient mappings, in-flight preference cutoff and retention remain OPEN-015.
+No guaranteed delivery time or read receipt is claimed. DEC-167/168 fix account-wide customer/per-order verified-guest scope, pre-send preference checks and future-only resumption without catch-up or recall after handoff. Event/recipient mappings, concurrent preference/handoff contracts and retention remain OPEN-015.
 
 ## Boundary for completion
 

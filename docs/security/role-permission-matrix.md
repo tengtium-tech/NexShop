@@ -39,7 +39,7 @@ Public shopping is available without staff authority; a staff persona using the 
 | PERM-016 | Request return/fault remedy | Eligible proved units | Eligible own units | Staff review uses PERM-025 | Staff review uses PERM-025 | Request is not authorization/inspection/refund; INT-016, BW-009. |
 | PERM-017 | Select/accept exchange quote | Eligible proved case | Eligible own case | Prepare permitted case work; quote authority detail open | Same | Customer acceptance does not replace stock/payment/refund gates; INT-017, BW-010. |
 | PERM-018 | Report non-delivery | Proved order within deadline | Own order within deadline | Investigation uses PERM-027 | Investigation uses PERM-027 | Report is not confirmed loss; INT-018, BW-011. |
-| PERM-019 | View updates/mute commerce email | Own order scope; exact preference scope unresolved | Own context; exact preference scope unresolved | No customer preference override established | No customer preference override established | Requested proof/recovery separate; INT-019, BW-013, OPEN-015. |
+| PERM-019 | View updates/mute commerce email | Own proved guest order only (DEC-167) | Own account-wide setting (DEC-167) | No customer preference override established | No customer preference override established | Requested proof/recovery separate; pre-send check and no-backlog future resumption under DEC-168; INT-019, BW-013, OPEN-015. |
 
 ## Staff-task authority
 
