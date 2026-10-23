@@ -24,7 +24,9 @@ Component architecture choices remain pending; Clean Architecture is not automat
 
 `main` owns shared product requirements, decision identifiers, business workflows, and accepted service contracts. This branch is intended to implement those requirements; its documentation records technology choices, configuration plans, provider research and any measured results. Bring applicable shared changes into this branch and record compatibility gaps. Do not merge branch-specific technology decisions into the shared baseline.
 
-Candidate service boundaries are Catalog, Basket, Orders, and Payments, with a gateway and supporting background processing. Inventory, shipping, and search ownership still require detailed design. Services own their data; another service must not access it directly. Use explicit contracts for immediate calls and versioned messages for asynchronous business workflows.
+The shared [bounded-context and service-boundary draft](../architecture/bounded-contexts-and-service-boundaries.md) replaces the earlier abbreviated candidate list with twelve proposed contexts grouped into ten candidate services. It maps authoritative ownership and all thirteen journey handoffs; the grouping, coordinators and purchase-unit/financial guards remain under review. This branch has not committed to ten hosted resources, a gateway/worker topology or a provider allocation. Verify the reviewed microservices design against the strict $0/no-card and startup/capacity requirements during the deferred hosting proof. Internal component architecture choices remain pending under DEC-152.
+
+Services own their data; another service must not access it directly. Shared contracts must define immediate decisions, versioned asynchronous facts and recovery behavior before implementation. Neither this profile nor the boundary draft creates those contracts or verifies service isolation.
 
 ## Supporting technology candidates
 
