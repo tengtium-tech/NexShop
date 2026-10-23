@@ -17,4 +17,3 @@ Preserve common business meanings across variants. JSON is the selected service 
 Glossary/data dictionary, required-field mappings, money/quantity representations, API/event catalogs, errors and compatibility rules remain to be written. Internal database columns and concrete implementations are not selected here.
 
 Use the [documentation structure](../project/documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
-

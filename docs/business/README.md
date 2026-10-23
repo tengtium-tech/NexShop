@@ -17,4 +17,3 @@ This area answers how the store operates independently of runtime, database, dep
 The business glossary/capability map and more precise area boundaries are later substantive deliverables. Existing product rules remain authoritative.
 
 Use the [documentation structure](../project/documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
-

@@ -61,4 +61,3 @@ An implementation branch keeps its concrete profile under `docs/implementation/`
 Use a neutral, professional tone focused on the product, decisions and evidence. State individual project ownership in the root README rather than repeating first-person claims throughout the documentation. Use explicit customer, staff and service actors in requirements and workflows. Distinguish planned work, completed documentation, implemented behavior and verified deployment.
 
 Create substantive documents when their content exists; do not populate the structure with blank templates. Preserve existing identifiers and links. Update affected indexes and traceability when adding or relocating canonical material. Record accepted decisions and mark proposals/open gates. Keep October 2026 month-only stamps and the existing publication requirements.
-

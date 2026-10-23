@@ -18,4 +18,3 @@ Connect customer, operations and administrator activity to observable business o
 The journey package is drafted for review. Full per-area and cross-service orchestration coverage remains incomplete; technical sequence and recovery contracts are later work.
 
 Use the [documentation structure](../project/documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
-

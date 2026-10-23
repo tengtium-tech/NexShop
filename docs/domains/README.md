@@ -32,4 +32,3 @@ These specifications remain drafts with their recorded review/design gates. A do
 These groupings are a documentation scaffold, not an approved count of deployable microservices. Each area still needs reviewed ownership boundaries, glossary/records and later contract/data mappings.
 
 Use the [documentation structure](../project/documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
-

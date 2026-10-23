@@ -101,4 +101,3 @@ The sources are repository-native Mermaid files. Rendered SVGs are provided besi
 ## Review and execution status
 
 All workflow pages are drafted for business review; none is labelled approved or implemented. Specific OPEN gates remain in the pages/register. Proposed lifecycle labels require consistency review and do not decide wire values. Implementation branches must later record actual VC/AS/domain-TV results with revision, environment and evidence. Failed/unknown outcomes cannot be replaced by a planning pass mark.
-

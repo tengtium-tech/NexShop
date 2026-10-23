@@ -17,4 +17,3 @@ Make shared identity/session scope, authorization, audit, reliable asynchronous 
 Concrete event publication/consumption, retry/dead-letter/reconciliation policies, service identity and correlation conventions still need design. Do not describe general requirements as a finished platform.
 
 Use the [documentation structure](../project/documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
-

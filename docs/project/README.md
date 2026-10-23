@@ -17,4 +17,3 @@ Purpose, scope, actors, budget, decisions and delivery constraints establish the
 Keep scope, phased milestones and confirmed decisions distinct. Whole-system readiness cannot be inferred from a completed writing task.
 
 Use the [documentation structure](documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
-

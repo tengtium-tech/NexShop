@@ -17,4 +17,3 @@ Keep the shared baseline, implementation work and recruiter publication evidence
 Source/docs/boards remain private until the agreed recruiter-ready release. Issues stay open until their actual acceptance requirements are met; a navigation index or diagram is not a delivered application feature.
 
 Use the [documentation structure](../project/documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
-
