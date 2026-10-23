@@ -162,6 +162,8 @@ Review these related presentation choices together rather than opening an indivi
 
 These proposals do not alter the confirmed product scope or authorize bypassing normal account/staff controls. Exact sample credentials, assets, record contents and guide progress can be drafted during design.
 
+DEC-156 through DEC-161 now select catalog lifecycle, administrator ordinary stock authority, controlled other-staff management, proportional discount distribution, per-line/delivery tax rounding and protected unresolved-payment cancellation. Follow the [business completion review](business-review-and-open-decisions.md), [management policies](administration-and-stock-policies.md) and [money/cancellation policies](money-allocation-and-cancellation-policies.md). Remaining policy choices are explicit; the business phase is not yet complete.
+
 ## Next documentation step
 
 Current work is the shared [business rules](business-rules.md), [workflow catalog](../workflows/workflow-catalog.md) and [acceptance scenarios](../testing/acceptance-scenarios.md) under DEC-142. Review those before detailed architecture, data dictionaries, EDI semantic mappings and service contracts. Keep shared requirements and accepted contracts on main; put implementation-specific architecture/tools on their branch. Resolve blocking policy choices in grouped reviews and keep exact financial allocations explicit before implementing adjustments.

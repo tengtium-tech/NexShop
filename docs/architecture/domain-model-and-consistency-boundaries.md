@@ -12,7 +12,7 @@ This document refines the owners adopted under DEC-155 into conceptual consisten
 | --- | --- | --- |
 | Access | Account/staff identity; purpose-bound proof/recovery grant. | Use proof for its intended recipient/purpose once under its validity rules; normal staff activation/sign-in needs the required factors. An email reset cannot silently remove staff verification. |
 | Demonstration | Visit lifecycle and persona membership; owner-initialization progress. | One visitor cannot acquire another visit's data/personas; reset/expiry revokes old access and does not grant global administration. |
-| Catalog | Product/variant identity and current commercial facts; catalog revision. | Variant identity remains distinct; permitted current edits cannot rewrite accepted purchase history. Publication/deletion lifecycle is not invented here. |
+| Catalog | Product/variant identity and current commercial facts; catalog revision. | Variant identity remains distinct; permitted current edits cannot rewrite accepted purchase history. Draft/active/archive and reversible restoration follow DEC-156; permanent deletion is excluded. |
 | Discovery | Query/confirmed constraints and derived matching view. | Confirmed hard filters cannot be relaxed silently; displayed variant must qualify, explicit filter wins, ambiguous constraints require clarification and fallback is labeled. |
 | Inventory | Variant/location stock ledger and allocation operation. | Competing holds/commitments cannot exceed saleable availability; the same operation cannot credit/debit stock twice. Expiry affects only unused holds. |
 | Basket | Basket revision and merge operation bound to its source. | Add same-variant quantities once against the latest account version; never discard a guest source before successful durable saving. |
@@ -51,6 +51,8 @@ The coordinator records its next required action before sending it, associates r
 | Return/exchange and stock | Inspection/saleability is case evidence; Inventory applies the separate eligible adjustment or exact replacement allocation once. |
 | Eligibility and financial value | Ordering/After-sales establish eligible components; Payments separately reserves the remaining refundable value against prior and pending operations. Rounding/component allocation requires the shared dictionary, not an invented arithmetic default. |
 | Business outcome and notification | Owner decision/publication intent is durable together; delayed or failed notification never reverses the business outcome. |
+
+The [shared business money/cancellation policy](../business/money-allocation-and-cancellation-policies.md) now defines accepted discount/unit distribution, line/delivery tax rounding and protected unresolved-payment cancellation under DEC-159 through DEC-161. Percentage-target/exchange amounts and concrete schemas/contracts remain separate.
 
 ## Persistence and lifecycle distinctions
 

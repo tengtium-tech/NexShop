@@ -25,6 +25,7 @@ An accepted original order's address remains fixed (DEC-110 / PQA-113). A custom
 | FR-CAN-005 | Keep cancellation and refund outcomes separate. A cancelled paid order can still have a pending refund. |
 | FR-CAN-006 | Support whole-order, selected-item, and partial-quantity cancellation; preserve the uncancelled purchase and prevent cancellation beyond the remaining eligible quantities. |
 | FR-CAN-007 | Repeated or competing quantity-level requests cannot release stock, cancel units, or refund value more than once; preserve original purchase history and recorded adjustments. |
+| FR-CAN-008 | If a cancellation request passes the authoritative normal cutoff/staff gate while payment is unresolved, protect it and pause conflicting fulfillment. Reconcile the existing payment without another charge, then finalize cancellation and any ordinary approved refund; do not route it to late-recovery fulfillment or automatic technical compensation (DEC-161). |
 | FR-RFD-001 | Ordinary cancellation/return refunds may be prepared by operations staff or an administrator and require a different administrator's approval; no self-approval. |
 | FR-RFD-002 | Apply automatic technical compensation only under explicitly qualifying policy, with duplicate protection and an audit record; ordinary customer cancellation is not itself that exception. |
 | FR-RFD-003 | Verify payment/refund outcomes and reconcile uncertainty without duplicate refunds or refunds beyond the eligible unrefunded amount. |
@@ -34,6 +35,8 @@ An accepted original order's address remains fixed (DEC-110 / PQA-113). A custom
 | FR-RFD-007 | Accepted change-of-mind returns refund the accepted items at original net paid amounts plus associated test tax; retain original outbound delivery, even if all items are returned under that policy. |
 | FR-RFD-008 | Approved confirmed-fault refunds use affected original net paid item amounts plus associated test tax; retain original outbound delivery for partial fault refunds and refund it in full only if all purchased items qualify, reconciling prior refunds. |
 | FR-RFD-009 | For an approved whole-original-parcel loss/non-receipt refund, include remaining affected item, original outbound delivery, and associated illustrative-tax amounts actually paid; reconcile prior/pending refunds and retain ordinary distinct-administrator approval. |
+
+The [money/cancellation policy](../business/money-allocation-and-cancellation-policies.md) specifies accepted unit/line tax allocations and protected unresolved-payment cancellation. Original component history and remaining refundable value still govern all amounts.
 
 ## WF-CAN-001: cancel before packing
 

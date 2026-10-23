@@ -73,6 +73,8 @@ DEC-148 and DEC-149 confirm one staff workspace with role-based sections and ded
 | FR-ACC-045 | If another device changes the account basket before merge saving, recalculate against its latest state and retry without overwriting newer edits. Save the successful result once and show it for review; reconcile an uncertain previous merge before any new addition. |
 | FR-ACC-046 | If sign-in succeeds but basket merging cannot finish, keep the customer signed in and allow browsing. Show the merge problem and retry, preserve recoverable data, and block checkout until the merge is resolved. |
 | FR-ACC-047 | Present a login-first public demonstration entry with visible default or suggested sample credentials. Keep guest browsing, Guided demo and About this project accessible; sample-account access must preserve visitor isolation and normal account access rules. |
+| FR-ACC-048 | Administrators may invite, change roles and suspend/restore other staff with audit. Deny self-directed role/suspension changes and any change removing the last activated, unsuspended administrator under DEC-158. |
+| FR-ACC-049 | Staff restoration preserves required password/authenticator protection; invitations are not active administrators. Suspension removes staff authority without erasing history, while owner-recovery and exact session/execution rules remain separately specified. |
 
 ## Initial journey catalog
 

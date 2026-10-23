@@ -117,7 +117,7 @@ If a provisional release acknowledgement is lost, record cleanup as unresolved a
 
 ## SEQ-CHK-003: verified late success and qualifying compensation
 
-Use this path only for eligible reservation-expiry recovery. First reconcile the existing payment, stock, promotion and prior resolution. An intentionally cancelled, definitively declined, already compensated or conflicting-terminal purchase is not revived automatically. Delayed duplicate evidence for an already fulfilled-ready purchase reuses its recorded outcome.
+Use this path only for eligible reservation-expiry recovery. First reconcile the existing payment, stock, promotion and prior resolution. A purchase with a protected cancellation request, intentional cancellation, definitive decline, prior compensation or conflicting-terminal outcome is not revived automatically. Delayed duplicate evidence for an already fulfilled-ready purchase reuses its recorded outcome.
 
 ```mermaid
 sequenceDiagram
@@ -170,6 +170,8 @@ Ordering guards a single coherent resolution; Payments independently guards fina
 Recovery keeps the original order, variants, quantities, accepted prices and original promotion capacity requirement. No second charge, substituted item, reduced quantity, increased price, dropped discount or promotion-limit bypass is allowed. A valid already-recorded use is reused rather than consumed twice. Recovery allocation lifetimes, claim/version handling and partial finalization require explicit contracts; no second customer payment window is invented here.
 
 Automatic compensation is limited to the accepted checkout cases: verified late payment with definitively failed exact stock recovery or original promotion-capacity recovery, with fulfillment cancelled. Payments validates the policy evidence and refunds only eligible captured value not already refunded. A refund submission is not completion; an unknown refund is reconciled against the same operation. Any consumed promotion use stays consumed. Track allocation cleanup to a known result even if financial processing finishes first; do not declare the whole recovery complete while cleanup remains unknown. Other exceptions or ambiguous outcomes require review, not a new automatic-refund category. Ordinary customer/staff refund proposals still require a different administrator's approval.
+
+DEC-159/160 now define the accepted discount/unit allocation and line/delivery tax rounding in the [shared money policy](../business/money-allocation-and-cancellation-policies.md). Under DEC-161, inspect any protected cancellation request before advancing purchase readiness or late recovery: pause conflicting fulfillment, reconcile the same payment and resume ordinary cancellation/refund handling rather than reacquiring goods or inventing technical compensation.
 
 ## Recovery and observable outcomes
 

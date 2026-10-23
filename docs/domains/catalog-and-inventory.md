@@ -10,6 +10,8 @@ NexShop is one retailer selling physical tech accessories. Group related configu
 
 Each variant has its own stable sellable identifier, price, and stock. A product-page grouping is not a shared stock balance: selecting a different variant can change the price and availability. Basket and order lines must identify the selected variant so another configuration's stock is never consumed accidentally. Customer-facing identifier format and product-level price presentation remain open.
 
+Catalog lifecycle and administrator stock task rules are specified in the [shared administration policies](../business/administration-and-stock-policies.md) under DEC-156/157. Existing accepted orders/cases retain their references and terms when a product is archived; new admission is blocked.
+
 ## Initial sample catalog
 
 Use twenty-four fictional products with fictional brands across these six categories:
@@ -53,6 +55,7 @@ Do not accept backorders. Keep out-of-stock product information visible, but blo
 | FR-CAT-004 | Revalidate authoritative prices during checkout and show changed prices/totals for customer review before confirmation; do not silently use revised amounts. |
 | FR-CAT-005 | Prepare twenty-four fictional sample products across keyboards, mice, headsets, webcams, USB hubs, and chargers; count products separately from their sellable variants. |
 | FR-CAT-006 | Clearly label fictional sample products and keep their specifications, prices, and images consistent with the represented product and variant across catalog and search views. |
+| FR-CAT-007 | Administrators maintain draft/active/archived products and variants with reversible archive/restoration, active-parent saleability checks and preserved historical references; no permanent first-release deletion. Follow DEC-156 and the shared administration policy. |
 | FR-INV-001 | Use one stock location/pool for the first release, with separate variant balances. |
 | FR-INV-002 | Reserve stock at final Place order confirmation before completing payment, and prevent competing requests from overselling it. Checkout entry does not hold stock. |
 | FR-INV-003 | Release unpaid reservations after applicable failed-payment outcomes or at the fixed fifteen-minute deadline. Do not expire stock already committed to a verified paid order as though it were unpaid. |
@@ -67,6 +70,7 @@ Do not accept backorders. Keep out-of-stock product information visible, but blo
 | FR-INV-012 | Permit operations/admin restocking only for eligible received goods after a separate resale check; audit condition, saleability, quantity, and staff identity and prevent duplicate stock credit. |
 | FR-INV-013 | With no extra payment due, exchange stock awaiting required refund approval has a fixed twenty-four-hour limit from reservation, without refresh extension; release expired stock and keep the case open without completing a refund. |
 | FR-INV-014 | Protect accepted zero-total stock commitments from stale unpaid expiry; late paid checkout recovery must satisfy both exact stock and required promotion admission, or release provisional resources before qualifying compensation. |
+| FR-INV-015 | Restrict ordinary stock receipts/manual corrections to administrators with reason/audit and protected existing commitments. Operations retains only its confirmed fulfillment/separate inspected-return restocking authority under DEC-157. |
 
 ## Actors and ownership
 
