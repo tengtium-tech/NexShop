@@ -10,7 +10,7 @@ Keep the shared baseline, implementation work and recruiter publication evidence
 | --- | --- |
 | [Documentation and GitHub plan](../delivery/documentation-and-github-plan.md) | Milestones, boards, workflow and publication requirements |
 | [Specification completeness](../delivery/specification-completeness-review.md) | Written coverage versus unfinished business/design/evidence |
-| [Structure and coverage assessment](../delivery/documentation-coverage-assessment.md) | Reference audit, gaps and scope of the new structure |
+| [Structure and coverage assessment](../delivery/documentation-coverage-assessment.md) | Current coverage, gaps and scope of the documentation structure |
 
 ## Work still needed
 

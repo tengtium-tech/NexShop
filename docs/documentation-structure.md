@@ -4,7 +4,7 @@ Version 0.1 | October 2026 | Status: adopted navigation structure; content compl
 
 ## Purpose
 
-Establish a consistent project, business, workflow, domain, architecture, foundation, data/contract, experience, security, verification, operations, delivery and traceability structure before the detailed model and implementation work. The structure borrows the separation of concerns seen in the reference projects and is scaled to NexShop's accepted scope.
+Establish a consistent project, business, workflow, domain, architecture, foundation, data/contract, experience, security, verification, operations, delivery and traceability structure before the detailed model and implementation work. The structure follows NexShop's accepted scope and shared documentation responsibilities.
 
 A folder/index is not a completed specification. Existing discovery/product/delivery files remain the canonical detailed records at their current paths. The numbered section indexes map those records and explicitly identify missing work; this avoids breaking existing workflow/diagram/repository links during the structural pass.
 
@@ -31,7 +31,7 @@ A folder/index is not a completed specification. Existing discovery/product/deli
 
 Use the [business-area catalog](03-domains/domain-catalog.md) as the starting coverage map. Each future area specification follows the same pattern: purpose and exclusions; actors/actions; business records and vocabulary; rules/lifecycles/workflows; incoming/outgoing facts and authoritative sources; permissions/audit/consistency; experience/verification links; current status and unresolved gates.
 
-Area grouping is not service deployment design. Ten documentation areas do not imply ten backend services. Establish explicit shared ownership/collaboration boundaries before deciding service placement. A modular monolith's shared-process or cross-module database shortcuts are not permission for NexShop services to read another service's private data.
+Area grouping is not service deployment design. Ten documentation areas do not imply ten backend services. Establish explicit shared ownership/collaboration boundaries before deciding service placement. NexShop services access another service's private data through its owner-controlled contracts rather than direct database access.
 
 ## Whole-system coverage standard
 

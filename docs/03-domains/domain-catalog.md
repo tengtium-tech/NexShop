@@ -36,5 +36,5 @@ Catalog/discovery additionally uses [search rules](../product/search-and-discove
 7. Screens/notifications and verification links where applicable.
 8. Coverage status, unresolved material decisions and technical work deferred to the proper phase.
 
-JSON exchange and UBL business semantics are distinct. Future services own their private data, even where hosting resources are shared. This catalog does not import cross-module private-table access patterns from a modular monolith into NexShop.
+JSON exchange and UBL business semantics are distinct. Future services own their private data, even where hosting resources are shared. Cross-service collaboration uses explicit owner-controlled contracts rather than private-table access.
 

@@ -1,23 +1,12 @@
 # Documentation coverage assessment
 
-Version 0.1 | October 2026 | Status: structural comparison and gap assessment; whole-system documentation incomplete.
+Version 0.1 | October 2026 | Status: coverage and gap assessment; whole-system documentation incomplete.
 
 ## Conclusion
 
-NexShop's current workflow package is a structured draft of the principal commerce journeys. It is not the complete specification for the whole microservices system. The reference projects show the missing level of organization: business processes are connected to module boundaries, domain records/rules, application behavior, contracts, persistence/security concerns, verification and operations.
+NexShop's current workflow package is a structured draft of the principal commerce journeys. It is not the complete specification for the whole microservices system. Whole-system coverage requires business processes connected to module boundaries, domain records/rules, application behavior, contracts, persistence/security concerns, verification and operations.
 
 The [shared section structure](../documentation-structure.md) and [business-area catalog](../03-domains/domain-catalog.md) now establish that organization at the start of the remaining work. They make current content and gaps navigable; they do not claim that the missing specifications are written.
-
-## Reference review performed
-
-| Reference | File-by-file text audit | Review focus |
-| --- | --- | --- |
-| HMO documentation package | 1,040 accessible text files, including 388 Markdown files | Workflow specifications/lifecycles/traceability; 19-context module catalog; ownership, domain/API/data and operational structure |
-| HRIS documentation tree | 1,361 accessible text files, including 1,289 Markdown files | Business process/specification packs, domain-driven design, platform foundation and per-module domain/application/infrastructure/security organization |
-
-The audit read each accessible text file to record its path, content hash, headings and structural coverage indicators. Detailed inspection focused on documentation standards, indexes, workflows, lifecycle/verification matrices, module boundaries and representative domain/application records. It is not a semantic approval of every reference rule or implementation claim. Three tooling archives were inventoried; a source-reference PDF and compiled cache file were inventoried as non-text artifacts. Their contents were not executed or treated as NexShop requirements.
-
-Both reference projects remain unchanged. The structure comparison imports no unrelated business policies, stack decisions, source files, private paths or project-specific implementation assumptions into NexShop.
 
 ## Coverage gap map
 
