@@ -78,6 +78,8 @@ Concrete technology/provider candidates and account observations belong to the [
 - Future services own their private data. Shared hosting never grants direct access to another service's private records; supported owner-controlled contracts are required.
 - JSON is the selected service exchange format and UBL 2.4 the semantic reference for applicable commerce concepts. Exact field mappings, schemas and validation belong to later shared data/contract design; no UBL-document conformance is claimed here.
 
+The [bounded-context and service-boundary draft](bounded-contexts-and-service-boundaries.md) supplies the proposed inside view: context/service grouping, authoritative facts and journey handoffs. Its assignments remain under review; this context diagram still does not select a runtime topology.
+
 ## Remaining architecture work
 
 1. Define service responsibilities, exclusions and authoritative business/data ownership from the reviewed domains and workflows.

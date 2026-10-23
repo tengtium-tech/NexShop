@@ -6,6 +6,8 @@ Organize commerce knowledge into cohesive documentation areas with responsibilit
 
 The shared [DDD approach and architecture policy](../architecture/architecture-principles-and-design-approach.md) guides the next model/boundary work; internal component architecture is chosen in each implementation branch. Documentation areas are not automatically bounded contexts or deployable services; exact model language, invariant boundaries and assignments require explicit design.
 
+Use the [boundary and ownership draft](../architecture/bounded-contexts-and-service-boundaries.md) for proposed context/service assignments and journey handoffs. These assignments remain reviewable; detailed area models, invariants and existing policy gaps still require specification.
+
 ## Current NexShop records
 
 | Record | Shared coverage |
