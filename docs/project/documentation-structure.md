@@ -58,6 +58,8 @@ Implementation branches own concrete languages/frameworks, package versions, res
 
 An implementation branch keeps its concrete profile under `docs/implementation/`, alongside the shared sections. Shared architecture and capability requirements remain in the shared sections; implementation-specific choices do not belong in the default branch.
 
+The shared [architecture index](../architecture/README.md) and [coverage review](../architecture/architecture-review-and-completion.md) now form the complete first architecture package. Concrete dictionary/contracts, security parameters, branch internals, executable runbooks and measured evidence remain canonical work in their respective sections rather than additional placeholder architecture folders.
+
 ## Maintenance
 
 Use a neutral, professional tone focused on the product, decisions and evidence. State individual project ownership in the root README rather than repeating first-person claims throughout the documentation. Use explicit customer, staff and service actors in requirements and workflows. Distinguish planned work, completed documentation, implemented behavior and verified deployment.

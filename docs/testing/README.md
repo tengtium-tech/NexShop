@@ -8,6 +8,7 @@ Trace expected business behavior to implementation evidence without equating doc
 
 | Record | Shared coverage |
 | --- | --- |
+| [Architecture coverage and verification gates](../architecture/architecture-review-and-completion.md) | All-view/all-journey writing coverage, planned concurrency/recovery/isolation/restore checks and explicit absence of executed application evidence |
 | [Checkout collaboration verification plan](../architecture/checkout-and-payment-collaboration.md#verification-plan-and-remaining-contracts) | Planned owner-level admission, timeout/duplicate/expiry, late recovery and compensation evidence tied to existing VC/TV requirements; not executed |
 | [Planned prototype review checklist](../experience/screen-and-navigation-catalog.md#prototype-review-checklist) | Role/task walkthroughs, important feedback, ownership/approval restrictions and explicit gaps; not executed tests |
 | [Shared acceptance scenarios](acceptance-scenarios.md) | Release/business outcomes planned across variants |

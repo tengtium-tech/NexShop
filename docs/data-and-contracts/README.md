@@ -10,6 +10,7 @@ The [architecture approach](../architecture/architecture-principles-and-design-a
 
 | Record | Shared coverage |
 | --- | --- |
+| [Conceptual model / consistency](../architecture/domain-model-and-consistency-boundaries.md) and [interaction protocol](../architecture/messaging-reliability-and-recovery.md) | Owner record families, invariants and logical contract obligations; concrete dictionary/UBL mappings and API/event schemas remain next work |
 | [Checkout/payment collaboration draft](../architecture/checkout-and-payment-collaboration.md) | Required owner evidence, operation correlation, deadline and conditional outcome contracts to specify; no schemas selected |
 | [Shared data requirement](../business/product-specification.md#edi-conformance-requirement) | Selected semantic reference, mapping requirement and conformance limits |
 | [Standards evaluation](../reference/edi-standards-evaluation.md) | Research basis and selected scope |

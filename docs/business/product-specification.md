@@ -47,6 +47,8 @@ The [bounded-context and service-boundary baseline](../architecture/bounded-cont
 
 The [checkout/payment collaboration draft](../architecture/checkout-and-payment-collaboration.md) expands BW-006 into intended service interactions and recovery outcomes. It adds no business policy or application capability and does not establish whole-system readiness.
 
+The [complete shared architecture draft](../architecture/README.md) now covers all principal journey handoffs, model/consistency boundaries, reliability, trust and operational qualities. Its [completion review](../architecture/architecture-review-and-completion.md) distinguishes adopted responsibilities from engineering drafts and remaining business/security/data/screen/evidence gates.
+
 ## Actors and access
 
 | Actor | Confirmed access and boundaries |

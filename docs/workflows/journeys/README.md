@@ -37,7 +37,9 @@ Detailed endpoints, service messages, technical sequence diagrams, database colu
 
 The [adopted architecture handoff map](../../architecture/bounded-contexts-and-service-boundaries.md#journey-ownership-and-coordination) records the coordinators and authoritative participants for BW-001 through BW-013 adopted under DEC-155. It supplements these business specifications rather than changing their accepted policy or claiming reviewed service contracts.
 
-For BW-006, the [checkout/payment collaboration draft](../../architecture/checkout-and-payment-collaboration.md) provides logical service sequences and recovery checkpoints. Other cross-service journeys and detailed contracts remain unfinished.
+For BW-006, the [checkout/payment collaboration draft](../../architecture/checkout-and-payment-collaboration.md) provides logical service sequences and recovery checkpoints. Companion service collaborations are now drafted for every principal journey; detailed contracts and design/execution review remain unfinished.
+
+The [architecture all-journey coverage map](../../architecture/architecture-review-and-completion.md#all-principal-journeys-and-interaction-owners) links every BW specification to its canonical collaboration and owners. The [architecture package](../../architecture/README.md) adds reliability, trust, conceptual model and operational views without changing accepted business behavior.
 
 ## Completion meaning
 

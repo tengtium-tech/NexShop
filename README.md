@@ -2,7 +2,7 @@
 
 A microservices commerce platform for a tech-accessories retailer, with a customer storefront, staff operations dashboard, and natural-language product search.
 
-**Stage:** Discovery baseline v0.1, recorded October 2026. Documentation only; application development and cloud deployment have not started in this repository.
+**Stage:** Shared business specifications and complete first architecture draft, October 2026. Documentation only; design review and dependent specifications remain in progress, and application development/cloud deployment have not started in this repository.
 
 **Project organization:** Keep NexShop documentation and future source code together in this repository.
 
@@ -38,6 +38,7 @@ For the selected stack, integrations, hosting candidates, and setup status, refe
 
 | Document | Purpose |
 | --- | --- |
+| [Complete shared architecture draft](docs/architecture/README.md) | All scoped views and thirteen journeys, with a coverage/review checklist and explicit remaining contract/business/evidence gates |
 | [Documentation index](docs/README.md) | Reading order, document status, and maintenance workflow |
 | [Shared documentation structure](docs/project/documentation-structure.md) | Named sections and modular business-area coverage before detailed design |
 | [System context](docs/architecture/system-context.md) | People, system boundary, external integrations and trust/evidence limits |

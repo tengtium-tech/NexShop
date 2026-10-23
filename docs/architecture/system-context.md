@@ -82,6 +82,8 @@ The [bounded-context and service-boundary baseline](bounded-contexts-and-service
 
 The [checkout/payment collaboration draft](checkout-and-payment-collaboration.md) expands the adopted inside view for BW-006. Its logical sequences do not change this outside-context view or establish provider/deployment verification.
 
+The [complete shared architecture draft](README.md) now supplies the component, model, collaboration, reliability, trust and operational views. The [completion review](architecture-review-and-completion.md) records what is written versus accepted, implemented or measured. The following items remain review/contract/verification work rather than missing overview documents.
+
 ## Remaining architecture work
 
 1. Refine the adopted service responsibilities and ownership into detailed invariants, models and contracts using the domains and workflows.

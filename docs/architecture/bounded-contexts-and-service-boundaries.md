@@ -114,6 +114,8 @@ For cross-boundary cases, the initiating owner tracks incomplete progress and re
 
 The [checkout and payment collaboration draft](checkout-and-payment-collaboration.md) expands the BW-006 handoff into three sequence views and recovery checkpoints. It advances BND-002/003 without closing detailed guard/contract work or the remaining checklist gates.
 
+The [complete architecture draft and coverage review](architecture-review-and-completion.md) now links all journey collaborations, model/consistency guards, reliability, trust and operational views. Architecture writing is complete as a first draft; detailed review, policy/contract inputs and execution gates remain separate.
+
 ## Material review points and existing blockers
 
 | Review point | Accepted responsibility or remaining work | Source / specification blocked |
@@ -131,8 +133,8 @@ These review points reference existing gaps instead of reopening settled shoppin
 
 - [x] Adopt the context/service grouping and authoritative ownership baseline under DEC-153 through DEC-155 / PQA-166 through PQA-168.
 - [x] Adopt the BW-001 through BW-013 coordinator/participant assignments under DEC-155 / PQA-168; existing rules and permissions still apply.
-- [ ] Define aggregate/invariant and purchase-unit/financial guards, including the cancellation/packing boundary and remedy lineage.
-- [ ] Write shared collaboration and recovery sequences for checkout, cancellation, exchange and delivery/refund remedies; distinguish immediate admission from later factual updates.
+- [ ] Review the drafted conceptual model, purchase-unit/financial guards and cancellation/packing protocol; finalize dependent data/policy/contracts.
+- [ ] Review the drafted collaboration/recovery package for every principal journey and finalize its concrete interface contracts and policy inputs.
 - [ ] Complete shared glossary, UBL mappings and data/API/event/authorization/error/version contracts from those reviewed boundaries.
 - [ ] Resolve affected workflow/screen gaps before prototype design; incorporate prototype findings and complete/review required specifications before application coding under DEC-150.
 - [ ] Verify implementation isolation, contracts and recovery through executed tests later; perform the deferred hosting proof separately before claiming deployment suitability.

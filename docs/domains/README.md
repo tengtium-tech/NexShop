@@ -8,6 +8,8 @@ The shared [DDD approach and architecture policy](../architecture/architecture-p
 
 Use the [boundary and ownership baseline](../architecture/bounded-contexts-and-service-boundaries.md) for adopted context/service assignments and journey handoffs under DEC-153 through DEC-155. Detailed area models, invariants and existing policy gaps still require specification.
 
+The [model/consistency view](../architecture/domain-model-and-consistency-boundaries.md) and [complete architecture draft](../architecture/architecture-review-and-completion.md) now connect area records to conceptual invariants and every principal service collaboration. They do not close missing area task/policy or dictionary/schema specifications.
+
 ## Current NexShop records
 
 | Record | Shared coverage |

@@ -176,6 +176,8 @@ The first branch has a separate private [implementation Project](https://github.
 
 The [checkout/payment collaboration draft](../architecture/checkout-and-payment-collaboration.md) now expands the adopted BW-006 ownership into admission/settlement, decline/uncertainty/expiry and eligible late-recovery sequences. The proposed stock-first interaction order and engineering checkpoints are design details for review; no new product decision, compensation category or DEC/PQA answer is introduced. Detailed contracts, cancellation/exchange/delivery-remedy sequences and hosting verification remain unfinished.
 
+The [shared architecture package](../architecture/README.md) is now fully drafted across scoped views and all thirteen principal journeys, including models/invariants, cancellation guards, post-purchase remedies, identity/demo, messaging/recovery, trust and operations. The [completion review](../architecture/architecture-review-and-completion.md) records remaining business/contract/review/evidence gates. These engineering drafts do not create new DEC/PQA answers, roles, compensation categories, branch internal patterns or deployed resources.
+
 ## Hosting and external-provider verification
 
 | ID | Capability | Required verification before commitment |
