@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
 
-I require customer ownership, staff-role boundaries and visitor isolation throughout the business workflows and later service operations.
+Apply customer ownership, staff-role boundaries and visitor isolation to every business and later service operation.
 
 ## Current NexShop records
 

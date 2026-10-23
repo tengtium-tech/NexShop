@@ -4,7 +4,7 @@ Version 0.1 | October 2026 | Status: adopted navigation structure; content compl
 
 ## Purpose
 
-I organize NexShop's documentation into project, business, workflow, domain, architecture, foundation, data/contract, experience, security, verification, operations, delivery and traceability sections before detailed modeling and implementation. This structure follows the scope I have chosen for NexShop and the responsibilities I maintain across its implementation variants.
+Establish a consistent project, business, workflow, domain, architecture, foundation, data/contract, experience, security, verification, operations, delivery and traceability structure before the detailed model and implementation work. The structure follows NexShop's accepted scope and shared documentation responsibilities.
 
 A folder/index is not a completed specification. Existing discovery/product/delivery files remain the canonical detailed records at their current paths. The numbered section indexes map those records and explicitly identify missing work; this avoids breaking existing workflow/diagram/repository links during the structural pass.
 
@@ -54,7 +54,7 @@ Implementation branches own concrete languages/frameworks, package versions, res
 
 ## Maintenance
 
-I use first-person singular for my project ownership, decisions, plans and progress. I retain explicit customer, staff and service actors in requirements, workflows and verification cases. I distinguish my planned work from completed documentation, implemented behavior and verified deployment.
+Use a neutral, professional tone focused on the product, decisions and evidence. State individual project ownership in the root README rather than repeating first-person claims throughout the documentation. Use explicit customer, staff and service actors in requirements and workflows. Distinguish planned work, completed documentation, implemented behavior and verified deployment.
 
 Create substantive documents when their content exists; do not populate the structure with blank templates. Preserve existing identifiers and links. Update affected indexes and traceability when adding or relocating canonical material. Record accepted decisions and mark proposals/open gates. Keep October 2026 month-only stamps and the existing publication requirements.
 

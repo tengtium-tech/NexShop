@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
 
-I will translate the accepted journeys into screens and navigation while preserving actual business state, role permissions and synthetic/test labels.
+Translate accepted journeys into screens and navigation while preserving actual business state, role permissions and synthetic/test labels.
 
 ## Current NexShop records
 

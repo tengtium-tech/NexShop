@@ -4,7 +4,7 @@ Version 0.1 | October 2026. Initial delivery baseline. Repository: `tengtium-tec
 
 ## Baseline and ownership
 
-I keep all NexShop documents and future source in this repository. I maintain the [project brief](../discovery/concept-and-project-discovery.md), [Q&A](../discovery/questions-and-answers.md) and [decision register](../discovery/decisions-and-open-questions.md) as my authoritative discovery records.
+Keep all NexShop documents and future source in this repository. The authoritative discovery records are the [project brief](../discovery/concept-and-project-discovery.md), [Q&A](../discovery/questions-and-answers.md), and [decision register](../discovery/decisions-and-open-questions.md).
 
 Preserve the strict $0 constraint, microservices architecture, public recruiter demo, customer and staff applications, isolated visitor data, semantic search, inventory reservations, and complete post-purchase scope. Hosting is a candidate until actual free-account and deployment verification succeeds.
 
@@ -76,7 +76,7 @@ Identity implementation and detailed inventory/payment recovery transitions rema
 
 For the shared business phase, record each workflow's ID, purpose/domain, actors, trigger, preconditions, normal steps, main alternatives/failures, applicable timers, authorization, observable outcomes, rules and acceptance coverage. The consolidated catalog supplies the connected reading path; domain specifications retain detailed FR/WF/TV references. Written rules remain authoritative.
 
-The [individual workflow package](../product/workflows/README.md) now applies that standard to all thirteen business journeys. Its [lifecycle models](../product/business-lifecycles.md) and [verification matrix](../product/workflow-verification-matrix.md) retain proposed vocabulary, domain-ID crosswalk, planned cases and review gates. Source/rendered diagrams illustrate written policy. The [package review](workflow-package-review.md) distinguishes documentation completion from my business review, detailed technical design and actual implementation evidence.
+The [individual workflow package](../product/workflows/README.md) now applies that standard to all thirteen business journeys. Its [lifecycle models](../product/business-lifecycles.md) and [verification matrix](../product/workflow-verification-matrix.md) retain proposed vocabulary, domain-ID crosswalk, planned cases and review gates. Source/rendered diagrams illustrate written policy. The [package review](workflow-package-review.md) distinguishes documentation completion from business review, detailed technical design and actual implementation evidence.
 
 During later technical design, attach owned data, commands/queries, API/event contracts, concrete states, idempotency/concurrency mechanisms and technical sequence diagrams. These details remain pending without making the business catalog a claim of completed technical design. Preserve existing audit, ownership, money and duplicate-effect safeguards while designing them.
 

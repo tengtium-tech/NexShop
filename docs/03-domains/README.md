@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
 
-I organize commerce knowledge into cohesive documentation areas with responsibilities, exclusions, business records and handoffs.
+Organize commerce knowledge into cohesive documentation areas with responsibilities, exclusions, business records and handoffs.
 
 ## Current NexShop records
 

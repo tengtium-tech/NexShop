@@ -4,7 +4,7 @@ Branch: `nexshop-react-csharp` | Created October 2026 | Status: documentation an
 
 ## Selected implementation
 
-I selected React for the frontend and C# for the backend of my first NexShop implementation. I record my technology choices, candidate services and verification evidence in this profile. Application development and deployment remain pending.
+React is the selected frontend and C# the selected backend for the first NexShop implementation. This profile records technology choices, candidate services and verification evidence. Application development and deployment remain pending.
 
 | Area | Selection | Status |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ These preserve the existing implementation candidates without imposing them on f
 ## Payments, shipping, and search
 
 - **Stripe test mode** is the payment integration direction. Verify account/test-key access, signed webhooks, safe retries, reconciliation, duplicate processing, and test refunds. Do not process live money or store raw card details.
-- **EasyPost test mode** plus a clearly labeled simulator is the shipping direction. I created an account in October 2026. Test-key access, wallet/ship-from prerequisites, no-charge eligibility, and API calls have not been verified. Demonstrate rates, test labels, and tracking only to the extent supported by the validated test account. Test labels are not usable postage. No account identifiers or credentials are stored in this document.
+- **EasyPost test mode** plus a clearly labeled simulator is the shipping direction. Account creation was completed in October 2026. Test-key access, wallet/ship-from prerequisites, no-charge eligibility, and API calls have not been verified. Demonstrate rates, test labels, and tracking only to the extent supported by the validated test account. Test labels are not usable postage. No account identifiers or credentials are stored in this document.
 - **Natural-language search** starts without a paid inference dependency. Evaluate a compact query runtime and precomputed product indexing against keyword search. The model, license, execution location, resource use, and evaluation set remain open. Optional free hosted inference is a later candidate, subject to no-charge verification.
 - **Identity-provider selection** remains open. Implement the [shared access specification](../product/access-and-identity.md): customer email/password, verification gates, email-code password recovery, staff password/authenticator sign-in, and isolated demonstration personas with a private synthetic inbox. Customer/staff views within a demonstration visit must reference the same isolated records. Concrete provider and factor-presentation choices remain pending.
 
@@ -55,9 +55,9 @@ These preserve the existing implementation candidates without imposing them on f
 | VERIFY-007 | Compact semantic-search runtime | Model/license suitability, measured resource use and query latency, relevance, and honest fallback |
 | VERIFY-008 | Optional free hosted inference | Free quota, account prerequisites, no paid overage, privacy, and fallback |
 | VERIFY-009 | Stripe test access | Test credentials, signed webhook delivery after service wake-up, and test refunds |
-| VERIFY-010 | Brevo Free: my selected normal-email candidate for evaluation, not verified | No-card account/transactional activation, no-owned-domain sender eligibility and displayed identity, quotas/queue expiry, delivery/retries, proof-flow usability, and separation from synthetic inboxes |
+| VERIFY-010 | Brevo Free: selected normal-email candidate for evaluation, not verified | No-card account/transactional activation, no-owned-domain sender eligibility and displayed identity, quotas/queue expiry, delivery/retries, proof-flow usability, and separation from synthetic inboxes |
 
-All hosting choices remain unverified candidates. I have created a shipping-provider account as recorded above; that alone does not verify test API calls or no-charge prerequisites. No hosting deployment, database, broker, or paid resource has been provisioned by this documentation. The budget is strictly $0 and hosting must work without adding a payment card; suspension at free limits is accepted under DEC-119 / PQA-122. Do not enable automatic billable overages. Published free allowances do not prove a usable end-to-end demo or guarantee future free access. Record actual measurements and dated provider terms before accepting a deployment.
+All hosting choices remain unverified candidates. A shipping-provider account exists as recorded above; that alone does not verify test API calls or no-charge prerequisites. No hosting deployment, database, broker, or paid resource has been provisioned by this documentation. The budget is strictly $0 and hosting must work without adding a payment card; suspension at free limits is accepted under DEC-119 / PQA-122. Do not enable automatic billable overages. Published free allowances do not prove a usable end-to-end demo or guarantee future free access. Record actual measurements and dated provider terms before accepting a deployment.
 
 ### No-card hosting eligibility
 
@@ -121,7 +121,7 @@ The billing page also displayed a generic statement that usage beyond included l
 
 ### Frontend account inspection: October 2026
 
-I have an existing Cloudflare account and recorded its read-only inspection under PQA-138. No private account identifier, email address, unrelated project name, repository connection details, or account screenshot is published here.
+PQA-138 records the read-only inspection of an existing Cloudflare account. No private account identifier, email address, unrelated project name, repository connection details, or account screenshot is published here.
 
 | Area | Observed status | Limit of the evidence |
 | --- | --- | --- |
@@ -134,7 +134,7 @@ VERIFY-001 remains open. Verify the actual Pages-specific limits and no-card eli
 
 ### Normal email: Brevo feasibility
 
-DEC-126 through DEC-127 / PQA-129 through PQA-130 record no available owned domain and a request to evaluate Brevo for normal customer email. The website remains on its future host-provided address. Brevo is a candidate for verification/recovery and commerce notifications, not an approved or integrated delivery service. An existing account and one verified sender mailbox are confirmed by authenticated dashboard inspection (PQA-131). One authorized editor test was sent, and I confirmed normal-inbox receipt with a Brevo-managed domain in the actual From address (PQA-133 through PQA-135); application sending, transactional setup completion, and sustained no-domain delivery suitability remain unverified.
+DEC-126 through DEC-127 / PQA-129 through PQA-130 record no available owned domain and a request to evaluate Brevo for normal customer email. The website remains on its future host-provided address. Brevo is a candidate for verification/recovery and commerce notifications, not an approved or integrated delivery service. An existing account and one verified sender mailbox are confirmed by authenticated dashboard inspection (PQA-131). One authorized editor test was sent, and normal-inbox receipt was confirmed with a Brevo-managed domain in the actual From address (PQA-133 through PQA-135); application sending, transactional setup completion, and sustained no-domain delivery suitability remain unverified.
 
 #### Account inspection evidence: October 2026
 
@@ -143,12 +143,12 @@ DEC-126 through DEC-127 / PQA-129 through PQA-130 record no available owned doma
 | Account access | An authenticated account dashboard was accessible. | No private account identifier or mailbox address is published here. |
 | Plan/allowance | The Campaign usage and plan panel displayed Free plan with 300 emails remaining. | This does not establish transactional activation, actual sending, or whether a payment method was previously attached; no billing change was made. |
 | Sender | The Senders page contained one verified public-mailbox sender and a sender-requirements warning. | Mailbox verification is not authenticated ownership of its public domain, proof of compliant inbox delivery, or evidence of the actual rewritten From address. |
-| Sending prerequisite | After I completed phone verification, the dashboard no longer displayed its earlier phone-verification warning (PQA-132). | This is partial setup evidence, not transactional activation or delivery proof; no phone number or verification code is stored here. |
+| Sending prerequisite | After phone verification was reported complete, the dashboard no longer displayed its earlier phone-verification warning (PQA-132). | This is partial setup evidence, not transactional activation or delivery proof; no phone number or verification code is stored here. |
 | Transactional setup | The initial Configuration/Verification flow displayed "Waiting for log" and a disabled "It works!" button. After the editor test, Real time still opened configuration, and the transactional Logs page showed zero logs after a manual refresh for the displayed range covering the test. | The editor test does not establish transactional setup completion, API/SMTP sending readiness, or a transactional delivery event. No key was created or configured. |
-| Controlled editor test | I authorized one message to the existing verified sender mailbox. Brevo's editor displayed "Test email sent," and I confirmed arrival in the normal inbox (PQA-133 through PQA-134). | Receipt records my confirmation rather than an independently inspected mailbox result. This tests one editor-to-mailbox path; other recipients, repeatability, application integration, and quota/recovery behavior remain unverified. |
-| Received sender domain | I reported a Brevo-managed domain in the received message's actual From address (PQA-135). | No exact domain, full address, or headers were supplied or independently inspected. The example domain in the question is not treated as the confirmed domain; reply behavior and sustained eligibility remain unverified. |
+| Controlled editor test | One message to the existing verified sender mailbox was authorized. Brevo's editor displayed "Test email sent," and arrival in the normal inbox was confirmed (PQA-133 through PQA-134). | Receipt was confirmed by the mailbox holder; the mailbox result was not independently inspected. This tests one editor-to-mailbox path; other recipients, repeatability, application integration, and quota/recovery behavior remain unverified. |
+| Received sender domain | A Brevo-managed domain was reported in the received message's actual From address (PQA-135). | No exact domain, full address, or headers were supplied or independently inspected. The example domain in the question is not treated as the confirmed domain; reply behavior and sustained eligibility remain unverified. |
 
-The authorized test used subject "NexShop email delivery test" and content "This is a NexShop transactional email delivery test. No action is required." It was sent once using the Simple editor's Preview & Test / Send test email control. The template was saved and observed as Inactive; no campaign was launched, transactional template activated, API key created, or application integration configured. The editor warned that the unauthenticated sender domain would be replaced with a provider-controlled domain. My subsequent confirmation supports that behavior for this message without identifying its exact received address. Mailbox addresses, technical login identifiers, and account screenshots remain outside the repository.
+The authorized test used subject "NexShop email delivery test" and content "This is a NexShop transactional email delivery test. No action is required." It was sent once using the Simple editor's Preview & Test / Send test email control. The template was saved and observed as Inactive; no campaign was launched, transactional template activated, API key created, or application integration configured. The editor warned that the unauthenticated sender domain would be replaced with a provider-controlled domain. The subsequent receipt confirmation supports that behavior for this message without identifying its exact received address. Mailbox addresses, technical login identifiers, and account screenshots remain outside the repository.
 
 Next, verify exact recipient-visible sender/reply behavior during a separately authorized application/API delivery proof when private credentials and integration setup are ready. Preserve the one-message authorization boundary; the successful editor test does not authorize additional sends or credential creation. Do not treat this partial evidence as a completed integration or permanent no-domain delivery solution.
 

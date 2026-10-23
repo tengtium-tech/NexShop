@@ -6,7 +6,7 @@ References: DEC-006, DEC-009, DEC-020, DEC-034, DEC-111 through DEC-113, DEC-117
 
 ## Confirmed direction
 
-I require authoritative order, delivery and return/refund progress on the customer's authorized order/case page. Provide in-app and email notifications for key milestones. These are commerce updates; this decision does not introduce marketing messages or subscriptions.
+Keep authoritative order, delivery, and return/refund progress on the customer's authorized order/case page. Provide in-app and email notifications for key milestones. These are commerce updates; this decision does not introduce marketing messages or subscriptions.
 
 Commerce email updates start enabled, and customers may mute them. Muting leaves order/case progress and in-app updates available and does not suppress separately requested verification or recovery messages. Detailed guest/account preference scope remains open.
 
