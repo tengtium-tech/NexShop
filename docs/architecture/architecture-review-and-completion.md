@@ -20,7 +20,7 @@ DEC-153 through DEC-155 adopt the context/service and ownership baseline. Other 
 | Identity, linking, staff and isolated visit lifecycle | [Access/demo collaboration](access-and-demonstration-collaboration.md) | Draft complete; security limits, bootstrap/recovery and cleanup policy inputs remain. |
 | Discovery, basket continuity and owner-scoped management | [Shopping/management collaboration](catalog-basket-and-management-collaboration.md) | Draft complete; missing management task policies and search evaluation still apply. |
 | Checkout, payment uncertainty and late recovery | [Checkout/payment collaboration](checkout-and-payment-collaboration.md) | Three sequence views and checkpoints; contracts/monetary detail and executable evidence pending. |
-| Packing, cancellation serialization and cleanup | [Fulfillment/cancellation collaboration](fulfillment-and-cancellation-collaboration.md) | Draft protocol complete; exact staff decisions/uncertain-payment policy inputs remain. |
+| Packing, cancellation serialization and cleanup | [Fulfillment/cancellation collaboration](fulfillment-and-cancellation-collaboration.md) | Draft protocol complete; exact staff/task contracts remain; DEC-161 now protects eligible cancellation during payment uncertainty. |
 | Returns, exchanges, inspection, resale and delivery remedies | [Post-purchase collaboration](returns-exchanges-and-delivery-collaboration.md) | Draft complete; exceptional evidence, component valuation and replacement-parcel policy remain. |
 | Financial approval/execution and customer communications | [Refund/notification collaboration](refund-and-notification-collaboration.md) | Draft complete; amount, recipient, preference/retention and provider contracts remain. |
 | Immediate decisions, recorded facts and recovery | [Reliability protocol](messaging-reliability-and-recovery.md) | Draft complete; concrete contract identities/versions/errors and branch mechanisms remain. |
@@ -61,6 +61,8 @@ All ten SVC owners and twelve BC contexts retain the adopted responsibilities. T
 | VERIFY-001 through VERIFY-010 | Logical topology, isolation, readiness/cost gates and truthful degraded states. | Branch provisioning/runbooks and deferred real deployment/integration/load/restore evidence. |
 
 These are explicit external policy/contract/evidence dependencies, not blank architecture sections. An architecture diagram cannot decide missing business policy. If a later specification changes scope, authority, valuation or service grouping, update its decision and affected architecture rather than treating this package as an override.
+
+Business decisions DEC-156 through DEC-161 now define catalog lifecycle/no deletion, administrator ordinary stock actions, controlled other-staff management, proportional discount distribution, line/delivery tax rounding and protected unresolved-payment cancellation. Canonical [administration](../business/administration-and-stock-policies.md) and [money/cancellation](../business/money-allocation-and-cancellation-policies.md) policies supersede the corresponding unresolved-input wording in the earlier architecture draft; remaining exceptions/security/data/contracts still apply.
 
 ## Review and verification checklist
 

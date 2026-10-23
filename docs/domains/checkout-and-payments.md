@@ -52,6 +52,8 @@ Stock admission is all-or-nothing for the confirmed purchase. If any requested l
 | FR-CHK-028 | Late checkout payment must recover exact stock and original promotion capacity at accepted prices; failed promotion recovery cancels fulfillment and permits qualified captured-payment compensation without exceeding the limit. |
 | FR-CHK-029 | Accept an authoritatively zero-total purchase after normal admission; consume applicable promotion use once, commit stock, and record no payment required without a provider charge or fabricated transaction. |
 | FR-CHK-030 | Preserve the accepted original-order delivery address. A different address requires eligible cancellation and a separately reviewed/admitted new order, rather than modifying the accepted purchase or transferring its holds and terms. |
+| FR-CHK-031 | Preserve proportional eligible-item discount allocations, largest-remainder leftover cents/deterministic order and accepted per-unit shares under DEC-159. |
+| FR-CHK-032 | Apply illustrative 8% tax and round each net item line/customer-paid delivery separately to nearest cent with half cents up; preserve component/unit totals for refunds under DEC-160. |
 
 ## Demonstration totals and promotion codes
 
@@ -212,6 +214,8 @@ The following are planned cases, not executed tests:
 - **TV-CHK-035:** A changed address before acceptance refreshes delivery eligibility and totals for review; after acceptance, profile/staff edits cannot change that order, and cancel/reorder must pass existing cutoffs and new admission without duplicate payment or inherited holds.
 
 The shared [checkout/payment collaboration draft](../architecture/checkout-and-payment-collaboration.md) maps BW-006 and these requirements to adopted service owners, three sequence views, recovery checkpoints and planned verification. It preserves the confirmed rules above; OPEN-004/014, detailed contracts and actual execution remain unfinished.
+
+The [shared money/cancellation policy](../business/money-allocation-and-cancellation-policies.md) now fixes discount distribution, line/delivery tax rounding and protected pending-payment cancellation under DEC-159 through DEC-161. Remaining percentage target, promotion-edit and exchange component choices are identified separately rather than treating every allocation as unresolved.
 
 ## Next decisions
 

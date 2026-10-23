@@ -50,6 +50,8 @@ The [checkout/payment collaboration draft](../architecture/checkout-and-payment-
 
 The [complete first architecture package](../architecture/README.md) and [coverage review](../architecture/architecture-review-and-completion.md) provide the scoped shared views without claiming whole-project readiness. Complete the explicit business/security/data/screen contracts, review designs and record branch/execution evidence next.
 
+The [business review register](../business/business-review-and-open-decisions.md) now tracks completion of the business phase. DEC-156 through DEC-161 resolve the first six management/calculation/cancellation choices with canonical policies and BR-047 through BR-052; remaining material business questions are grouped for review.
+
 ## Documentation work order
 
 DEC-142 / PQA-155 prioritizes reviewing the shared business catalogs before architecture and data contracts. They reuse confirmed policies rather than reopening discovery. The diagrams illustrate written rules; AS scenarios link rules, journeys, release coverage and delivery issues without claiming execution.

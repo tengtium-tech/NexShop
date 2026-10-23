@@ -27,6 +27,8 @@ The [checkout/payment collaboration draft](../architecture/checkout-and-payment-
 
 The [architecture coverage and completion review](../architecture/architecture-review-and-completion.md) records complete first-draft architecture writing for all scoped views and all thirteen journeys. Remaining architecture work is design review and downstream policy/contract/branch/evidence closure, rather than another set of missing overview sections.
 
+The [business completion pass](../business/business-review-and-open-decisions.md) now supplies a glossary/capability map and the six confirmed administration/calculation/cancellation policies under DEC-156 through DEC-161. Material exchange/promotion/evidence/access/communication choices remain open; no business-completion or executed acceptance claim is made.
+
 ## Priority from here
 
 The consolidation checks cover the shared Markdown documents, local links/anchors, preserved identifiers, workflow/case mappings and all 24 diagram source/render pairs. Publication, month-only date and shared-neutrality checks apply to the relocated documents. These are documentation checks, not executed service/application tests.

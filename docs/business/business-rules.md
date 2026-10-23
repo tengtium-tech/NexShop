@@ -84,9 +84,20 @@ Read with the [workflow catalog](../workflows/workflow-catalog.md), [acceptance 
 | BR-045 | Complete shared business rules, workflows and acceptance outcomes before detailed architecture and data contracts. Implementation variants preserve the same business meanings, ownership, quantities, money and milestone distinctions. | [DEC-142](../project/decisions-and-open-questions.md) |
 | BR-046 | Use UBL 2.4 as the semantic reference for applicable shared commerce fields and meanings; keep that separate from JSON service exchange. Exact mappings/constraints and evidence follow the shared business review. Familiar column names or JSON payloads alone do not establish UBL-document conformance or require an external partner integration. | [DEC-143, DEC-144](../project/decisions-and-open-questions.md) |
 
+## Administration and calculation completion
+
+| Rule | Confirmed policy | Detailed source |
+| --- | --- | --- |
+| BR-047 | Products/variants use draft, active and archived states. Archive/restore is reversible; new admission requires the appropriate active catalog context. Preserve historical references and provide no permanent deletion in the first release. | [Administration policies](administration-and-stock-policies.md), DEC-156 |
+| BR-048 | Ordinary stock receipts/corrections are administrator-only with reason/audit; operations retains the narrow inspected-return resale/restocking journey. Protect reservations/commitments and prevent duplicate stock credits. | [Stock authority](administration-and-stock-policies.md#ordinary-stock-receipts-and-corrections), DEC-157 |
+| BR-049 | Administrators manage other staff invitations, roles and suspension/restoration with audit; no self role/suspension changes or removal of the last active administrator. Required factors and demo restrictions remain. | [Staff management](administration-and-stock-policies.md#staff-invitation-role-change-and-suspension), DEC-158 |
+| BR-050 | Distribute accepted item discount proportionally to eligible pre-discount values, allocate leftover cents by largest fractional remainder/deterministic order and preserve accepted per-unit shares. | [Discount allocation](money-allocation-and-cancellation-policies.md#promotion-discount-distribution), DEC-159 |
+| BR-051 | Round illustrative tax separately for each net item line and customer-paid delivery, nearest cent/half-up; preserve accepted component totals and unit allocations for later adjustments. | [Tax allocation](money-allocation-and-cancellation-policies.md#illustrative-tax-rounding-and-unit-allocation), DEC-160 |
+| BR-052 | Protect an eligible cancellation request and pause conflicting fulfillment while payment is reconciled. No new charge; verified paid ordinary cancellation uses distinct-administrator refund approval, without late-recovery fulfillment or technical-compensation bypass. | [Unresolved-payment cancellation](money-allocation-and-cancellation-policies.md#eligible-cancellation-while-payment-is-unresolved), DEC-161 |
+
+
 ## Boundaries for the next design pass
 
-Exact monetary allocation/rounding, remaining staff action permissions, identity-proof timing, detailed receipt/evidence exceptions and technical recovery mechanisms remain explicit design work in the [decision register](../project/decisions-and-open-questions.md). Do not infer policy overrides from an omitted diagram branch. Group material choices for review when needed; routine implementation mechanisms do not require a new discovery question.
+Accepted discount/unit allocation, line/delivery tax rounding, catalog lifecycle and controlled stock/staff authority are now recorded above. Percentage-discount target rounding, exchange valuation, remaining action/evidence/recovery rules and identity-proof policy remain explicit work in the [decision register](../project/decisions-and-open-questions.md). Do not infer policy overrides from an omitted diagram branch. Group material choices for review when needed; routine implementation mechanisms do not require a new discovery question.
 
 This catalog records the agreed demonstration-store policies. It does not claim production deployment, executed tests, measured capacity or real payment/shipping activity. Data-format and contract design follows the shared business phase; it must preserve these rules.
-

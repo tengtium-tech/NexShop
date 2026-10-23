@@ -39,7 +39,7 @@ Normal email/password sign-in may allow unverified browsing; account checkout an
 
 An administrator's scoped invitation records the selected role. Access activates staff privileges only after password setup and authenticator enrollment. Dedicated normal staff sign-in validates password plus authenticator before the shared role-based workspace is available. Single-use recovery codes are consumed conditionally, with audit and protection against replay.
 
-Another administrator may authorize controlled factor recovery after the accepted identity checks; a staff member cannot authorize their own emergency bypass. Last-administrator lockout requires the separate owner procedure still missing under GAP-EXP-002. The architecture offers no default owner credential, public endpoint or dashboard override for it. Staff suspension, role-change lifecycle and initial bootstrap powers remain policy inputs rather than invented actions.
+Another administrator may authorize controlled factor recovery after the accepted identity checks; a staff member cannot authorize their own emergency bypass. Last-administrator lockout requires the separate owner procedure still missing under GAP-EXP-002. The architecture offers no default owner credential, public endpoint or dashboard override for it. DEC-158 now selects administrator management of other staff roles/suspension/restoration, with no self-change or removal of the last active administrator. Initial bootstrap, exact security/session policy and owner recovery remain separate inputs.
 
 ## Visit startup, persona scope and retirement
 
