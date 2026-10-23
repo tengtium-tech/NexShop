@@ -116,6 +116,8 @@ The [bounded-context and service-boundary baseline](bounded-contexts-and-service
 
 The [checkout/payment collaboration draft](checkout-and-payment-collaboration.md) applies the adopted ownership to admission, settlement, decline, expiry and eligible late recovery. Its logical interactions leave transports, contract schemas and branch component patterns to their own designs.
 
+The [architecture completion review](architecture-review-and-completion.md) now records the complete first architecture draft: components, conceptual model/invariants, all principal collaborations, reliability, trust and operational qualities. The designs remain subject to review and their explicit business/contract/evidence dependencies.
+
 ## Required next designs and verification
 
 1. Use the context/service responsibility and data-ownership map adopted under DEC-153 through DEC-155; refine its model language and invariant boundaries. Resolve relevant business/permission gaps from the [interaction gap register](../experience/role-and-interaction-coverage.md#remaining-specification-gaps) rather than letting architecture invent policy.
@@ -124,4 +126,4 @@ The [checkout/payment collaboration draft](checkout-and-payment-collaboration.md
 4. Plan business-rule, use-case/permission, integration/contract and actual competing-request/recovery verification using boundaries appropriate to the selected approach. Add architecture/dependency checks where the branch decision calls for them. Neither a pattern label nor a static dependency pass proves commercial correctness.
 5. Keep implementation and deployment evidence separate from these planned checks. The current work is documentation; no application source, API schema, database migration or architecture enforcement has been implemented by this decision.
 
-The service responsibility baseline is adopted; tactical models, detailed coordination and branch-specific layouts remain to be completed and reviewed. Event sourcing, a universal command/query split, a particular cross-service coordinator and additional pattern catalogs are not selected by adopting DDD or listing internal architecture options.
+The service responsibility baseline is adopted and shared model/collaboration drafts are now written. Review those designs, complete downstream models/contracts and select branch-specific layouts before implementation. Event sourcing, a universal command/query split, a particular cross-service coordinator and additional pattern catalogs are not selected by adopting DDD or listing internal architecture options.

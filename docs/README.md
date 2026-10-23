@@ -52,6 +52,8 @@ The [bounded-context and service-boundary baseline](architecture/bounded-context
 
 The [checkout/payment collaboration draft](architecture/checkout-and-payment-collaboration.md) adds three logical sequence views and recovery checkpoints using the adopted owners. Detailed contracts and other cross-service journeys remain unfinished.
 
+The [shared architecture package](architecture/README.md) is now a complete first draft for all scoped views and thirteen principal journeys. The [completion review](architecture/architecture-review-and-completion.md) separates adopted ownership from new engineering designs awaiting review and from downstream business/data/security/screen/evidence gates.
+
 ## Current status
 
 | Artifact | Status |
@@ -67,6 +69,7 @@ The [checkout/payment collaboration draft](architecture/checkout-and-payment-col
 | Service boundaries and contracts | [Boundary/ownership baseline](architecture/bounded-contexts-and-service-boundaries.md) adopts twelve contexts, ten service boundaries and all thirteen journey handoffs under DEC-153 through DEC-155; aggregate detail, contracts and implementation evidence remain unfinished |
 | System context | Shared draft identifies people, system boundary and external integrations; service ownership baseline is adopted separately, detailed contracts remain open |
 | Checkout/payment collaboration | Shared design draft with three sequence views, owner checkpoints and planned verification links; contract review and execution remain pending |
+| Shared architecture package | All scoped architecture views and BW-001 through BW-013 collaborations drafted; ownership baseline adopted, new engineering designs awaiting review, dependent contracts/specifications and execution evidence pending |
 | Architecture principles | DDD and microservices remain shared; internal architecture is branch-owned under DEC-152. Detailed model/service boundaries, component choices and verification remain unfinished |
 | Free hosting feasibility | Not verified by an actual deployment |
 | GitHub repository | `tengtium-tech/NexShop`, initially private |

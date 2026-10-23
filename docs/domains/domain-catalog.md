@@ -10,6 +10,8 @@ A complete area specification must eventually say what it is responsible for, wh
 
 The [bounded-context and service-boundary baseline](../architecture/bounded-contexts-and-service-boundaries.md) records how these concerns map to model boundaries, ten independently deployable service responsibilities and authoritative owners under DEC-153 through DEC-155. The twelve-context/ten-service baseline is not a one-area/one-service rule or verification of a hosted resource footprint.
 
+The [conceptual model and consistency design](../architecture/domain-model-and-consistency-boundaries.md) refines the adopted owners into record families, quantity/financial guards and conditional mutation rules. The [architecture coverage review](../architecture/architecture-review-and-completion.md) links all principal journeys while preserving each remaining business/contract input.
+
 ## Current area coverage
 
 | Documentation area | Current responsibilities | Business records to define | Boundary and handoff | Existing sources / journeys | Remaining work |

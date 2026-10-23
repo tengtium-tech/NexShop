@@ -1,23 +1,47 @@
 # Shared architecture
 
-Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
+Version 0.1 | October 2026 | Status: complete first shared architecture draft across all scoped views and thirteen journeys; ownership baseline adopted, new engineering designs awaiting review and execution evidence.
 
-Record technology-neutral system boundaries, responsibilities, service collaboration and data ownership after the business baseline.
+The package defines technology-neutral system boundaries, service-owned models, collaboration/recovery, trust and operational qualities. DDD, independently deployable microservices and explicit ownership are shared. Clean Architecture, vertical slices, minimal organization and modular internals remain branch/component choices under DEC-152.
 
-## Current NexShop records
+## Start here
 
-| Record | Shared coverage |
+Read the [coverage and completion review](architecture-review-and-completion.md) for the all-journey map, design status, verification checklist and remaining dependencies. Architecture writing is complete as a first draft; whole-project specifications, review, prototype inputs, coding and hosting proof are distinct gates.
+
+## Structure and model views
+
+| Document | Purpose and status |
 | --- | --- |
-| [Checkout and payment collaboration](checkout-and-payment-collaboration.md) | Draft admission/settlement, decline/uncertainty/expiry and late-payment recovery sequences, with narrow compensation and planned verification |
-| [Architecture principles and design approach](architecture-principles-and-design-approach.md) | Shared DDD, service ownership, internal architecture options and implementation-branch responsibilities |
-| [Bounded contexts and service boundaries](bounded-contexts-and-service-boundaries.md) | Adopted model/service grouping, authoritative ownership, relationship diagram and all thirteen journey handoffs; detailed contracts pending |
-| [System context](system-context.md) | People, NexShop's logical boundary, external test/email integrations, trust boundaries and evidence limits |
-| [Shared engineering direction](../project/decisions-and-open-questions.md#proposed-technical-direction-not-finalized) | Independently deployable services, adopted boundaries and unfinished technical design |
-| [Shared/implementation ownership](../delivery/documentation-and-github-plan.md#repository-and-project-responsibilities) | Main owns shared behavior/contracts; variants own concrete implementation |
-| [Business-area catalog](../domains/domain-catalog.md) | Starting business concerns for later boundary analysis |
+| [System context](system-context.md) | People, external systems and the logical NexShop boundary; outside view draft. |
+| [Architecture principles](architecture-principles-and-design-approach.md) | Shared DDD/microservices and branch-owned internal architecture choices. |
+| [Bounded contexts and service boundaries](bounded-contexts-and-service-boundaries.md) | Adopted twelve-context/ten-service grouping, authoritative ownership and coordination under DEC-153 through DEC-155. |
+| [Components and deployment view](system-components-and-deployment-view.md) | Logical frontend/service/process/storage/integration boundaries; no approved provider/resource footprint. |
+| [Domain model and consistency boundaries](domain-model-and-consistency-boundaries.md) | Conceptual record families, local invariants, purchase-unit/financial guards and conditional updates. |
 
-## Work still needed
+## Journey collaboration and recovery
 
-The system-context draft is available for review. DDD, independently deployable microservices and explicit data ownership remain shared requirements; DEC-152 makes internal component architecture a branch decision and supersedes the Clean Architecture mandate in DEC-151. The [boundary baseline](bounded-contexts-and-service-boundaries.md) adopts twelve contexts, ten service boundaries and authoritative data/coordination ownership under DEC-153 through DEC-155. Aggregate/invariant detail, contracts and sequence/recovery designs remain unfinished. Each branch must record its component choices and appropriate verification. Shared database hosting never authorizes another service's private-data access.
+| Document | Journey coverage |
+| --- | --- |
+| [Access and demonstration](access-and-demonstration-collaboration.md) | BW-001/002 and staff access in BW-003: proofs, linking/revocation, factors, startup and visit retirement. |
+| [Catalog, basket and management](catalog-basket-and-management-collaboration.md) | BW-003/004/005: owner-scoped management, strict-filter search/fallback and recoverable basket merge. |
+| [Checkout and payment](checkout-and-payment-collaboration.md) | BW-006: admission, zero/positive settlement, decline/uncertainty, expiry and narrow late compensation. |
+| [Fulfillment and cancellation](fulfillment-and-cancellation-collaboration.md) | BW-007/008: packing/handover, durable cancellation guard, quantity updates, cleanup and financial handoff. |
+| [Returns, exchanges and delivery remedies](returns-exchanges-and-delivery-collaboration.md) | BW-009/010/011: inspection, separate resale, replacement settlement/expiry, investigation and remedy lineage. |
+| [Refunds and notifications](refund-and-notification-collaboration.md) | BW-012/013: distinct-identity proposal approval, financial capacity, verified execution and recipient-scoped milestones. |
 
-Use the [documentation structure](../project/documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
+## Cross-cutting views
+
+| Document | Purpose |
+| --- | --- |
+| [Messaging, reliability and recovery](messaging-reliability-and-recovery.md) | Immediate decisions versus recorded facts, durable intent, duplicate/revision guards, conditional effects and controlled replay. |
+| [Security and trust boundaries](security-and-trust-boundaries.md) | Browser/service/provider trust, action/resource/visit authority, proof secrets, private storage and operational controls. |
+| [Operations, observability and quality](operations-observability-and-quality.md) | Readiness/degradation, cost/capacity targets, diagnostics, restore, deliberate releases and deferred branch proof. |
+| [Coverage and completion review](architecture-review-and-completion.md) | All architectural views, all thirteen journeys, explicit policy/contract/evidence dependencies and review checklist. |
+
+All new engineering views are design drafts, not implicit acceptance of business exceptions or selected technologies. Logical arrows are not network/provisioning evidence. Internal modules/workers/read views do not add business services automatically.
+
+## After this architecture draft
+
+Review these canonical designs, then complete the shared dictionary/UBL mappings, concrete API/event/error/version/security contracts and the existing business/screen gaps. Put internal component patterns, resources, runbooks and measured evidence on implementation branches. No new architecture overview is required merely to continue; update the affected view from review/prototype findings.
+
+Source behavior remains in the [business-area catalog](../domains/domain-catalog.md), [journeys](../workflows/journeys/README.md), [permission matrix](../security/role-permission-matrix.md) and [decision register](../project/decisions-and-open-questions.md). Follow the [documentation standard](../project/documentation-structure.md). Strict $0/no-card hosting proof remains deferred and unverified.
