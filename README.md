@@ -14,13 +14,13 @@ A microservices commerce platform for a tech-accessories retailer, with a custom
 
 NexShop is designed to demonstrate end-to-end product delivery, distributed systems, reliable commerce workflows and search relevance through a public portfolio demo. The store represents the US market and uses USD, synthetic customers and addresses, test payments, and test shipping.
 
-The confirmed scope covers stock reservations, shopping, checkout, order management, fulfillment, tracking, cancellations, refunds, returns, and exchanges. Optional demonstration access uses pre-created identities with separate data for each visitor session. Exact rules and contracts still require discovery.
+The confirmed scope covers stock reservations, shopping, checkout, order management, fulfillment, tracking, cancellations, refunds, returns, and exchanges. Optional demonstration access uses pre-created identities with separate data for each visitor session. Confirmed business rules are documented; remaining policy details and technical contracts require further specification.
 
 Normal shopping supports both guest and signed-in checkout, with registration and account recovery. Pre-created demonstration identities are optional access paths. Operations staff and store administrators have separate responsibilities; detailed permissions are being specified.
 
 Products have selectable variants with separate identifiers, prices, and stock. The first release manages one stock location and blocks purchases of unavailable quantities while keeping out-of-stock products visible.
 
-The operating budget is strictly **$0**, using free resources without automatic billable overages or adding a payment card for hosting. Suspension at free limits is accepted; actual provider eligibility and deployment feasibility remain unverified. The system uses independently deployable microservices with explicit data ownership.
+The operating budget is strictly **$0**, using free resources without automatic billable overages or adding a payment card for hosting. Suspension at free limits is accepted; actual provider eligibility and deployment feasibility remain unverified. The planned architecture uses independently deployable microservices with explicit data ownership.
 
 ## Implementation approach
 

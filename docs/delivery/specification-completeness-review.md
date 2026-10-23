@@ -6,13 +6,13 @@ Version 0.1 | October 2026 | Status: scope established; detailed specification i
 
 The [whole-system coverage assessment](documentation-coverage-assessment.md) clarifies that the structured journey draft is not a complete microservices specification. The [shared documentation structure](../documentation-structure.md) and [business-area catalog](../03-domains/domain-catalog.md) now establish modular organization before the remaining detailed work. Area/service responsibilities, authoritative records, collaboration/failure contracts and platform/operations coverage remain unfinished.
 
-The workflow package now includes [13 individual business specifications](../product/workflows/README.md), [11 business lifecycle models](../product/business-lifecycles.md) and a [verification matrix](../product/workflow-verification-matrix.md) preserving all 34 existing domain WF identifiers. There is one rendered activity view per journey and 39 planned workflow VC cases. The [package review](workflow-package-review.md) records actual artifact checks. Workflow writing is complete as a structured draft for review; owner approval, remaining policy gates and technical/runtime evidence are not claimed complete.
+The workflow package now includes [13 individual business specifications](../product/workflows/README.md), [11 business lifecycle models](../product/business-lifecycles.md) and a [verification matrix](../product/workflow-verification-matrix.md) preserving all 34 existing domain WF identifiers. There is one rendered activity view per journey and 39 planned workflow VC cases. The [package review](workflow-package-review.md) records actual artifact checks. Workflow writing is complete as a structured draft for review; business approval, remaining policy gates and technical/runtime evidence are not claimed complete.
 
 NexShop follows the agreed documentation and repository structure. Discovery and the main scope are established. The [consolidated product specification](../product/product-specification.md) connects to the new [business rules](../product/business-rules.md), [workflow catalog and diagrams](../product/workflow-catalog.md) and [acceptance scenarios](../product/acceptance-scenarios.md). These consolidate confirmed policies as BR-001 through BR-046, BW-001 through BW-013 and AS-001 through AS-030. Eight domain specifications retain their detailed FR/WF/TV references. The shared business draft is ready for review; technical design, remaining policy gates and executed evidence are separate unfinished work. UBL 2.4 is selected as the shared semantic reference under DEC-144; OPEN-016 retains detailed mappings/constraints, while DEC-143 keeps JSON service exchange.
 
 This review summarizes existing records; it does not introduce new business rules, reopen confirmed decisions, claim agreement on draft designs, or report executed tests. DEC-132 / PQA-145 defers planning/executing the small deployment proof while documentation continues. Hosting and runtime acceptance remain unverified.
 
-An open topic is not a count of questions requiring individual owner answers. Separate remaining business choices from engineering design tasks, draft related sections together, and label proposed defaults for review. Technical mechanisms can remain pending without reopening already accepted product behaviour.
+Open topics group remaining work; they do not each require a separate discovery decision. Separate remaining business choices from engineering design tasks, draft related sections together, and label proposed defaults for review. Technical mechanisms can remain pending without reopening already accepted product behaviour.
 
 ## Alignment with the agreed structure
 
@@ -27,7 +27,7 @@ An open topic is not a count of questions requiring individual owner answers. Se
 
 `main` remains the technology-neutral owner of shared product requirements and accepted contracts. The first [implementation branch](https://github.com/tengtium-tech/NexShop/tree/nexshop-react-csharp) owns technology/provider choices and future source. Its separate Project tracks implementation delivery; the shared Project retains common discovery and overall visibility.
 
-The proposed `docs/technical/`, `docs/adr/`, `docs/operations/`, `docs/evidence/`, `docs/design-journal/`, source, test, and deployment areas should grow when substantive material exists. Their absence on the shared branch is not a reason to create empty placeholders. See the [agreed layout](documentation-and-github-plan.md#local-working-directories).
+The existing `docs/technical/` area and planned architecture-decision, operations, evidence, design-journal, source, test and deployment areas should grow when substantive material exists. Unwritten sections do not require empty placeholders. See the [agreed layout](documentation-and-github-plan.md#local-working-directories).
 
 ## Product coverage and remaining detail
 
