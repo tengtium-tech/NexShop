@@ -8,7 +8,7 @@ Record the sources behind shared definitions and distinguish a referenced standa
 
 | Record | Shared coverage |
 | --- | --- |
-| [Architecture conceptual sources](../architecture/architecture-principles-and-design-approach.md) | Eric Evans's DDD reference and Robert C. Martin's Clean Architecture article, linked alongside NexShop's adopted application |
+| [Architecture conceptual sources](../architecture/architecture-principles-and-design-approach.md) | Eric Evans's DDD reference, plus Robert C. Martin's Clean Architecture and Jimmy Bogard's vertical-slice articles as internal architecture option references |
 | [UBL semantic reference and scope](../business/product-specification.md#edi-conformance-requirement) | Selected UBL 2.4 definitions, JSON exchange and current conformance limits |
 | [Standards evaluation](edi-standards-evaluation.md) | Sources considered and the accepted reference |
 
@@ -17,4 +17,3 @@ Record the sources behind shared definitions and distinguish a referenced standa
 Maintain authoritative standards sources, selected versions, applicable usage terms and links to the relevant project decisions and validation evidence. Distinguish published standards from implemented and verified NexShop behavior.
 
 Use the [documentation structure](../project/documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
-

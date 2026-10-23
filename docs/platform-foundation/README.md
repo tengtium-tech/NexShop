@@ -8,7 +8,7 @@ Make shared identity/session scope, authorization, audit, reliable asynchronous 
 
 | Record | Shared coverage |
 | --- | --- |
-| [Shared architecture principles](../architecture/architecture-principles-and-design-approach.md) | Domain/use-case independence, outer adapters and proportionate branch-specific implementation |
+| [Shared architecture principles](../architecture/architecture-principles-and-design-approach.md) | Shared DDD, authoritative rules, service-owned data and branch-selected component architecture |
 | [Access and identity](../domains/access-and-identity.md) | Normal account/staff protection and isolated demo scope |
 | [Shared engineering requirements](../project/decisions-and-open-questions.md#proposed-technical-direction-not-finalized) | Service-owned state, reliable publication, idempotent consumers and observability |
 | [Workflow audit/consistency sections](../workflows/journeys/README.md) | Business safeguards required before technical mechanisms |
