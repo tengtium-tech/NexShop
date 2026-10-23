@@ -46,6 +46,8 @@ The named shared sections should grow when substantive material exists. Architec
 
 Startup/readiness measurement and recovery detail remain under OPEN-009. Release capability boundaries remain under OPEN-010. These do not erase the confirmed sixty-second startup target, three-visitor verification target, complete post-purchase scope, or $0/no-card constraint.
 
+The [checkout/payment collaboration draft](../architecture/checkout-and-payment-collaboration.md) advances BW-006 service handoffs with three sequence views and planned owner-level evidence. Existing policy gaps, detailed contracts, other journey sequences and executed tests remain open.
+
 ## Documentation work order
 
 DEC-142 / PQA-155 prioritizes reviewing the shared business catalogs before architecture and data contracts. They reuse confirmed policies rather than reopening discovery. The diagrams illustrate written rules; AS scenarios link rules, journeys, release coverage and delivery issues without claiming execution.

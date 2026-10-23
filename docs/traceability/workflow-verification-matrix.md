@@ -24,6 +24,8 @@ Each row connects the [individual specification](../workflows/journeys/README.md
 
 AS-001 supplies cross-implementation scope/budget coverage; AS-029 is deferred deployment measurement; AS-030 is later UBL semantic-mapping review. Neither the 60-second/three-visitor target nor data-model alignment has been executed or proven by the workflow documents.
 
+The [BW-006 collaboration verification plan](../architecture/checkout-and-payment-collaboration.md#verification-plan-and-remaining-contracts) refines VC-BW-006-01/02/03 and existing TV-CHK coverage into service-level evidence to obtain later. Its three sequence views supplement the business activity/lifecycle diagrams below; the 39 planned workflow cases and 24 source/render diagram pairs remain unchanged and unexecuted.
+
 ## Existing domain workflow crosswalk
 
 Every existing WF identifier remains attached to its original domain document. Several smaller workflows compose one business journey; a mapping does not erase their separate proof, authority or state boundaries.

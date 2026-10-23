@@ -23,6 +23,8 @@ The [shared section structure](../project/documentation-structure.md) and [busin
 
 A mapped WF identifier proves navigation coverage, not that every participating service or business area has a complete behavior specification. A local document/render check is not an application test.
 
+The [checkout/payment collaboration draft](../architecture/checkout-and-payment-collaboration.md) now provides three logical sequence views and recovery checkpoints for BW-006. Other collaboration journeys, executable recovery protocols and contract/verification evidence remain unfinished; this is not whole-system completion.
+
 ## Priority from here
 
 The consolidation checks cover all 54 shared Markdown documents, local links/anchors, preserved identifiers, workflow/case mappings and all 24 diagram source/render pairs. Publication, month-only date and shared-neutrality checks apply to the relocated documents. These are documentation checks, not executed service/application tests.

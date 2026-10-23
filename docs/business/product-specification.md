@@ -45,6 +45,8 @@ The [role and interaction coverage](../experience/role-and-interaction-coverage.
 
 The [bounded-context and service-boundary baseline](../architecture/bounded-contexts-and-service-boundaries.md) records adopted responsibility/data ownership and coordination for all thirteen journeys under DEC-153 through DEC-155. It preserves accepted product rules and adds no permission or business policy. Detailed contracts, existing product/screen gaps and actual deployment feasibility remain open.
 
+The [checkout/payment collaboration draft](../architecture/checkout-and-payment-collaboration.md) expands BW-006 into intended service interactions and recovery outcomes. It adds no business policy or application capability and does not establish whole-system readiness.
+
 ## Actors and access
 
 | Actor | Confirmed access and boundaries |

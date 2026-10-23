@@ -8,6 +8,7 @@ Record technology-neutral system boundaries, responsibilities, service collabora
 
 | Record | Shared coverage |
 | --- | --- |
+| [Checkout and payment collaboration](checkout-and-payment-collaboration.md) | Draft admission/settlement, decline/uncertainty/expiry and late-payment recovery sequences, with narrow compensation and planned verification |
 | [Architecture principles and design approach](architecture-principles-and-design-approach.md) | Shared DDD, service ownership, internal architecture options and implementation-branch responsibilities |
 | [Bounded contexts and service boundaries](bounded-contexts-and-service-boundaries.md) | Adopted model/service grouping, authoritative ownership, relationship diagram and all thirteen journey handoffs; detailed contracts pending |
 | [System context](system-context.md) | People, NexShop's logical boundary, external test/email integrations, trust boundaries and evidence limits |

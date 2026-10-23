@@ -8,6 +8,7 @@ Make shared identity/session scope, authorization, audit, reliable asynchronous 
 
 | Record | Shared coverage |
 | --- | --- |
+| [Checkout/payment collaboration draft](../architecture/checkout-and-payment-collaboration.md) | Recoverable coordination, owner-conditional effects, publication/reconciliation expectations and explicit unfinished mechanisms |
 | [Shared architecture principles](../architecture/architecture-principles-and-design-approach.md) | Shared DDD, authoritative rules, service-owned data and branch-selected component architecture |
 | [Access and identity](../domains/access-and-identity.md) | Normal account/staff protection and isolated demo scope |
 | [Shared engineering requirements](../project/decisions-and-open-questions.md#proposed-technical-direction-not-finalized) | Service-owned state, reliable publication, idempotent consumers and observability |
