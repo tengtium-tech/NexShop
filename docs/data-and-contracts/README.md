@@ -10,6 +10,7 @@ The [architecture approach](../architecture/architecture-principles-and-design-a
 
 | Record | Shared coverage |
 | --- | --- |
+| [Checkout/payment collaboration draft](../architecture/checkout-and-payment-collaboration.md) | Required owner evidence, operation correlation, deadline and conditional outcome contracts to specify; no schemas selected |
 | [Shared data requirement](../business/product-specification.md#edi-conformance-requirement) | Selected semantic reference, mapping requirement and conformance limits |
 | [Standards evaluation](../reference/edi-standards-evaluation.md) | Research basis and selected scope |
 | [Current business record notes](../workflows/workflow-catalog.md#shared-business-records-and-later-design) | Concepts that must retain consistent meaning |

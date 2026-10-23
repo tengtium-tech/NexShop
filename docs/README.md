@@ -50,6 +50,8 @@ Return to the [project overview](../README.md).
 
 The [bounded-context and service-boundary baseline](architecture/bounded-contexts-and-service-boundaries.md) connects business models, adopted service/data ownership and journey coordinators under DEC-153 through DEC-155. Detailed contracts and the actual hosting footprint remain unverified.
 
+The [checkout/payment collaboration draft](architecture/checkout-and-payment-collaboration.md) adds three logical sequence views and recovery checkpoints using the adopted owners. Detailed contracts and other cross-service journeys remain unfinished.
+
 ## Current status
 
 | Artifact | Status |
@@ -64,6 +66,7 @@ The [bounded-context and service-boundary baseline](architecture/bounded-context
 | Product behavior and acceptance specifications | Access/identity, catalog/inventory, checkout/payment, shipping/fulfillment, cancellation/refund, return/exchange, search/discovery, and customer notifications specifications in progress; remaining workflows and detailed acceptance rules pending |
 | Service boundaries and contracts | [Boundary/ownership baseline](architecture/bounded-contexts-and-service-boundaries.md) adopts twelve contexts, ten service boundaries and all thirteen journey handoffs under DEC-153 through DEC-155; aggregate detail, contracts and implementation evidence remain unfinished |
 | System context | Shared draft identifies people, system boundary and external integrations; service ownership baseline is adopted separately, detailed contracts remain open |
+| Checkout/payment collaboration | Shared design draft with three sequence views, owner checkpoints and planned verification links; contract review and execution remain pending |
 | Architecture principles | DDD and microservices remain shared; internal architecture is branch-owned under DEC-152. Detailed model/service boundaries, component choices and verification remain unfinished |
 | Free hosting feasibility | Not verified by an actual deployment |
 | GitHub repository | `tengtium-tech/NexShop`, initially private |

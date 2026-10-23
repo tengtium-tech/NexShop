@@ -211,6 +211,8 @@ The following are planned cases, not executed tests:
 - **TV-CHK-034:** Client amount manipulation, retry, unknown admission, or stale expiry cannot bypass zero-total gates, duplicate acceptance, or release its committed resources; no captured funds means no fabricated monetary refund.
 - **TV-CHK-035:** A changed address before acceptance refreshes delivery eligibility and totals for review; after acceptance, profile/staff edits cannot change that order, and cancel/reorder must pass existing cutoffs and new admission without duplicate payment or inherited holds.
 
+The shared [checkout/payment collaboration draft](../architecture/checkout-and-payment-collaboration.md) maps BW-006 and these requirements to adopted service owners, three sequence views, recovery checkpoints and planned verification. It preserves the confirmed rules above; OPEN-004/014, detailed contracts and actual execution remain unfinished.
+
 ## Next decisions
 
 Define detailed states, rule-edit/partial recovery races, quote validity, exact promotion time/product mapping, monetary allocations, stock consumption, return evidence/exceptions, and exchange tax/settlement. Shared fifteen-minute expiry, combined late stock/promotion recovery and qualified compensation, and zero-total acceptance are confirmed alongside existing rules. Further compensation reasons require explicit policy. Concrete provider behavior belongs on implementation branches after validation.

@@ -8,6 +8,7 @@ Trace expected business behavior to implementation evidence without equating doc
 
 | Record | Shared coverage |
 | --- | --- |
+| [Checkout collaboration verification plan](../architecture/checkout-and-payment-collaboration.md#verification-plan-and-remaining-contracts) | Planned owner-level admission, timeout/duplicate/expiry, late recovery and compensation evidence tied to existing VC/TV requirements; not executed |
 | [Planned prototype review checklist](../experience/screen-and-navigation-catalog.md#prototype-review-checklist) | Role/task walkthroughs, important feedback, ownership/approval restrictions and explicit gaps; not executed tests |
 | [Shared acceptance scenarios](acceptance-scenarios.md) | Release/business outcomes planned across variants |
 | [Workflow cases and mapping](../traceability/workflow-verification-matrix.md) | Thirty-nine planned workflow cases and existing domain verification sources |
@@ -18,4 +19,3 @@ Trace expected business behavior to implementation evidence without equating doc
 Contract, integration, isolation, competing-request, recovery and deployed acceptance tests still need implementation/execution. The future 60-second/three-visitor targets remain unmeasured.
 
 Use the [documentation structure](../project/documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
-

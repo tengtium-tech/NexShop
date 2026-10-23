@@ -47,6 +47,7 @@ For the selected stack, integrations, hosting candidates, and setup status, refe
 | [System context](docs/architecture/system-context.md) | People, system boundary, external integrations and trust/evidence limits |
 | [Architecture principles](docs/architecture/architecture-principles-and-design-approach.md) | Shared DDD, service ownership and branch-owned internal architecture choices |
 | [Bounded contexts and service boundaries](docs/architecture/bounded-contexts-and-service-boundaries.md) | Adopted context/service map, authoritative ownership and all thirteen journey handoffs; detailed contracts pending |
+| [Checkout and payment collaboration](docs/architecture/checkout-and-payment-collaboration.md) | Three sequence views for admission/settlement, decline/uncertainty/expiry and late recovery; design draft, not executed evidence |
 | [Whole-system coverage assessment](docs/delivery/documentation-coverage-assessment.md) | Current coverage, remaining specifications and documentation priorities |
 | [Consolidated product specification](docs/business/product-specification.md) | Confirmed scope and main journeys, login-first demo entry, proposed screens/state outline, and release acceptance catalog |
 | [Business rules catalog](docs/business/business-rules.md) | Shared policies for access, shopping, money, fulfillment and post-purchase work |

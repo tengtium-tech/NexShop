@@ -37,6 +37,8 @@ Detailed endpoints, service messages, technical sequence diagrams, database colu
 
 The [adopted architecture handoff map](../../architecture/bounded-contexts-and-service-boundaries.md#journey-ownership-and-coordination) records the coordinators and authoritative participants for BW-001 through BW-013 adopted under DEC-155. It supplements these business specifications rather than changing their accepted policy or claiming reviewed service contracts.
 
+For BW-006, the [checkout/payment collaboration draft](../../architecture/checkout-and-payment-collaboration.md) provides logical service sequences and recovery checkpoints. Other cross-service journeys and detailed contracts remain unfinished.
+
 ## Completion meaning
 
 The shared workflow documentation is complete as a structured draft when every journey has its specification, activity view, outcome/lifecycle references and verification mapping. That is distinct from business review, resolution of an affected policy gate, detailed technical design, implemented code and passed tests. No application test or deployment is reported by these documents.

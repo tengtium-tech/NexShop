@@ -112,6 +112,8 @@ Every journey below already has an authoritative business specification. The coo
 
 For cross-boundary cases, the initiating owner tracks incomplete progress and requests reconciliation from the actual decision owner. A timeout is not evidence of failure or permission to repeat financial/stock effects. Detailed sequence diagrams, duplicate/concurrent handling and compensation protocols are still required; accepting coordination ownership does not complete those designs.
 
+The [checkout and payment collaboration draft](checkout-and-payment-collaboration.md) expands the BW-006 handoff into three sequence views and recovery checkpoints. It advances BND-002/003 without closing detailed guard/contract work or the remaining checklist gates.
+
 ## Material review points and existing blockers
 
 | Review point | Accepted responsibility or remaining work | Source / specification blocked |

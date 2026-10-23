@@ -80,6 +80,8 @@ Concrete technology/provider candidates and account observations belong to the [
 
 The [bounded-context and service-boundary baseline](bounded-contexts-and-service-boundaries.md) records the adopted inside view: context/service grouping, authoritative facts and journey handoffs under DEC-153 through DEC-155. Detailed contracts remain unfinished; this context diagram does not select a provider/resource topology.
 
+The [checkout/payment collaboration draft](checkout-and-payment-collaboration.md) expands the adopted inside view for BW-006. Its logical sequences do not change this outside-context view or establish provider/deployment verification.
+
 ## Remaining architecture work
 
 1. Refine the adopted service responsibilities and ownership into detailed invariants, models and contracts using the domains and workflows.

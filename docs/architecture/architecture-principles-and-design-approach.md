@@ -114,6 +114,8 @@ The [shared data/contract work](../data-and-contracts/README.md) must define app
 
 The [bounded-context and service-boundary baseline](bounded-contexts-and-service-boundaries.md) records the context/service map, ownership and workflow coordination adopted under DEC-153 through DEC-155. It completes baseline selection while final aggregates, complete contracts and deployment feasibility remain unfinished.
 
+The [checkout/payment collaboration draft](checkout-and-payment-collaboration.md) applies the adopted ownership to admission, settlement, decline, expiry and eligible late recovery. Its logical interactions leave transports, contract schemas and branch component patterns to their own designs.
+
 ## Required next designs and verification
 
 1. Use the context/service responsibility and data-ownership map adopted under DEC-153 through DEC-155; refine its model language and invariant boundaries. Resolve relevant business/permission gaps from the [interaction gap register](../experience/role-and-interaction-coverage.md#remaining-specification-gaps) rather than letting architecture invent policy.

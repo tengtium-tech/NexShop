@@ -174,6 +174,8 @@ GitHub organization: one monorepo, written specifications and diagrams, Issues, 
 
 The first branch has a separate private [implementation Project](https://github.com/users/tengtium-tech/projects/3). The overview retains shared discovery and aggregate delivery visibility; the implementation Project contains only its scoped work. Project membership is explicitly managed and does not automatically follow commits to a branch.
 
+The [checkout/payment collaboration draft](../architecture/checkout-and-payment-collaboration.md) now expands the adopted BW-006 ownership into admission/settlement, decline/uncertainty/expiry and eligible late-recovery sequences. The proposed stock-first interaction order and engineering checkpoints are design details for review; no new product decision, compensation category or DEC/PQA answer is introduced. Detailed contracts, cancellation/exchange/delivery-remedy sequences and hosting verification remain unfinished.
+
 ## Hosting and external-provider verification
 
 | ID | Capability | Required verification before commitment |
