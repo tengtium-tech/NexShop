@@ -42,6 +42,8 @@ Use synthetic data, test payments, and test shipping in the recruiter demo. Test
 
 ## Architecture and budget constraints
 
+The [system-context draft](../architecture/system-context.md) shows NexShop's users, logical system boundary and external integrations. Individual service responsibilities and collaboration contracts remain later architecture work.
+
 Use microservices from the start with independently runnable services and explicit data ownership. The product baseline is language-neutral. Separate implementation branches may use different technology stacks while preserving product behavior, service contracts, security requirements, and acceptance scenarios. Each variant must document its own setup and verification. Exact service count, identity platform, framework versions, and persistence contracts remain technical-design decisions.
 
 Shared database hosting may be evaluated under DEC-125 / PQA-128, with separate service-owned databases/schemas, credentials, and enforced permissions. Services cannot directly access another service's private data; independent deployment and ownership remain required. Exact isolation, resource fit, shared-host recovery, and provider eligibility still need design and verification.
