@@ -1,6 +1,6 @@
 # Return evidence and eligibility policy
 
-Version 0.1 | October 2026 | Status: structured evidence and no discretionary return-policy exceptions confirmed under DEC-165/166; factual-correction, disposition and remaining delivery-case rules stay separate.
+Version 0.1 | October 2026 | Status: structured evidence and no discretionary return-policy exceptions confirmed under DEC-165/166; non-saleable hold confirmed under DEC-169; factual correction and remaining delivery-case rules stay separate.
 
 ## Scope and authority
 
@@ -32,7 +32,17 @@ Detailed form validation, reason values, accessory lists, handover evidence vali
 5. Record actual handover/receipt and inspect received quantities. Preserve a timely handover through later carrier transit and staff-processing delay. Unknown or disputed facts require review; they must not become an invented delivery, handover or favorable finding.
 6. Route accepted inspected units to the customer's permitted refund/exchange resolution. Ordinary refund proposals still require a different administrator's approval. Route received goods through a separate resale check before any saleable-stock credit.
 
-Preserve original submission facts and audit decisions so staff delay does not make a timely report late. A declined inspection/eligibility finding needs a clear reason; it does not silently dispose of physical goods. Resale criteria, non-saleable disposition and permitted corrections remain explicit review work.
+Preserve original submission facts and audit decisions so staff delay does not make a timely report late. A declined inspection/eligibility finding needs a clear reason; it does not silently dispose of physical goods. DEC-169 selects a non-saleable hold for goods that fail the separate resale check; detailed resale criteria and permitted factual corrections remain explicit review work.
+
+## Goods that fail the resale check
+
+DEC-169 keeps the customer remedy and physical-goods outcome separate. An item may qualify for refund/exchange while failing its separate resale check. Operations staff or an administrator records the received variant, affected quantity, observed condition, non-saleable finding and reason, with staff identity, case context and audit history. Keep those units unavailable for purchase; neither return acceptance nor completed money movement credits them to saleable stock.
+
+For example, a confirmed faulty keyboard can progress through an approved refund while its received unit remains recorded and held as non-saleable. In a mixed receipt, record the quantities separately: only units that pass the separate resale check may receive the existing once-only saleable-stock credit. Do not classify every received unit from the financial outcome of the case.
+
+Disposal, repair and a disposition-management workflow are outside the first release. The prototype records and displays the hold; it does not add a destroy, repair, write-off or unrestricted release-from-hold action. This decision grants no ordinary stock-correction power to operations. An administrator's general stock action cannot silently relabel a failed-resale return as new stock or erase its finding; genuine corrections still need the controlled procedure tracked separately.
+
+Preserve non-saleable quantity/condition/reason even after the customer refund or exchange progresses. Repeated inspection, refund completion or case closure cannot duplicate received units or create saleable availability. Detailed evidence validation and resale criteria still need review, but the first-release failed-resale outcome is fixed.
 
 ## No discretionary policy exceptions
 
@@ -44,6 +54,6 @@ This decision does not authorize editing delivery/submission/handover facts to a
 
 ## Screen and verification inputs
 
-Customer screens need owned quantities, reason/description, policy/deadline information, field validation, submission progress and actual case/decision feedback. Staff screens need scoped evidence, findings, required reasons and downstream actions permitted by the existing matrix. Provide no upload control or discretionary deadline/condition override in the first-release prototype.
+Customer screens need owned quantities, reason/description, policy/deadline information, field validation, submission progress and actual case/decision feedback. Staff screens need scoped evidence, findings, required reasons and downstream actions permitted by the existing matrix. Provide no upload control or discretionary deadline/condition override in the first-release prototype. Staff resale screens show non-saleable quantity, condition, reason and hold outcome under DEC-169, separately from financial resolution; no disposal/repair controls.
 
 Planned checks cover missing required details, another customer's units, overlapping claims, synthetic visit isolation, submission exactly at/after the deadline, timely handover followed by late transit, opened-but-otherwise-eligible goods, separate fault review, denied administrator override and distinct-administrator refund approval. These are written scenarios; no application tests have been executed.
