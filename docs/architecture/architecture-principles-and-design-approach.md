@@ -14,7 +14,7 @@ The shared requirements cover business meaning, boundaries, behavior and ownersh
 | --- | --- | --- |
 | System context | Who uses NexShop and which external systems interact with it? | [Context draft](system-context.md) exists for review. |
 | Strategic domain design | Which business language/models belong together, and how do their boundaries relate? | DDD approach adopted; bounded contexts and context relationships remain design work. |
-| Service responsibilities and ownership | Which independently deployable service owns each responsibility and authoritative record? | Candidate concerns exist; explicit service/data ownership remains unfinished. |
+| Service responsibilities and ownership | Which independently deployable service owns each responsibility and authoritative record? | Context/service grouping and authoritative ownership adopted under DEC-153 through DEC-155; aggregate/invariant and contract detail remains unfinished. |
 | Internal component architecture | How is each component organized, and how are its rules, dependencies and integrations verified? | Each branch selects and records suitable patterns; no shared Clean Architecture mandate or default component pattern. |
 | Collaboration and recovery | Who coordinates cross-boundary work, and what happens after failure or uncertainty? | Business policies exist; detailed coordination, message/API and recovery contracts remain open. |
 | Concrete implementation/deployment | Which runtime, packages, resources and release configuration implement those decisions? | Owned by each implementation branch; application code and hosting proof remain pending. |
@@ -42,9 +42,9 @@ The conceptual reference is Eric Evans's [Domain-Driven Design Reference](https:
 
 ### Strategic design before deployment boundaries
 
-Review the ten documentation areas as business concerns, not ten approved services. For each proposed context, record its purpose, language, authoritative business facts, dependencies and exclusions. Then explain how those model boundaries map to independently deployable responsibilities. Context relationships and service deployment are related decisions rather than interchangeable labels.
+Treat the ten documentation areas as business concerns; their count does not determine the service count. The adopted baseline separately maps twelve contexts to ten service responsibilities. Refine each context's purpose, language, authoritative business facts, dependencies and exclusions, and preserve the rationale for its deployment boundary. Context relationships and service deployment are related decisions rather than interchangeable labels.
 
-For example, a basket records shopping intent, an accepted purchase records reviewed terms, and payment records describe financial outcomes. Sharing a variant reference does not make their lifecycles or authority identical. Catalog price changes cannot rewrite an accepted order, and a provider payment outcome cannot create stock or waive refund policy. These distinctions come from the existing business rules; final context/service assignments remain open.
+For example, a basket records shopping intent, an accepted purchase records reviewed terms, and payment records describe financial outcomes. Sharing a variant reference does not make their lifecycles or authority identical. Catalog price changes cannot rewrite an accepted order, and a provider payment outcome cannot create stock or waive refund policy. These distinctions come from the existing business rules; context/service assignments are now adopted in the boundary baseline; detailed aggregates and contracts remain open.
 
 ### Tactical modeling where it protects business behavior
 
@@ -106,20 +106,20 @@ The [shared data/contract work](../data-and-contracts/README.md) must define app
 
 | Existing behavior | Responsibility to preserve during design |
 | --- | --- |
-| [BW-006: checkout/payment](../workflows/journeys/bw-006.md) | The reviewed purchase and authoritative stock/promotion owners determine admission. The use case coordinates the accepted outcome and recovery; payment adapters provide verified test evidence. Timeout is not a new charge authorization. Exact aggregate/service assignments remain open. |
+| [BW-006: checkout/payment](../workflows/journeys/bw-006.md) | The reviewed purchase and authoritative stock/promotion owners determine admission. The use case coordinates the accepted outcome and recovery; payment adapters provide verified test evidence. Timeout is not a new charge authorization. Service responsibilities are adopted in the boundary baseline; exact aggregate and coordination protocols remain open. |
 | [BW-008: cancellation](../workflows/journeys/bw-008.md) | Eligibility uses authoritative packing/dispatch state and eligible quantities. The screen or persistence adapter cannot extend the cutoff, while cancelled units and refund completion remain different outcomes. |
 | [BW-012: ordinary refund](../workflows/journeys/bw-012.md) | Preserve proposal/preparer/approver identity and authorized terms independently of a particular UI or provider. A different administrator authorizes the proposal; external execution/reconciliation never turns approval into assumed financial success. |
 | [BW-009/010: return and exchange](../workflows/journeys/README.md) | Inspection, saleability, replacement stock, extra payment and difference-refund approval retain their separate owners/guards. Passing inspection does not automatically restock, pay a refund or dispatch a replacement. |
 | [BW-004: discovery](../workflows/journeys/bw-004.md) | A proportionate query/read design may serve catalog-backed matches without inventing aggregate complexity. Hard filters, variant price basis and honest fallback remain business requirements in every implementation. |
 
-The [bounded-context and service-boundary draft](bounded-contexts-and-service-boundaries.md) now proposes the context/service map, ownership and workflow coordination described below. It advances the first design step without establishing review approval, final aggregates, complete contracts or deployment feasibility.
+The [bounded-context and service-boundary baseline](bounded-contexts-and-service-boundaries.md) records the context/service map, ownership and workflow coordination adopted under DEC-153 through DEC-155. It completes baseline selection while final aggregates, complete contracts and deployment feasibility remain unfinished.
 
 ## Required next designs and verification
 
-1. Produce the context/service responsibility and data-ownership map, with explicit model language and boundary rationale. Resolve relevant business/permission gaps from the [interaction gap register](../experience/role-and-interaction-coverage.md#remaining-specification-gaps) rather than letting architecture invent policy.
+1. Use the context/service responsibility and data-ownership map adopted under DEC-153 through DEC-155; refine its model language and invariant boundaries. Resolve relevant business/permission gaps from the [interaction gap register](../experience/role-and-interaction-coverage.md#remaining-specification-gaps) rather than letting architecture invent policy.
 2. Define the selected aggregate/invariant and authoritative update boundaries, followed by shared business/data meanings and API/event/recovery contracts. Write normal, denied, duplicate, competing, failed and uncertain outcomes where they affect accepted behavior.
 3. Record each branch's selected component architecture and rationale, including how rules, dependencies and integrations are organized. Use the roles and checks appropriate to that choice; only components selecting Clean Architecture need to demonstrate its specific inward dependency rule.
 4. Plan business-rule, use-case/permission, integration/contract and actual competing-request/recovery verification using boundaries appropriate to the selected approach. Add architecture/dependency checks where the branch decision calls for them. Neither a pattern label nor a static dependency pass proves commercial correctness.
 5. Keep implementation and deployment evidence separate from these planned checks. The current work is documentation; no application source, API schema, database migration or architecture enforcement has been implemented by this decision.
 
-Service decomposition, tactical models, detailed coordination and branch-specific layouts remain to be completed and reviewed. Event sourcing, a universal command/query split, a particular cross-service coordinator and additional pattern catalogs are not selected by adopting DDD or listing internal architecture options.
+The service responsibility baseline is adopted; tactical models, detailed coordination and branch-specific layouts remain to be completed and reviewed. Event sourcing, a universal command/query split, a particular cross-service coordinator and additional pattern catalogs are not selected by adopting DDD or listing internal architecture options.

@@ -48,7 +48,7 @@ For the full business workflow detail, use the [individual specifications](workf
 
 Return to the [project overview](../README.md).
 
-The [bounded-context and service-boundary draft](architecture/bounded-contexts-and-service-boundaries.md) connects business models, proposed service/data ownership and journey coordinators. It is a review proposal, not a finalized decomposition or a verified hosting footprint.
+The [bounded-context and service-boundary baseline](architecture/bounded-contexts-and-service-boundaries.md) connects business models, adopted service/data ownership and journey coordinators under DEC-153 through DEC-155. Detailed contracts and the actual hosting footprint remain unverified.
 
 ## Current status
 
@@ -62,8 +62,8 @@ The [bounded-context and service-boundary draft](architecture/bounded-contexts-a
 | Role-to-screen coverage | Forty-one interactions/permission records and thirty-five proposed screen families; normal staff entry and shared workspace confirmed, with explicit workflow/permission/screen gaps before prototype design |
 | Whole-system coverage | Incomplete; per-area ownership/behavior, cross-service collaboration, foundation, contracts and operational/verification detail remain. See the coverage assessment |
 | Product behavior and acceptance specifications | Access/identity, catalog/inventory, checkout/payment, shipping/fulfillment, cancellation/refund, return/exchange, search/discovery, and customer notifications specifications in progress; remaining workflows and detailed acceptance rules pending |
-| Service boundaries and contracts | [Boundary/ownership draft](architecture/bounded-contexts-and-service-boundaries.md) maps twelve proposed contexts to ten service candidates and all thirteen journey handoffs; review, aggregate detail and contracts remain unfinished |
-| System context | Shared draft identifies people, system boundary and external integrations; detailed service decomposition and contracts remain open |
+| Service boundaries and contracts | [Boundary/ownership baseline](architecture/bounded-contexts-and-service-boundaries.md) adopts twelve contexts, ten service boundaries and all thirteen journey handoffs under DEC-153 through DEC-155; aggregate detail, contracts and implementation evidence remain unfinished |
+| System context | Shared draft identifies people, system boundary and external integrations; service ownership baseline is adopted separately, detailed contracts remain open |
 | Architecture principles | DDD and microservices remain shared; internal architecture is branch-owned under DEC-152. Detailed model/service boundaries, component choices and verification remain unfinished |
 | Free hosting feasibility | Not verified by an actual deployment |
 | GitHub repository | `tengtium-tech/NexShop`, initially private |
