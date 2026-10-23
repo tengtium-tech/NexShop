@@ -1,0 +1,12 @@
+stateDiagram-v2
+ [*] --> Preparing
+ Preparing --> Packing: staff starts packing
+ Packing --> ReadyForHandover: one remaining-order parcel prepared
+ ReadyForHandover --> Dispatched: recorded carrier handover
+ Dispatched --> Delivered: recorded delivery evidence
+ note right of ReadyForHandover
+  Label creation alone is not dispatch.
+ end note
+ note right of Delivered
+  Non-receipt investigation is a separate case.
+ end note

@@ -1,0 +1,8 @@
+stateDiagram-v2
+ [*] --> Pending
+ Pending --> Active: isolated visit becomes usable
+ Pending --> Unavailable: startup cannot complete
+ Active --> Expired: idle or absolute limit reached
+ Active --> Retired: own Start fresh confirmed
+ Expired --> [*]: old access stays invalid
+ Retired --> [*]: old access stays invalid

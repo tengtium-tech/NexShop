@@ -10,6 +10,8 @@ This document brings the confirmed scope into one reading path. The linked domai
 
 The shared business reading path is [business rules](business-rules.md), [workflow catalog and diagrams](workflow-catalog.md), then [acceptance scenarios](acceptance-scenarios.md). DEC-142 makes this the current phase for all implementation branches; detailed architecture, domain-model fields and contracts follow the business review.
 
+The [individual workflow specifications](workflows/README.md), [business lifecycles](business-lifecycles.md) and [verification matrix](workflow-verification-matrix.md) expand that reading path into a structured shared package. See the [workflow package review](../delivery/workflow-package-review.md) for documentation checks and remaining gates; none of these documents establishes passed application tests.
+
 ## Confirmed scope and constraints
 
 | Area | Product baseline |

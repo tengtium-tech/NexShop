@@ -1,0 +1,14 @@
+stateDiagram-v2
+ [*] --> InspectionPassed
+ InspectionPassed --> QuoteAccepted: customer accepts same-product variant
+ QuoteAccepted --> ReplacementHeld: stock admitted
+ QuoteAccepted --> ChoiceRequired: stock unavailable
+ ReplacementHeld --> SettlementPending: payment or refund approval required
+ ReplacementHeld --> DispatchPermitted: no settlement due and valid commitment
+ SettlementPending --> DispatchPermitted: all settlement and stock gates hold
+ ReplacementHeld --> CaseOpenAllocationReleased: uncommitted hold expires
+ SettlementPending --> CaseOpenAllocationReleased: uncommitted hold expires
+ DispatchPermitted --> Dispatched: authorized handover workflow
+ note right of Dispatched
+  Approved difference refund may remain outstanding.
+ end note

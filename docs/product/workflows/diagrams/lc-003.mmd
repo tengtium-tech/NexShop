@@ -1,0 +1,9 @@
+stateDiagram-v2
+ [*] --> MergePending: sign-in with basket sources
+ MergePending --> SavedForReview: save succeeds once
+ MergePending --> Uncertain: failed or unknown save
+ Uncertain --> MergePending: reconcile before further work
+ Uncertain --> SavedForReview: prior successful save confirmed
+ SavedForReview --> AttentionRequired: shortage or discontinued line
+ AttentionRequired --> SavedForReview: customer corrects lines
+ SavedForReview --> CheckoutReview: lines eligible for purchase review

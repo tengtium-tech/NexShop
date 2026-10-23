@@ -1,0 +1,14 @@
+flowchart TD
+ A["Owned parcel non-receipt report"] --> B{"Recorded delivery exists?"}
+ B -->|Yes| C["Check delivery plus 30-day inclusive deadline"]
+ B -->|No| D["Check handover plus 60-day inclusive deadline"]
+ C --> E["Record timely report and investigate evidence"]
+ D --> E
+ E --> F{"Operations or admin confirms loss or non-receipt?"}
+ F -->|Not confirmed| G["Record actual finding; no automatic remedy"]
+ F -->|Confirmed| H["Offer available same-item replacement or eligible refund"]
+ H --> I["Replacement uses store-funded stock and shipping gates"]
+ H --> J["Refund uses separate distinct-administrator approval"]
+ I --> K{"Original parcel later arrives?"}
+ J --> K
+ K -->|Yes| L["Staff review; no autocharge or duplicate remedy"]

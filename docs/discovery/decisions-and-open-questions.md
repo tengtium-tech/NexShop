@@ -150,6 +150,7 @@ Version 0.1 | October 2026. Confirmed requirements, proposals, and verification 
 | DEC-142 | Complete shared business rules, workflows/diagrams and linked acceptance scenarios on main before detailed architecture and data contracts; reuse the established policies and group material review choices rather than restarting granular discovery | PQA-155 |
 | DEC-143 | Use JSON for service data exchange while preserving the requirement for EDI-aligned business properties/meanings in the shared domain model. This clarifies DEC-140 without selecting an EDI profile or requesting an external EDI file-transfer integration; detailed models/contracts follow the shared business phase | PQA-156 |
 | DEC-144 | Select UBL 2.4 as the semantic reference for the shared commerce profile: applicable order, party, item, quantity, amount and shipment definitions. JSON remains the service exchange format. Detailed field mappings/constraints follow the shared business review; no UBL-document conformance or external partner/file-transfer scope is established. Resolves the standard-selection portion of OPEN-016 and advances DEC-141 | PQA-157 |
+| DEC-145 | Complete the structured shared workflow package before detailed domain-model work: individual business specifications, activity views, lifecycle meanings/transitions and rule/verification mapping. Preserve confirmed policies and existing identifiers; mark review status and unresolved gates rather than inventing technical details | PQA-158 |
 
 ## Proposed technical direction, not finalized
 

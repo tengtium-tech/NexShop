@@ -1,0 +1,8 @@
+flowchart TD
+ A["Customer account unverified"] -->|Valid account email code| B["Customer email verified"]
+ A --> C["Browsing and sign-in allowed; account checkout gated"]
+ D["Normal staff invited"] -->|Password and authenticator setup| E["Staff access eligible"]
+ F["Unlinked guest order"] -->|Valid order-email proof| G["Guest order access"]
+ F -->|Verified account and explicit eligible selection| H["Linked account-owned order"]
+ H --> I["Guest routes disabled"]
+ J["Lost staff factor"] --> K["Required recovery proofs or controlled different-admin recovery"]

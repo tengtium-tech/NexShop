@@ -8,7 +8,11 @@ These workflows connect the confirmed [business rules](business-rules.md) to obs
 
 Every journey requires authorized customer/staff access and the correct demonstration workspace where applicable. Recheck actual eligibility when committing an action. Preserve history and reconcile unknown outcomes rather than repeating money or stock effects. Audit privileged decisions and compensation without exposing secrets. Domain documents retain detailed FR/WF/TV references and known design gaps.
 
+The [individual workflow package](workflows/README.md) supplies a consistent specification for every BW journey, with activity sources/rendered views, [business lifecycles](business-lifecycles.md) and a [workflow verification matrix](workflow-verification-matrix.md). All 34 existing domain WF identifiers remain mapped to their original sources. This catalog is the overview, not a substitute for those detailed business pages.
+
 ## BW-001: enter and explore a demonstration
+
+[Individual business specification](workflows/bw-001.md) · [Verification mapping](workflow-verification-matrix.md) · Status: drafted for business review.
 
 **Actors and trigger:** a recruiter opens the public entry. No registration is required for sample access or guest browsing.
 
@@ -38,6 +42,8 @@ Normal account sign-in is covered separately below. Diagram wording does not sel
 
 ## BW-002: register, recover access and prove order ownership
 
+[Individual business specification](workflows/bw-002.md) · [Verification mapping](workflow-verification-matrix.md) · Status: drafted for business review.
+
 **Actors and preconditions:** guest or customer chooses a normal account or order-access journey. The requested identity/order must be within authorized scope.
 
 1. Register or sign in with email/password. Allow signed-in browsing while email is unverified.
@@ -51,6 +57,8 @@ Normal account sign-in is covered separately below. Diagram wording does not sel
 **Rules:** BR-005, BR-006, BR-007, BR-010. **Source:** [WF-ACC-002 through WF-ACC-005](access-and-identity.md). Exact proof/session limits remain design work.
 
 ## BW-003: access staff work and administer the store
+
+[Individual business specification](workflows/bw-003.md) · [Verification mapping](workflow-verification-matrix.md) · Status: drafted for business review.
 
 **Actors and preconditions:** an invited normal staff member, or an explicitly selected demo staff persona, acts within their permitted role.
 
@@ -66,6 +74,8 @@ Normal account sign-in is covered separately below. Diagram wording does not sel
 
 ## BW-004: discover a product and choose a variant
 
+[Individual business specification](workflows/bw-004.md) · [Verification mapping](workflow-verification-matrix.md) · Status: drafted for business review.
+
 **Actors and trigger:** a shopper browses or searches without needing an account.
 
 1. Show sample catalog products and selectable variant facts.
@@ -80,6 +90,8 @@ Normal account sign-in is covered separately below. Diagram wording does not sel
 
 ## BW-005: prepare a basket and continue after sign-in
 
+[Individual business specification](workflows/bw-005.md) · [Verification mapping](workflow-verification-matrix.md) · Status: drafted for business review.
+
 **Actors and preconditions:** guest or customer selects variants/quantities; a sign-in may bring a guest basket to an existing saved basket.
 
 1. Preserve variant identities and requested quantities without reserving stock.
@@ -93,6 +105,8 @@ Normal account sign-in is covered separately below. Diagram wording does not sel
 **Rules:** BR-014, BR-015, BR-016. **Source:** [WF-ACC-001](access-and-identity.md#basket-continuity-at-sign-in-wf-acc-001). Retry mechanics and storage choices belong to later design.
 
 ## BW-006: confirm a purchase and resolve payment
+
+[Individual business specification](workflows/bw-006.md) · [Verification mapping](workflow-verification-matrix.md) · Status: drafted for business review.
 
 **Actors and preconditions:** guest or verified customer has a reviewed, eligible basket and synthetic destination. Basket-merge problems and unavailable lines are resolved.
 
@@ -128,6 +142,8 @@ The diagram describes outcomes, not a distributed transaction or final state enu
 
 ## BW-007: fulfill and track an original order
 
+[Individual business specification](workflows/bw-007.md) · [Verification mapping](workflow-verification-matrix.md) · Status: drafted for business review.
+
 **Actors and preconditions:** authorized operations/admin handles an order eligible for fulfillment under its recorded payment/stock outcome. Unresolved payment does not establish fulfillment eligibility.
 
 1. Review remaining uncancelled items and accepted address/delivery terms.
@@ -141,6 +157,8 @@ The diagram describes outcomes, not a distributed transaction or final state enu
 **Rules:** BR-025, BR-026, BR-027, BR-041. **Source:** [WF-SHP-001 and WF-SHP-002](shipping-and-fulfillment.md). Exact origin, parcel constraints and tracking corrections remain design work.
 
 ## BW-008: cancel all or part of a purchase
+
+[Individual business specification](workflows/bw-008.md) · [Verification mapping](workflow-verification-matrix.md) · Status: drafted for business review.
 
 **Actors and preconditions:** owning customer or verified guest requests eligible remaining quantities.
 
@@ -169,6 +187,8 @@ flowchart TD
 
 ## BW-009: return received items and inspect condition
 
+[Individual business specification](workflows/bw-009.md) · [Verification mapping](workflow-verification-matrix.md) · Status: drafted for business review.
+
 **Actors and preconditions:** owning customer or verified guest submits eligible units; operations/admin reviews and inspects.
 
 1. Submit the request at or before delivery plus 30 elapsed days, selecting change of mind or the relevant delivered-item fault reason.
@@ -183,6 +203,8 @@ flowchart TD
 **Rules:** BR-030 through BR-035, BR-040. **Source:** [WF-RET-001 and inspection boundaries](returns-and-exchanges.md).
 
 ## BW-010: exchange inspected goods for a same-product variant
+
+[Individual business specification](workflows/bw-010.md) · [Verification mapping](workflow-verification-matrix.md) · Status: drafted for business review.
 
 **Actors and preconditions:** customer accepts a replacement after authorized return and passed inspection; operations/admin coordinates the case.
 
@@ -220,6 +242,8 @@ The diagram does not impose the 24-hour approval hold on every exchange or defin
 
 ## BW-011: investigate non-delivery and resolve confirmed loss
 
+[Individual business specification](workflows/bw-011.md) · [Verification mapping](workflow-verification-matrix.md) · Status: drafted for business review.
+
 **Actors and preconditions:** owning customer/verified guest reports a parcel problem; operations/admin investigates evidence.
 
 1. Check report timing: recorded delivery plus 30 elapsed days, or handover plus 60 elapsed days when no delivery exists.
@@ -233,6 +257,8 @@ The diagram does not impose the 24-hour approval hold on every exchange or defin
 **Rules:** BR-041, BR-042, BR-040. **Source:** [WF-SHP-003 and WF-SHP-004](shipping-and-fulfillment.md).
 
 ## BW-012: prepare, approve and complete a refund
+
+[Individual business specification](workflows/bw-012.md) · [Verification mapping](workflow-verification-matrix.md) · Status: drafted for business review.
 
 **Actors and preconditions:** an eligible cancellation, accepted return, exchange difference or confirmed delivery problem establishes a refund basis. Technical compensation uses only its explicitly qualifying policy.
 
@@ -261,6 +287,8 @@ flowchart TD
 This diagram covers ordinary refunds. Qualified system compensation is the separate accepted exception.
 
 ## BW-013: communicate actual business progress
+
+[Individual business specification](workflows/bw-013.md) · [Verification mapping](workflow-verification-matrix.md) · Status: drafted for business review.
 
 **Actors and trigger:** a recorded business milestone requires an authorized customer update.
 

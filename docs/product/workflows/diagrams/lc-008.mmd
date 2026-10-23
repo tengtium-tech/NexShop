@@ -1,0 +1,14 @@
+stateDiagram-v2
+ [*] --> Requested
+ Requested --> Authorized: eligible request reviewed
+ Requested --> ReviewRequired: disputed or ineligible evidence
+ Authorized --> HandoverRecorded: timely carrier handover evidence
+ Authorized --> ReviewRequired: handover late or disputed
+ HandoverRecorded --> Received: warehouse receipt
+ Received --> Inspected: findings recorded
+ Inspected --> ResolutionPending: accepted eligible units
+ Inspected --> ReviewRequired: findings need policy review
+ ResolutionPending --> RefundOrExchange: separate workflow gates
+ note right of Inspected
+  Resale is a separate audited decision.
+ end note
