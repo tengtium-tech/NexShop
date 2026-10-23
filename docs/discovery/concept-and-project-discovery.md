@@ -4,7 +4,7 @@ Version 0.1 | October 2026 | Status: confirmed discovery baseline, detailed prod
 
 ## Purpose and audience
 
-NexShop is a portfolio project demonstrating full-stack development, backend engineering, microservices, and search relevance engineering through an end-to-end online store. Recruiters and hiring engineers should be able to open a public link from LinkedIn or a resume, try the product, and inspect its source, architecture, delivery board, and engineering evidence.
+NexShop is a portfolio project designed to demonstrate full-stack development, backend engineering, microservices, and search relevance engineering through an end-to-end online store. Recruiters and hiring engineers should be able to open a public link from LinkedIn or a resume, try the product, and inspect its source, architecture, delivery board, and engineering evidence.
 
 The product is one retailer selling physical tech accessories such as keyboards, headphones, webcams, and hubs. It represents a US store with USD pricing. Multiple independent sellers and marketplace payment allocation are outside this baseline.
 
@@ -28,7 +28,7 @@ The complete post-purchase scope is required. Delivery may be phased, but return
 
 ## Demo experience
 
-The product supports normal customer journeys as well as optional demonstration access. Customers can browse and prepare a basket without signing in, then choose guest or signed-in checkout. Registration and account recovery are part of the specification. The public portfolio entry point should also explain how to try the application with pre-created identities and synthetic data. The staff view should make operational behavior visible. Within an isolated demonstration visit, customer and staff views must be able to inspect that visit's purchase journey without exposing or changing another visitor's data.
+The product supports normal customer journeys as well as optional demonstration access. Customers can browse and prepare a basket without signing in, then choose guest or signed-in checkout. Registration and account recovery are part of the specification. The public portfolio entry point is a login page with visible default or suggested sample credentials, plus Browse as guest, Guided demo and About this project links under DEC-139. Demonstration identities use only the current visit's synthetic data. The staff view should make operational behavior visible. Within an isolated demonstration visit, customer and staff views must be able to inspect that visit's purchase journey without exposing or changing another visitor's data.
 
 Shared credentials are the accepted optional demonstration access model, alongside normal customer account and guest journeys. Separate demonstration-session data is also accepted. Confirmed rules include two-hour idle and one-day maximum visit lifetime, confirmed own-visit reset, email-code guest-order proof, optional linking to a verified account, and account-only access after linking. The technical mechanism connecting personas and isolated visits, detailed cleanup, recovery, and cross-device continuity remain open. See the [access and identity specification](../product/access-and-identity.md).
 

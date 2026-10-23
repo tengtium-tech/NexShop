@@ -140,7 +140,7 @@ DEC-068 separately permits compensation limited to late exchange extra payment w
 
 Determine eligibility from verified payment, order, inventory, and compensation records. A caller's label or reason alone cannot authorize the exception. Limit compensation to the eligible, captured and not-already-refunded payment amount. Preserve duplicate protection under retries and uncertainty, and record the system actor, policy/reason, related records, requested amount, provider outcome, and reconciliation status without secrets.
 
-Customer-requested and staff-initiated refunds retain operations preparation and a different administrator's approval. Ambiguous or conflicting compensation cases require review. A refund request/approval is not evidence that the payment provider completed it; continue reconciliation without duplicate refunds. Staff cannot bypass their permission limits by marking a normal return or cancellation as a technical failure.
+Customer-requested and staff-initiated refund proposals may be prepared by operations staff or an administrator and require a different administrator's approval. Ambiguous or conflicting compensation cases require review. A refund request/approval is not evidence that the payment provider completed it; continue reconciliation without duplicate refunds. Staff cannot bypass their permission limits by marking a normal return or cancellation as a technical failure.
 
 Detailed payment/order states, allocation timing, and any additional compensation categories remain to be specified.
 

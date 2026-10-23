@@ -4,7 +4,7 @@ Version 0.1 | October 2026 | Status: consolidated first draft for review; applic
 
 ## Purpose and authority
 
-NexShop demonstrates a complete tech-accessories store: shopping, reliable checkout, staff fulfillment and post-purchase service. Recruiters should be able to explore customer and staff work without creating an account, while normal registration, sign-in and guest checkout remain part of the product.
+NexShop is designed to demonstrate a complete tech-accessories store: shopping, reliable checkout, staff fulfillment and post-purchase service. Recruiters should be able to explore customer and staff work without creating an account, while normal registration, sign-in and guest checkout remain part of the product.
 
 This document brings the confirmed scope into one reading path. The linked domain specifications retain detailed requirements, workflow and planned-verification identifiers. Proposed screen groupings, guide steps and state labels below are drafts, rather than newly accepted business policies. Resolve disagreements against the [decision register](../discovery/decisions-and-open-questions.md) and update affected documents together.
 
