@@ -52,6 +52,8 @@ The current workflow package is a structured business-journey draft. It does not
 
 Main owns the accepted project scope, business/domain semantics, rules, workflows, shared architecture responsibilities, standards and contracts. JSON exchange and UBL 2.4-based commerce semantics are selected directions; exact mappings remain later design.
 
+The [DDD and Clean Architecture principles](../architecture/architecture-principles-and-design-approach.md) are shared requirements under DEC-151. Branches preserve the dependency rules and business behavior while choosing their own suitable layout and tools; this does not prescribe identical project templates or finalize service boundaries.
+
 Implementation branches own concrete languages/frameworks, package versions, resource/provider selections, setup/source, release configuration and implementation/deployment evidence. See the [first implementation profile](https://github.com/tengtium-tech/NexShop/blob/nexshop-react-csharp/docs/implementation/implementation-profile.md). No infrastructure choice or domain/service boundary is finalized merely by this section structure.
 
 An implementation branch keeps its concrete profile under `docs/implementation/`, alongside the shared sections. Shared architecture and capability requirements remain in the shared sections; implementation-specific choices do not belong in the default branch.

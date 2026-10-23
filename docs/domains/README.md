@@ -4,6 +4,8 @@ Version 0.1 | October 2026 | Status: shared documentation section and coverage i
 
 Organize commerce knowledge into cohesive documentation areas with responsibilities, exclusions, business records and handoffs.
 
+The shared [DDD and Clean Architecture approach](../architecture/architecture-principles-and-design-approach.md) guides the next model/boundary work. Documentation areas are not automatically bounded contexts or deployable services; exact model language, invariant boundaries and assignments require explicit design.
+
 ## Current NexShop records
 
 | Record | Shared coverage |

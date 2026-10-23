@@ -62,6 +62,7 @@ Return to the [project overview](../README.md).
 | Product behavior and acceptance specifications | Access/identity, catalog/inventory, checkout/payment, shipping/fulfillment, cancellation/refund, return/exchange, search/discovery, and customer notifications specifications in progress; remaining workflows and detailed acceptance rules pending |
 | Service boundaries and contracts | Candidate design; not finalized |
 | System context | Shared draft identifies people, system boundary and external integrations; detailed service decomposition and contracts remain open |
+| Architecture principles | DDD and Clean Architecture adopted across branches under DEC-151; detailed model/service boundaries, internal layouts and enforcement evidence remain unfinished |
 | Free hosting feasibility | Not verified by an actual deployment |
 | GitHub repository | `tengtium-tech/NexShop`, initially private |
 | GitHub Project | [NexShop](https://github.com/users/tengtium-tech/projects/2), private, with Board and Backlog views |

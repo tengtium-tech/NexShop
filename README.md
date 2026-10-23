@@ -45,6 +45,7 @@ For the selected stack, integrations, hosting candidates, and setup status, refe
 | [Documentation index](docs/README.md) | Reading order, document status, and maintenance workflow |
 | [Shared documentation structure](docs/project/documentation-structure.md) | Named sections and modular business-area coverage before detailed design |
 | [System context](docs/architecture/system-context.md) | People, system boundary, external integrations and trust/evidence limits |
+| [Architecture principles](docs/architecture/architecture-principles-and-design-approach.md) | Shared DDD and Clean Architecture rules, proportionate modeling and branch responsibilities |
 | [Whole-system coverage assessment](docs/delivery/documentation-coverage-assessment.md) | Current coverage, remaining specifications and documentation priorities |
 | [Consolidated product specification](docs/business/product-specification.md) | Confirmed scope and main journeys, login-first demo entry, proposed screens/state outline, and release acceptance catalog |
 | [Business rules catalog](docs/business/business-rules.md) | Shared policies for access, shopping, money, fulfillment and post-purchase work |
