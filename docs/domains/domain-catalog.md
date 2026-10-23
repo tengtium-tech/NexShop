@@ -1,14 +1,14 @@
 # Business-area documentation catalog
 
-Version 0.1 | October 2026 | Status: initial documentation grouping; service ownership/boundaries are not finalized.
+Version 0.1 | October 2026 | Status: documentation grouping linked to the adopted service ownership/boundary baseline; detailed area specifications remain unfinished.
 
 ## Purpose and boundary
 
-These ten commerce areas organize the shared documentation from the beginning. They group accepted NexShop capabilities and existing sources; they are not a selection of ten microservices, final aggregates, database schemas or deployment units. Search, promotions, identity and demonstration concerns may be split or combined differently during explicit boundary design.
+These ten commerce areas organize the shared documentation from the beginning. They group accepted NexShop capabilities and existing sources; they are not a selection of ten microservices, final aggregates, database schemas or deployment units. The adopted context/service baseline maps these concerns separately; future splits or combinations require an updated shared boundary decision.
 
 A complete area specification must eventually say what it is responsible for, what it does not control, the business records/rules/lifecycles it defines, the workflows and actors it supports, facts it needs from others, facts it supplies, and its acceptance/recovery boundaries. Contract endpoints, database columns and concrete runtime choices come later. Existing per-area records below are drafts, not proof of implementation readiness.
 
-The [bounded-context and service-boundary draft](../architecture/bounded-contexts-and-service-boundaries.md) proposes how these concerns map to model boundaries, candidate services and authoritative owners. Its twelve contexts and ten service candidates are a review proposal, not a one-area/one-service rule or a finalized deployment count.
+The [bounded-context and service-boundary baseline](../architecture/bounded-contexts-and-service-boundaries.md) records how these concerns map to model boundaries, ten independently deployable service responsibilities and authoritative owners under DEC-153 through DEC-155. The twelve-context/ten-service baseline is not a one-area/one-service rule or verification of a hosted resource footprint.
 
 ## Current area coverage
 

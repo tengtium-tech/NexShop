@@ -1,14 +1,14 @@
 # NexShop system context
 
-Version 0.1 | October 2026 | Status: shared context draft derived from confirmed scope; no deployment or service decomposition claimed.
+Version 0.1 | October 2026 | Status: shared outside-context draft; adopted service baseline linked separately, no deployment verified.
 
 ## Purpose and boundary
 
-NexShop is one retailer's commerce system for physical tech accessories. Its boundary includes the customer storefront, staff workspace, commerce behavior and isolated demonstration experience. This context shows the people and external systems that interact with NexShop before individual service boundaries are designed.
+NexShop is one retailer's commerce system for physical tech accessories. Its boundary includes the customer storefront, staff workspace, commerce behavior and isolated demonstration experience. This context shows the people and external systems that interact with NexShop as the outside view alongside the adopted internal service-boundary baseline.
 
-The NexShop box is a logical system boundary, not one application process, database or deployable service. Independently deployable microservices and service-owned data remain the accepted architectural direction; their exact responsibilities, count and collaboration contracts are not selected here.
+The NexShop box is a logical system boundary, not one application process, database or deployable service. Independently deployable microservices and service-owned data remain the accepted architectural direction; their adopted responsibilities/grouping are recorded in the separate boundary baseline. This context does not define detailed collaboration contracts.
 
-The [architecture principles and design approach](architecture-principles-and-design-approach.md) retains shared DDD and independently deployable microservices, with internal component architecture chosen in each branch under DEC-152. The context remains the outside view; bounded contexts, branch-specific internal design and final service assignments require their own designs.
+The [architecture principles and design approach](architecture-principles-and-design-approach.md) retains shared DDD and independently deployable microservices, with internal component architecture chosen in each branch under DEC-152. The context remains the outside view; the adopted context/service map is recorded separately, while branch-specific internal design and detailed contracts remain unfinished.
 
 Sources: [project discovery](../project/concept-and-project-discovery.md), [product specification](../business/product-specification.md), [role/interaction coverage](../experience/role-and-interaction-coverage.md) and [decision register](../project/decisions-and-open-questions.md). This diagram summarizes those records and adds no new permission or external integration scope.
 
@@ -57,7 +57,7 @@ The customer storefront is separate from one shared staff workspace with role-ba
 | Customer/guest/staff authorization, visit isolation, synthetic persona access and audited privileged work | [Identity](../domains/access-and-identity.md), [role permissions](../security/role-permission-matrix.md) |
 | Authoritative customer progress, commerce preferences and isolated synthetic notification presentation | [Notifications](../domains/customer-notifications.md) |
 
-These responsibilities are not a final list of deployable services. The [business-area catalog](../domains/domain-catalog.md) organizes documentation; subsequent boundary design must assign authoritative ownership and cross-area responsibilities explicitly.
+These responsibilities summarize the outside-context scope. The business-area catalog organizes documentation; the adopted boundary baseline separately assigns service ownership and cross-area responsibilities. Detailed contracts remain unfinished.
 
 ## External systems and evidence limits
 
@@ -78,13 +78,13 @@ Concrete technology/provider candidates and account observations belong to the [
 - Future services own their private data. Shared hosting never grants direct access to another service's private records; supported owner-controlled contracts are required.
 - JSON is the selected service exchange format and UBL 2.4 the semantic reference for applicable commerce concepts. Exact field mappings, schemas and validation belong to later shared data/contract design; no UBL-document conformance is claimed here.
 
-The [bounded-context and service-boundary draft](bounded-contexts-and-service-boundaries.md) supplies the proposed inside view: context/service grouping, authoritative facts and journey handoffs. Its assignments remain under review; this context diagram still does not select a runtime topology.
+The [bounded-context and service-boundary baseline](bounded-contexts-and-service-boundaries.md) records the adopted inside view: context/service grouping, authoritative facts and journey handoffs under DEC-153 through DEC-155. Detailed contracts remain unfinished; this context diagram does not select a provider/resource topology.
 
 ## Remaining architecture work
 
-1. Define service responsibilities, exclusions and authoritative business/data ownership from the reviewed domains and workflows.
+1. Refine the adopted service responsibilities and ownership into detailed invariants, models and contracts using the domains and workflows.
 2. Specify allowed dependencies, immediate versus asynchronous collaboration and coordination ownership for normal, failed and uncertain outcomes.
 3. Produce cross-service sequences/recovery designs and connect them to shared identity, audit, security, data and contract specifications.
 4. Review unresolved workflow/permission/screen gaps before treating architecture or prototype inputs as complete. Preserve the [documentation-before-coding gate](../experience/role-and-interaction-coverage.md#review-gate-and-next-work) under DEC-150.
 
-The context draft is a starting view for review. It does not establish finalized service boundaries, completed security/technical specifications, a working prototype, executed application tests or verified deployment.
+The context draft is a starting view for review. It does not by itself establish completed boundary contracts, security/technical specifications, a working prototype, executed application tests or verified deployment.
