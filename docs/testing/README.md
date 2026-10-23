@@ -8,6 +8,7 @@ Trace expected business behavior to implementation evidence without equating doc
 
 | Record | Shared coverage |
 | --- | --- |
+| [Planned prototype review checklist](../experience/screen-and-navigation-catalog.md#prototype-review-checklist) | Role/task walkthroughs, important feedback, ownership/approval restrictions and explicit gaps; not executed tests |
 | [Shared acceptance scenarios](acceptance-scenarios.md) | Release/business outcomes planned across variants |
 | [Workflow cases and mapping](../traceability/workflow-verification-matrix.md) | Thirty-nine planned workflow cases and existing domain verification sources |
 | [Workflow package checks](../delivery/workflow-package-review.md) | Actual link, structure and diagram checks |

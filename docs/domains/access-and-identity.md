@@ -20,6 +20,8 @@ NexShop is a complete commerce product with normal customer and staff journeys. 
 
 These are responsibilities, not a complete permission matrix. Do not infer unrestricted refunds, global account management, or unrestricted access to every visitor's records from a role name. Deployment-owner operations and global secrets are not established storefront/dashboard permissions.
 
+DEC-148 and DEC-149 confirm one staff workspace with role-based sections and dedicated normal staff sign-in. Customer work remains separate; operations and administrators share screens for common authorized tasks. See the [role-permission matrix](../security/role-permission-matrix.md), [interaction coverage](../experience/role-and-interaction-coverage.md) and [screen catalog](../experience/screen-and-navigation-catalog.md). Unverified customers, invitees and recovery situations are access states rather than additional roles. The matrix preserves unresolved permissions instead of granting them from a screen or role name.
+
 ## Confirmed requirements
 
 | ID | Requirement |
@@ -320,6 +322,9 @@ The following are planned acceptance cases, not executed tests:
 - **TV-ACC-050:** If sign-in succeeds while merge completion fails or remains uncertain, the customer stays signed in and can browse, sees the merge problem/retry, and cannot check out until resolution. Recovery preserves data, reconciles unknown outcomes, and cannot add the guest contribution twice or silently use the old saved basket as a checkout fallback.
 
 - **TV-ACC-051:** The public entry presents sample-account credentials and the guest/guide/project links. A recruiter can enter a sample persona without registration; the resulting access stays within that visit and preserves customer ownership, distinct refund-approval identities and demo restrictions. Normal accounts retain their own sign-in and staff-factor requirements. This is a planned verification scenario, not an executed result.
+
+- **TV-ACC-052:** Normal staff enter through dedicated sign-in with required password/authenticator proof before accessing their role-scoped workspace. This is a planned case, not executed evidence.
+- **TV-ACC-053:** Operations and administrators use common task screens but administrator-only controls remain restricted, including different-identity refund approval and demo restrictions. Shared screens or public sample credentials cannot grant normal staff access. This is a planned case, not executed evidence.
 
 ## Next decisions
 

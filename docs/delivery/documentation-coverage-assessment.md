@@ -18,7 +18,7 @@ The [shared section structure](../project/documentation-structure.md) and [busin
 | Shared architecture | Independent deployment/data ownership principles and candidate service concerns | Context/service/dependency maps, coordination responsibilities, normal/failure/recovery sequences and trust boundaries |
 | Platform foundation | Identity, isolation, audit and reliable-processing requirements in rules/workflows | Explicit cross-cutting specifications for authorization scope, event publication/consumption, retries/reconciliation, observability and configuration |
 | Data and contracts | JSON exchange direction and UBL 2.4 semantic reference | Shared glossary/dictionary/mappings, contract schemas and version/error/compatibility conventions; source-of-truth and precision decisions |
-| Experience and security | Screen inventory, role boundaries, login/demo expectations | Detailed screen/action matrix, forms/states, threat/trust analysis and service authorization/security requirements |
+| Experience and security | [41 role/interaction records](../experience/role-and-interaction-coverage.md), [41 permission records](../security/role-permission-matrix.md), [35 proposed screen families](../experience/screen-and-navigation-catalog.md), confirmed dedicated normal staff entry and shared role-based workspace | Close the grouped workflow/action/lifecycle gaps; complete forms/feedback/navigation/accessibility detail, threat/trust analysis and service authorization/security requirements before applicable design/implementation |
 | Verification and delivery | Planned AS/VC/domain-TV coverage, diagram/link checks, boards/milestones and hosting gates | Contract/integration/recovery/isolation tests and actual execution evidence, later operational runbooks and deployment verification |
 
 A mapped WF identifier proves navigation coverage, not that every participating service or business area has a complete behavior specification. A local document/render check is not an application test.
@@ -31,6 +31,8 @@ The consolidation checks cover all 54 shared Markdown documents, local links/anc
 2. Review each area's scope, exclusions, business responsibilities and current workflows; identify genuinely missing accepted behavior before moving to detailed data modeling.
 3. Define shared domain vocabulary/records and UBL semantic mappings, then explicit ownership/collaboration contracts and cross-cutting specifications.
 4. Put runtime/provider-specific implementations on their branches; preserve the $0/no-card budget and deferred hosting proof.
+
+The role-to-screen batch provides coverage and a gap register, not completed UI/UX design. Under DEC-150, finish affected workflow and screen details before prototype design, feed prototype findings back into the specifications, and complete/review required specifications before application coding. Documentation checks for this batch cover 57 shared Markdown documents; they do not execute the planned prototype, application or deployment scenarios.
 
 This is a coherent documentation sequence, not a requirement to conduct one new user question for every technical mechanism. Group material choices when needed and preserve already confirmed behavior.
 

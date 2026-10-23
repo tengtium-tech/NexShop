@@ -4,6 +4,8 @@ Version 0.1 | October 2026 | Status: shared documentation section and coverage i
 
 Connect customer, operations and administrator activity to observable business outcomes and shared rules.
 
+For the role-by-role UI/UX basis, use the [interaction coverage and gap map](../experience/role-and-interaction-coverage.md), [action permissions](../security/role-permission-matrix.md) and [screen/navigation catalog](../experience/screen-and-navigation-catalog.md). The thirteen journeys below remain the business-flow sources; a broad administration journey does not establish every management task as complete.
+
 ## Workflow map
 
 Each workflow links to its written steps and its rendered activity diagram. The [catalog](workflow-catalog.md) provides the connected overview, and each individual specification includes actors, preconditions, normal flow, alternatives, deadlines, permissions, outcomes and planned verification.

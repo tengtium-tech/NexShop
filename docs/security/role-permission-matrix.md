@@ -1,0 +1,91 @@
+# Role-permission matrix
+
+Version 0.1 | October 2026 | Status: accepted authority summarized; unresolved permissions remain explicit review gates.
+
+## Scope and interpretation
+
+This is an action-level view of the [access requirements](../domains/access-and-identity.md), existing domain policies and the [role/interaction coverage](../experience/role-and-interaction-coverage.md). Each PERM row corresponds to the same-numbered INT interaction. It distinguishes viewing, requesting, preparing, authorizing and executing; permission for one stage does not imply permission for another.
+
+**Own** means the verified customer account or the specific unlinked guest order proved through its stored email. **Scoped** means authorized store/workspace records for the staff action, with demonstration access restricted to the current visit. **Not granted** means the role has no established authority for that action; a future decision cannot be inferred from a visible screen. **Unresolved** means exact authority/procedure is a recorded gap, not an implicit grant or a new resolved business rule.
+
+The customer and guest columns describe those access contexts only. Staff authority does not let a staff member impersonate the customer. Demonstration participation is a mode applied to every row, not an extra role or a blanket grant to view every customer's messages. Account verification, invitation and recovery are states rather than additional roles.
+
+## Shopping and account authority
+
+| Permission | Action | Guest | Customer | Operations | Administrator | Condition/source |
+| --- | --- | --- | --- | --- | --- | --- |
+| PERM-001 | Browse catalog | View | View | No additional grant | No additional grant | Public shopping context; INT-001, BW-004. |
+| PERM-002 | Search/filter/sort | Request/view | Request/view | No additional grant | No additional grant | Catalog scope and hard filters; INT-002, BW-004. |
+| PERM-003 | Select a variant | Select | Select | No additional grant | No additional grant | Selection does not reserve stock; INT-003, BW-004. |
+| PERM-004 | Edit a basket | Own guest basket | Own account basket | No additional grant | No additional grant | Exact operation contracts remain GAP-EXP-005; INT-004, BW-005. |
+| PERM-005 | Register an account | Request | Account journey only | No staff grant | No staff grant | Registration never grants a staff role; INT-005, BW-002. |
+| PERM-006 | Customer sign-in | Request | Authenticate own account | Not staff sign-in | Not staff sign-in | Email/password; normal staff use PERM-021; INT-006. |
+| PERM-007 | Verify account email | Account proof only | Prove own email | No factor bypass | No factor bypass | Purpose-specific proof; INT-007, FR-ACC-023. |
+| PERM-008 | Recover customer password | Account proof only | Recover own account | No staff-factor removal | No staff-factor removal | Code to stored account email; INT-008, FR-ACC-017. |
+| PERM-009 | Link guest orders | Not granted | Select eligible own matches after email verification | Not granted through this journey | Not granted through this journey | Explicit opt-in; linked order becomes account-only; INT-009, FR-ACC-009/021. |
+| PERM-010 | Merge/review baskets at sign-in | Supply own guest basket during sign-in | Own account basket | No additional grant | No additional grant | Save/reconcile once; no stock or price commitment; INT-010, BW-005. |
+
+Public shopping is available without staff authority; a staff persona using the staff workspace does not receive a separate customer identity by implication.
+
+## Purchase and post-purchase authority
+
+| Permission | Action | Guest | Customer | Operations | Administrator | Condition/source |
+| --- | --- | --- | --- | --- | --- | --- |
+| PERM-011 | Confirm purchase | Own guest checkout | Own account; verified email | Not on behalf of customer by implication | Not on behalf of customer by implication | System admits stock/promotion and verifies test settlement; INT-011, BW-006. |
+| PERM-012 | Follow payment/retry | View own; fresh confirmation after definitive decline | Same | Scoped view through permitted work | Scoped view through permitted work | No human may mark a provider payment successful; reconcile uncertainty; INT-012, BW-006. |
+| PERM-013 | Prove guest-order access | Request code/prove unlinked order | Use guest route only for an unlinked order with proof | No shortcut through order number | No shortcut through order number | Linked orders require owning account; INT-013, FR-ACC-008/021. |
+| PERM-014 | View order/tracking/case | Proved order only | Own history/purchase | Scoped operational view | Scoped operational view | Staff data exposure follows its specific task; INT-014, FR-ACC-007. |
+| PERM-015 | Cancel or request cancellation | Eligible proved units | Eligible own units | Exact staff decision authority unresolved | Exact staff decision authority unresolved | Before packing self-service; later pre-dispatch review; INT-015/024, FR-CAN-001 through FR-CAN-005. |
+| PERM-016 | Request return/fault remedy | Eligible proved units | Eligible own units | Staff review uses PERM-025 | Staff review uses PERM-025 | Request is not authorization/inspection/refund; INT-016, BW-009. |
+| PERM-017 | Select/accept exchange quote | Eligible proved case | Eligible own case | Prepare permitted case work; quote authority detail open | Same | Customer acceptance does not replace stock/payment/refund gates; INT-017, BW-010. |
+| PERM-018 | Report non-delivery | Proved order within deadline | Own order within deadline | Investigation uses PERM-027 | Investigation uses PERM-027 | Report is not confirmed loss; INT-018, BW-011. |
+| PERM-019 | View updates/mute commerce email | Own order scope; exact preference scope unresolved | Own context; exact preference scope unresolved | No customer preference override established | No customer preference override established | Requested proof/recovery separate; INT-019, BW-013, OPEN-015. |
+
+## Staff-task authority
+
+| Permission | Action | Guest | Customer | Operations | Administrator | Condition/source |
+| --- | --- | --- | --- | --- | --- | --- |
+| PERM-020 | Activate invited staff access | Valid invitee proof only | Valid invitee proof only | Invited-role activation | Invited-role activation | Eligibility requires invitation, password and authenticator; an account alone grants nothing; INT-020, FR-ACC-020. |
+| PERM-021 | Normal staff sign-in | Not without staff eligibility | Not without staff eligibility | Authenticate eligible identity | Authenticate eligible identity | Dedicated entry; password plus authenticator; INT-021, DEC-149. |
+| PERM-022 | Recover/replace staff factor | Not granted | Customer reset cannot remove it | Request recovery/use own recovery proof | Same; a different administrator may authorize controlled re-enrollment | Audit and controlled checks required; full procedure open; INT-022, FR-ACC-022/024. |
+| PERM-023 | Pack/fulfill/record shipment work | Not granted | View own progress only | Scoped permitted work | Scoped permitted work | Exact action/evidence/correction matrix open; no real delivery; INT-023, BW-007. |
+| PERM-024 | Decide post-packing cancellation | Request only | Request only | Unresolved | Unresolved | No role-name override; decision/procedure remains OPEN-001/005; INT-024. |
+| PERM-025 | Authorize return/exchange and inspect | Request/view own case | Request/view own case | Authorize/record scoped inspection | Same | Policy eligibility and audit; no automatic refund/restock; INT-025, FR-ACC-027. |
+| PERM-026 | Resale check/restock received returns | Not granted | Not granted | Assess eligible goods; restock once | Same | Condition/saleability/quantity/identity audit; not general stock authority; INT-026, FR-INV-012. |
+| PERM-027 | Confirm loss/non-receipt | Report/view own case | Report/view own case | Evidence review and audited scoped finding | Same | Finding does not authorize a refund; INT-027, FR-ACC-029. |
+| PERM-028 | Prepare an ordinary refund proposal | Request eligible remedy only | Request eligible remedy only | Prepare scoped proposal | Prepare scoped proposal | Original eligible amounts and prior/pending adjustments; INT-028, FR-RFD-001. |
+| PERM-029 | Approve/reject and execute refund terms | View own outcome only | View own outcome only | Cannot authorize | Authorize only another identity's proposal | Verified system/provider execution follows approved terms; material change needs fresh approval; INT-029, FR-ACC-012. |
+
+Technical compensation is a separate system policy with narrowly defined eligibility, audit and duplicate protection under DEC-049/068/087. It is not a staff permission to bypass approval by choosing a technical-failure reason. No customer or staff screen may manufacture a successful payment/refund outcome.
+
+## Administrator management authority
+
+| Permission | Action | Guest | Customer | Operations | Administrator | Condition/source |
+| --- | --- | --- | --- | --- | --- | --- |
+| PERM-030 | Manage products/variants | Read public facts only | Read public facts only | No editing grant | Manage catalog within defined scope | Detailed create/edit/publication/removal authority remains GAP-EXP-001; INT-030, WF-CAT-002. |
+| PERM-031 | Manage prices/availability | Read public facts only | Read public facts only | No editing grant | Manage current catalog/prices; lifecycle detail open | Accepted terms preserved; no unapproved availability or deletion control; INT-031, FR-CAT-004. |
+| PERM-032 | General stock management | View public availability only | View public availability only | No general adjustment grant; PERM-026 is narrow | Stock-management responsibility; exact adjustment actions unresolved | No bypass of reservations or double restocking; INT-032, OPEN-001/003. |
+| PERM-033 | Manage promotion codes/rules | Apply one eligible code at checkout | Same | View applied discounts on scoped orders only | Create/change/activate/disable with audit | Supported rules/history only; exact edit/usage transitions remain open; INT-033, FR-ACC-028. |
+| PERM-034 | Manage staff access | Invitee journey only | Invitee journey only | No management grant | Invite normal staff with selected role; remaining lifecycle actions unresolved | Real demo invitations disabled; suspension/role-change powers not inferred; INT-034, FR-ACC-020. |
+| PERM-035 | Last-administrator lockout recovery | No application grant | No application grant | No application grant | No self-authorized bypass | Separate deployment-owner procedure missing; no new dashboard role/screen; INT-035, FR-ACC-024. |
+
+## Demonstration restrictions across all roles
+
+| Permission | Interaction | Permitted behavior and boundary |
+| --- | --- | --- |
+| PERM-036 | Enter a sample visit | Start/resume only the current isolated visit; sample credentials never open real staff access. INT-036, BW-001. |
+| PERM-037 | Switch personas | Select permitted identities in the same visit; retain customer ownership and distinct refund preparer/approver identity. No cross-visitor data or global powers. INT-037. |
+| PERM-038 | Follow guide/explore freely | Navigation/instructions never execute commerce actions or waive domain guards automatically. INT-038. |
+| PERM-039 | Read sample messages | Only the authorized persona/recipient and visit scope. No real customer codes; exact recipient visibility still GAP-EXP-007/009. INT-039. |
+| PERM-040 | Reset/expire own visit | Confirm own-visit reset; deny expired grants and retire safely. No other visitor reset. INT-040. |
+| PERM-041 | Inspect startup/status and retry | Project/status links and reconciled own-visit initialization only; no replay of purchase/refund actions or false readiness. INT-041. |
+
+Every demo role is barred from real staff invitations, global settings and other visits. Any later simulation of staff activation must be specified as synthetic; this matrix does not approve an invitation bypass or normal-staff authenticator bypass for demonstration access.
+
+## Authorization review checks
+
+1. Verify the eligible identity, action, ownership/workspace and current business state at the consequential operation; menu visibility alone is insufficient.
+2. Keep viewing, requesting, preparing, authorizing and executing separate. Inspecting a return cannot approve a refund; preparing a shipment cannot prove carrier handover.
+3. Block self-approval and cross-customer/cross-visit access even after navigation, role switching or repeated actions.
+4. Show unresolved authority as a gap in the design; do not add an executable prototype action that silently supplies it.
+5. Review the [gap register](../experience/role-and-interaction-coverage.md#remaining-specification-gaps) before treating permissions as complete. Implementation enforcement, threat/trust design and service authorization remain later specifications; no security or runtime test has been executed by this matrix.

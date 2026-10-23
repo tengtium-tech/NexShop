@@ -44,6 +44,9 @@ For the selected stack, integrations, hosting candidates, and setup status, refe
 | [Consolidated product specification](docs/business/product-specification.md) | Confirmed scope and main journeys, login-first demo entry, proposed screens/state outline, and release acceptance catalog |
 | [Business rules catalog](docs/business/business-rules.md) | Shared policies for access, shopping, money, fulfillment and post-purchase work |
 | [Business workflows and diagrams](docs/workflows/workflow-catalog.md) | Connected customer, operations and administrator journeys |
+| [Role and interaction coverage](docs/experience/role-and-interaction-coverage.md) | Every in-scope role's capabilities, responses, workflow sources and remaining gaps |
+| [Role-permission matrix](docs/security/role-permission-matrix.md) | Action-level authority, ownership, approval separation and explicit unresolved permissions |
+| [Screen and navigation catalog](docs/experience/screen-and-navigation-catalog.md) | Proposed screen families, dedicated normal staff entry, shared staff workspace and prototype review checklist |
 | [Individual workflow specifications](docs/workflows/journeys/README.md) | Consistent business specifications for all thirteen journeys, with activity diagrams |
 | [Business lifecycles](docs/workflows/business-lifecycles.md) | Business status meanings and guarded transitions, with proposed vocabulary marked |
 | [Workflow verification matrix](docs/traceability/workflow-verification-matrix.md) | Domain workflow crosswalk, planned cases, rules and diagram references |

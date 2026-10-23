@@ -16,6 +16,8 @@ Open topics group remaining work; they do not each require a separate discovery 
 
 ## Alignment with the agreed structure
 
+The [interaction coverage](../experience/role-and-interaction-coverage.md), [permission matrix](../security/role-permission-matrix.md) and [screen catalog](../experience/screen-and-navigation-catalog.md) now map 41 interactions/permission records and 35 proposed screen families. They expose partially specified management, staff lifecycle, financial and UI detail, including the missing last-administrator procedure. Dedicated normal staff sign-in and one role-based staff workspace are confirmed. The coverage draft does not close OPEN-001 or establish prototype/application readiness.
+
 | Layer | Current record | Assessment |
 | --- | --- | --- |
 | Project overview and discovery | Root overview, documentation index, discovery brief, Q&A, decision register | Present; confirmed scope and constraints are recorded |
@@ -62,6 +64,8 @@ Review the consolidated draft as one coherent outline. Its login-first entry is 
 Maintain the existing documents rather than replacing confirmed policies with another discovery exercise. Use diagrams to explain written rules; a diagram alone must not introduce a new requirement. Keep unresolved choices explicit.
 
 ## Completion criteria
+
+DEC-150 makes completion and review of required specifications a prerequisite for application coding. Finish the affected workflow/screen details before prototype design, use the reviewed workflows as its basis, and incorporate prototype findings into the specifications. Required technical contracts and cross-cutting specifications remain part of the later documentation work; no coding or hosting proof is authorized by a completed coverage table alone.
 
 Treat the product specification as implementation-ready when:
 

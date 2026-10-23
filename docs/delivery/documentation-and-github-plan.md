@@ -73,10 +73,10 @@ Current work under DEC-132 / PQA-145 is documentation and specification completi
 
 1. Record discovery, questions, confirmed decisions, open details, audience, and constraints.
 2. Specify actors, permissions, product rules, complete workflows, state models, and acceptance scenarios.
-3. Prove free deployment and integration access with minimal executable slices; measure cold starts and recovery.
-4. Finalize service boundaries, owned data, API/event contracts, identity, reliability, security, observability, and operations.
-5. Convert accepted scope into dependent issues, milestones, and board views.
-6. Implement slices and update the specification with dated verification evidence.
+3. Review role/capability and permission coverage, finish affected workflow and screen details, then design the UI/UX prototype from that baseline. Feed findings back into the specifications.
+4. Complete and review required service boundaries, shared business/data meanings, API/event contracts, identity, reliability, security, verification and operations specifications. Provider-dependent assumptions remain provisional while hosting proof is deferred.
+5. Convert reviewed scope into dependent issues, milestones and board views. DEC-150 blocks application coding until required specifications are completed and reviewed; a populated screen/permission catalog alone is insufficient.
+6. After that documentation gate, implement slices and perform the deferred free deployment/integration proof when it is taken up. Record actual cold-start/recovery, integration and application results with their limits; update specifications and evidence without treating planned scenarios as executed.
 
 Identity implementation and detailed inventory/payment recovery transitions remain open. Reservation admission and fixed checkout/exchange hold deadlines are already confirmed; do not reopen them as unanswered choices. Technical choices must not replace remaining unanswered business rules with hidden defaults.
 

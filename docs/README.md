@@ -53,6 +53,7 @@ Return to the [project overview](../README.md).
 | Consolidated product specification | First draft for review; confirmed behavior distinguished from proposed layout, guide and state labels |
 | Shared business catalogs | BR-001 through BR-046 rules, BW-001 through BW-013 workflows with diagrams, and AS-001 through AS-030 planned acceptance scenarios; business review precedes detailed technical design |
 | Structured workflow package | Thirteen individual business specifications, thirteen activity views, eleven lifecycle models/views, thirty-nine planned workflow cases and all 34 existing domain WF identifiers cross-referenced; business review pending |
+| Role-to-screen coverage | Forty-one interactions/permission records and thirty-five proposed screen families; normal staff entry and shared workspace confirmed, with explicit workflow/permission/screen gaps before prototype design |
 | Whole-system coverage | Incomplete; per-area ownership/behavior, cross-service collaboration, foundation, contracts and operational/verification detail remain. See the coverage assessment |
 | Product behavior and acceptance specifications | Access/identity, catalog/inventory, checkout/payment, shipping/fulfillment, cancellation/refund, return/exchange, search/discovery, and customer notifications specifications in progress; remaining workflows and detailed acceptance rules pending |
 | Service boundaries and contracts | Candidate design; not finalized |
@@ -65,6 +66,8 @@ Return to the [project overview](../README.md).
 | Application source code and tests | Not yet implemented |
 
 ## Documentation workflow
+
+For UI/UX preparation, review the [role/interaction coverage](experience/role-and-interaction-coverage.md), [permission matrix](security/role-permission-matrix.md) and [screen/navigation catalog](experience/screen-and-navigation-catalog.md). Finish affected workflow/screen gaps before prototype design and update specifications from prototype findings. Required specifications must be completed and reviewed before application coding under DEC-150; a populated matrix is not whole-system readiness.
 
 The [specification completeness review](delivery/specification-completeness-review.md) distinguishes the confirmed scope from unfinished product rules, architecture, and evidence. DEC-132 / PQA-145 makes documentation the current work; deployment-proof planning/execution is deferred. Its verification requirements remain in force.
 
