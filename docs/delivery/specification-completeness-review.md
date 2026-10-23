@@ -42,7 +42,7 @@ The named shared sections should grow when substantive material exists. Architec
 | [Cancellation and refunds](../domains/cancellation-and-refunds.md) | Whole/partial cancellation, packing cutoff, approval separation, refund destination and component rules | Quantity/money allocation, prior/pending adjustments, staff review details, stock release, and uncertain payment/refund transitions; OPEN-005 and related commerce topics |
 | [Returns and exchanges](../domains/returns-and-exchanges.md) | Request/handover windows, standard/fault policies, exchange price/stock/dispatch rules, partial quantities | Receipt/inspection outcomes, evidence/exception handling, disposition, quote/tax allocation, and complete recovery transitions; OPEN-006 |
 | [Search and discovery](../domains/search-and-discovery.md) | Visible hard filters, clarification, fallback, matching variants, explanations, and sorting | Vocabulary/negation, variant ties/pagination, query judgments, relevance/latency thresholds, and evaluation scenarios; OPEN-008 |
-| [Customer notifications](../domains/customer-notifications.md) | In-app/email channels, milestone groups, commerce-email muting, private synthetic demo messages | Event/recipient/preference mappings, templates, ordering/deduplication, retry/failure behaviour, retention, and unmute backlog; OPEN-015 |
+| [Customer notifications](../domains/customer-notifications.md) | In-app/email channels, milestone groups, commerce-email muting, private synthetic demo messages | DEC-167/168 select preference scope and pre-send/no-backlog policy. Event/recipient mappings, contact changes, templates, concurrent handoff, ordering/deduplication, retries and retention remain; OPEN-015 |
 
 Startup/readiness measurement and recovery detail remain under OPEN-009. Release capability boundaries remain under OPEN-010. These do not erase the confirmed sixty-second startup target, three-visitor verification target, complete post-purchase scope, or $0/no-card constraint.
 
@@ -50,7 +50,7 @@ The [checkout/payment collaboration draft](../architecture/checkout-and-payment-
 
 The [complete first architecture package](../architecture/README.md) and [coverage review](../architecture/architecture-review-and-completion.md) provide the scoped shared views without claiming whole-project readiness. Complete the explicit business/security/data/screen contracts, review designs and record branch/execution evidence next.
 
-The [business review register](../business/business-review-and-open-decisions.md) now tracks completion of the business phase. DEC-156 through DEC-166 resolve eleven management/calculation/cancellation/promotion/exchange/evidence choices with canonical policies and BR-047 through BR-057; remaining material business questions are grouped for review.
+The [business review register](../business/business-review-and-open-decisions.md) now tracks completion of the business phase. DEC-156 through DEC-168 resolve thirteen management/calculation/cancellation/promotion/exchange/evidence/notification choices with canonical policies and BR-047 through BR-059; remaining material business questions are grouped for review.
 
 ## Documentation work order
 
