@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
 
-I record the sources behind shared definitions and distinguish a referenced standard, a project choice I have made and verified implementation behavior.
+Record the sources behind shared definitions and distinguish a referenced standard, a project choice and verified implementation behavior.
 
 ## Current NexShop records
 

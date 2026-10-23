@@ -6,7 +6,7 @@ References: DEC-004, DEC-005, DEC-007, DEC-014, DEC-020, DEC-041, DEC-043, DEC-0
 
 ## Confirmed product behavior
 
-I require product search to be available without sign-in. Natural-language requests can express shopping intent, such as a quiet keyboard for office work. Extract supported category, price, and catalog-attribute filters, show the interpreted constraints for review/editing, and enforce confirmed constraints as hard rules. Relevance ranking must not override them.
+Product search is available without sign-in. Natural-language requests can express shopping intent, such as a quiet keyboard for office work. Extract supported category, price, and catalog-attribute filters, show the interpreted constraints for review/editing, and enforce confirmed constraints as hard rules. Relevance ranking must not override them.
 
 If semantic search is temporarily unavailable, automatically fall back to keyword search and clearly show the active mode. Preserve the same confirmed filters. When no products match the current query/filters, explain the empty result and offer editable constraints. The shopper explicitly changes constraints; do not silently broaden the search or present outside-filter alternatives as matches.
 

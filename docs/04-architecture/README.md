@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
 
-I use this section to track the technology-neutral boundaries, responsibilities, collaboration and data ownership I need to define after the business baseline.
+Record technology-neutral system boundaries, responsibilities, service collaboration and data ownership after the business baseline.
 
 ## Current NexShop records
 

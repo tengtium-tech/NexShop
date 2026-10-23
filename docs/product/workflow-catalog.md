@@ -4,7 +4,7 @@ Version 0.1 | October 2026 | Status: shared workflow draft for review; no implem
 
 ## How to read this catalog
 
-I connect the confirmed [business rules](business-rules.md) to observable [acceptance scenarios](acceptance-scenarios.md) through these workflows. I use BW identifiers for complete business journeys and retain existing domain WF identifiers for their detailed scope. My diagrams summarize written rules; they do not select service boundaries, database tables, wire formats or new permissions.
+These workflows connect the confirmed [business rules](business-rules.md) to observable [acceptance scenarios](acceptance-scenarios.md). BW identifiers describe complete business journeys; existing domain WF identifiers retain their detailed scope. The diagrams summarize written rules and do not define service boundaries, database tables, wire formats or new permissions.
 
 Every journey requires authorized customer/staff access and the correct demonstration workspace where applicable. Recheck actual eligibility when committing an action. Preserve history and reconcile unknown outcomes rather than repeating money or stock effects. Audit privileged decisions and compensation without exposing secrets. Domain documents retain detailed FR/WF/TV references and known design gaps.
 

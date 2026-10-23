@@ -1,6 +1,6 @@
 # NexShop decisions and open questions
 
-Version 0.1 | October 2026. I record my confirmed decisions here and distinguish them from proposed designs and verification tasks.
+Version 0.1 | October 2026. Confirmed requirements, proposals, and verification tasks are explicitly separate.
 
 ## Confirmed decisions
 

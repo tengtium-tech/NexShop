@@ -6,7 +6,7 @@ References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-052, DEC-054 through 
 
 ## Confirmed standard return policy
 
-I set the standard-return request deadline at recorded delivery plus thirty times twenty-four hours, accepting requests at or before that deadline. This is the demonstration store's product policy, measured as elapsed time independently of visitor timezone. Preserve the authoritative delivery and submission timestamps; a client-edited clock or a draft created earlier is not proof of timely submission. The limit applies to requesting a return, separately from the fourteen-day authorized-return carrier-handover rule below and later receipt/inspection. Delivery corrections and their audit/eligibility consequences still require design.
+Accept standard return requests at or before the fixed deadline of recorded delivery plus thirty times twenty-four hours. This is the demonstration store's product policy, measured as elapsed time independently of visitor timezone. Preserve the authoritative delivery and submission timestamps; a client-edited clock or a draft created earlier is not proof of timely submission. The limit applies to requesting a return, separately from the fourteen-day authorized-return carrier-handover rule below and later receipt/inspection. Delivery corrections and their audit/eligibility consequences still require design.
 
 Opened items may qualify after reasonable tryout if inspection finds the item undamaged and all required accessories included. Opening the packaging alone is not a rejection reason. Reasonable tryout does not automatically approve a refund or waive inspection. Detailed condition criteria, accessory lists, evidence, and disputed findings remain to be specified.
 

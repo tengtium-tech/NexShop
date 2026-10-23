@@ -4,7 +4,7 @@ Version 0.1 | October 2026 | Status: shared business-state model for review; not
 
 ## Meaning and authority
 
-I use these models to make workflow handoffs and guards explicit. I propose the status names as business vocabulary for review, while preserving the confirmed ownership, deadline, money and approval policies. I do not treat a diagram as additional permission or flatten separate status dimensions into one implementation enum.
+These models make workflow handoffs and guards explicit. Names are proposed business vocabulary for review; the underlying ownership, deadlines, money and approval rules come from the confirmed domain policies. A diagram adds no permission or automatic exception. Separate status dimensions must not be flattened into one implementation enum merely because they appear on the same page.
 
 Each transition table names the actor/trigger and required condition. The [individual workflow specifications](workflows/README.md) retain main paths and verification cases; the [verification matrix](workflow-verification-matrix.md) connects them. Concrete transactions, retry schedules, endpoints and database columns remain later design.
 

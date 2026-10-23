@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
 
-I manage the shared baseline, implementation work and recruiter publication evidence through this repository and its Projects.
+Keep the shared baseline, implementation work and recruiter publication evidence traceable in the repository and Projects.
 
 ## Current NexShop records
 

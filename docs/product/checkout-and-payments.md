@@ -6,7 +6,7 @@ References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-053, DEC-056
 
 ## Confirmed checkout behavior
 
-I support both guest and signed-in checkout in NexShop's product scope. Account-based checkout requires verified email; guest checkout follows its separate ownership/access rules. See [access and identity](access-and-identity.md).
+Customers can use guest checkout or sign in. Account-based checkout requires verified email; guest checkout follows its separate ownership/access rules. See [access and identity](access-and-identity.md).
 
 Under DEC-138 / PQA-151, an unresolved sign-in basket merge keeps the customer signed in for browsing and retry but blocks account checkout until resolved. Do not silently use only the old saved basket as a fallback. Resolution still requires the ordinary basket review, verified-email gate, and current price/stock checks; it does not place an order.
 
