@@ -4,6 +4,8 @@ Version 0.1 | October 2026 | Status: shared documentation section and coverage i
 
 Preserve common business meanings across variants. JSON is the selected service exchange format; UBL 2.4 is the semantic reference for applicable commerce definitions.
 
+The [architecture approach](../architecture/architecture-principles-and-design-approach.md#domain-models-and-exchange-contracts) separates context-specific domain models, shared exchange meanings and persistence/provider representations. Adopting DDD does not expose internal aggregates as public JSON contracts or settle the outstanding UBL field mappings.
+
 ## Current NexShop records
 
 | Record | Shared coverage |

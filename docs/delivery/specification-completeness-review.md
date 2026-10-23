@@ -22,7 +22,7 @@ The [interaction coverage](../experience/role-and-interaction-coverage.md), [per
 | --- | --- | --- |
 | Project overview and discovery | Root overview, documentation index, discovery brief, Q&A, decision register | Present; confirmed scope and constraints are recorded |
 | Product specification | Consolidated overview, rules, individual business workflows, lifecycles, verification matrix, acceptance scenarios and eight domain documents | Structured shared business workflow draft present for review; remaining policy gates and detailed technical transitions/coverage remain explicit |
-| Technical design and contracts | Shared ownership principles and branch-specific implementation profile | Candidate direction; finalized service boundaries, data models, API/event contracts, and architecture decisions are still needed |
+| Technical design and contracts | Shared system context, adopted DDD/Clean Architecture principles and branch-specific implementation profile | Principles adopted; finalized context/service/aggregate/data boundaries, contracts, coordination and concrete dependency realization remain to be specified |
 | Delivery management | Documentation plan, milestones, repository issues, shared Project, first implementation Project | Initial structure exists; detailed implementation tasks depend on completed specifications |
 | Operations and evidence | Hosting verification register and partial account observations | Account evidence exists; deployment/runbooks, operational recovery, executed acceptance results, and release evidence are pending |
 | Source and automated tests | Planned implementation layout | Not implemented; folder proposals are not runnable services or verified behaviour |

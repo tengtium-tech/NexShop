@@ -8,6 +8,8 @@ NexShop is one retailer's commerce system for physical tech accessories. Its bou
 
 The NexShop box is a logical system boundary, not one application process, database or deployable service. Independently deployable microservices and service-owned data remain the accepted architectural direction; their exact responsibilities, count and collaboration contracts are not selected here.
 
+The [architecture principles and design approach](architecture-principles-and-design-approach.md) adopts shared DDD and Clean Architecture principles under DEC-151. The context remains the outside view; bounded contexts, internal dependency roles and final service assignments require their own designs.
+
 Sources: [project discovery](../project/concept-and-project-discovery.md), [product specification](../business/product-specification.md), [role/interaction coverage](../experience/role-and-interaction-coverage.md) and [decision register](../project/decisions-and-open-questions.md). This diagram summarizes those records and adds no new permission or external integration scope.
 
 ## System-context diagram
