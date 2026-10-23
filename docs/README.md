@@ -6,6 +6,8 @@ This is the shared record for NexShop's discovery, confirmed decisions, delivery
 
 ## Reading order
 
+Start with the [shared documentation structure](documentation-structure.md), which organizes project, business, workflows, domains, architecture, foundation, data/contracts, experience, security, testing, operations, delivery, traceability and references into numbered sections. Each section links actual NexShop records and states missing work. The [business-area catalog](03-domains/domain-catalog.md) supplies the modular coverage map; these are documentation groupings, not finalized deployable service boundaries.
+
 Start with the [consolidated product specification](product/product-specification.md), then read the [business rules](product/business-rules.md), [workflows and diagrams](product/workflow-catalog.md), and [acceptance scenarios](product/acceptance-scenarios.md). These shared drafts apply to every implementation branch. Detailed domain documents below retain their requirement/workflow/verification identifiers.
 
 For the full business workflow detail, use the [individual specifications](product/workflows/README.md), [business lifecycles](product/business-lifecycles.md) and [workflow verification matrix](product/workflow-verification-matrix.md). The [package review](delivery/workflow-package-review.md) records actual documentation checks and explicit remaining gates.
@@ -30,9 +32,11 @@ Return to the [project overview](../README.md).
 | Artifact | Status |
 | --- | --- |
 | Project brief and discovery baseline | Documented project requirements |
+| Shared section structure | Numbered navigation sections and business-area coverage map established; current detailed source paths preserved |
 | Consolidated product specification | First draft for review; confirmed behavior distinguished from proposed layout, guide and state labels |
 | Shared business catalogs | BR-001 through BR-046 rules, BW-001 through BW-013 workflows with diagrams, and AS-001 through AS-030 planned acceptance scenarios; business review precedes detailed technical design |
 | Structured workflow package | Thirteen individual business specifications, thirteen activity views, eleven lifecycle models/views, thirty-nine planned workflow cases and all 34 existing domain WF identifiers cross-referenced; business review pending |
+| Whole-system coverage | Incomplete; per-area ownership/behavior, cross-service collaboration, foundation, contracts and operational/verification detail remain. See the coverage assessment |
 | Product behavior and acceptance specifications | Access/identity, catalog/inventory, checkout/payment, shipping/fulfillment, cancellation/refund, return/exchange, search/discovery, and customer notifications specifications in progress; remaining workflows and detailed acceptance rules pending |
 | Service boundaries and contracts | Candidate design; not finalized |
 | Free hosting feasibility | Not verified by an actual deployment |

@@ -37,6 +37,8 @@ For the selected stack, integrations, hosting candidates, and setup status, refe
 | Document | Purpose |
 | --- | --- |
 | [Documentation index](docs/README.md) | Reading order, document status, and maintenance workflow |
+| [Shared documentation structure](docs/documentation-structure.md) | Numbered sections and modular business-area coverage before detailed design |
+| [Whole-system coverage assessment](docs/delivery/documentation-coverage-assessment.md) | Reference comparison and gaps beyond the structured journey draft |
 | [Consolidated product specification](docs/product/product-specification.md) | Confirmed scope and main journeys, login-first demo entry, proposed screens/state outline, and release acceptance catalog |
 | [Business rules catalog](docs/product/business-rules.md) | Shared policies for access, shopping, money, fulfillment and post-purchase work |
 | [Business workflows and diagrams](docs/product/workflow-catalog.md) | Connected customer, operations and administrator journeys |

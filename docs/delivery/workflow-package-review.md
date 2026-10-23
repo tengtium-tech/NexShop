@@ -2,6 +2,8 @@
 
 Version 0.1 | October 2026 | Status: structured business draft produced; owner review pending.
 
+**Coverage clarification:** This review concerns the structured principal-journey writing task, not complete workflows/contracts for every future microservice. The [whole-system coverage assessment](documentation-coverage-assessment.md) records the missing area ownership, behavior, collaboration, foundation, data/contract and operational detail. The [shared section structure](../documentation-structure.md) now makes that broader documentation scope explicit.
+
 ## Delivered documentation
 
 | Artifact | Coverage | Meaning |
