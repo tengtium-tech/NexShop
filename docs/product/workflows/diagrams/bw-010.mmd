@@ -1,0 +1,17 @@
+flowchart TD
+    A["Passed inspection"] --> B["Customer accepts same-product replacement quote"]
+    B --> C{"Exact replacement stock available?"}
+    C -->|No| D["Choose another variant or eligible refund"]
+    C -->|Yes| E["Reserve replacement"]
+    E --> F{"Settlement required"}
+    F -->|Extra payment| G["Verify payment; fixed 15-minute hold"]
+    F -->|Difference-refund approval; no extra payment| H["Obtain distinct-admin approval; fixed 24-hour hold"]
+    F -->|Neither| I["Commit valid stock"]
+    G --> J{"Payment verified and hold valid?"}
+    J -->|Yes| I
+    J -->|No| K["Reconcile or release expired hold; preserve case"]
+    H --> L{"Approval and stock commitment valid?"}
+    L -->|Yes| I
+    L -->|No| K
+    I --> M["Dispatch when all inspection and settlement gates hold"]
+    M --> N["Track approved difference refund to completion if outstanding"]

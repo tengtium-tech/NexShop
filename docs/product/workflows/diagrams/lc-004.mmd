@@ -1,0 +1,10 @@
+stateDiagram-v2
+ [*] --> ReviewedIntent
+ ReviewedIntent --> AdmissionRejected: exact admission fails
+ ReviewedIntent --> AwaitingPayment: positive total and admission succeeds
+ ReviewedIntent --> Accepted: zero total and normal admission
+ AwaitingPayment --> Accepted: verified payment with valid resources
+ AwaitingPayment --> CannotFulfill: verified capture but recovery fails
+ Accepted --> Accepted: eligible partial unit adjustment
+ Accepted --> CancelledUnits: all remaining eligible units cancelled
+ CannotFulfill --> CompensationTracked: qualifying refund route

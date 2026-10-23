@@ -4,6 +4,8 @@ Version 0.1 | October 2026 | Status: scope established; detailed specification i
 
 ## Assessment
 
+The workflow package now includes [13 individual business specifications](../product/workflows/README.md), [11 business lifecycle models](../product/business-lifecycles.md) and a [verification matrix](../product/workflow-verification-matrix.md) preserving all 34 existing domain WF identifiers. There is one rendered activity view per journey and 39 planned workflow VC cases. The [package review](workflow-package-review.md) records actual artifact checks. Workflow writing is complete as a structured draft for review; owner approval, remaining policy gates and technical/runtime evidence are not claimed complete.
+
 NexShop follows the agreed documentation and repository structure. Discovery and the main scope are established. The [consolidated product specification](../product/product-specification.md) connects to the new [business rules](../product/business-rules.md), [workflow catalog and diagrams](../product/workflow-catalog.md) and [acceptance scenarios](../product/acceptance-scenarios.md). These consolidate confirmed policies as BR-001 through BR-046, BW-001 through BW-013 and AS-001 through AS-030. Eight domain specifications retain their detailed FR/WF/TV references. The shared business draft is ready for review; technical design, remaining policy gates and executed evidence are separate unfinished work. UBL 2.4 is selected as the shared semantic reference under DEC-144; OPEN-016 retains detailed mappings/constraints, while DEC-143 keeps JSON service exchange.
 
 This review summarizes existing records; it does not introduce new business rules, reopen confirmed decisions, claim agreement on draft designs, or report executed tests. DEC-132 / PQA-145 defers planning/executing the small deployment proof while documentation continues. Hosting and runtime acceptance remain unverified.
@@ -15,7 +17,7 @@ An open topic is not a count of questions requiring individual owner answers. Se
 | Layer | Current record | Assessment |
 | --- | --- | --- |
 | Project overview and discovery | Root overview, documentation index, discovery brief, Q&A, decision register | Present; confirmed scope and constraints are recorded |
-| Product specification | Consolidated overview, business rules, workflows/diagrams, acceptance scenarios and eight domain documents | Connected shared business draft present for review; remaining policy gates and detailed technical transitions/coverage remain explicit |
+| Product specification | Consolidated overview, rules, individual business workflows, lifecycles, verification matrix, acceptance scenarios and eight domain documents | Structured shared business workflow draft present for review; remaining policy gates and detailed technical transitions/coverage remain explicit |
 | Technical design and contracts | Shared ownership principles and branch-specific implementation profile | Candidate direction; finalized service boundaries, data models, API/event contracts, and architecture decisions are still needed |
 | Delivery management | Documentation plan, milestones, repository issues, shared Project, first implementation Project | Initial structure exists; detailed implementation tasks depend on completed specifications |
 | Operations and evidence | Hosting verification register and partial account observations | Account evidence exists; deployment/runbooks, operational recovery, executed acceptance results, and release evidence are pending |
@@ -48,7 +50,7 @@ DEC-143 / PQA-156 clarifies JSON service exchange alongside EDI-aligned domain-m
 
 Review the consolidated draft as one coherent outline. Its login-first entry is confirmed by DEC-139 / PQA-152; the proposed layout, guide sequence and state vocabulary are clearly labeled for grouped review. Use the following as design work areas rather than a sequence of individual user questions.
 
-1. Review the shared business rules, main workflows/diagrams and linked acceptance scenarios as a coherent batch.
+1. Review the shared business rules, individual workflow specifications/activity views, business lifecycles and verification matrix as one coherent package. The writing/diagram/traceability task is drafted; review and approval are separate.
 2. Resolve material policy gaps only when they affect the next implementation work; keep detailed identity limits, money allocation and exceptions explicit rather than inventing defaults.
 3. Draft shared domain concepts, EDI semantic mappings and service/data ownership after business review; keep format, business meaning and internal storage distinct.
 4. Develop detailed state/contract/recovery designs and complete sample content, search evaluation and notification mappings as their work areas are designed.

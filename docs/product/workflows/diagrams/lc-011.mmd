@@ -1,0 +1,11 @@
+flowchart TD
+ A["Recorded business milestone"] --> B["Authorized in-app progress"]
+ B --> C{"Email preference permits commerce channel?"}
+ C -->|No| D["Channel suppressed; authoritative progress retained"]
+ C -->|Yes| E{"Demo persona?"}
+ E -->|Yes| F["Own private inbox record"]
+ E -->|No| G["Normal email attempt"]
+ G --> H["Record actual success, failure or uncertainty"]
+ H --> I["Reconcile notification only when needed"]
+ F --> J["Links recheck ownership and current business state"]
+ I --> J

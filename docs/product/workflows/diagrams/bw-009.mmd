@@ -1,0 +1,13 @@
+flowchart TD
+ A["Owned eligible units and return or fault reason"] --> B{"Within applicable 30-day reporting window?"}
+ B -->|No| C["Record standard ineligibility; no invented override"]
+ B -->|Yes| D["Operations or admin reviews authorization"]
+ D --> E["Record authorized return and 14-day handover deadline"]
+ E --> F{"Recorded timely carrier handover?"}
+ F -->|Unclear or late| G["Record evidence and route policy review"]
+ F -->|Yes| H["Receive and inspect goods"]
+ H --> I{"Accepted inspection outcome?"}
+ I -->|Pending or disputed| G
+ I -->|Eligible refund| J["Ordinary refund workflow"]
+ I -->|Eligible exchange| K["Customer replacement quote and exchange gates"]
+ H --> L["Separate resale check before saleable-stock credit"]

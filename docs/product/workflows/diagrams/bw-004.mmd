@@ -1,0 +1,13 @@
+flowchart TD
+ A["Browse or submit query"] --> B["Show supported inferred and explicit filters"]
+ B --> C{"Unresolved ambiguity?"}
+ C -->|Yes| D["Ask shopper; preserve query and filters"]
+ D --> B
+ C -->|No| E{"Semantic mode available?"}
+ E -->|Yes| F["Search with hard filters"]
+ E -->|No| G["Labeled keyword fallback with same hard filters"]
+ G --> F
+ F --> H{"Qualifying products found?"}
+ H -->|No| I["Explain no matches; offer explicit edits"]
+ H -->|Yes| J["One product card with matching variant and factual details"]
+ J --> K["Sort eligible prices or relevance; open matching variant"]

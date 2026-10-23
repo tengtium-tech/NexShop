@@ -1,0 +1,11 @@
+stateDiagram-v2
+ [*] --> Proposed: ordinary eligible basis
+ Proposed --> Approved: different administrator authorizes current proposal
+ Approved --> Submitted: original method and eligible amount
+ Submitted --> Completed: verified completion
+ Submitted --> Failed: verified failure
+ Submitted --> Uncertain: outcome unknown
+ Uncertain --> Completed: completion reconciled
+ Uncertain --> Failed: failure reconciled
+ [*] --> QualifiedCompensation: explicit accepted technical failure
+ QualifiedCompensation --> Submitted: audited duplicate-protected exception

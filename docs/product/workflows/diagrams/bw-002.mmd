@@ -1,0 +1,15 @@
+flowchart TD
+ A["Choose account or order-access action"] --> B{"Requested action"}
+ B -->|Register or sign in| C["Establish customer account access"]
+ C --> D{"Email verified?"}
+ D -->|No| E["Allow browsing; gate account checkout and linking"]
+ D -->|Yes| F["Account checkout or explicit eligible guest-order linking"]
+ B -->|Unlinked guest order| G["Send purpose-specific code to stored order email"]
+ B -->|Password recovery| H["Send recovery code to stored account email"]
+ G --> I{"Correct ownership proof?"}
+ H --> J{"Correct recovery proof?"}
+ I -->|Yes| K["Grant only authorized unlinked order access"]
+ I -->|No| L["Deny protected action"]
+ J -->|Yes| M["Allow new password"]
+ J -->|No| L
+ F --> N["Linked orders require owning account"]

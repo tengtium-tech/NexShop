@@ -1,0 +1,12 @@
+flowchart TD
+ A["Normal invitation or explicit demo staff selection"] --> B{"Normal staff?"}
+ B -->|Yes| C["Administrator invitation; password and authenticator setup"]
+ C --> D{"Required proofs and role valid?"}
+ D -->|No| E["Do not grant normal staff access"]
+ D -->|Yes| F["Permitted role-scoped work"]
+ B -->|Demo| G["Isolated sample staff access"]
+ G --> F
+ F --> H{"Action permitted?"}
+ H -->|No| I["Deny; no global or real invitation bypass"]
+ H -->|Yes| J["Record authorized action and audit"]
+ J --> K["Ordinary refund proposal goes to a different administrator"]

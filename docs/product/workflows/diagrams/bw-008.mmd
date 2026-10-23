@@ -1,0 +1,10 @@
+flowchart TD
+    A["Request eligible quantities"] --> B{"Actual fulfillment milestone"}
+    B -->|Before packing| C["Self-service cancellation"]
+    B -->|Packing; not handed over| D["Staff review"]
+    B -->|Handed over| E["Return or delivery-problem route"]
+    D --> F{"Approved?"}
+    F -->|Yes| C
+    F -->|No| G["Record decision; purchase not cancelled by request"]
+    C --> H["Preserve remaining purchase and adjustment history"]
+    H --> I["Paid value follows separate refund workflow"]

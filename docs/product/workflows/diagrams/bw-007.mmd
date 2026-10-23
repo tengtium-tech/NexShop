@@ -1,0 +1,12 @@
+flowchart TD
+ A["Review eligible purchase and valid resources"] --> B["Use accepted address and remaining quantities"]
+ B --> C["Start packing; self-service cancellation cutoff"]
+ C --> D["Prepare one original-order parcel"]
+ D --> E["Create supported test or labeled simulated shipping records"]
+ E --> F{"Recorded carrier handover?"}
+ F -->|No| G["Remain undispatched; label is not handover"]
+ F -->|Yes| H["Record dispatch"]
+ H --> I["Record tracking and delivery evidence"]
+ I --> J{"Non-receipt reported?"}
+ J -->|Yes| K["Use delivery investigation"]
+ J -->|No| L["Show actual shipment progress"]

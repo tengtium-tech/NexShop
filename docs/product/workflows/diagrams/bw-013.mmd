@@ -1,0 +1,13 @@
+flowchart TD
+ A["Recorded selected business milestone"] --> B["Keep authorized order or case progress available"]
+ B --> C["Prepare factual in-app update"]
+ C --> D{"Commerce email permitted?"}
+ D -->|No| E["Keep in-app progress; separate requested recovery or proof"]
+ D -->|Yes| F{"Demonstration persona?"}
+ F -->|Yes| G["Only own-visit private sample inbox"]
+ F -->|No| H["Normal email delivery attempt"]
+ G --> I["Record actual notification outcome"]
+ H --> I
+ I --> J{"Failed or uncertain?"}
+ J -->|Yes| K["Reconcile notification only; never replay commerce"]
+ J -->|No| L["Links still require ownership and current state"]

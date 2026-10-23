@@ -1,0 +1,14 @@
+flowchart TD
+    A["Review purchase terms"] --> B["Final Place order"]
+    B --> C{"All stock and promotion admission succeeds?"}
+    C -->|No| D["Release provisional holds; preserve basket; no charge"]
+    C -->|Yes| E{"Total is zero?"}
+    E -->|Yes| F["Accept without charge; commit stock and promotion"]
+    E -->|No| G["Test payment; fixed 15-minute holds"]
+    G --> H{"Verified outcome"}
+    H -->|Success| I["Commit valid admitted resources"]
+    H -->|Definitive decline| J["Release holds; fresh checkout required"]
+    H -->|Unknown| K["Reconcile before further payment"]
+    H -->|Late success after release| L{"Recover exact stock and promotion?"}
+    L -->|Yes| I
+    L -->|No| M["Cancel fulfillment; qualifying compensation"]

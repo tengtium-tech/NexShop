@@ -1,0 +1,10 @@
+stateDiagram-v2
+ [*] --> Held: eligible final admission
+ Held --> Committed: eligible verified commitment
+ Held --> Released: unpaid failure or fixed expiry
+ Committed --> [*]: stale expiry cannot release commitment
+ Released --> [*]: old hold stays released
+ note right of Released
+  Late recovery creates a new validated allocation.
+  It does not revive the old released hold.
+ end note

@@ -1,0 +1,13 @@
+flowchart TD
+ A["Prepare guest or account basket; no stock hold"] --> B{"Sign-in merge needed?"}
+ B -->|No| C["Review current lines and availability"]
+ B -->|Yes| D["Add guest quantities to latest account basket once"]
+ D --> E{"Save outcome known?"}
+ E -->|Uncertain or failed| F["Retain data and sign-in; browse and retry; block checkout"]
+ F --> G["Reconcile before repeating contribution"]
+ G --> D
+ E -->|Saved| H["Retire guest source after successful saving"]
+ H --> C
+ C --> I{"Shortage or discontinued line?"}
+ I -->|Yes| J["Keep explained line; customer corrects before checkout"]
+ I -->|No| K["Proceed to purchase review"]

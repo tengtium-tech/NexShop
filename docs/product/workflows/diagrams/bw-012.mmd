@@ -1,0 +1,9 @@
+flowchart TD
+    A["Eligible ordinary refund basis"] --> B["Operations or admin prepares proposal"]
+    B --> C{"Different administrator approves current proposal?"}
+    C -->|No| D["Remain pending or record review outcome; do not execute"]
+    C -->|Yes| E["Submit to original test payment method"]
+    E --> F{"Verified provider outcome"}
+    F -->|Completed| G["Record refund completion"]
+    F -->|Failed| H["Record failure and follow-up"]
+    F -->|Unknown| I["Reconcile; avoid duplicate execution"]

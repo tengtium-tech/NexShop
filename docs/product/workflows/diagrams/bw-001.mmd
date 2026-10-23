@@ -1,0 +1,9 @@
+flowchart TD
+    A["Open login and sample accounts"] --> B{"Choose access"}
+    B -->|Sample account| C["Start or resume isolated visit"]
+    B -->|Guest| D["Browse and prepare basket"]
+    B -->|About project| E["View project and status"]
+    C --> F["Explore permitted persona"]
+    F --> G{"Reset or access expired?"}
+    G -->|No| F
+    G -->|Confirmed reset or expired| H["Retire own visit safely and start fresh"]
