@@ -6,7 +6,7 @@ References: DEC-006, DEC-008, DEC-020 through DEC-040, DEC-049, DEC-067, DEC-070
 
 ## Product intent
 
-NexShop is a complete commerce product with normal customer and staff journeys. Optional pre-created demonstration identities make the product easy to explore, but do not replace registration, sign-in, account recovery, or guest checkout. The public portfolio deployment continues to use synthetic data and test operations under the shared budget and isolation requirements.
+I am designing NexShop as a complete commerce product with normal customer and staff journeys. Optional pre-created demonstration identities make the product easy to explore, but do not replace registration, sign-in, account recovery, or guest checkout. The public portfolio deployment continues to use synthetic data and test operations under the shared budget and isolation requirements.
 
 ## Actors and responsibilities
 

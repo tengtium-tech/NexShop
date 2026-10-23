@@ -4,7 +4,7 @@ Version 0.1 | October 2026 | Status: documentation traceability; verification ca
 
 ## Journey coverage
 
-Each row connects the [individual specification](workflows/README.md) to shared rules, existing AS acceptance outcomes and three local VC cases. The first case covers the main outcome; the other two cover material alternatives or failure/authorization/repeated-action behavior. Domain TV catalogs retain their more detailed tests. This matrix is not a claim that thirty-nine cases exhaust technical testing.
+I map each individual workflow specification to shared rules, existing AS acceptance outcomes and three local VC cases. I use the first case for the main outcome and the other two for material alternatives or failure, authorization and repeated-action behavior. I retain the domain TV catalogs for their more detailed tests. I do not claim that these thirty-nine cases exhaust all required verification.
 
 | Journey | Rules | Acceptance scenarios | Planned workflow cases | Activity view | Lifecycles | Review gates |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -100,5 +100,5 @@ The sources are repository-native Mermaid files. Rendered SVGs are provided besi
 
 ## Review and execution status
 
-All workflow pages are drafted for business review; none is labelled owner-approved or implemented. Specific OPEN gates remain in the pages/register. Proposed lifecycle labels require consistency review and do not decide wire values. Implementation branches must later record actual VC/AS/domain-TV results with revision, environment and evidence. Failed/unknown outcomes cannot be replaced by a planning pass mark.
+I have drafted all workflow pages for business review; I do not label them approved or implemented. Specific OPEN gates remain in the pages/register. Proposed lifecycle labels require consistency review and do not decide wire values. Implementation branches must later record actual VC/AS/domain-TV results with revision, environment and evidence. Failed/unknown outcomes cannot be replaced by a planning pass mark.
 

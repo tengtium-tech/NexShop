@@ -6,7 +6,7 @@ References: DEC-005, DEC-010, DEC-041 through DEC-050, DEC-053, DEC-062, DEC-064
 
 ## Product model
 
-NexShop is one retailer selling physical tech accessories. Group related configurations on a product page and let the shopper select a sellable variant. Examples include keyboard color/layout or a headset's configuration; exact product specifications and variant attributes remain to be specified.
+I am designing NexShop for one retailer selling physical tech accessories. Group related configurations on a product page and let the shopper select a sellable variant. Examples include keyboard color/layout or a headset's configuration; exact product specifications and variant attributes remain to be specified.
 
 Each variant has its own stable sellable identifier, price, and stock. A product-page grouping is not a shared stock balance: selecting a different variant can change the price and availability. Basket and order lines must identify the selected variant so another configuration's stock is never consumed accidentally. Customer-facing identifier format and product-level price presentation remain open.
 

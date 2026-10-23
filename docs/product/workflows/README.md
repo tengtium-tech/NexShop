@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: shared business package drafted; review pending.
 
-This package specifies thirteen connected business journeys for every implementation branch. It preserves all 34 existing domain WF identifiers through the [verification matrix](../workflow-verification-matrix.md#existing-domain-workflow-crosswalk), rather than creating replacement domain IDs. The journey catalog remains the overview; the individual pages provide a consistent business specification.
+I specify thirteen connected business journeys for all my implementation branches in this package. I preserve all 34 existing domain WF identifiers through the [verification matrix](../workflow-verification-matrix.md#existing-domain-workflow-crosswalk). I use the journey catalog as the overview and the individual pages as consistent business specifications.
 
 ## Specification standard
 
@@ -37,5 +37,5 @@ Detailed endpoints, service messages, technical sequence diagrams, database colu
 
 ## Completion meaning
 
-The shared workflow documentation is complete as a structured draft when every journey has its specification, activity view, outcome/lifecycle references and verification mapping. That is distinct from owner review, resolution of an affected policy gate, detailed technical design, implemented code and passed tests. No application test or deployment is reported by these documents.
+The shared workflow documentation is complete as a structured draft when every journey has its specification, activity view, outcome/lifecycle references and verification mapping. That is distinct from my business review, resolution of an affected policy gate, detailed technical design, implemented code and passed tests. No application test or deployment is reported by these documents.
 

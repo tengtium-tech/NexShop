@@ -2,14 +2,14 @@
 
 Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
 
-Purpose, scope, actors, budget, decisions and delivery constraints establish the baseline before module or service design.
+I use this section to establish my project scope, actors, budget, decisions and delivery constraints before module or service design.
 
 ## Current NexShop records
 
 | Record | Shared coverage |
 | --- | --- |
 | [Discovery brief](../discovery/concept-and-project-discovery.md) | Retailer scope, audience, complete recruiter demonstration and $0 constraint |
-| [Questions and answers](../discovery/questions-and-answers.md) | Confirmed user answers and qualifications |
+| [Questions and answers](../discovery/questions-and-answers.md) | My recorded answers and decision context |
 | [Decision register](../discovery/decisions-and-open-questions.md) | Confirmed choices, open topics and verification gates |
 
 ## Work still needed

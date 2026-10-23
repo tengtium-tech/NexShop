@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
 
-Connect customer, operations and administrator activity to observable business outcomes and shared rules.
+I connect customer, operations and administrator activity to observable business outcomes and the rules I have established.
 
 ## Current NexShop records
 
