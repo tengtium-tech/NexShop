@@ -4,7 +4,7 @@ Version 0.1 | October 2026 | Status: shared business baseline draft for review; 
 
 ## Purpose and use
 
-This catalog consolidates confirmed policies from the domain specifications. It applies to every implementation branch. BR identifiers are stable summary references; existing FR, WF, TV and DEC identifiers retain their meaning. These summaries do not add permissions, change policies or silently choose unresolved rounding, evidence or exception rules.
+I consolidate the confirmed domain policies in this catalog and apply them across every implementation branch. I use BR identifiers as stable summary references while retaining the existing FR, WF, TV and DEC identifiers. I do not use summaries to add permissions, change policy or silently select unresolved rounding, evidence or exception rules.
 
 Read with the [workflow catalog](workflow-catalog.md), [acceptance scenarios](acceptance-scenarios.md) and [product overview](product-specification.md). If records disagree, check the confirmed decision and correct all affected summaries rather than introducing a new default.
 

@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
 
-This area answers how the store operates independently of runtime, database, deployment or transport details.
+I define how the store operates here, independently of runtime, database, deployment and transport choices.
 
 ## Current NexShop records
 

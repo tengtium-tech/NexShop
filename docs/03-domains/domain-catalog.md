@@ -4,7 +4,7 @@ Version 0.1 | October 2026 | Status: initial documentation grouping; service own
 
 ## Purpose and boundary
 
-These ten commerce areas organize the shared documentation from the beginning. They group accepted NexShop capabilities and existing sources; they are not a selection of ten microservices, final aggregates, database schemas or deployment units. Search, promotions, identity and demonstration concerns may be split or combined differently during explicit boundary design.
+I group NexShop's shared documentation into these ten commerce areas, using the capabilities and sources I have established. I have not selected ten microservices, final aggregates, database schemas or deployment units. I will resolve service boundaries explicitly during the later design work.
 
 A complete area specification must eventually say what it is responsible for, what it does not control, the business records/rules/lifecycles it defines, the workflows and actors it supports, facts it needs from others, facts it supplies, and its acceptance/recovery boundaries. Contract endpoints, database columns and concrete runtime choices come later. Existing per-area records below are drafts, not proof of implementation readiness.
 

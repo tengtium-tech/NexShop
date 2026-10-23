@@ -4,7 +4,7 @@ Version 0.1 | October 2026 | Status: planned business acceptance; no scenarios e
 
 ## Scope and traceability
 
-Use these scenarios to review business outcomes across every implementation branch. AS identifiers connect the [business rules](business-rules.md) and [business workflows](workflow-catalog.md) to the existing CAP release checklist and GitHub delivery issues. Existing domain TV cases retain their more detailed checks; this catalog does not replace them or claim full technical-test coverage.
+I use these scenarios to define expected business outcomes across every implementation branch. I link AS identifiers to the [business rules](business-rules.md), [business workflows](workflow-catalog.md), CAP release checklist and GitHub delivery issues. I retain the domain TV cases for more detailed checks; this catalog does not replace them or claim full technical-test coverage.
 
 The [workflow verification matrix](workflow-verification-matrix.md) now maps these outcomes to individual business specifications, three planned VC cases per journey, activity views and lifecycle models. Thirty-nine workflow cases are specified, not executed; existing domain TV cases remain applicable.
 

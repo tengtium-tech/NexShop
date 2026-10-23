@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: UBL 2.4 selected as semantic reference; detailed mappings and validation pending.
 
-**Selected scope — DEC-144 / PQA-157:** Use UBL 2.4 as the reference for applicable shared order, party, item, quantity, amount and shipment definitions. DEC-143 keeps JSON as the service exchange format. Complete shared business review before detailed field mappings/constraints. The document-exchange examples below remain research history, not approved import/export, partner-integration or transport scope. JSON payloads are not claimed to be conformant UBL documents; see the [current product requirement](../product/product-specification.md#edi-conformance-requirement).
+**Selected scope — DEC-144 / PQA-157:** I selected UBL 2.4 as the reference for applicable shared order, party, item, quantity, amount and shipment definitions. I retain JSON as the service exchange format under DEC-143. I will complete my shared business review before detailed field mappings and constraints. The document-exchange examples below remain research history, not approved import/export, partner-integration or transport scope. I do not claim that NexShop's JSON payloads are conformant UBL documents; see the [current product requirement](../product/product-specification.md#edi-conformance-requirement).
 
 ## Requirement and decision boundary
 

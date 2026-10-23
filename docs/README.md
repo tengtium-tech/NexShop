@@ -2,7 +2,7 @@
 
 Baseline v0.1 | October 2026
 
-This is the shared record for NexShop's discovery, confirmed decisions, delivery proposals, and future specifications. Documentation separates product discovery from technical design and implementation evidence.
+I maintain this shared record of NexShop's discovery, my confirmed decisions, delivery plans and specifications. I keep product requirements, technical design and implementation evidence distinct.
 
 ## Reading order
 

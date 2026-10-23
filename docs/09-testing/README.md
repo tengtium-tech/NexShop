@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
 
-Trace expected business behavior to implementation evidence without equating document validation with application tests.
+I trace expected business behavior to implementation evidence and keep document validation separate from application testing.
 
 ## Current NexShop records
 

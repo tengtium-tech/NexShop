@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
 
-Preserve common business meanings across variants. JSON is the selected service exchange format; UBL 2.4 is the semantic reference for applicable commerce definitions.
+I preserve common business meanings across my implementation variants. I have selected JSON for service exchange and UBL 2.4 as the semantic reference for applicable commerce definitions.
 
 ## Current NexShop records
 

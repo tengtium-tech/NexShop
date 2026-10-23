@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
 
-Make shared identity/session scope, authorization, audit, reliable asynchronous work, configuration and operational expectations explicit without assigning libraries.
+I use this section to define shared identity/session scope, authorization, audit, reliable asynchronous work, configuration and operational expectations before selecting implementation libraries.
 
 ## Current NexShop records
 

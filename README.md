@@ -4,13 +4,15 @@ A microservices commerce platform for a tech-accessories retailer, with a custom
 
 **Stage:** Discovery baseline v0.1, recorded October 2026. Documentation only; application development and cloud deployment have not started in this repository.
 
-**Project organization:** Keep NexShop documentation and future source code together in this repository.
+**Project organization:** I keep NexShop documentation and future source code together in this repository.
 
 **Shared overview:** [NexShop planning and delivery](https://github.com/users/tengtium-tech/projects/2) tracks shared discovery and overall delivery. Each implementation has its own Project.
 
 ## Product direction
 
-NexShop demonstrates end-to-end product delivery, distributed systems, reliable commerce workflows, and search relevance through a public portfolio demo. The store represents the US market and uses USD, synthetic customers and addresses, test payments, and test shipping.
+I conceived NexShop as my individual portfolio project. I manage its product decisions, documentation, GitHub backlog and delivery, and I am responsible for developing its implementation variants.
+
+I am designing NexShop to demonstrate end-to-end product delivery, distributed systems, reliable commerce workflows and search relevance through a public portfolio demo. The store represents the US market and uses USD, synthetic customers and addresses, test payments and test shipping.
 
 The confirmed scope covers stock reservations, shopping, checkout, order management, fulfillment, tracking, cancellations, refunds, returns, and exchanges. Optional demonstration access uses pre-created identities with separate data for each visitor session. Exact rules and contracts still require discovery.
 
@@ -22,7 +24,7 @@ The operating budget is strictly **$0**, using free resources without automatic 
 
 ## Implementation approach
 
-The product specification is independent of any programming language or framework. Different implementation branches can use different technology stacks while following the same product rules, service contracts, security requirements, and acceptance scenarios.
+I keep the product specification independent of any programming language or framework. I use implementation branches for different technology stacks while preserving the same product rules, service contracts, security requirements and acceptance scenarios.
 
 The default branch holds the shared product baseline. Technology choices, provider candidates, setup, and implementation evidence belong to the relevant implementation branch.
 
@@ -59,6 +61,6 @@ For the selected stack, integrations, hosting candidates, and setup status, refe
 
 The [repository](https://github.com/tengtium-tech/NexShop), [shared overview](https://github.com/users/tengtium-tech/projects/2), and [implementation board](https://github.com/users/tengtium-tech/projects/3) are private. The live demo and walkthrough are not yet available. Candidate hosting and integration providers remain subject to account and deployment validation.
 
-Plan to publish the reviewed source, documentation, and both boards alongside the first recruiter-ready working demo. This publication target does not change current visibility or establish release readiness.
+I plan to publish the reviewed source, documentation and both boards alongside my first recruiter-ready working demo. This publication target does not change current visibility or establish release readiness.
 
-Current work: review the shared business rules, workflows/diagrams and acceptance scenarios before detailed architecture, domain-model fields and contracts. JSON service exchange and EDI-aligned business semantics are recorded directions for later shared design. Planning/executing the deployment proof is deferred; provider-dependent technical designs and free deployment feasibility remain unverified.
+My current work is to review the shared business rules, workflows/diagrams and acceptance scenarios before detailed architecture, domain-model fields and contracts. I have selected JSON service exchange and EDI-aligned business semantics as directions for later shared design. I have deferred planning and executing the deployment proof; provider-dependent technical designs and free deployment feasibility remain unverified.

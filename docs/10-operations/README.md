@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
 
-Track quota/sleep/restart behavior, test integrations, durable recovery and availability under the strict $0/no-card constraint.
+I track the quota, sleep, restart, test-integration, recovery and availability requirements within my strict $0/no-card budget.
 
 ## Current NexShop records
 

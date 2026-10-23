@@ -4,7 +4,7 @@ Version 0.1 | October 2026 | Status: confirmed discovery baseline, detailed prod
 
 ## Purpose and audience
 
-NexShop is a portfolio project demonstrating full-stack development, backend engineering, microservices, and search relevance engineering through an end-to-end online store. Recruiters and hiring engineers should be able to open a public link from LinkedIn or a resume, try the product, and inspect its source, architecture, delivery board, and engineering evidence.
+I conceived NexShop as my portfolio project to demonstrate full-stack development, backend engineering, microservices and search relevance through an end-to-end online store. I want recruiters and hiring engineers to open a public link from my LinkedIn profile or resume, try the product, and inspect my source, architecture, delivery board and engineering evidence.
 
 The product is one retailer selling physical tech accessories such as keyboards, headphones, webcams, and hubs. It represents a US store with USD pricing. Multiple independent sellers and marketplace payment allocation are outside this baseline.
 

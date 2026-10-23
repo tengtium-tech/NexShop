@@ -4,7 +4,7 @@ Version 0.1 | October 2026 | Status: coverage and gap assessment; whole-system d
 
 ## Conclusion
 
-NexShop's current workflow package is a structured draft of the principal commerce journeys. It is not the complete specification for the whole microservices system. Whole-system coverage requires business processes connected to module boundaries, domain records/rules, application behavior, contracts, persistence/security concerns, verification and operations.
+I have drafted NexShop's principal commerce journeys, but I have not completed the specification for the whole microservices system. I still need to connect the business processes to module boundaries, domain records/rules, application behavior, contracts, persistence/security concerns, verification and operations.
 
 The [shared section structure](../documentation-structure.md) and [business-area catalog](../03-domains/domain-catalog.md) now establish that organization at the start of the remaining work. They make current content and gaps navigable; they do not claim that the missing specifications are written.
 

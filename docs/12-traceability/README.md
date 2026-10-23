@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
 
-Connect decisions, rules, workflow outcomes, diagrams, verification and later service/data contracts using stable identifiers.
+I connect decisions, rules, workflow outcomes, diagrams, verification and later service/data contracts using stable identifiers.
 
 ## Current NexShop records
 

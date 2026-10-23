@@ -1,8 +1,8 @@
 # Workflow package review
 
-Version 0.1 | October 2026 | Status: structured business draft produced; owner review pending.
+Version 0.1 | October 2026 | Status: structured business draft produced; my business review pending.
 
-**Coverage clarification:** This review concerns the structured principal-journey writing task, not complete workflows/contracts for every future microservice. The [whole-system coverage assessment](documentation-coverage-assessment.md) records the missing area ownership, behavior, collaboration, foundation, data/contract and operational detail. The [shared section structure](../documentation-structure.md) now makes that broader documentation scope explicit.
+**Coverage clarification:** I am reviewing the documentation I produced for the principal journeys, not claiming complete workflows/contracts for every future microservice. I track the remaining area ownership, behavior, collaboration, foundation, data/contract and operational work in the [whole-system coverage assessment](documentation-coverage-assessment.md). I use the [shared section structure](../documentation-structure.md) to keep that broader scope explicit.
 
 ## Delivered documentation
 
@@ -45,4 +45,4 @@ These are work gates, not a new list of individual discovery questions. Ask abou
 
 ## Completion decision
 
-Use **structured business draft ready for review** for this package. Do not label it owner-approved, implementation-ready in every detail, tested or deployed. Once the shared business review is accepted, continue to the shared domain model/glossary/data dictionary; preserve the workflow rules and agreed UBL reference. Keep the [specification issue](https://github.com/tengtium-tech/NexShop/issues/5) open for review and remaining applicable gates.
+I treat this package as a **structured business draft ready for review**. I have not completed my business review, resolved every implementation gate, tested application behavior or deployed the application. Once the shared business review is accepted, continue to the shared domain model/glossary/data dictionary; preserve the workflow rules and agreed UBL reference. Keep the [specification issue](https://github.com/tengtium-tech/NexShop/issues/5) open for review and remaining applicable gates.
