@@ -8,6 +8,12 @@ NexShop is a portfolio project designed to demonstrate full-stack development, b
 
 The product is one retailer selling physical tech accessories such as keyboards, headphones, webcams, and hubs. It represents a US store with USD pricing. Multiple independent sellers and marketplace payment allocation are outside this baseline.
 
+## Business workflows
+
+Open the [workflow map](../workflows/README.md#workflow-map) for direct links to all thirteen journey specifications and their diagrams. The [workflow catalog](../workflows/workflow-catalog.md) presents the connected steps and diagrams on one page; the [individual specifications](../workflows/journeys/README.md) include actors, normal steps, alternatives, deadlines, permissions and planned verification.
+
+For example, [checkout and payment](../workflows/journeys/bw-006.md) documents purchase confirmation and payment resolution, with its [activity diagram](../workflows/diagrams/bw-006.svg). These are business specifications drafted for review; service-level orchestration remains later design.
+
 ## Confirmed product scope
 
 | Capability | Discovery baseline |
