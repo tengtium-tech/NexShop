@@ -8,6 +8,8 @@ These ten commerce areas organize the shared documentation from the beginning. T
 
 A complete area specification must eventually say what it is responsible for, what it does not control, the business records/rules/lifecycles it defines, the workflows and actors it supports, facts it needs from others, facts it supplies, and its acceptance/recovery boundaries. Contract endpoints, database columns and concrete runtime choices come later. Existing per-area records below are drafts, not proof of implementation readiness.
 
+The [bounded-context and service-boundary draft](../architecture/bounded-contexts-and-service-boundaries.md) proposes how these concerns map to model boundaries, candidate services and authoritative owners. Its twelve contexts and ten service candidates are a review proposal, not a one-area/one-service rule or a finalized deployment count.
+
 ## Current area coverage
 
 | Documentation area | Current responsibilities | Business records to define | Boundary and handoff | Existing sources / journeys | Remaining work |
@@ -37,4 +39,3 @@ Catalog/discovery additionally uses [search rules](search-and-discovery.md); ord
 8. Coverage status, unresolved material decisions and technical work deferred to the proper phase.
 
 JSON exchange and UBL business semantics are distinct. Future services own their private data, even where hosting resources are shared. Cross-service collaboration uses explicit owner-controlled contracts rather than private-table access.
-

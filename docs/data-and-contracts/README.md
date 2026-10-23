@@ -14,6 +14,8 @@ The [architecture approach](../architecture/architecture-principles-and-design-a
 | [Standards evaluation](../reference/edi-standards-evaluation.md) | Research basis and selected scope |
 | [Current business record notes](../workflows/workflow-catalog.md#shared-business-records-and-later-design) | Concepts that must retain consistent meaning |
 
+The [proposed ownership map](../architecture/bounded-contexts-and-service-boundaries.md#authoritative-data-and-decision-ownership) identifies the source owner for later shared concepts and contracts. Review model/service assignments and invariants before finalizing fields, UBL mappings or message schemas.
+
 ## Work still needed
 
 Glossary/data dictionary, required-field mappings, money/quantity representations, API/event catalogs, errors and compatibility rules remain to be written. Internal database columns and concrete implementations are not selected here.

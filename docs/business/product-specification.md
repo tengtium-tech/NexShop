@@ -43,6 +43,8 @@ When the frontend is reachable but the backend is unavailable, retain the projec
 
 The [role and interaction coverage](../experience/role-and-interaction-coverage.md), [permission matrix](../security/role-permission-matrix.md) and [screen catalog](../experience/screen-and-navigation-catalog.md) connect accepted capabilities to UI/UX preparation. DEC-150 requires completing affected workflow/screen details before prototype design, updating specifications from prototype findings, and completing/reviewing required specifications before application coding.
 
+The [bounded-context and service-boundary draft](../architecture/bounded-contexts-and-service-boundaries.md) proposes technical responsibility/data ownership and coordination for all thirteen journeys. It preserves the accepted product rules and adds no permission, business policy or confirmed deployment count. Boundary review, detailed contracts and existing product/screen gaps remain open.
+
 ## Actors and access
 
 | Actor | Confirmed access and boundaries |

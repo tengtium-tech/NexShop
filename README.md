@@ -42,6 +42,7 @@ For the selected stack, integrations, hosting candidates, and setup status, refe
 | [Shared documentation structure](docs/project/documentation-structure.md) | Named sections and modular business-area coverage before detailed design |
 | [System context](docs/architecture/system-context.md) | People, system boundary, external integrations and trust/evidence limits |
 | [Architecture principles](docs/architecture/architecture-principles-and-design-approach.md) | Shared DDD, service ownership and branch-owned internal architecture choices |
+| [Bounded contexts and service boundaries](docs/architecture/bounded-contexts-and-service-boundaries.md) | Proposed context/service map, authoritative ownership and all thirteen journey handoffs; review pending |
 | [Whole-system coverage assessment](docs/delivery/documentation-coverage-assessment.md) | Current coverage, remaining specifications and documentation priorities |
 | [Consolidated product specification](docs/business/product-specification.md) | Confirmed scope and main journeys, login-first demo entry, proposed screens/state outline, and release acceptance catalog |
 | [Business rules catalog](docs/business/business-rules.md) | Shared policies for access, shopping, money, fulfillment and post-purchase work |
@@ -68,4 +69,4 @@ The [repository](https://github.com/tengtium-tech/NexShop), [shared overview](ht
 
 Plan to publish the reviewed source, documentation, and both boards alongside the first recruiter-ready working demo. This publication target does not change current visibility or establish release readiness.
 
-Current work: review the shared business rules, workflows/diagrams and acceptance scenarios before detailed architecture, domain-model fields and contracts. JSON service exchange and EDI-aligned business semantics are recorded directions for later shared design. Planning/executing the deployment proof is deferred; provider-dependent technical designs and free deployment feasibility remain unverified.
+Current work: complete and review the shared business/workflow specifications alongside the proposed context/service ownership map. The boundary draft does not establish business review, final decomposition or implementation readiness. Detailed domain-model fields and contracts remain unfinished. JSON service exchange and EDI-aligned business semantics are recorded directions for later shared design. Planning/executing the deployment proof is deferred; provider-dependent technical designs and free deployment feasibility remain unverified.

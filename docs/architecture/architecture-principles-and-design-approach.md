@@ -112,6 +112,8 @@ The [shared data/contract work](../data-and-contracts/README.md) must define app
 | [BW-009/010: return and exchange](../workflows/journeys/README.md) | Inspection, saleability, replacement stock, extra payment and difference-refund approval retain their separate owners/guards. Passing inspection does not automatically restock, pay a refund or dispatch a replacement. |
 | [BW-004: discovery](../workflows/journeys/bw-004.md) | A proportionate query/read design may serve catalog-backed matches without inventing aggregate complexity. Hard filters, variant price basis and honest fallback remain business requirements in every implementation. |
 
+The [bounded-context and service-boundary draft](bounded-contexts-and-service-boundaries.md) now proposes the context/service map, ownership and workflow coordination described below. It advances the first design step without establishing review approval, final aggregates, complete contracts or deployment feasibility.
+
 ## Required next designs and verification
 
 1. Produce the context/service responsibility and data-ownership map, with explicit model language and boundary rationale. Resolve relevant business/permission gaps from the [interaction gap register](../experience/role-and-interaction-coverage.md#remaining-specification-gaps) rather than letting architecture invent policy.
