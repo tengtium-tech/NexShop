@@ -60,6 +60,18 @@ An implementation branch keeps its concrete profile under `docs/implementation/`
 
 The shared [architecture index](../architecture/README.md) and [coverage review](../architecture/architecture-review-and-completion.md) now form the complete first architecture package. Concrete dictionary/contracts, security parameters, branch internals, executable runbooks and measured evidence remain canonical work in their respective sections rather than additional placeholder architecture folders.
 
+## Standard and validation
+
+The [documentation standard](documentation-standard.md) defines the status vocabulary, the identifier register and the workflow template. Run `python -I scripts/validate-docs.py --write-report` before committing documentation changes; the result is the [validation report](../delivery/validation-report.md).
+
+## Revisions and canonical copy
+
+Documents carry a baseline version and month-only date in their header. Per-document change history is not repeated in each file: Git history records revisions, and the [decision register](decisions-and-open-questions.md) records the date, reason and superseded decision when a policy changes. Raise the header version only for a deliberate baseline, such as an approved review, not for each edit.
+
+Only `docs/` on the default branch is canonical for shared material. A local `implementations/` directory is git-ignored workspace content, may hold an older copy of these documents, and must not be edited or cited as shared documentation. Implementation-specific material belongs on its implementation branch.
+
+For current coverage and status, use the [readiness dashboard](../delivery/readiness-dashboard.md) as the single summary. The other review documents keep their own scope and link to it rather than restating overall status.
+
 ## Maintenance
 
 Use a neutral, professional tone focused on the product, decisions and evidence. State individual project ownership in the root README rather than repeating first-person claims throughout the documentation. Use explicit customer, staff and service actors in requirements and workflows. Distinguish planned work, completed documentation, implemented behavior and verified deployment.

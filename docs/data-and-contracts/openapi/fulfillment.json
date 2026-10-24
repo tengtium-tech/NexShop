@@ -1,0 +1,3763 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NexShop Fulfillment",
+    "version": "0.1.0",
+    "description": "Test delivery quotes, packing, parcels and handover, tracking, the cancellation guard, delivery investigations and evidence corrections. Operations and fields are Proposed contracts for review. They select no implementation technology. See the contract conventions.",
+    "x-status": "Proposed",
+    "x-service": "SVC-008"
+  },
+  "servers": [
+    {
+      "url": "/fulfillment/v1",
+      "description": "Path prefix only. Hosts and routing belong to the implementation branch."
+    }
+  ],
+  "tags": [
+    {
+      "name": "command",
+      "description": "Requests a change."
+    },
+    {
+      "name": "query",
+      "description": "Reads facts."
+    },
+    {
+      "name": "integration",
+      "description": "Receives external evidence."
+    }
+  ],
+  "paths": {
+    "/delivery-quotes": {
+      "post": {
+        "operationId": "GetDeliveryQuotes",
+        "summary": "Test services and rates, or labeled simulated ones when the provider is unavailable. Contiguous US and DC only.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-FUL-001",
+        "x-kind": "query",
+        "x-callers": "Guest, customer, service (Ordering, for a visitor)",
+        "x-permission": "fulfillment.get_delivery_quotes",
+        "x-matrix": [
+          "PERM-011"
+        ],
+        "x-rules": [
+          "BR-025",
+          "BR-071"
+        ],
+        "x-source": "FR-SHP-001, FR-SHP-002, FR-SHP-008",
+        "security": [
+          {
+            "visitorAuth": []
+          },
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryQuotes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-FUL-004"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuoteRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/delivery-choice-validations": {
+      "post": {
+        "operationId": "ValidateDeliveryChoice",
+        "summary": "Confirm that the selected service, rate and source are unchanged at confirmation.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-FUL-002",
+        "x-kind": "query",
+        "x-callers": "Service (Ordering)",
+        "x-permission": "fulfillment.validate_delivery_choice",
+        "x-matrix": [
+          "PERM-011"
+        ],
+        "x-rules": [
+          "BR-016",
+          "BR-071"
+        ],
+        "x-source": "FR-SHP-003",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChoiceValidation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChoiceValidationRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fulfillment-orders": {
+      "get": {
+        "operationId": "ListFulfillmentQueue",
+        "summary": "Fulfillment orders with remaining quantities and phase, each original or replacement with its own identifier. Filter by order to find the instances of one order.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-FUL-003",
+        "x-kind": "query",
+        "x-callers": "Operations, administrator, service (Ordering)",
+        "x-permission": "fulfillment.list_fulfillment_queue",
+        "x-matrix": [
+          "PERM-023"
+        ],
+        "x-rules": [
+          "BR-026"
+        ],
+        "x-source": "PERM-023",
+        "security": [
+          {
+            "staffAuth": []
+          },
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FulfillmentQueue"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/status"
+          },
+          {
+            "$ref": "#/components/parameters/order_filter"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ]
+      }
+    },
+    "/fulfillment-orders/{fulfillment_id}": {
+      "get": {
+        "operationId": "GetFulfillmentOrder",
+        "summary": "Phase and remaining quantities. A stale page cannot authorize cancellation after the boundary.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-FUL-004",
+        "x-kind": "query",
+        "x-callers": "Staff, service",
+        "x-permission": "fulfillment.get_fulfillment_order",
+        "x-matrix": [
+          "PERM-023",
+          "PERM-014"
+        ],
+        "x-rules": [
+          "BR-027"
+        ],
+        "x-source": "FR-SHP-006",
+        "security": [
+          {
+            "staffAuth": []
+          },
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FulfillmentOrder"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/fulfillment_id"
+          }
+        ]
+      }
+    },
+    "/fulfillment-orders/{fulfillment_id}/packing": {
+      "post": {
+        "operationId": "StartPacking",
+        "summary": "Serialize against active guards and reconcile remaining quantities with Ordering before recording.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-FUL-005",
+        "x-kind": "command",
+        "x-callers": "Operations, administrator",
+        "x-permission": "fulfillment.start_packing",
+        "x-matrix": [
+          "PERM-023"
+        ],
+        "x-rules": [
+          "BR-026",
+          "BR-027"
+        ],
+        "x-source": "FR-SHP-006",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FulfillmentOrder"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-FUL-001",
+              "ERR-FUL-002",
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/fulfillment_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ]
+      }
+    },
+    "/fulfillment-orders/{fulfillment_id}/shipments": {
+      "post": {
+        "operationId": "CreateTestShipment",
+        "summary": "Prepare one parcel for all remaining items as a test or simulated shipment. A label is not dispatch.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-FUL-006",
+        "x-kind": "command",
+        "x-callers": "Operations, administrator",
+        "x-permission": "fulfillment.create_test_shipment",
+        "x-matrix": [
+          "PERM-023"
+        ],
+        "x-rules": [
+          "BR-026"
+        ],
+        "x-source": "FR-SHP-004, FR-SHP-009",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Shipment"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Shipment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-FUL-001",
+              "ERR-FUL-002",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/fulfillment_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShipmentRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shipments/{shipment_id}/handover": {
+      "post": {
+        "operationId": "RecordHandover",
+        "summary": "Record carrier handover, which is dispatch. Guarded against conflicting change.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-FUL-007",
+        "x-kind": "command",
+        "x-callers": "Operations, administrator",
+        "x-permission": "fulfillment.record_handover",
+        "x-matrix": [
+          "PERM-023"
+        ],
+        "x-rules": [
+          "BR-026"
+        ],
+        "x-source": "FR-SHP-010",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Shipment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-FUL-002",
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-FUL-003"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/shipment_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HandoverRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tracking-updates": {
+      "post": {
+        "operationId": "ReceiveTrackingUpdate",
+        "summary": "Accept tracking with provenance and association. An earlier fact never overwrites newer evidence.",
+        "tags": [
+          "integration"
+        ],
+        "x-op": "OP-FUL-008",
+        "x-kind": "integration",
+        "x-callers": "Integration adapter for the test provider or simulator",
+        "x-permission": "fulfillment.receive_tracking_update",
+        "x-matrix": [
+          "PERM-023"
+        ],
+        "x-rules": [
+          "BR-026",
+          "BR-073"
+        ],
+        "x-source": "FR-SHP-005",
+        "security": [
+          {
+            "adapterAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrackingAck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-011",
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-FUL-008"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrackingUpdate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cancellation-guards": {
+      "post": {
+        "operationId": "RequestCancellationGuard",
+        "summary": "Returns granted, needs staff review, too late or unresolved by the current phase.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-FUL-009",
+        "x-kind": "command",
+        "x-callers": "Service (Ordering)",
+        "x-permission": "fulfillment.request_cancellation_guard",
+        "x-matrix": [
+          "PERM-015"
+        ],
+        "x-rules": [
+          "BR-027"
+        ],
+        "x-source": "FR-CAN-004",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuardResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuardResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuardRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cancellation-guards/{guard_id}/resolution": {
+      "post": {
+        "operationId": "ResolveCancellationGuard",
+        "summary": "Resolve only from Ordering's recorded commit or abort. A timeout is never a guessed abort.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-FUL-010",
+        "x-kind": "command",
+        "x-callers": "Service (Ordering)",
+        "x-permission": "fulfillment.resolve_cancellation_guard",
+        "x-matrix": [
+          "PERM-015"
+        ],
+        "x-rules": [
+          "BR-027"
+        ],
+        "x-source": "FR-CAN-004",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FulfillmentOrder"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/guard_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuardResolutionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{order_id}/delivery-evidence": {
+      "get": {
+        "operationId": "GetDeliveryEvidence",
+        "summary": "Recorded handover and delivery instants used for deadlines.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-FUL-011",
+        "x-kind": "query",
+        "x-callers": "Service (After-sales, Ordering)",
+        "x-permission": "fulfillment.get_delivery_evidence",
+        "x-matrix": [
+          "PERM-014"
+        ],
+        "x-rules": [
+          "BR-030",
+          "BR-041"
+        ],
+        "x-source": "FR-RET-001, FR-SHP-014",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryEvidence"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/order_id"
+          }
+        ]
+      }
+    },
+    "/orders/{order_id}/non-delivery-reports": {
+      "post": {
+        "operationId": "ReportNonDelivery",
+        "summary": "Accepted within delivery plus 30 days, or handover plus 60 days when no delivery is recorded. Starts investigation and confirms nothing.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-FUL-012",
+        "x-kind": "command",
+        "x-callers": "Order owner",
+        "x-permission": "fulfillment.report_non_delivery",
+        "x-matrix": [
+          "PERM-018"
+        ],
+        "x-rules": [
+          "BR-041"
+        ],
+        "x-source": "FR-SHP-014, FR-SHP-015",
+        "security": [
+          {
+            "visitorAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Investigation"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Investigation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-FUL-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/order_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NonDeliveryReportRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/investigations/{investigation_id}/finding": {
+      "post": {
+        "operationId": "RecordInvestigationFinding",
+        "summary": "Audited finding with evidence. It authorizes no refund.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-FUL-013",
+        "x-kind": "command",
+        "x-callers": "Operations, administrator",
+        "x-permission": "fulfillment.record_investigation_finding",
+        "x-matrix": [
+          "PERM-027"
+        ],
+        "x-rules": [
+          "BR-041",
+          "BR-061"
+        ],
+        "x-source": "FR-SHP-016, FR-SHP-019",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Investigation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-FUL-006"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/investigation_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FindingRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/investigations/{investigation_id}/late-arrival": {
+      "post": {
+        "operationId": "RecordLateArrivalReview",
+        "summary": "Record late arrival after a remedy began. No automatic charge, no reversal of a completed refund and no new replacement.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-FUL-014",
+        "x-kind": "command",
+        "x-callers": "Operations, administrator",
+        "x-permission": "fulfillment.record_late_arrival_review",
+        "x-matrix": [
+          "PERM-027"
+        ],
+        "x-rules": [
+          "BR-042",
+          "BR-062"
+        ],
+        "x-source": "FR-SHP-017",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Investigation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/investigation_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LateArrivalRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/investigations/{investigation_id}": {
+      "get": {
+        "operationId": "GetInvestigation",
+        "summary": "Report, evidence and finding.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-FUL-015",
+        "x-kind": "query",
+        "x-callers": "Order owner, staff",
+        "x-permission": "fulfillment.get_investigation",
+        "x-matrix": [
+          "PERM-014"
+        ],
+        "x-rules": [
+          "BR-041"
+        ],
+        "x-source": "PERM-014",
+        "security": [
+          {
+            "visitorAuth": []
+          },
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Investigation"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/investigation_id"
+          }
+        ]
+      }
+    },
+    "/replacement-shipments": {
+      "post": {
+        "operationId": "AcceptReplacementShipment",
+        "summary": "Receive an eligible replacement as a separate fulfillment order with its own identifier, for the same staff operations to pack and hand over.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-FUL-016",
+        "x-kind": "command",
+        "x-callers": "Service (After-sales)",
+        "x-permission": "fulfillment.accept_replacement_shipment",
+        "x-matrix": [
+          "PERM-017"
+        ],
+        "x-rules": [
+          "BR-042"
+        ],
+        "x-source": "FR-SHP-013",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FulfillmentOrder"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FulfillmentOrder"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-FUL-007"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplacementShipmentRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/visits/{visit_id}/initialization": {
+      "post": {
+        "operationId": "InitializeVisitFulfillment",
+        "summary": "Create the visit's labeled sample shipments and investigations. Safe to repeat.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-FUL-017",
+        "x-kind": "command",
+        "x-callers": "Service (Demonstration)",
+        "x-permission": "fulfillment.initialize_visit_fulfillment",
+        "x-matrix": [
+          "PERM-036"
+        ],
+        "x-rules": [
+          "BR-011",
+          "BR-065"
+        ],
+        "x-source": "BR-011",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitScopeResult"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitScopeResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-008",
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/visit_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisitScopeRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/visits/{visit_id}/retirement": {
+      "post": {
+        "operationId": "RetireVisitFulfillment",
+        "summary": "Retire the visit's scoped fulfillment records.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-FUL-018",
+        "x-kind": "command",
+        "x-callers": "Service (Demonstration)",
+        "x-permission": "fulfillment.retire_visit_fulfillment",
+        "x-matrix": [
+          "PERM-040"
+        ],
+        "x-rules": [
+          "BR-011",
+          "BR-065"
+        ],
+        "x-source": "BR-011",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitScopeResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/visit_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisitScopeRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/evidence-corrections": {
+      "post": {
+        "operationId": "RequestEvidenceCorrection",
+        "summary": "Request a correction of a delivery fact. The original fact and history are preserved and no deadline is extended.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-FUL-019",
+        "x-kind": "command",
+        "x-callers": "Operations, administrator",
+        "x-permission": "fulfillment.request_evidence_correction",
+        "x-matrix": [
+          "PERM-027"
+        ],
+        "x-rules": [
+          "BR-062"
+        ],
+        "x-source": "DEC-171",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Correction"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Correction"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-AFT-011"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CorrectionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/evidence-corrections/{correction_id}/decision": {
+      "post": {
+        "operationId": "DecideEvidenceCorrection",
+        "summary": "Approve or reject with independent evidence. Eligibility is then evaluated against the evidenced milestone.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-FUL-020",
+        "x-kind": "command",
+        "x-callers": "An administrator other than the requester",
+        "x-permission": "fulfillment.decide_evidence_correction",
+        "x-matrix": [
+          "PERM-027"
+        ],
+        "x-rules": [
+          "BR-062"
+        ],
+        "x-source": "DEC-171",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Correction"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-FUL-009",
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/correction_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CorrectionDecisionRequest"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "adapterAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Workload identity of the integration adapter that verified the provider's original signature. The service trusts only this authenticated handoff, never a header or field that claims verification (BR-073)."
+      },
+      "serviceAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Calling workload identity with the original actor and visit delegated. Forwarding headers alone are never trusted."
+      },
+      "staffAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Normal staff access after password and authenticator, or a demonstration staff persona of the current visit."
+      },
+      "visitorAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Guest or customer access token. In a demonstration visit it carries subject, role and visit. For a normal account the visit claim is null and the visit checks do not apply. The token format is owned by the implementation branch."
+      }
+    },
+    "parameters": {
+      "correction_id": {
+        "name": "correction_id",
+        "in": "path",
+        "required": true,
+        "description": "Correction identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
+        }
+      },
+      "cursor": {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "description": "Cursor from the previous page.",
+        "schema": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "fulfillment_id": {
+        "name": "fulfillment_id",
+        "in": "path",
+        "required": true,
+        "description": "Fulfillment order identifier. One per original parcel and one per replacement case.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
+        }
+      },
+      "guard_id": {
+        "name": "guard_id",
+        "in": "path",
+        "required": true,
+        "description": "Unit-guard identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
+        }
+      },
+      "investigation_id": {
+        "name": "investigation_id",
+        "in": "path",
+        "required": true,
+        "description": "Investigation identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
+        }
+      },
+      "limit": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "description": "Page size, 1 to 100, default 20.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        }
+      },
+      "order_filter": {
+        "name": "order_id",
+        "in": "query",
+        "required": false,
+        "description": "Limit to the fulfillment orders of one order.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
+        }
+      },
+      "order_id": {
+        "name": "order_id",
+        "in": "path",
+        "required": true,
+        "description": "Order identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
+        }
+      },
+      "shipment_id": {
+        "name": "shipment_id",
+        "in": "path",
+        "required": true,
+        "description": "Shipment identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
+        }
+      },
+      "status": {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "description": "Filter by status.",
+        "schema": {
+          "type": "string",
+          "maxLength": 40
+        }
+      },
+      "visit_id": {
+        "name": "visit_id",
+        "in": "path",
+        "required": true,
+        "description": "Demonstration visit identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
+        }
+      },
+      "OperationIdHeader": {
+        "name": "Operation-Id",
+        "in": "header",
+        "required": true,
+        "description": "Caller-chosen identity of this logical operation. Repeating it returns the recorded outcome; reusing it with different terms is refused.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/OperationId"
+        }
+      },
+      "IfMatchHeader": {
+        "name": "If-Match",
+        "in": "header",
+        "required": true,
+        "description": "Revision the caller expects. A stale revision returns a conflict.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        }
+      }
+    },
+    "schemas": {
+      "QuoteRequest": {
+        "type": "object",
+        "description": "Items and destination to quote.",
+        "additionalProperties": false,
+        "properties": {
+          "destination": {
+            "$ref": "../schemas/common.json#/$defs/Address",
+            "description": "Destination address.",
+            "x-ubl": "cac:Delivery/cac:DeliveryLocation/cac:Address"
+          },
+          "items": {
+            "type": "array",
+            "description": "Items.",
+            "items": {
+              "type": "object",
+              "description": "Item.",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "$ref": "../schemas/common.json#/$defs/Sku",
+                  "description": "Variant."
+                },
+                "quantity": {
+                  "$ref": "../schemas/common.json#/$defs/Quantity",
+                  "description": "Units."
+                }
+              },
+              "required": [
+                "sku",
+                "quantity"
+              ]
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "destination",
+          "items"
+        ]
+      },
+      "DeliveryQuote": {
+        "type": "object",
+        "description": "One delivery choice.",
+        "additionalProperties": false,
+        "properties": {
+          "quote_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Quote identifier."
+          },
+          "service_code": {
+            "type": "string",
+            "description": "Test or simulated service code."
+          },
+          "rate_cents": {
+            "$ref": "../schemas/common.json#/$defs/NonNegativeCents",
+            "description": "Customer-paid delivery charge before tax.",
+            "x-ubl": "cac:AllowanceCharge/cbc:Amount"
+          },
+          "source": {
+            "type": "string",
+            "description": "Where the quote or shipment came from. A simulator is always labeled and never claims real postage.",
+            "enum": [
+              "test",
+              "simulated"
+            ]
+          },
+          "valid_until": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "End of validity: ten minutes after issue, or the source's own earlier expiry (BR-071)."
+          }
+        },
+        "required": [
+          "quote_id",
+          "service_code",
+          "rate_cents",
+          "source",
+          "valid_until"
+        ]
+      },
+      "DeliveryQuotes": {
+        "type": "object",
+        "description": "Available choices.",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "Choices.",
+            "items": {
+              "$ref": "#/components/schemas/DeliveryQuote",
+              "description": "Quote."
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "ChoiceValidationRequest": {
+        "type": "object",
+        "description": "Check that a reviewed choice is unchanged.",
+        "additionalProperties": false,
+        "properties": {
+          "quote_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Quote."
+          },
+          "rate_cents": {
+            "$ref": "../schemas/common.json#/$defs/NonNegativeCents",
+            "description": "Rate the shopper reviewed."
+          }
+        },
+        "required": [
+          "quote_id",
+          "rate_cents"
+        ]
+      },
+      "ChoiceValidation": {
+        "type": "object",
+        "description": "Whether the choice still stands.",
+        "additionalProperties": false,
+        "properties": {
+          "valid": {
+            "type": "boolean",
+            "description": "True only when the service, rate and source are unchanged and the choice has not expired."
+          },
+          "current_rate_cents": {
+            "$ref": "../schemas/common.json#/$defs/NonNegativeCents",
+            "description": "Current rate."
+          },
+          "valid_until": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "End of the choice's validity."
+          },
+          "expired": {
+            "type": "boolean",
+            "description": "True when the validity ended. The choice needs renewed review and an accepted order is never repriced."
+          }
+        },
+        "required": [
+          "valid",
+          "current_rate_cents",
+          "valid_until",
+          "expired"
+        ]
+      },
+      "FulfillmentOrder": {
+        "type": "object",
+        "description": "Physical progress of an order and its remaining quantities.",
+        "additionalProperties": false,
+        "properties": {
+          "fulfillment_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Fulfillment order identifier. There is one for the original parcel and one for each replacement case (BR-082)."
+          },
+          "order_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Order."
+          },
+          "kind": {
+            "type": "string",
+            "description": "Original parcel or a replacement parcel.",
+            "enum": [
+              "original",
+              "replacement"
+            ]
+          },
+          "case_id": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/Identifier",
+                "description": "Replacement case."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Case the replacement belongs to, null for the original parcel."
+          },
+          "phase": {
+            "type": "string",
+            "description": "Phase (LC-007).",
+            "enum": [
+              "awaiting_packing",
+              "packing",
+              "ready_for_handover",
+              "handed_over",
+              "delivered"
+            ]
+          },
+          "shipment_ids": {
+            "type": "array",
+            "description": "Parcels prepared for this fulfillment order.",
+            "items": {
+              "$ref": "../schemas/common.json#/$defs/Identifier",
+              "description": "Shipment."
+            }
+          },
+          "remaining_units": {
+            "type": "array",
+            "description": "Units still to ship.",
+            "items": {
+              "$ref": "../schemas/common.json#/$defs/UnitSelection",
+              "description": "Units."
+            }
+          },
+          "guard_status": {
+            "type": "string",
+            "description": "Cancellation guard.",
+            "enum": [
+              "none",
+              "active"
+            ]
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Revision of the remaining quantities."
+          }
+        },
+        "required": [
+          "fulfillment_id",
+          "order_id",
+          "kind",
+          "case_id",
+          "phase",
+          "shipment_ids",
+          "remaining_units",
+          "guard_status",
+          "revision"
+        ]
+      },
+      "FulfillmentQueue": {
+        "type": "object",
+        "description": "A page of orders to work.",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "Orders.",
+            "items": {
+              "$ref": "#/components/schemas/FulfillmentOrder",
+              "description": "Order."
+            }
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "Cursor for the next page, empty at the end."
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ]
+      },
+      "ShipmentRequest": {
+        "type": "object",
+        "description": "Prepare one parcel for all remaining items.",
+        "additionalProperties": false,
+        "properties": {
+          "quote_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Selected quote."
+          }
+        },
+        "required": [
+          "quote_id"
+        ]
+      },
+      "Shipment": {
+        "type": "object",
+        "description": "A parcel and its handover. A label alone is not dispatch.",
+        "additionalProperties": false,
+        "properties": {
+          "shipment_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Shipment identifier."
+          },
+          "order_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Order."
+          },
+          "fulfillment_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Fulfillment order the parcel belongs to (BR-082)."
+          },
+          "kind": {
+            "type": "string",
+            "description": "Original parcel or a replacement parcel.",
+            "enum": [
+              "original",
+              "replacement"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "Status.",
+            "enum": [
+              "prepared",
+              "handed_over",
+              "delivered"
+            ]
+          },
+          "label_source": {
+            "type": "string",
+            "description": "Where the quote or shipment came from. A simulator is always labeled and never claims real postage.",
+            "enum": [
+              "test",
+              "simulated"
+            ]
+          },
+          "tracking_label": {
+            "type": "string",
+            "description": "Test or simulated tracking label."
+          },
+          "units": {
+            "type": "array",
+            "description": "Units in the parcel.",
+            "items": {
+              "$ref": "../schemas/common.json#/$defs/UnitSelection",
+              "description": "Units."
+            }
+          },
+          "handed_over_at": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/Timestamp",
+                "description": "Handover."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Recorded carrier handover, which is dispatch."
+          },
+          "delivered_at": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/Timestamp",
+                "description": "Delivery."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Recorded delivery."
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Shipment revision."
+          }
+        },
+        "required": [
+          "shipment_id",
+          "order_id",
+          "fulfillment_id",
+          "kind",
+          "status",
+          "label_source",
+          "tracking_label",
+          "units",
+          "handed_over_at",
+          "delivered_at",
+          "outcome",
+          "revision"
+        ]
+      },
+      "HandoverRequest": {
+        "type": "object",
+        "description": "Record carrier handover.",
+        "additionalProperties": false,
+        "properties": {
+          "carrier_ref": {
+            "type": "string",
+            "description": "Test or simulated carrier reference.",
+            "minLength": 3,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "carrier_ref"
+        ]
+      },
+      "TrackingUpdate": {
+        "type": "object",
+        "description": "Provider-neutral tracking fact after adapter normalization.",
+        "additionalProperties": false,
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "Provider event identity for replay protection.",
+            "minLength": 6,
+            "maxLength": 120
+          },
+          "tracking_label": {
+            "type": "string",
+            "description": "Tracking label."
+          },
+          "status": {
+            "type": "string",
+            "description": "Reported status.",
+            "enum": [
+              "in_transit",
+              "out_for_delivery",
+              "delivered",
+              "exception"
+            ]
+          },
+          "occurred_at": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "When it happened."
+          },
+          "source": {
+            "type": "string",
+            "description": "Where the quote or shipment came from. A simulator is always labeled and never claims real postage.",
+            "enum": [
+              "test",
+              "simulated"
+            ]
+          }
+        },
+        "required": [
+          "event_id",
+          "tracking_label",
+          "status",
+          "occurred_at",
+          "source"
+        ]
+      },
+      "TrackingAck": {
+        "type": "object",
+        "description": "Acknowledgement.",
+        "additionalProperties": false,
+        "properties": {
+          "accepted": {
+            "type": "boolean",
+            "description": "True when recorded or already recorded."
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "accepted",
+          "outcome"
+        ]
+      },
+      "GuardRequest": {
+        "type": "object",
+        "description": "Request a change guard for a cancellation.",
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Order."
+          },
+          "cancellation_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Cancellation."
+          },
+          "units": {
+            "type": "array",
+            "description": "Units to cancel.",
+            "items": {
+              "$ref": "../schemas/common.json#/$defs/UnitSelection",
+              "description": "Units."
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "order_id",
+          "cancellation_id",
+          "units"
+        ]
+      },
+      "GuardResult": {
+        "type": "object",
+        "description": "Decision of the guard by the current phase.",
+        "additionalProperties": false,
+        "properties": {
+          "result": {
+            "type": "string",
+            "description": "Result.",
+            "enum": [
+              "granted",
+              "needs_staff_review",
+              "too_late",
+              "unresolved"
+            ]
+          },
+          "guard_id": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/Identifier",
+                "description": "Guard."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Guard identifier when granted."
+          },
+          "phase": {
+            "type": "string",
+            "description": "Phase when decided.",
+            "enum": [
+              "awaiting_packing",
+              "packing",
+              "ready_for_handover",
+              "handed_over",
+              "delivered"
+            ]
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Fulfillment revision."
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "result",
+          "guard_id",
+          "phase",
+          "revision",
+          "outcome"
+        ]
+      },
+      "GuardResolutionRequest": {
+        "type": "object",
+        "description": "Resolve the guard from Ordering's recorded decision.",
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "type": "string",
+            "description": "Recorded decision.",
+            "enum": [
+              "committed",
+              "aborted"
+            ]
+          },
+          "remaining_revision": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "description": "Order revision after a committed cancellation."
+          }
+        },
+        "required": [
+          "decision",
+          "remaining_revision"
+        ]
+      },
+      "DeliveryEvidence": {
+        "type": "object",
+        "description": "Recorded instants used for deadlines.",
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Order."
+          },
+          "shipments": {
+            "type": "array",
+            "description": "Parcels.",
+            "items": {
+              "type": "object",
+              "description": "Evidence of one parcel.",
+              "additionalProperties": false,
+              "properties": {
+                "shipment_id": {
+                  "$ref": "../schemas/common.json#/$defs/Identifier",
+                  "description": "Shipment."
+                },
+                "fulfillment_id": {
+                  "$ref": "../schemas/common.json#/$defs/Identifier",
+                  "description": "Fulfillment order of the parcel."
+                },
+                "kind": {
+                  "type": "string",
+                  "description": "Parcel kind.",
+                  "enum": [
+                    "original",
+                    "replacement"
+                  ]
+                },
+                "handed_over_at": {
+                  "oneOf": [
+                    {
+                      "$ref": "../schemas/common.json#/$defs/Timestamp",
+                      "description": "Handover."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Recorded handover, null when none."
+                },
+                "delivered_at": {
+                  "oneOf": [
+                    {
+                      "$ref": "../schemas/common.json#/$defs/Timestamp",
+                      "description": "Delivery."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Recorded delivery, null when none."
+                }
+              },
+              "required": [
+                "shipment_id",
+                "fulfillment_id",
+                "kind",
+                "handed_over_at",
+                "delivered_at"
+              ]
+            }
+          }
+        },
+        "required": [
+          "order_id",
+          "shipments"
+        ]
+      },
+      "NonDeliveryReportRequest": {
+        "type": "object",
+        "description": "A customer report of non-receipt.",
+        "additionalProperties": false,
+        "properties": {
+          "shipment_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Parcel reported."
+          },
+          "description": {
+            "type": "string",
+            "description": "What the customer reports.",
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "shipment_id",
+          "description"
+        ]
+      },
+      "Investigation": {
+        "type": "object",
+        "description": "A delivery investigation. A timely report starts it and confirms nothing.",
+        "additionalProperties": false,
+        "properties": {
+          "investigation_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Investigation identifier."
+          },
+          "order_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Order."
+          },
+          "shipment_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Parcel."
+          },
+          "window_basis": {
+            "type": "string",
+            "description": "Which deadline applied.",
+            "enum": [
+              "delivery_plus_30_days",
+              "handover_plus_60_days"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "Status.",
+            "enum": [
+              "reported",
+              "finding_recorded",
+              "late_arrival_review"
+            ]
+          },
+          "finding": {
+            "oneOf": [
+              {
+                "type": "object",
+                "description": "A staff finding.",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "description": "Finding.",
+                    "enum": [
+                      "loss",
+                      "non_receipt",
+                      "missing_units"
+                    ]
+                  },
+                  "units": {
+                    "type": "array",
+                    "description": "Affected units.",
+                    "items": {
+                      "$ref": "../schemas/common.json#/$defs/UnitSelection",
+                      "description": "Units."
+                    }
+                  },
+                  "evidence_refs": {
+                    "type": "array",
+                    "description": "Evidence.",
+                    "items": {
+                      "type": "string",
+                      "description": "Evidence reference.",
+                      "maxLength": 80
+                    },
+                    "minItems": 1
+                  },
+                  "recorded_by": {
+                    "$ref": "../schemas/common.json#/$defs/Identifier",
+                    "description": "Staff identity."
+                  },
+                  "recorded_at": {
+                    "$ref": "../schemas/common.json#/$defs/Timestamp",
+                    "description": "When recorded."
+                  }
+                },
+                "required": [
+                  "kind",
+                  "units",
+                  "evidence_refs",
+                  "recorded_by",
+                  "recorded_at"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Audited finding, null until recorded."
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Investigation revision."
+          }
+        },
+        "required": [
+          "investigation_id",
+          "order_id",
+          "shipment_id",
+          "window_basis",
+          "status",
+          "finding",
+          "outcome",
+          "revision"
+        ]
+      },
+      "FindingRequest": {
+        "type": "object",
+        "description": "An audited finding after evidence review. It authorizes no refund.",
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "Finding.",
+            "enum": [
+              "loss",
+              "non_receipt",
+              "missing_units"
+            ]
+          },
+          "units": {
+            "type": "array",
+            "description": "Affected units.",
+            "items": {
+              "$ref": "../schemas/common.json#/$defs/UnitSelection",
+              "description": "Units."
+            },
+            "minItems": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "description": "Evidence.",
+            "items": {
+              "type": "string",
+              "description": "Evidence reference.",
+              "maxLength": 80
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "kind",
+          "units",
+          "evidence_refs"
+        ]
+      },
+      "LateArrivalRequest": {
+        "type": "object",
+        "description": "Late arrival of the original after a remedy started.",
+        "additionalProperties": false,
+        "properties": {
+          "arrival_evidence_ref": {
+            "type": "string",
+            "description": "Evidence of the arrival.",
+            "maxLength": 80
+          },
+          "review_note": {
+            "type": "string",
+            "description": "Staff review note.",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "arrival_evidence_ref",
+          "review_note"
+        ]
+      },
+      "ReplacementShipmentRequest": {
+        "type": "object",
+        "description": "An eligible replacement from After-sales. Every gate already holds.",
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Original order."
+          },
+          "case_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Case."
+          },
+          "units": {
+            "type": "array",
+            "description": "Replacement units.",
+            "items": {
+              "$ref": "../schemas/common.json#/$defs/UnitSelection",
+              "description": "Units."
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "order_id",
+          "case_id",
+          "units"
+        ]
+      },
+      "CorrectionRequest": {
+        "type": "object",
+        "description": "Request a correction of an evidenced delivery fact (DEC-171).",
+        "additionalProperties": false,
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "Fact to correct.",
+            "enum": [
+              "handover_time",
+              "delivery_time",
+              "affected_quantity"
+            ]
+          },
+          "shipment_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Parcel concerned."
+          },
+          "corrected_value": {
+            "type": "string",
+            "description": "Corrected value.",
+            "maxLength": 80
+          },
+          "evidence_refs": {
+            "type": "array",
+            "description": "Evidence.",
+            "items": {
+              "type": "string",
+              "description": "Evidence independent of the customer's claim.",
+              "maxLength": 80
+            },
+            "minItems": 1
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why the recorded fact is wrong.",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "target",
+          "shipment_id",
+          "corrected_value",
+          "evidence_refs",
+          "reason"
+        ]
+      },
+      "Correction": {
+        "type": "object",
+        "description": "A correction and its decision. The original fact and history are kept.",
+        "additionalProperties": false,
+        "properties": {
+          "correction_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Correction identifier."
+          },
+          "status": {
+            "type": "string",
+            "description": "Status.",
+            "enum": [
+              "requested",
+              "approved",
+              "rejected"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "description": "Fact.",
+            "enum": [
+              "handover_time",
+              "delivery_time",
+              "affected_quantity"
+            ]
+          },
+          "original_value": {
+            "type": "string",
+            "description": "Value before."
+          },
+          "corrected_value": {
+            "type": "string",
+            "description": "Requested value."
+          },
+          "requested_by": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Requester."
+          },
+          "decided_by": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/Identifier",
+                "description": "Deciding administrator."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Administrator other than the requester, null until decided."
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Revision."
+          }
+        },
+        "required": [
+          "correction_id",
+          "status",
+          "target",
+          "original_value",
+          "corrected_value",
+          "requested_by",
+          "decided_by",
+          "outcome",
+          "revision"
+        ]
+      },
+      "CorrectionDecisionRequest": {
+        "type": "object",
+        "description": "Decision on a correction.",
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "type": "string",
+            "description": "Decision.",
+            "enum": [
+              "approve",
+              "reject"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "description": "Recorded reason.",
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "decision",
+          "reason"
+        ]
+      },
+      "VisitScopeRequest": {
+        "type": "object",
+        "description": "Initialize or retire this service's records for one visit.",
+        "additionalProperties": false,
+        "properties": {
+          "scenario_pack": {
+            "type": "string",
+            "description": "Scenario pack identifier.",
+            "pattern": "^sample-v[0-9]+$"
+          }
+        },
+        "required": [
+          "scenario_pack"
+        ]
+      },
+      "VisitScopeResult": {
+        "type": "object",
+        "description": "Result of a visit-scope operation.",
+        "additionalProperties": false,
+        "properties": {
+          "visit_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Visit identifier."
+          },
+          "state": {
+            "type": "string",
+            "description": "State of this service's records for the visit.",
+            "enum": [
+              "initialized",
+              "already_initialized",
+              "retired",
+              "already_retired"
+            ]
+          },
+          "records": {
+            "type": "integer",
+            "description": "Records created or retired.",
+            "minimum": 0
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "visit_id",
+          "state",
+          "records",
+          "outcome"
+        ]
+      }
+    }
+  }
+}

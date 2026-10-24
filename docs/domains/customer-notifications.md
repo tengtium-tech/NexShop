@@ -4,6 +4,12 @@ Version 0.1 | October 2026 | Status: specification in progress, not implementati
 
 References: DEC-006, DEC-009, DEC-020, DEC-034, DEC-111 through DEC-113, DEC-117, DEC-167, DEC-168; PQA-013, PQA-014, PQA-022, PQA-036, PQA-114 through PQA-116, PQA-120, PQA-180, PQA-181; OPEN-015 and VERIFY-010. Delivery task: [reliable asynchronous workflows](https://github.com/tengtium-tech/NexShop/issues/11).
 
+## Purpose and exclusions
+
+This document specifies the **Customer notifications** area: authorized factual milestone updates, commerce-email preferences and the private synthetic sample inbox.
+
+Out of scope here: creating business facts. Sending a message can never create payment, refund, dispatch or inspection completion, and a notification failure never rewrites the business outcome. Marketing messages and subscriptions are excluded. Verification and recovery messages belong to [access and identity](access-and-identity.md), and concrete email providers belong to implementation branches.
+
 ## Confirmed direction
 
 Keep authoritative order, delivery, and return/refund progress on the customer's authorized order/case page. Provide in-app and email notifications for key milestones. These are commerce updates; this decision does not introduce marketing messages or subscriptions.
@@ -57,6 +63,10 @@ A message already handed off may still arrive after muting; do not claim that it
 
 The demonstration's private sample inbox is the synthetic email-channel equivalent: apply the same suppression/resumption policy, while in-app progress remains available. Already delivered synthetic messages are history, not recalled by mute. No normal email, other persona's content or proof secret becomes visible through preference controls.
 
+## Recipient and retention (DEC-173)
+
+Each accepted order's notification recipient stays fixed, and the first release has no account-email change, so a profile edit cannot reroute order messages. A message catalog covers the six selected milestone groups, naming each entry's recorded trigger, recipient authority, required facts and forbidden claims. Message content is kept thirty days, redacted delivery metadata ninety days and diagnostic logs seven days; consumed or expired proof secrets leave active use immediately; a retired visit's synthetic inbox is purged within twenty-four hours. These are demonstration choices (BR-064). See [notification routing and retention](../business/remaining-business-policy-decision-batch.md#notification-routing-templates-and-retention). Retention of financial, approval, ownership and reconciliation records remains OPEN for the privacy and data specification. The [message catalog](../business/notification-message-catalog.md) drafts the entries.
+
 ## WF-NTF-001: publish a customer milestone update
 
 1. Start from a recorded milestone in the selected groups and its authorized order/case, customer, and workspace context. Exact event contracts still require design.
@@ -98,6 +108,7 @@ These are planned cases, not executed tests:
 - **TV-NTF-010:** An authenticated customer mutes commerce email across two owned purchases; a verified guest changes only their proved order. Another customer, arbitrary email/reference, staff role or demonstration persona cannot change that setting.
 - **TV-NTF-011:** Mute before queued message handoff suppresses the unsent update; a new milestone while muted is also skipped. Re-enable sends neither backlog nor catch-up summary, but permits future eligible milestones. Progress/in-app updates and requested proof/recovery remain available.
 - **TV-NTF-012:** A handed-off message may arrive after mute without a false recall claim. Unknown outcomes are reconciled; retries cannot bypass preference or revive suppressed messages. Normal and private synthetic-email paths preserve the same policy.
+- **TV-NTF-013:** A channel result reaches Notifications only through the authenticated adapter handoff. An unauthenticated or replayed result is rejected with the shared invalid-callback error and changes no delivery status (DEC-187, DEC-188).
 
 ## Related specifications
 

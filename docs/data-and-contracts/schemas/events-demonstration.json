@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nexshop:schemas:events-demonstration",
+  "title": "Demonstration events",
+  "description": "Payload schemas of the events published by Demonstration. Status: Proposed. Each x-events entry carries one example that the validator checks against the envelope and the payload.",
+  "$defs": {
+    "VisitReady": {
+      "type": "object",
+      "description": "Event payload.",
+      "additionalProperties": false,
+      "properties": {
+        "visit_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Visit."
+        },
+        "ready_at": {
+          "$ref": "common.json#/$defs/Timestamp",
+          "description": "When readiness was recorded."
+        }
+      },
+      "required": [
+        "visit_id",
+        "ready_at"
+      ]
+    },
+    "VisitRetired": {
+      "type": "object",
+      "description": "Event payload.",
+      "additionalProperties": false,
+      "properties": {
+        "visit_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Visit."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why.",
+          "enum": [
+            "reset",
+            "expired"
+          ]
+        },
+        "retired_at": {
+          "$ref": "common.json#/$defs/Timestamp",
+          "description": "When retired."
+        }
+      },
+      "required": [
+        "visit_id",
+        "reason",
+        "retired_at"
+      ]
+    }
+  },
+  "x-events": {
+    "EVT-DEM-001": {
+      "name": "VisitReady",
+      "version": 1,
+      "trigger": "Every required owner has reported its initialization.",
+      "payload": "#/$defs/VisitReady",
+      "example": {
+        "event_id": "evt-dem-001A1",
+        "event_code": "EVT-DEM-001",
+        "event_name": "VisitReady",
+        "event_version": 1,
+        "source_service": "demonstration",
+        "operation_id": "op-dem-001-demo01",
+        "record": {
+          "type": "visit",
+          "id": "vis-1Ab2Cd34",
+          "revision": 1
+        },
+        "occurred_at": "2026-10-24T10:06:30Z",
+        "visit_id": "vis-1Ab2Cd34",
+        "correlation_id": "cor-dem-00191",
+        "payload": {
+          "visit_id": "vis-1Ab2Cd34",
+          "ready_at": "2026-10-24T10:00:40Z"
+        }
+      }
+    },
+    "EVT-DEM-002": {
+      "name": "VisitRetired",
+      "version": 1,
+      "trigger": "A reset or expiry retired the visit.",
+      "payload": "#/$defs/VisitRetired",
+      "example": {
+        "event_id": "evt-dem-002A1",
+        "event_code": "EVT-DEM-002",
+        "event_name": "VisitRetired",
+        "event_version": 1,
+        "source_service": "demonstration",
+        "operation_id": "op-dem-002-demo01",
+        "record": {
+          "type": "visit",
+          "id": "vis-1Ab2Cd34",
+          "revision": 1
+        },
+        "occurred_at": "2026-10-24T10:06:30Z",
+        "visit_id": "vis-1Ab2Cd34",
+        "correlation_id": "cor-dem-00291",
+        "payload": {
+          "visit_id": "vis-1Ab2Cd34",
+          "reason": "expired",
+          "retired_at": "2026-10-24T12:05:00Z"
+        }
+      }
+    }
+  }
+}

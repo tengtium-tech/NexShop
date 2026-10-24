@@ -1,0 +1,3069 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NexShop Inventory",
+    "version": "0.1.0",
+    "description": "Single-location stock ledger: availability, allocations, releases, receipts, corrections, resale credits and non-saleable holds. Operations and fields are Proposed contracts for review. They select no implementation technology. See the contract conventions.",
+    "x-status": "Proposed",
+    "x-service": "SVC-004"
+  },
+  "servers": [
+    {
+      "url": "/inventory/v1",
+      "description": "Path prefix only. Hosts and routing belong to the implementation branch."
+    }
+  ],
+  "tags": [
+    {
+      "name": "command",
+      "description": "Requests a change."
+    },
+    {
+      "name": "query",
+      "description": "Reads facts."
+    },
+    {
+      "name": "integration",
+      "description": "Receives external evidence."
+    }
+  ],
+  "paths": {
+    "/availability": {
+      "get": {
+        "operationId": "GetAvailability",
+        "summary": "Informative availability for up to 50 variants. Shoppers see it through the public catalog read; this endpoint itself is not anonymous.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-INV-001",
+        "x-kind": "query",
+        "x-callers": "Guest or customer visitor, or service (Catalog, Basket, Ordering)",
+        "x-permission": "inventory.get_availability",
+        "x-matrix": [
+          "PERM-001"
+        ],
+        "x-rules": [
+          "BR-003"
+        ],
+        "x-source": "FR-INV-004, FR-INV-005",
+        "security": [
+          {
+            "visitorAuth": []
+          },
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AvailabilityResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-INV-006"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/sku_list"
+          }
+        ]
+      }
+    },
+    "/allocations": {
+      "post": {
+        "operationId": "AdmitAllocation",
+        "summary": "Admit every exact line or none, with a fixed deadline counted from creation.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-INV-002",
+        "x-kind": "command",
+        "x-callers": "Service (Ordering, After-sales)",
+        "x-permission": "inventory.admit_allocation",
+        "x-matrix": [
+          "PERM-011"
+        ],
+        "x-rules": [
+          "BR-017",
+          "BR-018",
+          "BR-037"
+        ],
+        "x-source": "FR-INV-002, FR-INV-007 to FR-INV-009, FR-INV-011, FR-INV-013",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Allocation"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Allocation"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Accepted; the outcome is unresolved and must be reconciled",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-009"
+            ]
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-INV-001",
+              "ERR-INV-006"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AllocationRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/allocations/{allocation_id}/commitment": {
+      "post": {
+        "operationId": "CommitAllocation",
+        "summary": "Commit a valid hold once. A stale expiry cannot undo it.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-INV-003",
+        "x-kind": "command",
+        "x-callers": "Service",
+        "x-permission": "inventory.commit_allocation",
+        "x-matrix": [
+          "PERM-011"
+        ],
+        "x-rules": [
+          "BR-018",
+          "BR-021"
+        ],
+        "x-source": "FR-INV-003, FR-INV-014",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Allocation"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Accepted; the outcome is unresolved and must be reconciled",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-009"
+            ]
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-INV-002",
+              "ERR-INV-003",
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/allocation_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ]
+      }
+    },
+    "/allocations/{allocation_id}/release": {
+      "post": {
+        "operationId": "ReleaseAllocation",
+        "summary": "Release an unused hold. Never releases a committed allocation.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-INV-004",
+        "x-kind": "command",
+        "x-callers": "Service",
+        "x-permission": "inventory.release_allocation",
+        "x-matrix": [
+          "PERM-011"
+        ],
+        "x-rules": [
+          "BR-018"
+        ],
+        "x-source": "FR-INV-003, FR-INV-010",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Allocation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-INV-003",
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/allocation_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleaseRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/allocations/{allocation_id}/committed-release": {
+      "post": {
+        "operationId": "ReleaseCommittedAllocation",
+        "summary": "Release committed but unshipped units for a committed cancellation, once.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-INV-005",
+        "x-kind": "command",
+        "x-callers": "Service (Ordering)",
+        "x-permission": "inventory.release_committed_allocation",
+        "x-matrix": [
+          "PERM-015"
+        ],
+        "x-rules": [
+          "BR-028"
+        ],
+        "x-source": "FR-CAN-007",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Allocation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-INV-003",
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/allocation_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleaseCommittedRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/allocations/{allocation_id}/progression": {
+      "post": {
+        "operationId": "RecordAllocationProgression",
+        "summary": "One progression per actual handoff, which may progress part of an allocation. The remaining committed units stay committed until their own handover or release. It moves the committed units to shipped once: physical on-hand and committed decrease, shipped increases, and available stock is unchanged.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-INV-006",
+        "x-kind": "command",
+        "x-callers": "Service (Fulfillment)",
+        "x-permission": "inventory.record_allocation_progression",
+        "x-matrix": [
+          "PERM-023"
+        ],
+        "x-rules": [
+          "BR-026",
+          "BR-078"
+        ],
+        "x-source": "FR-SHP-010",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Allocation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-INV-003",
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/allocation_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProgressionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stock-receipts": {
+      "post": {
+        "operationId": "ReceiveStock",
+        "summary": "Ordinary receipt with reason and audit.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-INV-007",
+        "x-kind": "command",
+        "x-callers": "Administrator",
+        "x-permission": "inventory.receive_stock",
+        "x-matrix": [
+          "PERM-032"
+        ],
+        "x-rules": [
+          "BR-048"
+        ],
+        "x-source": "FR-INV-015",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockAdjustment"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockAdjustment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-INV-006"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StockReceiptRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stock-corrections": {
+      "post": {
+        "operationId": "CorrectStock",
+        "summary": "Manual correction. It cannot oversell, create negative availability or release another commitment.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-INV-008",
+        "x-kind": "command",
+        "x-callers": "Administrator",
+        "x-permission": "inventory.correct_stock",
+        "x-matrix": [
+          "PERM-032"
+        ],
+        "x-rules": [
+          "BR-048"
+        ],
+        "x-source": "FR-INV-015",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockAdjustment"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockAdjustment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-INV-004",
+              "ERR-INV-005",
+              "ERR-INV-006"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StockCorrectionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stock-discrepancies": {
+      "post": {
+        "operationId": "RecordStockDiscrepancy",
+        "summary": "Record a count that conflicts with commitments. Unsafe admission pauses; commitments are never overwritten.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-INV-009",
+        "x-kind": "command",
+        "x-callers": "Administrator",
+        "x-permission": "inventory.record_stock_discrepancy",
+        "x-matrix": [
+          "PERM-032"
+        ],
+        "x-rules": [
+          "BR-048",
+          "BR-066"
+        ],
+        "x-source": "DEC-175",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Discrepancy"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Discrepancy"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-INV-006"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiscrepancyRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resale-credits": {
+      "post": {
+        "operationId": "ApplyResaleCredit",
+        "summary": "Credit eligible quantity once against one resale decision.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-INV-010",
+        "x-kind": "command",
+        "x-callers": "Service (After-sales)",
+        "x-permission": "inventory.apply_resale_credit",
+        "x-matrix": [
+          "PERM-026"
+        ],
+        "x-rules": [
+          "BR-035"
+        ],
+        "x-source": "FR-INV-012",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockAdjustment"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockAdjustment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-INV-006"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResaleCreditRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/non-saleable-holds": {
+      "post": {
+        "operationId": "RecordNonSaleableHold",
+        "summary": "Hold failed-resale units as non-saleable and record their physical return as its own return-receipt ledger entry. They stay on hand but not saleable. No disposal or repair.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-INV-011",
+        "x-kind": "command",
+        "x-callers": "Service (After-sales)",
+        "x-permission": "inventory.record_non_saleable_hold",
+        "x-matrix": [
+          "PERM-026"
+        ],
+        "x-rules": [
+          "BR-060",
+          "BR-081"
+        ],
+        "x-source": "FR-INV-016",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NonSaleableHold"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NonSaleableHold"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-INV-006"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NonSaleableHoldRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stock": {
+      "get": {
+        "operationId": "GetStockForManagement",
+        "summary": "Balances, holds and commitments. Operations sees only what its tasks need.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-INV-012",
+        "x-kind": "query",
+        "x-callers": "Administrator, operations",
+        "x-permission": "inventory.get_stock_for_management",
+        "x-matrix": [
+          "PERM-032"
+        ],
+        "x-rules": [
+          "BR-048"
+        ],
+        "x-source": "PERM-032",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/sku_optional"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ]
+      }
+    },
+    "/visits/{visit_id}/initialization": {
+      "post": {
+        "operationId": "InitializeVisitStock",
+        "summary": "Create the visit's scoped starting balances. Safe to repeat.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-INV-014",
+        "x-kind": "command",
+        "x-callers": "Service (Demonstration)",
+        "x-permission": "inventory.initialize_visit_stock",
+        "x-matrix": [
+          "PERM-036"
+        ],
+        "x-rules": [
+          "BR-003",
+          "BR-065"
+        ],
+        "x-source": "BR-003",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitScopeResult"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitScopeResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-008",
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/visit_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisitScopeRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/visits/{visit_id}/retirement": {
+      "post": {
+        "operationId": "RetireVisitStock",
+        "summary": "Retire the visit's scoped stock.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-INV-015",
+        "x-kind": "command",
+        "x-callers": "Service (Demonstration)",
+        "x-permission": "inventory.retire_visit_stock",
+        "x-matrix": [
+          "PERM-040"
+        ],
+        "x-rules": [
+          "BR-011",
+          "BR-065"
+        ],
+        "x-source": "BR-011",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitScopeResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/visit_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisitScopeRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/management/low-stock": {
+      "get": {
+        "operationId": "ListLowStock",
+        "summary": "Active variants whose saleable stock is at or below the threshold, which is five unless the administrator changes it (DEC-213). Informational; it holds nothing.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-INV-016",
+        "x-kind": "query",
+        "x-callers": "Administrator",
+        "x-permission": "inventory.list_low_stock",
+        "x-matrix": [
+          "PERM-047"
+        ],
+        "x-rules": [
+          "BR-048"
+        ],
+        "x-source": "FR-INV-017",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LowStockList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/threshold"
+          }
+        ]
+      }
+    },
+    "/management/stock-adjustments": {
+      "get": {
+        "operationId": "ListStockAdjustments",
+        "summary": "Read-only history of receipts, corrections and resale credits with reason and actor.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-INV-017",
+        "x-kind": "query",
+        "x-callers": "Administrator",
+        "x-permission": "inventory.list_stock_adjustments",
+        "x-matrix": [
+          "PERM-048"
+        ],
+        "x-rules": [
+          "BR-048"
+        ],
+        "x-source": "FR-INV-018",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockAdjustmentPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/sku_optional"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "serviceAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Calling workload identity with the original actor and visit delegated. Forwarding headers alone are never trusted."
+      },
+      "staffAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Normal staff access after password and authenticator, or a demonstration staff persona of the current visit."
+      },
+      "visitorAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Guest or customer access token. In a demonstration visit it carries subject, role and visit. For a normal account the visit claim is null and the visit checks do not apply. The token format is owned by the implementation branch."
+      }
+    },
+    "parameters": {
+      "allocation_id": {
+        "name": "allocation_id",
+        "in": "path",
+        "required": true,
+        "description": "Allocation identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
+        }
+      },
+      "cursor": {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "description": "Cursor from the previous page.",
+        "schema": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "limit": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "description": "Page size, 1 to 100, default 20.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        }
+      },
+      "sku_list": {
+        "name": "sku",
+        "in": "query",
+        "required": true,
+        "description": "Variants to read, repeat the parameter up to 50 times.",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "../schemas/common.json#/$defs/Sku"
+          },
+          "minItems": 1,
+          "maxItems": 50
+        },
+        "style": "form",
+        "explode": true
+      },
+      "sku_optional": {
+        "name": "sku",
+        "in": "query",
+        "required": false,
+        "description": "Limit to one variant.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Sku"
+        }
+      },
+      "threshold": {
+        "name": "threshold",
+        "in": "query",
+        "required": false,
+        "description": "Low-stock threshold in saleable units, 0 to 100, default 5.",
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 5
+        }
+      },
+      "visit_id": {
+        "name": "visit_id",
+        "in": "path",
+        "required": true,
+        "description": "Demonstration visit identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
+        }
+      },
+      "OperationIdHeader": {
+        "name": "Operation-Id",
+        "in": "header",
+        "required": true,
+        "description": "Caller-chosen identity of this logical operation. Repeating it returns the recorded outcome; reusing it with different terms is refused.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/OperationId"
+        }
+      },
+      "IfMatchHeader": {
+        "name": "If-Match",
+        "in": "header",
+        "required": true,
+        "description": "Revision the caller expects. A stale revision returns a conflict.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        }
+      }
+    },
+    "schemas": {
+      "AvailabilityResponse": {
+        "type": "object",
+        "description": "Informative availability. Only an allocation is a promise.",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "Variants asked for.",
+            "items": {
+              "type": "object",
+              "description": "Availability of one variant.",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "$ref": "../schemas/common.json#/$defs/Sku",
+                  "description": "Variant.",
+                  "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+                },
+                "available_quantity": {
+                  "type": "integer",
+                  "description": "Saleable quantity not held or committed.",
+                  "minimum": 0
+                },
+                "saleable": {
+                  "type": "boolean",
+                  "description": "False when no unit can be offered, including archived variants."
+                },
+                "as_of": {
+                  "$ref": "../schemas/common.json#/$defs/Timestamp",
+                  "description": "When this was read."
+                }
+              },
+              "required": [
+                "sku",
+                "available_quantity",
+                "saleable",
+                "as_of"
+              ]
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "AllocationRequest": {
+        "type": "object",
+        "description": "Request to admit stock for an owner. All lines are admitted or none.",
+        "additionalProperties": false,
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "description": "Why stock is admitted. Sets the fixed deadline: 15 minutes for checkout and exchange extra payment, 24 hours for exchange refund approval, none for late recovery and delivery replacement.",
+            "enum": [
+              "checkout",
+              "exchange_extra_payment",
+              "exchange_refund_approval",
+              "late_recovery",
+              "delivery_replacement"
+            ]
+          },
+          "owner": {
+            "$ref": "../schemas/common.json#/$defs/RecordRef",
+            "description": "Order or case that owns the allocation."
+          },
+          "lines": {
+            "type": "array",
+            "description": "Variants and quantities.",
+            "items": {
+              "type": "object",
+              "description": "A variant and a quantity.",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "$ref": "../schemas/common.json#/$defs/Sku",
+                  "description": "Variant.",
+                  "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+                },
+                "quantity": {
+                  "$ref": "../schemas/common.json#/$defs/Quantity",
+                  "description": "Whole units.",
+                  "x-ubl": "cbc:Quantity"
+                }
+              },
+              "required": [
+                "sku",
+                "quantity"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 50
+          }
+        },
+        "required": [
+          "purpose",
+          "owner",
+          "lines"
+        ]
+      },
+      "Allocation": {
+        "type": "object",
+        "description": "A hold or commitment of stock. Its lines show the original allocated quantities (intent); shipped totals are in the stock view (BR-078).",
+        "additionalProperties": false,
+        "properties": {
+          "allocation_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Allocation identifier."
+          },
+          "purpose": {
+            "type": "string",
+            "description": "Purpose.",
+            "enum": [
+              "checkout",
+              "exchange_extra_payment",
+              "exchange_refund_approval",
+              "late_recovery",
+              "delivery_replacement"
+            ]
+          },
+          "owner": {
+            "$ref": "../schemas/common.json#/$defs/RecordRef",
+            "description": "Owner."
+          },
+          "status": {
+            "type": "string",
+            "description": "Allocation status (LC-006).",
+            "enum": [
+              "held",
+              "committed",
+              "released",
+              "expired"
+            ]
+          },
+          "lines": {
+            "type": "array",
+            "description": "Allocated lines.",
+            "items": {
+              "type": "object",
+              "description": "A variant and a quantity.",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "$ref": "../schemas/common.json#/$defs/Sku",
+                  "description": "Variant.",
+                  "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+                },
+                "quantity": {
+                  "$ref": "../schemas/common.json#/$defs/Quantity",
+                  "description": "Whole units.",
+                  "x-ubl": "cbc:Quantity"
+                }
+              },
+              "required": [
+                "sku",
+                "quantity"
+              ]
+            }
+          },
+          "created_at": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "Creation instant. The deadline counts from here and refresh never changes it."
+          },
+          "deadline": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/Timestamp",
+                "description": "Fixed deadline."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Fixed deadline of an unused hold, null for protected allocations."
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class of this command."
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Allocation revision."
+          }
+        },
+        "required": [
+          "allocation_id",
+          "purpose",
+          "owner",
+          "status",
+          "lines",
+          "created_at",
+          "deadline",
+          "outcome",
+          "revision"
+        ]
+      },
+      "ReleaseRequest": {
+        "type": "object",
+        "description": "Release of an unused hold.",
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Why.",
+            "enum": [
+              "declined",
+              "failed_attempt",
+              "recovery_cleanup",
+              "case_closed"
+            ]
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "ReleaseCommittedRequest": {
+        "type": "object",
+        "description": "Release of committed but unshipped units for a committed cancellation.",
+        "additionalProperties": false,
+        "properties": {
+          "cancellation_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Committed cancellation."
+          },
+          "units": {
+            "type": "array",
+            "description": "Units to release.",
+            "items": {
+              "type": "object",
+              "description": "A variant and a quantity.",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "$ref": "../schemas/common.json#/$defs/Sku",
+                  "description": "Variant.",
+                  "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+                },
+                "quantity": {
+                  "$ref": "../schemas/common.json#/$defs/Quantity",
+                  "description": "Whole units.",
+                  "x-ubl": "cbc:Quantity"
+                }
+              },
+              "required": [
+                "sku",
+                "quantity"
+              ]
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "cancellation_id",
+          "units"
+        ]
+      },
+      "ProgressionRequest": {
+        "type": "object",
+        "description": "Allocation progression at an actual handoff. It moves these committed units to shipped once (BR-078).",
+        "additionalProperties": false,
+        "properties": {
+          "handover_ref": {
+            "type": "string",
+            "description": "Fulfillment handover record.",
+            "minLength": 3,
+            "maxLength": 80
+          },
+          "units": {
+            "type": "array",
+            "description": "Units handed over.",
+            "items": {
+              "type": "object",
+              "description": "A variant and a quantity.",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "$ref": "../schemas/common.json#/$defs/Sku",
+                  "description": "Variant.",
+                  "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+                },
+                "quantity": {
+                  "$ref": "../schemas/common.json#/$defs/Quantity",
+                  "description": "Whole units.",
+                  "x-ubl": "cbc:Quantity"
+                }
+              },
+              "required": [
+                "sku",
+                "quantity"
+              ]
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "handover_ref",
+          "units"
+        ]
+      },
+      "StockReceiptRequest": {
+        "type": "object",
+        "description": "An ordinary stock receipt.",
+        "additionalProperties": false,
+        "properties": {
+          "sku": {
+            "$ref": "../schemas/common.json#/$defs/Sku",
+            "description": "Variant.",
+            "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+          },
+          "quantity": {
+            "$ref": "../schemas/common.json#/$defs/Quantity",
+            "description": "Whole units.",
+            "x-ubl": "cbc:Quantity"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Reason recorded with the receipt.",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "reference": {
+            "type": "string",
+            "description": "Delivery note or reference.",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "sku",
+          "quantity",
+          "reason",
+          "reference"
+        ]
+      },
+      "StockCorrectionRequest": {
+        "type": "object",
+        "description": "A manual balance correction.",
+        "additionalProperties": false,
+        "properties": {
+          "sku": {
+            "$ref": "../schemas/common.json#/$defs/Sku",
+            "description": "Variant.",
+            "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+          },
+          "delta_quantity": {
+            "type": "integer",
+            "description": "Signed change in whole units, never zero.",
+            "not": {
+              "const": 0
+            }
+          },
+          "reason": {
+            "type": "string",
+            "description": "Reason recorded with the correction.",
+            "minLength": 3,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "sku",
+          "delta_quantity",
+          "reason"
+        ]
+      },
+      "StockAdjustment": {
+        "type": "object",
+        "description": "A recorded receipt, correction or resale credit.",
+        "additionalProperties": false,
+        "properties": {
+          "adjustment_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Adjustment identifier."
+          },
+          "sku": {
+            "$ref": "../schemas/common.json#/$defs/Sku",
+            "description": "Variant.",
+            "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+          },
+          "actor": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Staff identity that recorded the adjustment."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Reason recorded with the adjustment.",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "kind": {
+            "type": "string",
+            "description": "Kind.",
+            "enum": [
+              "receipt",
+              "correction",
+              "resale_credit",
+              "return_receipt"
+            ]
+          },
+          "quantity_delta": {
+            "type": "integer",
+            "description": "Signed change in saleable units. Zero for a return receipt, which adds non-saleable units on hand."
+          },
+          "on_hand_delta": {
+            "type": "integer",
+            "description": "Signed change in physical on-hand units (BR-081)."
+          },
+          "resulting_quantity": {
+            "type": "integer",
+            "description": "Saleable quantity after the change.",
+            "minimum": 0
+          },
+          "recorded_at": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "When recorded."
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "adjustment_id",
+          "sku",
+          "actor",
+          "reason",
+          "kind",
+          "quantity_delta",
+          "on_hand_delta",
+          "resulting_quantity",
+          "recorded_at",
+          "outcome"
+        ]
+      },
+      "DiscrepancyRequest": {
+        "type": "object",
+        "description": "A physical count that disagrees with the ledger.",
+        "additionalProperties": false,
+        "properties": {
+          "sku": {
+            "$ref": "../schemas/common.json#/$defs/Sku",
+            "description": "Variant.",
+            "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+          },
+          "observed_quantity": {
+            "type": "integer",
+            "description": "Quantity counted.",
+            "minimum": 0
+          },
+          "note": {
+            "type": "string",
+            "description": "What was found.",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "sku",
+          "observed_quantity"
+        ]
+      },
+      "Discrepancy": {
+        "type": "object",
+        "description": "A recorded discrepancy awaiting permitted resolution.",
+        "additionalProperties": false,
+        "properties": {
+          "discrepancy_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Discrepancy identifier."
+          },
+          "sku": {
+            "$ref": "../schemas/common.json#/$defs/Sku",
+            "description": "Variant.",
+            "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+          },
+          "recorded_quantity": {
+            "type": "integer",
+            "description": "Ledger quantity.",
+            "minimum": 0
+          },
+          "observed_quantity": {
+            "type": "integer",
+            "description": "Counted quantity.",
+            "minimum": 0
+          },
+          "conflicts_with_commitments": {
+            "type": "boolean",
+            "description": "True when the count is below held plus committed units."
+          },
+          "paused_admission": {
+            "type": "boolean",
+            "description": "True when admission for this variant is paused until resolution."
+          },
+          "status": {
+            "type": "string",
+            "description": "Status.",
+            "enum": [
+              "open",
+              "resolved"
+            ]
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "discrepancy_id",
+          "sku",
+          "recorded_quantity",
+          "observed_quantity",
+          "conflicts_with_commitments",
+          "paused_admission",
+          "status",
+          "outcome"
+        ]
+      },
+      "ResaleCreditRequest": {
+        "type": "object",
+        "description": "Credit eligible returned goods after the separate resale decision.",
+        "additionalProperties": false,
+        "properties": {
+          "decision_ref": {
+            "type": "string",
+            "description": "After-sales resale decision. A decision credits stock once.",
+            "minLength": 3,
+            "maxLength": 80
+          },
+          "sku": {
+            "$ref": "../schemas/common.json#/$defs/Sku",
+            "description": "Variant.",
+            "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+          },
+          "quantity": {
+            "$ref": "../schemas/common.json#/$defs/Quantity",
+            "description": "Whole units.",
+            "x-ubl": "cbc:Quantity"
+          }
+        },
+        "required": [
+          "decision_ref",
+          "sku",
+          "quantity"
+        ]
+      },
+      "NonSaleableHoldRequest": {
+        "type": "object",
+        "description": "Hold returned units that failed the resale check (DEC-169).",
+        "additionalProperties": false,
+        "properties": {
+          "decision_ref": {
+            "type": "string",
+            "description": "After-sales resale decision.",
+            "minLength": 3,
+            "maxLength": 80
+          },
+          "sku": {
+            "$ref": "../schemas/common.json#/$defs/Sku",
+            "description": "Variant.",
+            "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+          },
+          "quantity": {
+            "$ref": "../schemas/common.json#/$defs/Quantity",
+            "description": "Whole units.",
+            "x-ubl": "cbc:Quantity"
+          },
+          "condition_note": {
+            "type": "string",
+            "description": "Condition found.",
+            "maxLength": 300
+          },
+          "reason_code": {
+            "type": "string",
+            "description": "Reason for the failed check.",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "decision_ref",
+          "sku",
+          "quantity",
+          "condition_note",
+          "reason_code"
+        ]
+      },
+      "NonSaleableHold": {
+        "type": "object",
+        "description": "Units held as non-saleable.",
+        "additionalProperties": false,
+        "properties": {
+          "hold_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Hold identifier."
+          },
+          "sku": {
+            "$ref": "../schemas/common.json#/$defs/Sku",
+            "description": "Variant.",
+            "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+          },
+          "quantity": {
+            "$ref": "../schemas/common.json#/$defs/Quantity",
+            "description": "Whole units.",
+            "x-ubl": "cbc:Quantity"
+          },
+          "decision_ref": {
+            "type": "string",
+            "description": "Decision that created it."
+          },
+          "receipt_adjustment_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Return-receipt ledger entry that counted these units on hand (BR-081)."
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "hold_id",
+          "sku",
+          "quantity",
+          "decision_ref",
+          "receipt_adjustment_id",
+          "outcome"
+        ]
+      },
+      "StockView": {
+        "type": "object",
+        "description": "Stock facts for staff.",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "Variants.",
+            "items": {
+              "type": "object",
+              "description": "Stock of one variant.",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "$ref": "../schemas/common.json#/$defs/Sku",
+                  "description": "Variant.",
+                  "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+                },
+                "saleable_quantity": {
+                  "type": "integer",
+                  "description": "Units on hand that may be sold, including units currently held or committed.",
+                  "minimum": 0
+                },
+                "available_quantity": {
+                  "type": "integer",
+                  "description": "Saleable units not held or committed. This is what a shopper can still be offered.",
+                  "minimum": 0
+                },
+                "held_quantity": {
+                  "type": "integer",
+                  "description": "Units in unused holds.",
+                  "minimum": 0
+                },
+                "committed_quantity": {
+                  "type": "integer",
+                  "description": "Units committed to orders and cases.",
+                  "minimum": 0
+                },
+                "non_saleable_quantity": {
+                  "type": "integer",
+                  "description": "Units held as non-saleable.",
+                  "minimum": 0
+                },
+                "shipped_quantity": {
+                  "type": "integer",
+                  "description": "Cumulative units handed to the carrier. They are no longer physically on hand (BR-078).",
+                  "minimum": 0
+                },
+                "open_discrepancies": {
+                  "type": "integer",
+                  "description": "Open discrepancies.",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "sku",
+                "saleable_quantity",
+                "available_quantity",
+                "held_quantity",
+                "committed_quantity",
+                "non_saleable_quantity",
+                "shipped_quantity",
+                "open_discrepancies"
+              ]
+            }
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "Cursor for the next page, empty at the end."
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ]
+      },
+      "VisitScopeRequest": {
+        "type": "object",
+        "description": "Initialize or retire this service's records for one visit.",
+        "additionalProperties": false,
+        "properties": {
+          "scenario_pack": {
+            "type": "string",
+            "description": "Scenario pack identifier.",
+            "pattern": "^sample-v[0-9]+$"
+          }
+        },
+        "required": [
+          "scenario_pack"
+        ]
+      },
+      "VisitScopeResult": {
+        "type": "object",
+        "description": "Result of a visit-scope operation.",
+        "additionalProperties": false,
+        "properties": {
+          "visit_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Visit identifier."
+          },
+          "state": {
+            "type": "string",
+            "description": "State of this service's records for the visit.",
+            "enum": [
+              "initialized",
+              "already_initialized",
+              "retired",
+              "already_retired"
+            ]
+          },
+          "records": {
+            "type": "integer",
+            "description": "Records created or retired.",
+            "minimum": 0
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "visit_id",
+          "state",
+          "records",
+          "outcome"
+        ]
+      },
+      "LowStockList": {
+        "type": "object",
+        "description": "Variants at or below the threshold.",
+        "additionalProperties": false,
+        "properties": {
+          "threshold": {
+            "type": "integer",
+            "description": "Saleable units at or below which a variant is listed.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "items": {
+            "type": "array",
+            "description": "Variants, lowest stock first.",
+            "items": {
+              "type": "object",
+              "description": "A variant with little saleable stock.",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "$ref": "../schemas/common.json#/$defs/Sku",
+                  "description": "Variant.",
+                  "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+                },
+                "saleable_quantity": {
+                  "type": "integer",
+                  "description": "Saleable units.",
+                  "minimum": 0
+                },
+                "committed_quantity": {
+                  "type": "integer",
+                  "description": "Units committed to orders and cases.",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "sku",
+                "saleable_quantity",
+                "committed_quantity"
+              ]
+            }
+          }
+        },
+        "required": [
+          "threshold",
+          "items"
+        ]
+      },
+      "StockAdjustmentPage": {
+        "type": "object",
+        "description": "A page of recorded stock adjustments.",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "Adjustments, newest first.",
+            "items": {
+              "$ref": "#/components/schemas/StockAdjustment",
+              "description": "Adjustment."
+            }
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "Cursor for the next page, empty at the end."
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ]
+      }
+    }
+  }
+}

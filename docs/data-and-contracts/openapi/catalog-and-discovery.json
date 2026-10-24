@@ -1,0 +1,2700 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NexShop Catalog and discovery",
+    "version": "0.1.0",
+    "description": "Products, variants and current prices with their lifecycle, and natural-language search with hard filters and a labeled keyword fallback. Operations and fields are Proposed contracts for review. They select no implementation technology. See the contract conventions.",
+    "x-status": "Proposed",
+    "x-service": "SVC-003"
+  },
+  "servers": [
+    {
+      "url": "/catalog/v1",
+      "description": "Path prefix only. Hosts and routing belong to the implementation branch."
+    }
+  ],
+  "tags": [
+    {
+      "name": "command",
+      "description": "Requests a change."
+    },
+    {
+      "name": "query",
+      "description": "Reads facts."
+    },
+    {
+      "name": "integration",
+      "description": "Receives external evidence."
+    }
+  ],
+  "paths": {
+    "/products/{product_id}": {
+      "get": {
+        "operationId": "GetProduct",
+        "summary": "Product, variants, current prices and availability with its source. Unavailable products stay visible. Before a visit starts it reads the baseline catalog; once a visit exists it reads only that visit's data.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-CAT-001",
+        "x-kind": "query",
+        "x-callers": "Public, visit-scoped once a visit exists",
+        "x-permission": "catalog.get_product",
+        "x-matrix": [
+          "PERM-001",
+          "PERM-003"
+        ],
+        "x-rules": [
+          "BR-003",
+          "BR-075"
+        ],
+        "x-source": "FR-CAT-001, FR-INV-004",
+        "security": [
+          {},
+          {
+            "visitorAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/product_id"
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "EditProduct",
+        "summary": "Revision-guarded edit with audit. Accepted purchases are never rewritten.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-CAT-007",
+        "x-kind": "command",
+        "x-callers": "Administrator",
+        "x-permission": "catalog.edit_product",
+        "x-matrix": [
+          "PERM-030"
+        ],
+        "x-rules": [
+          "BR-047"
+        ],
+        "x-source": "FR-CAT-007",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/product_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductEditRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/products": {
+      "get": {
+        "operationId": "ListProducts",
+        "summary": "Browse by category. Only active products and variants appear to shoppers, from the baseline before a visit and from the visit's data after.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-CAT-002",
+        "x-kind": "query",
+        "x-callers": "Public, visit-scoped once a visit exists",
+        "x-permission": "catalog.list_products",
+        "x-matrix": [
+          "PERM-001"
+        ],
+        "x-rules": [
+          "BR-047",
+          "BR-075"
+        ],
+        "x-source": "PERM-001",
+        "security": [
+          {},
+          {
+            "visitorAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-008"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/category"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ]
+      },
+      "post": {
+        "operationId": "CreateProductDraft",
+        "summary": "Prepare a product privately. It is not offered for purchase.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-CAT-006",
+        "x-kind": "command",
+        "x-callers": "Administrator",
+        "x-permission": "catalog.create_product_draft",
+        "x-matrix": [
+          "PERM-030"
+        ],
+        "x-rules": [
+          "BR-047"
+        ],
+        "x-source": "FR-CAT-007",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductDraftRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/variant-facts": {
+      "post": {
+        "operationId": "GetVariantFacts",
+        "summary": "Current identity, price and saleability for named variants.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-CAT-003",
+        "x-kind": "query",
+        "x-callers": "Service (Basket, Ordering, After-sales)",
+        "x-permission": "catalog.get_variant_facts",
+        "x-matrix": [
+          "PERM-003"
+        ],
+        "x-rules": [
+          "BR-047"
+        ],
+        "x-source": "FR-CAT-004",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VariantFacts"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-BSK-001"
+            ]
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VariantFactsRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/product-searches": {
+      "post": {
+        "operationId": "SearchProducts",
+        "summary": "Interpret, filter, clarify and sort. Hard filters hold in every mode, with a labeled keyword fallback. Search never reads another visit's data.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-CAT-004",
+        "x-kind": "query",
+        "x-callers": "Public, visit-scoped once a visit exists",
+        "x-permission": "catalog.search_products",
+        "x-matrix": [
+          "PERM-002"
+        ],
+        "x-rules": [
+          "BR-012",
+          "BR-013",
+          "BR-068",
+          "BR-075"
+        ],
+        "x-source": "FR-SRC-001 to FR-SRC-015",
+        "security": [
+          {},
+          {
+            "visitorAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-008"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/management/products": {
+      "get": {
+        "operationId": "ListCatalogForManagement",
+        "summary": "All products including drafts and archived items, with their current state and revision. No change history is provided in the first release (DEC-214).",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-CAT-005",
+        "x-kind": "query",
+        "x-callers": "Administrator",
+        "x-permission": "catalog.list_catalog_for_management",
+        "x-matrix": [
+          "PERM-030"
+        ],
+        "x-rules": [
+          "BR-047"
+        ],
+        "x-source": "PERM-030",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/category"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ]
+      }
+    },
+    "/products/{product_id}/variants/{sku}": {
+      "put": {
+        "operationId": "CreateOrEditVariant",
+        "summary": "Variant identity stays distinct. Another configuration is never an automatic substitute.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-CAT-008",
+        "x-kind": "command",
+        "x-callers": "Administrator",
+        "x-permission": "catalog.create_or_edit_variant",
+        "x-matrix": [
+          "PERM-030"
+        ],
+        "x-rules": [
+          "BR-003",
+          "BR-047"
+        ],
+        "x-source": "FR-CAT-002",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Variant"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Variant"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CAT-004",
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CAT-003"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/product_id"
+          },
+          {
+            "$ref": "#/components/parameters/sku"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VariantUpsertRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/variants/{sku}/price": {
+      "post": {
+        "operationId": "SetVariantPrice",
+        "summary": "Change the current price only, with audit.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-CAT-009",
+        "x-kind": "command",
+        "x-callers": "Administrator",
+        "x-permission": "catalog.set_variant_price",
+        "x-matrix": [
+          "PERM-031"
+        ],
+        "x-rules": [
+          "BR-003"
+        ],
+        "x-source": "FR-CAT-004",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Variant"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CAT-003"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/sku"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PriceRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lifecycle-activations": {
+      "post": {
+        "operationId": "ActivateProductOrVariant",
+        "summary": "Make it available for new admission when every other saleability condition holds.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-CAT-010",
+        "x-kind": "command",
+        "x-callers": "Administrator",
+        "x-permission": "catalog.activate_product_or_variant",
+        "x-matrix": [
+          "PERM-030"
+        ],
+        "x-rules": [
+          "BR-047"
+        ],
+        "x-source": "FR-CAT-007",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LifecycleChange"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CAT-001",
+              "ERR-CAT-002"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LifecycleChangeRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lifecycle-archivals": {
+      "post": {
+        "operationId": "ArchiveProductOrVariant",
+        "summary": "Reversible. Blocks new admission; existing orders and cases keep their references.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-CAT-011",
+        "x-kind": "command",
+        "x-callers": "Administrator",
+        "x-permission": "catalog.archive_product_or_variant",
+        "x-matrix": [
+          "PERM-030"
+        ],
+        "x-rules": [
+          "BR-047"
+        ],
+        "x-source": "FR-CAT-007",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LifecycleChange"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CAT-001"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LifecycleChangeRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lifecycle-restorations": {
+      "post": {
+        "operationId": "RestoreProductOrVariant",
+        "summary": "Reverse an archive.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-CAT-012",
+        "x-kind": "command",
+        "x-callers": "Administrator",
+        "x-permission": "catalog.restore_product_or_variant",
+        "x-matrix": [
+          "PERM-030"
+        ],
+        "x-rules": [
+          "BR-047"
+        ],
+        "x-source": "FR-CAT-007",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LifecycleChange"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CAT-001",
+              "ERR-CAT-002"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LifecycleChangeRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/visits/{visit_id}/initialization": {
+      "post": {
+        "operationId": "InitializeVisitCatalog",
+        "summary": "Create the visit's scoped sample catalog of 24 products. Safe to repeat.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-CAT-013",
+        "x-kind": "command",
+        "x-callers": "Service (Demonstration)",
+        "x-permission": "catalog.initialize_visit_catalog",
+        "x-matrix": [
+          "PERM-036"
+        ],
+        "x-rules": [
+          "BR-011",
+          "BR-065"
+        ],
+        "x-source": "BR-011",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitScopeResult"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitScopeResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-008",
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/visit_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisitScopeRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/visits/{visit_id}/retirement": {
+      "post": {
+        "operationId": "RetireVisitCatalog",
+        "summary": "Retire the visit's scoped catalog. Edits in one visit never change another visitor's catalog.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-CAT-014",
+        "x-kind": "command",
+        "x-callers": "Service (Demonstration)",
+        "x-permission": "catalog.retire_visit_catalog",
+        "x-matrix": [
+          "PERM-040"
+        ],
+        "x-rules": [
+          "BR-011",
+          "BR-065"
+        ],
+        "x-source": "BR-011",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitScopeResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/visit_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisitScopeRequest"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "serviceAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Calling workload identity with the original actor and visit delegated. Forwarding headers alone are never trusted."
+      },
+      "staffAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Normal staff access after password and authenticator, or a demonstration staff persona of the current visit."
+      },
+      "visitorAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Guest or customer access token. In a demonstration visit it carries subject, role and visit. For a normal account the visit claim is null and the visit checks do not apply. The token format is owned by the implementation branch."
+      }
+    },
+    "parameters": {
+      "category": {
+        "name": "category",
+        "in": "query",
+        "required": false,
+        "description": "Catalog category code.",
+        "schema": {
+          "type": "string",
+          "maxLength": 40
+        }
+      },
+      "cursor": {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "description": "Cursor from the previous page.",
+        "schema": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "limit": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "description": "Page size, 1 to 100, default 20.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        }
+      },
+      "product_id": {
+        "name": "product_id",
+        "in": "path",
+        "required": true,
+        "description": "Product identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/ProductId"
+        }
+      },
+      "sku": {
+        "name": "sku",
+        "in": "path",
+        "required": true,
+        "description": "Variant identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Sku"
+        }
+      },
+      "visit_id": {
+        "name": "visit_id",
+        "in": "path",
+        "required": true,
+        "description": "Demonstration visit identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
+        }
+      },
+      "OperationIdHeader": {
+        "name": "Operation-Id",
+        "in": "header",
+        "required": true,
+        "description": "Caller-chosen identity of this logical operation. Repeating it returns the recorded outcome; reusing it with different terms is refused.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/OperationId"
+        }
+      },
+      "IfMatchHeader": {
+        "name": "If-Match",
+        "in": "header",
+        "required": true,
+        "description": "Revision the caller expects. A stale revision returns a conflict.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        }
+      }
+    },
+    "schemas": {
+      "Variant": {
+        "type": "object",
+        "description": "A sellable variant.",
+        "additionalProperties": false,
+        "properties": {
+          "sku": {
+            "$ref": "../schemas/common.json#/$defs/Sku",
+            "description": "Variant identifier.",
+            "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+          },
+          "product_id": {
+            "$ref": "../schemas/common.json#/$defs/ProductId",
+            "description": "Product of the variant."
+          },
+          "attributes": {
+            "type": "object",
+            "description": "Catalog attributes by name. Names and allowed values follow the attribute schema of the category.",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "integer",
+                "boolean"
+              ]
+            }
+          },
+          "price_cents": {
+            "$ref": "../schemas/common.json#/$defs/NonNegativeCents",
+            "description": "Current catalog unit price before tax, delivery and codes.",
+            "x-ubl": "cac:Price/cbc:PriceAmount"
+          },
+          "lifecycle": {
+            "type": "string",
+            "description": "Lifecycle state.",
+            "enum": [
+              "draft",
+              "active",
+              "archived"
+            ]
+          },
+          "availability": {
+            "$ref": "#/components/schemas/Availability",
+            "description": "Availability with its source."
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Variant revision."
+          }
+        },
+        "required": [
+          "sku",
+          "product_id",
+          "attributes",
+          "price_cents",
+          "lifecycle",
+          "availability",
+          "revision"
+        ]
+      },
+      "Availability": {
+        "type": "object",
+        "description": "Availability stated with its source. Informative: only an Inventory allocation is a promise.",
+        "additionalProperties": false,
+        "properties": {
+          "available_quantity": {
+            "type": "integer",
+            "description": "Saleable quantity not held or committed.",
+            "minimum": 0
+          },
+          "saleable": {
+            "type": "boolean",
+            "description": "Whether any unit can be offered now."
+          },
+          "source": {
+            "type": "string",
+            "description": "Always \"inventory\".",
+            "const": "inventory"
+          },
+          "as_of": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "When it was read."
+          }
+        },
+        "required": [
+          "available_quantity",
+          "saleable",
+          "source",
+          "as_of"
+        ]
+      },
+      "Product": {
+        "type": "object",
+        "description": "A product page grouping related variants.",
+        "additionalProperties": false,
+        "properties": {
+          "product_id": {
+            "$ref": "../schemas/common.json#/$defs/ProductId",
+            "description": "Product identifier."
+          },
+          "category": {
+            "type": "string",
+            "description": "Category.",
+            "enum": [
+              "keyboards",
+              "mice",
+              "headsets",
+              "webcams",
+              "usb-hubs",
+              "chargers"
+            ]
+          },
+          "brand": {
+            "type": "string",
+            "description": "Fictional brand.",
+            "maxLength": 60
+          },
+          "name": {
+            "type": "string",
+            "description": "Product name.",
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "description": "Short description. It is not a verified product fact.",
+            "maxLength": 500
+          },
+          "attributes": {
+            "type": "object",
+            "description": "Catalog attributes by name. Names and allowed values follow the attribute schema of the category.",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "integer",
+                "boolean"
+              ]
+            }
+          },
+          "lifecycle": {
+            "type": "string",
+            "description": "Lifecycle state.",
+            "enum": [
+              "draft",
+              "active",
+              "archived"
+            ]
+          },
+          "variants": {
+            "type": "array",
+            "description": "Variants. Archived and draft variants appear only to administrators.",
+            "items": {
+              "$ref": "#/components/schemas/Variant",
+              "description": "Variant."
+            }
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Product revision."
+          }
+        },
+        "required": [
+          "product_id",
+          "category",
+          "brand",
+          "name",
+          "description",
+          "attributes",
+          "lifecycle",
+          "variants",
+          "revision"
+        ]
+      },
+      "ProductPage": {
+        "type": "object",
+        "description": "A page of products.",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "Products.",
+            "items": {
+              "$ref": "#/components/schemas/Product",
+              "description": "Product."
+            }
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "Cursor for the next page, empty at the end."
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ]
+      },
+      "VariantFactsRequest": {
+        "type": "object",
+        "description": "Variants to read facts for.",
+        "additionalProperties": false,
+        "properties": {
+          "skus": {
+            "type": "array",
+            "description": "Variants.",
+            "items": {
+              "$ref": "../schemas/common.json#/$defs/Sku",
+              "description": "Variant identifier.",
+              "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+            },
+            "minItems": 1,
+            "maxItems": 50
+          }
+        },
+        "required": [
+          "skus"
+        ]
+      },
+      "VariantFacts": {
+        "type": "object",
+        "description": "Current facts for owning services. A failed lookup never invents a purchasable line.",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "Facts.",
+            "items": {
+              "type": "object",
+              "description": "Facts of one variant.",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "$ref": "../schemas/common.json#/$defs/Sku",
+                  "description": "Variant identifier.",
+                  "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+                },
+                "product_id": {
+                  "$ref": "../schemas/common.json#/$defs/ProductId",
+                  "description": "Product."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Product name."
+                },
+                "price_cents": {
+                  "$ref": "../schemas/common.json#/$defs/NonNegativeCents",
+                  "description": "Current catalog unit price before tax, delivery and codes.",
+                  "x-ubl": "cac:Price/cbc:PriceAmount"
+                },
+                "lifecycle": {
+                  "type": "string",
+                  "description": "Lifecycle state.",
+                  "enum": [
+                    "draft",
+                    "active",
+                    "archived"
+                  ]
+                },
+                "saleable": {
+                  "type": "boolean",
+                  "description": "True when the variant and its product are active."
+                },
+                "attributes": {
+                  "type": "object",
+                  "description": "Catalog attributes by name. Names and allowed values follow the attribute schema of the category.",
+                  "additionalProperties": {
+                    "type": [
+                      "string",
+                      "integer",
+                      "boolean"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "sku",
+                "product_id",
+                "name",
+                "price_cents",
+                "lifecycle",
+                "saleable",
+                "attributes"
+              ]
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "SearchRequest": {
+        "type": "object",
+        "description": "A shopper query with explicit filters and a sort.",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Text the shopper typed.",
+            "maxLength": 300
+          },
+          "filters": {
+            "$ref": "#/components/schemas/SearchFilters",
+            "description": "Explicit filters. They win over inferred values."
+          },
+          "sort": {
+            "type": "string",
+            "description": "Ordering of matching cards.",
+            "enum": [
+              "relevance",
+              "price_asc",
+              "price_desc"
+            ]
+          },
+          "cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200,
+            "description": "Cursor of the page, null for the first."
+          }
+        },
+        "required": [
+          "query",
+          "filters",
+          "sort",
+          "cursor"
+        ]
+      },
+      "SearchFilters": {
+        "type": "object",
+        "description": "Hard filters. Every filter holds in semantic and keyword mode.",
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "oneOf": [
+              {
+                "type": "string",
+                "description": "Category.",
+                "enum": [
+                  "keyboards",
+                  "mice",
+                  "headsets",
+                  "webcams",
+                  "usb-hubs",
+                  "chargers"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Category, null for all categories."
+          },
+          "price_min_cents": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Inclusive minimum of a qualifying variant's current unit price."
+          },
+          "price_max_cents": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Inclusive maximum of a qualifying variant's current unit price."
+          },
+          "in_stock": {
+            "type": "boolean",
+            "description": "When true only variants with stock qualify."
+          },
+          "attributes": {
+            "type": "object",
+            "description": "Attribute filters: a yes/no or listed value, or an object with a numeric minimum.",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "integer",
+                "boolean",
+                "object"
+              ]
+            }
+          }
+        },
+        "required": [
+          "in_stock"
+        ]
+      },
+      "SearchInterpretation": {
+        "type": "object",
+        "description": "The interpretation shown for review and editing.",
+        "additionalProperties": false,
+        "properties": {
+          "filters": {
+            "$ref": "#/components/schemas/SearchFilters",
+            "description": "Effective filters after interpretation."
+          },
+          "conflicts": {
+            "type": "array",
+            "description": "Visible conflicts.",
+            "items": {
+              "type": "object",
+              "description": "A conflict between an explicit and an inferred value.",
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Field in conflict."
+                },
+                "inferred": {
+                  "type": "string",
+                  "description": "Value the text suggested."
+                },
+                "effective": {
+                  "type": "string",
+                  "description": "Explicit value that applies."
+                }
+              },
+              "required": [
+                "field",
+                "inferred",
+                "effective"
+              ]
+            }
+          },
+          "unsupported": {
+            "type": "array",
+            "description": "Expressions not applied.",
+            "items": {
+              "type": "string",
+              "description": "Expression that is not a supported constraint and was not applied."
+            }
+          }
+        },
+        "required": [
+          "filters",
+          "conflicts",
+          "unsupported"
+        ]
+      },
+      "Clarification": {
+        "type": "object",
+        "description": "A focused question about an ambiguous or unsupported constraint.",
+        "additionalProperties": false,
+        "properties": {
+          "constraint": {
+            "type": "string",
+            "description": "Constraint in question."
+          },
+          "question": {
+            "type": "string",
+            "description": "Question to ask."
+          },
+          "choices": {
+            "type": "array",
+            "description": "Supported choices, empty when free input is needed.",
+            "items": {
+              "type": "string",
+              "description": "Choice grounded in a supported value."
+            }
+          }
+        },
+        "required": [
+          "constraint",
+          "question",
+          "choices"
+        ]
+      },
+      "ProductCard": {
+        "type": "object",
+        "description": "One result card per product, showing a qualifying variant.",
+        "additionalProperties": false,
+        "properties": {
+          "product_id": {
+            "$ref": "../schemas/common.json#/$defs/ProductId",
+            "description": "Product."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "brand": {
+            "type": "string",
+            "description": "Brand."
+          },
+          "featured_sku": {
+            "$ref": "../schemas/common.json#/$defs/Sku",
+            "description": "Variant identifier.",
+            "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+          },
+          "featured_price_cents": {
+            "$ref": "../schemas/common.json#/$defs/NonNegativeCents",
+            "description": "Current catalog unit price before tax, delivery and codes.",
+            "x-ubl": "cac:Price/cbc:PriceAmount"
+          },
+          "featured_attributes": {
+            "type": "object",
+            "description": "Catalog attributes by name. Names and allowed values follow the attribute schema of the category.",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "integer",
+                "boolean"
+              ]
+            }
+          },
+          "match_details": {
+            "type": "array",
+            "description": "Details. Subjective qualities are never stated as facts.",
+            "items": {
+              "type": "object",
+              "description": "One catalog-backed detail.",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "description": "Statement supported by a stored attribute or a satisfied filter."
+                },
+                "basis": {
+                  "type": "string",
+                  "description": "What supports it.",
+                  "enum": [
+                    "attribute",
+                    "filter"
+                  ]
+                }
+              },
+              "required": [
+                "text",
+                "basis"
+              ]
+            }
+          }
+        },
+        "required": [
+          "product_id",
+          "name",
+          "brand",
+          "featured_sku",
+          "featured_price_cents",
+          "featured_attributes",
+          "match_details"
+        ]
+      },
+      "SearchResponse": {
+        "type": "object",
+        "description": "A page of results with the mode actually used.",
+        "additionalProperties": false,
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "What happened. An outage or clarification is never an empty catalog.",
+            "enum": [
+              "results",
+              "empty",
+              "clarification_needed",
+              "unavailable"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "description": "Mode that produced the result, labeled in the interface.",
+            "enum": [
+              "semantic",
+              "keyword"
+            ]
+          },
+          "interpretation": {
+            "$ref": "#/components/schemas/SearchInterpretation",
+            "description": "Interpretation for review."
+          },
+          "clarification": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Clarification",
+                "description": "Question."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Question when state is clarification_needed."
+          },
+          "total_matches": {
+            "type": "integer",
+            "description": "Products that satisfy the hard filters.",
+            "minimum": 0
+          },
+          "cards": {
+            "type": "array",
+            "description": "Twelve cards per page from one stable order.",
+            "items": {
+              "$ref": "#/components/schemas/ProductCard",
+              "description": "Card."
+            },
+            "maxItems": 12
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "Cursor for the next page, empty at the end."
+          }
+        },
+        "required": [
+          "state",
+          "mode",
+          "interpretation",
+          "clarification",
+          "total_matches",
+          "cards",
+          "next_cursor"
+        ]
+      },
+      "ProductDraftRequest": {
+        "type": "object",
+        "description": "A new product, prepared privately.",
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Category.",
+            "enum": [
+              "keyboards",
+              "mice",
+              "headsets",
+              "webcams",
+              "usb-hubs",
+              "chargers"
+            ]
+          },
+          "brand": {
+            "type": "string",
+            "description": "Brand.",
+            "maxLength": 60
+          },
+          "name": {
+            "type": "string",
+            "description": "Name.",
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "description": "Description.",
+            "maxLength": 500
+          },
+          "attributes": {
+            "type": "object",
+            "description": "Catalog attributes by name. Names and allowed values follow the attribute schema of the category.",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "integer",
+                "boolean"
+              ]
+            }
+          }
+        },
+        "required": [
+          "category",
+          "brand",
+          "name",
+          "description",
+          "attributes"
+        ]
+      },
+      "ProductEditRequest": {
+        "type": "object",
+        "description": "Fields to change.",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name.",
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "description": "Description.",
+            "maxLength": 500
+          },
+          "attributes": {
+            "type": "object",
+            "description": "Catalog attributes by name. Names and allowed values follow the attribute schema of the category.",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "integer",
+                "boolean"
+              ]
+            }
+          }
+        },
+        "required": []
+      },
+      "VariantUpsertRequest": {
+        "type": "object",
+        "description": "Create or edit one variant of a product.",
+        "additionalProperties": false,
+        "properties": {
+          "attributes": {
+            "type": "object",
+            "description": "Catalog attributes by name. Names and allowed values follow the attribute schema of the category.",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "integer",
+                "boolean"
+              ]
+            }
+          },
+          "price_cents": {
+            "$ref": "../schemas/common.json#/$defs/NonNegativeCents",
+            "description": "Initial or current price in cents.",
+            "minimum": 1
+          },
+          "expected_revision": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "description": "Revision to edit, null to create."
+          }
+        },
+        "required": [
+          "attributes",
+          "price_cents",
+          "expected_revision"
+        ]
+      },
+      "PriceRequest": {
+        "type": "object",
+        "description": "A new current price. Accepted orders keep their prices.",
+        "additionalProperties": false,
+        "properties": {
+          "price_cents": {
+            "$ref": "../schemas/common.json#/$defs/NonNegativeCents",
+            "description": "New price in cents.",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "price_cents"
+        ]
+      },
+      "LifecycleChangeRequest": {
+        "type": "object",
+        "description": "Activate, archive or restore a product or variant.",
+        "additionalProperties": false,
+        "properties": {
+          "target_kind": {
+            "type": "string",
+            "description": "What changes.",
+            "enum": [
+              "product",
+              "variant"
+            ]
+          },
+          "target_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Product or variant identifier."
+          }
+        },
+        "required": [
+          "target_kind",
+          "target_id"
+        ]
+      },
+      "LifecycleChange": {
+        "type": "object",
+        "description": "Result of a lifecycle change.",
+        "additionalProperties": false,
+        "properties": {
+          "target_kind": {
+            "type": "string",
+            "description": "What changed.",
+            "enum": [
+              "product",
+              "variant"
+            ]
+          },
+          "target_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Identifier."
+          },
+          "lifecycle": {
+            "type": "string",
+            "description": "Lifecycle state now.",
+            "enum": [
+              "draft",
+              "active",
+              "archived"
+            ]
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Revision now."
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "target_kind",
+          "target_id",
+          "lifecycle",
+          "revision",
+          "outcome"
+        ]
+      },
+      "VisitScopeRequest": {
+        "type": "object",
+        "description": "Initialize or retire this service's records for one visit.",
+        "additionalProperties": false,
+        "properties": {
+          "scenario_pack": {
+            "type": "string",
+            "description": "Scenario pack identifier.",
+            "pattern": "^sample-v[0-9]+$"
+          }
+        },
+        "required": [
+          "scenario_pack"
+        ]
+      },
+      "VisitScopeResult": {
+        "type": "object",
+        "description": "Result of a visit-scope operation.",
+        "additionalProperties": false,
+        "properties": {
+          "visit_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Visit identifier."
+          },
+          "state": {
+            "type": "string",
+            "description": "State of this service's records for the visit.",
+            "enum": [
+              "initialized",
+              "already_initialized",
+              "retired",
+              "already_retired"
+            ]
+          },
+          "records": {
+            "type": "integer",
+            "description": "Records created or retired.",
+            "minimum": 0
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "visit_id",
+          "state",
+          "records",
+          "outcome"
+        ]
+      }
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 Version 0.1 | October 2026 | Status: shared architecture package drafted across all scoped views and thirteen journeys; design review, downstream specifications and execution evidence remain separate gates.
 
+This review covers the architecture package only. For overall readiness by area and layer, use the [readiness dashboard](../delivery/readiness-dashboard.md).
+
 ## Completion meaning
 
 The shared architecture writing now covers the outside context, adopted service boundaries, logical components/deployment, conceptual models/invariants, all principal journey collaborations, reliability, trust/security and operational qualities. It is a complete first architecture draft for the accepted scope, not proof that the whole project specification is complete or implementation can start.
@@ -53,16 +55,16 @@ All ten SVC owners and twelve BC contexts retain the adopted responsibilities. T
 
 | Existing input | Architecture treatment | Specification that still needs work |
 | --- | --- | --- |
-| OPEN-001/003/012 and GAP-EXP-001/002 | Only already permitted management/recovery actions reach owners; no invented delete, publish, suspend, bootstrap or emergency bypass. | Detailed administration/staff task workflows, permission/lifecycle rules and screens. |
-| OPEN-002/009/011/012/013 | Live visit/ownership checks, revocation versions, recoverable initialization/merge and restricted replay. | Proof/session/attempt limits, cleanup/activity policy, exact UI/retry behavior and measured readiness. |
-| OPEN-004/005/006/007/014 | Conditional unit/financial guards, persistent cancellation change guard, one case/purchase resolution and authoritative evidence. | Exact allocation/rounding, uncertain-payment cancellation policy, inspection/correction exceptions and exceptional remedy lineage. |
-| OPEN-008/015 | Strict filtered fallback and factual recipient-scoped notification intent; no silent search relaxation or guessed message timing. | Query evaluation/ties, event/template mapping, guest preference/mute/contact/retention rules. |
+| OPEN-001/003/012 and GAP-EXP-001/002 | Only already permitted management/recovery actions reach owners; no invented delete, publish, suspend, bootstrap or emergency bypass. | Initial administrator setup, exact forms and screens. Post-packing cancellation authority, suspension effects and owner recovery follow DEC-175 and DEC-172. |
+| OPEN-002/009/011/012/013 | Live visit/ownership checks, revocation versions, recoverable initialization/merge and restricted replay. | Exact UI/retry behavior and measured readiness. Proof, session and attempt limits (DEC-172) and the activity and cleanup policy (DEC-174) are decided. |
+| OPEN-004/005/006/007/014 | Conditional unit/financial guards, persistent cancellation change guard, one case/purchase resolution and authoritative evidence. | Quote validity and repeat-adjustment lineage. Allocation, rounding, uncertain-payment cancellation and the correction procedure are decided (DEC-159 to DEC-164, DEC-161, DEC-171). |
+| OPEN-008/015 | Strict filtered fallback and factual recipient-scoped notification intent; no silent search relaxation or guessed message timing. | Query evaluation and ties, event and template mapping. Recipient and retention are decided (DEC-173). |
 | OPEN-016 and GAP-EXP-008 | Conceptual models/owner contracts identified with JSON exchange and UBL semantic direction. | Shared glossary/dictionary, required-field mappings, API/event schemas, versions, errors and contract verification. |
 | VERIFY-001 through VERIFY-010 | Logical topology, isolation, readiness/cost gates and truthful degraded states. | Branch provisioning/runbooks and deferred real deployment/integration/load/restore evidence. |
 
 These are explicit external policy/contract/evidence dependencies, not blank architecture sections. An architecture diagram cannot decide missing business policy. If a later specification changes scope, authority, valuation or service grouping, update its decision and affected architecture rather than treating this package as an override.
 
-Business decisions DEC-156 through DEC-161 now define catalog lifecycle/no deletion, administrator ordinary stock actions, controlled other-staff management, proportional discount distribution, line/delivery tax rounding and protected unresolved-payment cancellation. Canonical [administration](../business/administration-and-stock-policies.md) and [money/cancellation](../business/money-allocation-and-cancellation-policies.md) policies supersede the corresponding unresolved-input wording in the earlier architecture draft; DEC-162 through DEC-164 additionally close percentage rounding, first-exchange credit/tax/no-new-promotion and admitted promotion eligibility within current capacity. DEC-165/166 select structured return/fault evidence without file uploads and no discretionary deadline/condition exceptions. Remaining factual-correction/disposition/security/data/contracts still apply.
+Business decisions DEC-156 through DEC-161 now define catalog lifecycle/no deletion, administrator ordinary stock actions, controlled other-staff management, proportional discount distribution, line/delivery tax rounding and protected unresolved-payment cancellation. Canonical [administration](../business/administration-and-stock-policies.md) and [money/cancellation](../business/money-allocation-and-cancellation-policies.md) policies supersede the corresponding unresolved-input wording in the earlier architecture draft; DEC-162 through DEC-164 additionally close percentage rounding, first-exchange credit/tax/no-new-promotion and admitted promotion eligibility within current capacity. DEC-165/166 select structured return/fault evidence without file uploads and no discretionary deadline/condition exceptions. Remaining factual-correction/disposition/security/data/contracts still apply. DEC-171 through DEC-176 add the correction procedure, access limits, recipient and retention, demonstration policy, staff exceptions and build order.
 
 ## Review and verification checklist
 

@@ -8,15 +8,17 @@ The [whole-system coverage assessment](documentation-coverage-assessment.md) cla
 
 The workflow package now includes [13 individual business specifications](../workflows/journeys/README.md), [11 business lifecycle models](../workflows/business-lifecycles.md) and a [verification matrix](../traceability/workflow-verification-matrix.md) preserving all 34 existing domain WF identifiers. There is one rendered activity view per journey and 39 planned workflow VC cases. The [package review](workflow-package-review.md) records actual artifact checks. Workflow writing is complete as a structured draft for review; business approval, remaining policy gates and technical/runtime evidence are not claimed complete.
 
-NexShop follows the agreed documentation and repository structure. Discovery and the main scope are established. The [consolidated product specification](../business/product-specification.md) connects to the new [business rules](../business/business-rules.md), [workflow catalog and diagrams](../workflows/workflow-catalog.md) and [acceptance scenarios](../testing/acceptance-scenarios.md). These consolidate confirmed policies as BR-001 through BR-046, BW-001 through BW-013 and AS-001 through AS-030. Eight domain specifications retain their detailed FR/WF/TV references. The shared business draft is ready for review; technical design, remaining policy gates and executed evidence are separate unfinished work. UBL 2.4 is selected as the shared semantic reference under DEC-144; OPEN-016 retains detailed mappings/constraints, while DEC-143 keeps JSON service exchange.
+NexShop follows the agreed documentation and repository structure. Discovery and the main scope are established. The [consolidated product specification](../business/product-specification.md) connects to the new [business rules](../business/business-rules.md), [workflow catalog and diagrams](../workflows/workflow-catalog.md) and [acceptance scenarios](../testing/acceptance-scenarios.md). These consolidate confirmed policies as BR-001 through BR-085, BW-001 through BW-013 and AS-001 through AS-033. Eight domain specifications retain their detailed FR/WF/TV references. The shared business draft is ready for review; technical design, remaining policy gates and executed evidence are separate unfinished work. UBL 2.4 is selected as the shared semantic reference under DEC-144; OPEN-016 retains detailed mappings/constraints, while DEC-143 keeps JSON service exchange.
 
 This review summarizes existing records; it does not introduce new business rules, reopen confirmed decisions, claim agreement on draft designs, or report executed tests. DEC-132 / PQA-145 defers planning/executing the small deployment proof while documentation continues. Hosting and runtime acceptance remain unverified.
 
 Open topics group remaining work; they do not each require a separate discovery decision. Separate remaining business choices from engineering design tasks, draft related sections together, and label proposed defaults for review. Technical mechanisms can remain pending without reopening already accepted product behaviour.
 
+For current status by area and layer, see the [readiness dashboard](readiness-dashboard.md).
+
 ## Alignment with the agreed structure
 
-The [interaction coverage](../experience/role-and-interaction-coverage.md), [permission matrix](../security/role-permission-matrix.md) and [screen catalog](../experience/screen-and-navigation-catalog.md) now map 41 interactions/permission records and 35 proposed screen families. They expose partially specified management, staff lifecycle, financial and UI detail, including the missing last-administrator procedure. Dedicated normal staff sign-in and one role-based staff workspace are confirmed. The coverage draft does not close OPEN-001 or establish prototype/application readiness.
+The [interaction coverage](../experience/role-and-interaction-coverage.md), [permission matrix](../security/role-permission-matrix.md) and [screen catalog](../experience/screen-and-navigation-catalog.md) now map 49 interactions/permission records and 40 proposed screen families. They expose partially specified management, staff lifecycle, financial and UI detail, including the missing last-administrator procedure. Dedicated normal staff sign-in and one role-based staff workspace are confirmed. The coverage draft does not close OPEN-001 or establish prototype/application readiness.
 
 | Layer | Current record | Assessment |
 | --- | --- | --- |
@@ -50,7 +52,7 @@ The [checkout/payment collaboration draft](../architecture/checkout-and-payment-
 
 The [complete first architecture package](../architecture/README.md) and [coverage review](../architecture/architecture-review-and-completion.md) provide the scoped shared views without claiming whole-project readiness. Complete the explicit business/security/data/screen contracts, review designs and record branch/execution evidence next.
 
-The [business review register](../business/business-review-and-open-decisions.md) now tracks completion of the business phase. DEC-156 through DEC-170 resolve fifteen business-policy choices with canonical policies and BR-047 through BR-061; remaining material business questions are grouped for review.
+The [business review register](../business/business-review-and-open-decisions.md) now tracks completion of the business phase. DEC-156 through DEC-178 resolve twenty-three business-policy choices with canonical policies and BR-047 through BR-068; the remaining OPEN items are listed there.
 
 ## Documentation work order
 

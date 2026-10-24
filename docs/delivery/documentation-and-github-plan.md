@@ -1,6 +1,6 @@
 # NexShop documentation and GitHub delivery plan
 
-Version 0.1 | October 2026. Initial delivery baseline. Repository: `tengtium-tech/NexShop`, initially private. The linked Project tracks planning and delivery; application development and deployment remain pending.
+Version 0.1 | October 2026 | Status: Drafted; initial delivery baseline. Repository: `tengtium-tech/NexShop`, initially private. The linked Project tracks planning and delivery; application development and deployment remain pending.
 
 ## Baseline and ownership
 
@@ -131,7 +131,7 @@ Proposed traceability: decision -> business/functional rule -> workflow -> issue
 | M8 | Evaluated semantic search | Build no-paid-dependency semantic search, index generation, query runtime, filtering, keyword fallback and evaluation dataset; investigate optional free hosted inference later | Relevance comparison, measured latency, resource/quota behavior and fallback checks |
 | M9 | Complete recruiter release | Public demo onboarding, customer/staff tour, session reset, startup feedback, README, architecture diagram, screenshots, video and source/board links | All in-scope journeys verified on deployment, linked evidence and documented limits |
 
-Milestone ordering is a planning proposal; dependencies should be refined when contracts are written. Earlier demonstrable releases may be published with accurate scope labels. Full release acceptance retains returns, exchanges, staff tools, and semantic search. The initial Project contains delivery epics and actionable discovery tasks; split epics into implementation issues as the specifications become complete. These planning records do not represent completed application features.
+DEC-176 adopts M0 through M9 as the build order, with the deployment proof at M1, staff access and administration (BW-003) from M2, catalog and staff stock tools in M3, promotions with checkout in M4, and customer notifications (BW-013) starting in M5. DEC-150 is unchanged, and the recruiter-ready release M9 keeps the full accepted scope. Dependencies should still be refined when contracts are written. Earlier demonstrable releases may be published with accurate scope labels. Full release acceptance retains returns, exchanges, staff tools, and semantic search. The initial Project contains delivery epics and actionable discovery tasks; split epics into implementation issues as the specifications become complete. These planning records do not represent completed application features.
 
 ## Definition of done
 

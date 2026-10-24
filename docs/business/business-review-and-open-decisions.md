@@ -2,6 +2,8 @@
 
 Version 0.1 | October 2026 | Status: business specification completion in progress; confirmed scope and decisions separated from remaining material policies and design/evidence work.
 
+This review covers business policy only. For overall readiness by area and layer, use the [readiness dashboard](../delivery/readiness-dashboard.md). The six policy groups that completed the batch are recorded in [remaining business policies](remaining-business-policy-decision-batch.md).
+
 ## Current conclusion
 
 The shared business baseline covers all thirteen principal journeys and ten release capabilities. The [glossary](business-glossary.md) and [capability map](business-capability-map.md) consolidate meanings/scope. The [administration policies](administration-and-stock-policies.md) and [money/cancellation policies](money-allocation-and-cancellation-policies.md) record the management/calculation/request decisions, including percentage rounding, exchange settlement and admitted promotion terms. The [return evidence/eligibility policy](return-evidence-and-eligibility-policy.md) additionally specifies structured evidence without uploads and no discretionary deadline/condition exceptions without reopening the accepted commerce scope.
@@ -27,16 +29,27 @@ Business writing/review is not complete yet. Existing product choices must be re
 | DEC-168 | Check before sending/retrying; suppress unsent muted commerce updates, re-enable future milestones only without backlog/catch-up, no recall after handoff. | PQA-181 |
 | DEC-169 | Failed-resale goods remain recorded/held as non-saleable with quantity/condition/reason; disposal/repair outside the first release; financial progress separate. | PQA-182 |
 | DEC-170 | Confirmed partial missing contents: store-funded exact-unit replacement when available or ordinary original-net-item/tax refund, retaining original delivery and preventing duplicate remedies. | PQA-183 |
+| DEC-171 | Controlled factual correction of return and delivery evidence by a different administrator with independent evidence, replacement-parcel windows and staff review of late arrival; store-funded return of surplus goods stays OPEN. | PQA-184 |
+| DEC-172 | Numeric proof, session, invitation, recovery-code and throttling limits for normal access; password reset ends sessions; owner recovery outside the application. | PQA-185 |
+| DEC-173 | Fixed order recipient, no account-email change in the first release, message catalog and retention periods. | PQA-186 |
+| DEC-174 | One stable demonstration scenario pack, four products per category, activity definition and twenty-four-hour purge. | PQA-187 |
+| DEC-175 | Operations or an administrator decides post-packing cancellation and may cancel an unfulfillable paid purchase; discrepancy, suspension and approver-revocation boundaries. | PQA-188 |
+| DEC-176 | DEC-150 unchanged; milestones M0 to M9 are the build order with the deployment proof at M1. | PQA-189 |
+| DEC-177 | Unit funding records, pro-rata credits and refunds across payments, and uncapped repeat exchanges with windows from each replacement's own delivery. | PQA-190 |
+| DEC-178 | Search vocabulary, negation, subjective words, featured variant, twelve-card pages and the empty-result rule. | PQA-191 |
 
-## Remaining material policy groups
+## Remaining OPEN items
 
-| Group | Remaining decision / specification | Existing source and effect |
+DEC-171 through DEC-178 answered the six material policy groups, the exchange and refund valuation, and the search defaults. What remains is narrower and is mostly design detail:
+
+| Item | Remaining decision or specification | Source |
 | --- | --- | --- |
-| Return and delivery evidence | Structured evidence/no-upload and no-discretionary-exception policies are selected under DEC-165/166. DEC-169/170 additionally select non-saleable hold without disposal/repair and partial missing-unit replacement/refund terms. Detailed evidence validation, factual corrections/disputes, resale criteria, replacement-parcel/mixed-remedy handling and late-arrival resolution remain. | OPEN-006/007, GAP-EXP-003; staff decisions and customer remedies. |
-| Access and recovery | Code/session/attempt policy, exceptional linking, initial staff setup and controlled owner recovery. | OPEN-011/012 and GAP-EXP-002/005; normal identity and lockout journeys. |
-| Notification routing and records | DEC-167/168 fix preference scope, pre-send check and no-backlog resumption. Recipient changes, concrete concurrent handoff contracts and retention still need specification. | OPEN-015, GAP-EXP-009; permitted customer communications. |
-| Demonstration policy and content | Activity/retirement meaning, synthetic scenarios and guide progression; exact sample catalog/stock/assets. | OPEN-002/003 and GAP-EXP-007; repeatable recruiter experience. Content can be drafted without a new decision for each fictional product. |
-| Remaining stock/staff exceptions | Handling discrepancies that affect commitments, exact staff actions/corrections and already admitted work after authority changes. | OPEN-001/003/005/007/012; no unspecified override is granted. |
+| Return and delivery | Store-funded return of surplus goods after late arrival; detailed evidence validation and resale criteria; quote validity and parcel limits | OPEN-006, OPEN-007 |
+| Access | Changed-email and already-linked-order guest cases; exact identity checks and enrollment details | OPEN-011, OPEN-012 |
+| Notifications | Exact event and template mapping, deduplication, retries, concurrent preference and handoff contracts; retention of financial and approval records | OPEN-015 |
+| Demonstration content | Exact product names, attributes, assets, quantities and guide steps; retention of minimal recovery records | OPEN-002, OPEN-003, GAP-EXP-007 |
+| Search and readiness | Clarification wording, latency and release thresholds; readiness probes and measurement | OPEN-008, OPEN-009 |
+| Money lineage | Concurrency and recovery contracts for adjustments; DEC-177 fixes the valuation | OPEN-004, OPEN-005 |
 
 These are grouped completion items, not a requirement for one question per edge case. Record clear normal policy, necessary failure/denial outcomes and a bounded exception route. Ask for a new policy only when it changes accepted behavior; other details can be drafted consistently for review.
 
@@ -47,9 +60,10 @@ Supported search vocabulary/ties and evaluation fixtures, forms/navigation/acces
 ## Completion checklist
 
 - [x] Consolidate the accepted scope, shared business meanings and capability/journey mapping.
-- [x] Record the fifteen answered business-policy choices and their canonical policies.
-- [ ] Resolve remaining material policy groups and update the decision/rule/domain/workflow/permission/screen sources together.
-- [ ] Review normal, denied, pending, success and necessary recovery outcomes, with concrete money/quantity examples.
+- [x] Record the twenty-three answered business-policy choices (DEC-156 through DEC-178) and their canonical policies.
+- [x] Resolve the six remaining material policy groups and record them in the decision, rule, domain, permission and acceptance sources.
+- [ ] Align per-screen detail and close or schedule the remaining OPEN items above.
+- [ ] Review normal, denied, pending, success and necessary recovery outcomes. Concrete money examples now exist in the money policy and the sample orders; your review is still outstanding.
 - [ ] Complete/review business inputs for UI/UX and shared data/contracts, then satisfy DEC-150 before application coding.
 
 Checkmarks refer to written business artifacts and recorded decisions only. They do not establish a working store, executed acceptance test, actual tax compliance, deployment suitability or full specification readiness.

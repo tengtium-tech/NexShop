@@ -1,0 +1,447 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nexshop:schemas:events-inventory",
+  "title": "Inventory events",
+  "description": "Payload schemas of the events published by Inventory. Status: Proposed. Each x-events entry carries one example that the validator checks against the envelope and the payload.",
+  "$defs": {
+    "AllocationCommitted": {
+      "type": "object",
+      "description": "Event payload.",
+      "additionalProperties": false,
+      "properties": {
+        "allocation_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Allocation."
+        },
+        "owner": {
+          "$ref": "common.json#/$defs/RecordRef",
+          "description": "Owner."
+        },
+        "lines": {
+          "type": "array",
+          "description": "Variants and quantities.",
+          "items": {
+            "type": "object",
+            "description": "A variant and a quantity.",
+            "additionalProperties": false,
+            "properties": {
+              "sku": {
+                "$ref": "common.json#/$defs/Sku",
+                "description": "Variant.",
+                "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+              },
+              "quantity": {
+                "$ref": "common.json#/$defs/Quantity",
+                "description": "Whole units.",
+                "x-ubl": "cbc:Quantity"
+              }
+            },
+            "required": [
+              "sku",
+              "quantity"
+            ]
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "allocation_id",
+        "owner",
+        "lines"
+      ]
+    },
+    "AllocationReleased": {
+      "type": "object",
+      "description": "Event payload.",
+      "additionalProperties": false,
+      "properties": {
+        "allocation_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Allocation."
+        },
+        "owner": {
+          "$ref": "common.json#/$defs/RecordRef",
+          "description": "Owner."
+        },
+        "lines": {
+          "type": "array",
+          "description": "Variants and quantities.",
+          "items": {
+            "type": "object",
+            "description": "A variant and a quantity.",
+            "additionalProperties": false,
+            "properties": {
+              "sku": {
+                "$ref": "common.json#/$defs/Sku",
+                "description": "Variant.",
+                "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+              },
+              "quantity": {
+                "$ref": "common.json#/$defs/Quantity",
+                "description": "Whole units.",
+                "x-ubl": "cbc:Quantity"
+              }
+            },
+            "required": [
+              "sku",
+              "quantity"
+            ]
+          },
+          "minItems": 1
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why.",
+          "enum": [
+            "declined",
+            "failed_attempt",
+            "recovery_cleanup",
+            "case_closed",
+            "cancellation"
+          ]
+        }
+      },
+      "required": [
+        "allocation_id",
+        "owner",
+        "lines",
+        "reason"
+      ]
+    },
+    "AllocationExpired": {
+      "type": "object",
+      "description": "Event payload.",
+      "additionalProperties": false,
+      "properties": {
+        "allocation_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Allocation."
+        },
+        "owner": {
+          "$ref": "common.json#/$defs/RecordRef",
+          "description": "Owner."
+        },
+        "lines": {
+          "type": "array",
+          "description": "Variants and quantities.",
+          "items": {
+            "type": "object",
+            "description": "A variant and a quantity.",
+            "additionalProperties": false,
+            "properties": {
+              "sku": {
+                "$ref": "common.json#/$defs/Sku",
+                "description": "Variant.",
+                "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+              },
+              "quantity": {
+                "$ref": "common.json#/$defs/Quantity",
+                "description": "Whole units.",
+                "x-ubl": "cbc:Quantity"
+              }
+            },
+            "required": [
+              "sku",
+              "quantity"
+            ]
+          },
+          "minItems": 1
+        },
+        "deadline": {
+          "$ref": "common.json#/$defs/Timestamp",
+          "description": "Deadline that passed."
+        }
+      },
+      "required": [
+        "allocation_id",
+        "owner",
+        "lines",
+        "deadline"
+      ]
+    },
+    "StockAdjusted": {
+      "type": "object",
+      "description": "Event payload.",
+      "additionalProperties": false,
+      "properties": {
+        "adjustment_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Adjustment."
+        },
+        "sku": {
+          "$ref": "common.json#/$defs/Sku",
+          "description": "Variant.",
+          "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+        },
+        "kind": {
+          "type": "string",
+          "description": "Kind.",
+          "enum": [
+            "receipt",
+            "correction",
+            "resale_credit"
+          ]
+        },
+        "quantity_delta": {
+          "type": "integer",
+          "description": "Signed change."
+        }
+      },
+      "required": [
+        "adjustment_id",
+        "sku",
+        "kind",
+        "quantity_delta"
+      ]
+    },
+    "NonSaleableHoldRecorded": {
+      "type": "object",
+      "description": "Event payload.",
+      "additionalProperties": false,
+      "properties": {
+        "hold_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Hold."
+        },
+        "sku": {
+          "$ref": "common.json#/$defs/Sku",
+          "description": "Variant.",
+          "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+        },
+        "quantity": {
+          "$ref": "common.json#/$defs/Quantity",
+          "description": "Whole units.",
+          "x-ubl": "cbc:Quantity"
+        },
+        "decision_ref": {
+          "type": "string",
+          "description": "Resale decision."
+        }
+      },
+      "required": [
+        "hold_id",
+        "sku",
+        "quantity",
+        "decision_ref"
+      ]
+    },
+    "AvailabilityChanged": {
+      "type": "object",
+      "description": "Event payload.",
+      "additionalProperties": false,
+      "properties": {
+        "sku": {
+          "$ref": "common.json#/$defs/Sku",
+          "description": "Variant.",
+          "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+        },
+        "available_quantity": {
+          "type": "integer",
+          "description": "Saleable quantity now.",
+          "minimum": 0
+        },
+        "saleable": {
+          "type": "boolean",
+          "description": "Whether any unit can be offered."
+        }
+      },
+      "required": [
+        "sku",
+        "available_quantity",
+        "saleable"
+      ]
+    }
+  },
+  "x-events": {
+    "EVT-INV-001": {
+      "name": "AllocationCommitted",
+      "version": 1,
+      "trigger": "A commit is recorded.",
+      "payload": "#/$defs/AllocationCommitted",
+      "example": {
+        "event_id": "evt-inv-001A1",
+        "event_code": "EVT-INV-001",
+        "event_name": "AllocationCommitted",
+        "event_version": 1,
+        "source_service": "inventory",
+        "operation_id": "op-inv-001-demo01",
+        "record": {
+          "type": "allocation",
+          "id": "alc-2Wn5Rt18",
+          "revision": 1
+        },
+        "occurred_at": "2026-10-24T10:06:30Z",
+        "visit_id": "vis-1Ab2Cd34",
+        "correlation_id": "cor-inv-00191",
+        "payload": {
+          "allocation_id": "alc-2Wn5Rt18",
+          "owner": {
+            "type": "order",
+            "id": "ord-8Kq2Zp41"
+          },
+          "lines": [
+            {
+              "sku": "HDS-04-BLK",
+              "quantity": 1
+            }
+          ]
+        }
+      }
+    },
+    "EVT-INV-002": {
+      "name": "AllocationReleased",
+      "version": 1,
+      "trigger": "A release or cleanup is recorded.",
+      "payload": "#/$defs/AllocationReleased",
+      "example": {
+        "event_id": "evt-inv-002A1",
+        "event_code": "EVT-INV-002",
+        "event_name": "AllocationReleased",
+        "event_version": 1,
+        "source_service": "inventory",
+        "operation_id": "op-inv-002-demo01",
+        "record": {
+          "type": "allocation",
+          "id": "alc-2Wn5Rt18",
+          "revision": 1
+        },
+        "occurred_at": "2026-10-24T10:06:30Z",
+        "visit_id": "vis-1Ab2Cd34",
+        "correlation_id": "cor-inv-00291",
+        "payload": {
+          "allocation_id": "alc-2Wn5Rt18",
+          "owner": {
+            "type": "order",
+            "id": "ord-8Kq2Zp41"
+          },
+          "lines": [
+            {
+              "sku": "HDS-04-BLK",
+              "quantity": 1
+            }
+          ],
+          "reason": "declined"
+        }
+      }
+    },
+    "EVT-INV-003": {
+      "name": "AllocationExpired",
+      "version": 1,
+      "trigger": "An unused hold reached its fixed deadline.",
+      "payload": "#/$defs/AllocationExpired",
+      "example": {
+        "event_id": "evt-inv-003A1",
+        "event_code": "EVT-INV-003",
+        "event_name": "AllocationExpired",
+        "event_version": 1,
+        "source_service": "inventory",
+        "operation_id": "op-inv-003-demo01",
+        "record": {
+          "type": "allocation",
+          "id": "alc-2Wn5Rt18",
+          "revision": 1
+        },
+        "occurred_at": "2026-10-24T10:06:30Z",
+        "visit_id": "vis-1Ab2Cd34",
+        "correlation_id": "cor-inv-00391",
+        "payload": {
+          "allocation_id": "alc-2Wn5Rt18",
+          "owner": {
+            "type": "order",
+            "id": "ord-8Kq2Zp41"
+          },
+          "lines": [
+            {
+              "sku": "HDS-04-BLK",
+              "quantity": 1
+            }
+          ],
+          "deadline": "2026-10-24T10:15:00Z"
+        }
+      }
+    },
+    "EVT-INV-004": {
+      "name": "StockAdjusted",
+      "version": 1,
+      "trigger": "A receipt, correction or resale credit is recorded.",
+      "payload": "#/$defs/StockAdjusted",
+      "example": {
+        "event_id": "evt-inv-004A1",
+        "event_code": "EVT-INV-004",
+        "event_name": "StockAdjusted",
+        "event_version": 1,
+        "source_service": "inventory",
+        "operation_id": "op-inv-004-demo01",
+        "record": {
+          "type": "adjustment",
+          "id": "adj-4Gt7Yh33",
+          "revision": 1
+        },
+        "occurred_at": "2026-10-24T10:06:30Z",
+        "visit_id": "vis-1Ab2Cd34",
+        "correlation_id": "cor-inv-00491",
+        "payload": {
+          "adjustment_id": "adj-4Gt7Yh33",
+          "sku": "KEY-04-BLK",
+          "kind": "receipt",
+          "quantity_delta": 20
+        }
+      }
+    },
+    "EVT-INV-005": {
+      "name": "NonSaleableHoldRecorded",
+      "version": 1,
+      "trigger": "Failed-resale units are held.",
+      "payload": "#/$defs/NonSaleableHoldRecorded",
+      "example": {
+        "event_id": "evt-inv-005A1",
+        "event_code": "EVT-INV-005",
+        "event_name": "NonSaleableHoldRecorded",
+        "event_version": 1,
+        "source_service": "inventory",
+        "operation_id": "op-inv-005-demo01",
+        "record": {
+          "type": "hold",
+          "id": "hld-6Pc1Vb52",
+          "revision": 1
+        },
+        "occurred_at": "2026-10-24T10:06:30Z",
+        "visit_id": "vis-1Ab2Cd34",
+        "correlation_id": "cor-inv-00591",
+        "payload": {
+          "hold_id": "hld-6Pc1Vb52",
+          "sku": "MSE-01-BLK",
+          "quantity": 1,
+          "decision_ref": "res-0041"
+        }
+      }
+    },
+    "EVT-INV-006": {
+      "name": "AvailabilityChanged",
+      "version": 1,
+      "trigger": "Saleable availability of a variant changed.",
+      "payload": "#/$defs/AvailabilityChanged",
+      "example": {
+        "event_id": "evt-inv-006A1",
+        "event_code": "EVT-INV-006",
+        "event_name": "AvailabilityChanged",
+        "event_version": 1,
+        "source_service": "inventory",
+        "operation_id": "op-inv-006-demo01",
+        "record": {
+          "type": "sku",
+          "id": "HDS-04-BLK",
+          "revision": 1
+        },
+        "occurred_at": "2026-10-24T10:06:30Z",
+        "visit_id": "vis-1Ab2Cd34",
+        "correlation_id": "cor-inv-00691",
+        "payload": {
+          "sku": "HDS-04-BLK",
+          "available_quantity": 13,
+          "saleable": true
+        }
+      }
+    }
+  }
+}

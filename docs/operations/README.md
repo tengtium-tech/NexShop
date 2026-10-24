@@ -8,6 +8,7 @@ Track quota/sleep/restart behavior, test integrations, durable recovery and avai
 
 | Record | Shared coverage |
 | --- | --- |
+| [Demonstration quality requirements](quality-requirements.md) | Proposed latency, workload, availability, data-volume and recovery profiles; existing startup/visitor thresholds retained; no measured result |
 | [Operational architecture and qualities](../architecture/operations-observability-and-quality.md) | Readiness/degradation, cost/capacity gates, diagnostics, owner-scoped restore and deliberate release requirements |
 | [Hosting verification gates](../project/decisions-and-open-questions.md#hosting-and-external-provider-verification) | Capabilities and evidence still required |
 | [Startup acceptance target](../delivery/documentation-and-github-plan.md#startup-acceptance-target) | Usable visit timing, concurrent visitors and truthful failure behavior |

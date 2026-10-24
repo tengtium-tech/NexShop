@@ -4,6 +4,17 @@ Version 0.1 | October 2026 | Status: specification in progress, not implementati
 
 References: DEC-006, DEC-008, DEC-020 through DEC-040, DEC-049, DEC-067, DEC-070, DEC-082, DEC-108, DEC-111, DEC-114 through DEC-118; PQA-022 through PQA-042, PQA-052, PQA-070, PQA-073, PQA-085, PQA-111, PQA-114, PQA-117 through PQA-121. Delivery task: [access and isolated-session behavior](https://github.com/tengtium-tech/NexShop/issues/2).
 
+## Purpose, areas and exclusions
+
+This document specifies two [business areas](domain-catalog.md): **Access and demonstration** and **Basket**.
+
+| Area | Responsible for | Does not control |
+| --- | --- | --- |
+| Access and demonstration | Customer and guest proof, staff identities and factors, role-based access, and the isolated visit lifecycle with its synthetic personas | Order money, stock or shipment facts. Signing in alone never changes an order. Purchase ownership is checked here but the purchase record belongs to Ordering |
+| Basket | Shopping intent, requested quantities and guest/account basket continuity, including the sign-in merge (WF-ACC-001, FR-ACC-016) | Stock holds, accepted prices or orders. A basket neither reserves stock nor freezes a price; checkout reviews current prices and availability under [checkout and payments](checkout-and-payments.md) |
+
+Out of scope here: catalog content ([catalog and inventory](catalog-and-inventory.md)), payment and refund authority ([cancellation and refunds](cancellation-and-refunds.md)), and notification delivery ([customer notifications](customer-notifications.md)).
+
 ## Product intent
 
 NexShop is a complete commerce product with normal customer and staff journeys. Optional pre-created demonstration identities make the product easy to explore, but do not replace registration, sign-in, account recovery, or guest checkout. The public portfolio deployment continues to use synthetic data and test operations under the shared budget and isolation requirements.
@@ -199,7 +210,7 @@ Every demonstration role is denied real staff invitations, global application se
 
 Demonstration access expires at the earlier of `last qualifying activity + 2 hours` and `workspace creation + 1 day`. Activity may extend the idle deadline but not the absolute deadline. A valid visit can resume its isolated data; an expired visit receives a fresh workspace. Expired access must not become valid again merely because another request arrives.
 
-Define what counts as qualifying visitor activity and how role views share the activity clock. Access expiry is distinct from physical deletion: specify how pending test payments, queued events, reconciliation, and stored records are settled or retired before cleanup. No immediate destructive cleanup behavior is selected by the access-lifetime decision.
+DEC-174 defines qualifying activity as intentional authorized navigation, search, basket or case actions and persona switching, excluding background polling, health checks and automatic retries. Define how role views share the activity clock. Access expiry is distinct from physical deletion: specify how pending test payments, queued events, reconciliation, and stored records are settled or retired before cleanup. No immediate destructive cleanup behavior is selected by the access-lifetime decision.
 
 ### Login-first recruiter entry
 
@@ -327,7 +338,41 @@ The following are planned acceptance cases, not executed tests:
 
 - **TV-ACC-052:** Normal staff enter through dedicated sign-in with required password/authenticator proof before accessing their role-scoped workspace. This is a planned case, not executed evidence.
 - **TV-ACC-053:** Operations and administrators use common task screens but administrator-only controls remain restricted, including different-identity refund approval and demo restrictions. Shared screens or public sample credentials cannot grant normal staff access. This is a planned case, not executed evidence.
+- **TV-ACC-054:** Editing a basket line to quantity three sets the requested total to three. Adding two of the same variant from a product page to a line of three gives five. The sign-in merge still adds guest and account quantities (DEC-192).
+- **TV-ACC-055:** After an accepted order the basket is cleared only when it is still at the revision the order was prepared from. A basket edited in the meantime is left intact, and a repeated or uncertain clearing request applies once (DEC-185).
+- **TV-ACC-056:** A lost response to a sign-in, email-proof, recovery-code or staff sign-in command, repeated with the same operation identity, returns the recorded outcome and never a consumed proof, a second code or a session credential (DEC-189).
+- **TV-ACC-057:** Purge and retirement keep minimal redacted financial, approval, ownership and reconciliation history for ninety days after safe resolution, and longer while a replay horizon or unresolved reference remains. Content and log clocks start at creation and polling never resets them (DEC-181).
+- **TV-ACC-058:** A normal customer account is retired only through an authenticated, owner-reviewed request that deactivates access and reviews protected purchase and financial references first. No inactivity rule and no erase operation exists (DEC-182).
+- **TV-ACC-059:** Signing out ends only the current session. The credential is refused afterwards, a repeat sign-out after revocation gets the normal not-signed-in answer, other sessions and the demonstration visit are untouched, and a staff or persona session ends the same way (DEC-196).
+- **TV-ACC-060:** Changing a password needs the current password. A wrong current password, an unchanged password or one that breaks the rule changes nothing. Success ends the account's other sessions and keeps the current one (DEC-196).
+- **TV-ACC-061:** A customer keeps at most five saved addresses and a sixth is refused. Saving, replacing or removing one never changes an accepted order's address, and another customer's saved address is reported as not found (DEC-196).
+- **TV-ACC-062:** Only an administrator can read the staff-access audit history. Operations and customers are denied, entries show actor, action, target and time and never a secret, code or proof, and the history cannot be edited (DEC-196).
+- **TV-ACC-063:** The store overview is administrator-only and its order counts and low-stock warnings agree with the owning services' records. When one owner is unavailable that part says so and the rest still shows (DEC-196).
+- **TV-ACC-064:** A retry after a lost staff activation response returns a redacted recorded outcome and no recovery codes. A staff member who lost the codes needs a different administrator to authorize factor recovery, and the codes are never shown twice (DEC-198).
+- **TV-ACC-065:** A product-page add reads the basket, computes the new total and submits it with the basket revision. A concurrent edit makes the submission conflict, and the shopper sees a renewed review instead of a silent overwrite (DEC-200).
+- **TV-ACC-066:** Signing out of a demonstration persona ends only the persona session. The visit, its visit grant and its data stay, the persona can no longer act, and selecting a persona again starts a new persona session (DEC-207).
+- **TV-ACC-067:** A saved address is changed or made the default only through a guarded update. A stale revision conflicts, making one address the default clears the previous default, removing the default leaves none until the customer picks one, and accepted orders never change (DEC-208).
+- **TV-ACC-068:** The store overview counts orders accepted today (UTC day) or in the last seven UTC days and reports their current state. Each order is in exactly one state, and the accepted value is the sum of accepted totals before any later cancellation or refund (DEC-211).
+- **TV-ACC-069:** Saving an address never sets the default, whether it is the first or the latest one saved. The default changes only when the customer chooses it, and with no default chosen checkout shows the saved addresses without a preselected one (DEC-212).
+
+## Confirmed normal-access limits (DEC-172)
+
+Normal customer and staff sign-in use the limits confirmed under DEC-172 and BR-063: six-digit single-use email proof valid ten minutes and bound to its purpose, five wrong attempts per code, resend limits, customer sessions of thirty minutes idle and twenty-four hours absolute, staff sessions of fifteen minutes idle and eight hours absolute, twenty-four-hour staff invitations, ten single-use recovery codes per set, progressive sign-in throttling with no indefinite lockout, and all sessions ended by a password reset. The full table is in [access and recovery limits](../business/remaining-business-policy-decision-batch.md#access-and-recovery-limits). These values are product choices, not security claims, and demonstration limits are unchanged.
+
+Last-administrator recovery is an owner procedure outside the application using separately held offline material. It records its reason, ends affected staff sessions and requires fresh enrollment, and it grants no refund, stock or customer-data override. Changed-email and already-linked-order guest cases remain OPEN-011.
 
 ## Next decisions
 
 Define code/session limits, invitation acceptance details, initial administrator setup, emergency identity checks and owner recovery, and remaining action permissions; account-linking edge cases and basket conflicts; exact sample scenarios/timestamps and initialization, guide steps/progress, session/persona linkage, qualifying activity, cleanup, and authenticator presentation. Two customers with separate purchase ownership, one operations/two administrators, initial labeled sample orders/cases, and guided plus free exploration are confirmed. Timing and technical safeguards remain design work; detailed fulfillment, returns, stock changes, and refund eligibility follow the commerce workflows. Keep concrete provider/framework choices on implementation branches.
+
+## Added capabilities (DEC-196)
+
+These requirements were added at the owner's request after a review found actor features that were never defined. The capability is Confirmed under DEC-196. The details marked Proposed are design choices for review, not decisions.
+
+| ID | Requirement |
+| --- | --- |
+| FR-ACC-050 | Let every signed-in actor (customer, guest-session visitor, operations, administrator and demonstration persona) end the current session. Ending a session never ends another session or the demonstration visit. A repeat after the credential is revoked gets the normal not-signed-in answer, which counts as signed out (DEC-206). A demonstration persona session is a grant separate from the visit grant, so signing out of a persona leaves the visit untouched (DEC-207). |
+| FR-ACC-051 | Let a signed-in customer change their password by giving the current password and a new one. Proposed details: the new password must differ and meet the password rule, the account's other sessions end and the current one stays. Staff change a password only through recovery. |
+| FR-ACC-052 | Let a customer keep saved delivery addresses with a label and a default, at most five (DEC-196). An address must be inside the supported region when used at checkout. A guarded update changes an address or the default, and removal is guarded the same way (DEC-208). Saving, updating or removing one never changes an accepted order (FR-CHK-030). A saved address is the default only when the customer chooses it; saving never sets the default automatically, even for the first or the latest address (DEC-212). |
+| FR-ACC-053 | Let an administrator read the staff-access audit history (invitations, activation, role changes, suspension, restoration and factor recovery), read-only and without secrets, codes or proof. Stock adjustment history is FR-INV-018, and refund decisions stay in the refund proposal lists. |
+| FR-ACC-054 | Give an administrator a store overview that composes owner reads: recent order counts, the pending work already in the queues and low-stock warnings. Each part states honestly when its owner is unavailable. Order counts use UTC acceptance-time cohorts and report current states (DEC-211). |

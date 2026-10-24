@@ -24,6 +24,9 @@ The customer and guest columns describe those access contexts only. Staff author
 | PERM-008 | Recover customer password | Account proof only | Recover own account | No staff-factor removal | No staff-factor removal | Code to stored account email; INT-008, FR-ACC-017. |
 | PERM-009 | Link guest orders | Not granted | Select eligible own matches after email verification | Not granted through this journey | Not granted through this journey | Explicit opt-in; linked order becomes account-only; INT-009, FR-ACC-009/021. |
 | PERM-010 | Merge/review baskets at sign-in | Supply own guest basket during sign-in | Own account basket | No additional grant | No additional grant | Save/reconcile once; no stock or price commitment; INT-010, BW-005. |
+| PERM-042 | Sign out | End own guest session | End own session | End own staff session | End own staff session | Ends the current session only; a persona ends its persona session and keeps the visit; INT-042, FR-ACC-050. |
+| PERM-043 | Change own password | Not granted | Change own password with the current password | Not through this journey; staff use recovery | Not through this journey; staff use recovery | Other sessions of the account end; INT-043, FR-ACC-051. |
+| PERM-044 | Manage saved delivery addresses | Not granted; enters an address at checkout | Own saved addresses, up to five | No additional grant | No additional grant | Accepted orders keep their own address; INT-044, FR-ACC-052. |
 
 Public shopping is available without staff authority; a staff persona using the staff workspace does not receive a separate customer identity by implication.
 
@@ -40,6 +43,8 @@ Public shopping is available without staff authority; a staff persona using the 
 | PERM-017 | Select/accept exchange quote | Eligible proved case | Eligible own case | Prepare permitted case work; quote authority detail open | Same | Customer acceptance does not replace stock/payment/refund gates; INT-017, BW-010. |
 | PERM-018 | Report non-delivery | Proved order within deadline | Own order within deadline | Investigation uses PERM-027 | Investigation uses PERM-027 | Report is not confirmed loss; INT-018, BW-011. |
 | PERM-019 | View updates/mute commerce email | Own proved guest order only (DEC-167) | Own account-wide setting (DEC-167) | No customer preference override established | No customer preference override established | Requested proof/recovery separate; pre-send check and no-backlog future resumption under DEC-168; INT-019, BW-013, OPEN-015. |
+| PERM-045 | View order receipt | Own proved order only | Own purchases | Scoped operational view only (PERM-014) | Scoped operational view only (PERM-014) | Test purchase, not a tax invoice; INT-045, FR-CHK-035. |
+| PERM-049 | Confirm receipt | Own proved order after delivery is recorded | Own purchases after delivery is recorded | Not granted | Not granted | Status step only; never changes a deadline; INT-049, FR-CHK-038, BR-083. |
 
 ## Staff-task authority
 
@@ -49,12 +54,13 @@ Public shopping is available without staff authority; a staff persona using the 
 | PERM-021 | Normal staff sign-in | Not without staff eligibility | Not without staff eligibility | Authenticate eligible identity | Authenticate eligible identity | Dedicated entry; password plus authenticator; INT-021, DEC-149. |
 | PERM-022 | Recover/replace staff factor | Not granted | Customer reset cannot remove it | Request recovery/use own recovery proof | Same; a different administrator may authorize controlled re-enrollment | Audit and controlled checks required; full procedure open; INT-022, FR-ACC-022/024. |
 | PERM-023 | Pack/fulfill/record shipment work | Not granted | View own progress only | Scoped permitted work | Scoped permitted work | Exact action/evidence/correction matrix open; no real delivery; INT-023, BW-007. |
-| PERM-024 | Decide post-packing cancellation | Request only | Request only | Unresolved | Unresolved | No role-name override; decision/procedure remains OPEN-001/005; INT-024. |
+| PERM-024 | Decide post-packing cancellation | Request only | Request only | Decide an eligible request before handover; initiate cancellation of an unfulfillable paid purchase; no financial approval | Same as operations | Recheck the authoritative phase at commitment; DEC-175, BR-066; no role-name override; refund approval stays with a different administrator; INT-024. |
 | PERM-025 | Authorize return/exchange and inspect | Request/view own case | Request/view own case | Authorize/record scoped inspection | Same | Policy eligibility and audit; no automatic refund/restock; INT-025, FR-ACC-027. |
 | PERM-026 | Resale check/restock received returns | Not granted | Not granted | Assess eligible goods; restock once | Same | Condition/saleability/quantity/identity audit; DEC-169 records failed units as non-saleable, with no disposal/repair; not general stock authority; INT-026, FR-INV-012/016. |
 | PERM-027 | Confirm loss/non-receipt/missing units | Report/view own case | Report/view own case | Evidence review and audited scoped finding | Same | DEC-170 permits scoped missing-unit findings/remedy handoff; finding does not authorize a refund; INT-027, FR-ACC-029, FR-SHP-019. |
 | PERM-028 | Prepare an ordinary refund proposal | Request eligible remedy only | Request eligible remedy only | Prepare scoped proposal | Prepare scoped proposal | Original eligible amounts and prior/pending adjustments; INT-028, FR-RFD-001. |
 | PERM-029 | Approve/reject and execute refund terms | View own outcome only | View own outcome only | Cannot authorize | Authorize only another identity's proposal | Verified system/provider execution follows approved terms; material change needs fresh approval; INT-029, FR-ACC-012. |
+| PERM-046 | Look up an order | Not granted | Not granted; own history is PERM-014 | Find by reference or exact email within scope | Find by reference or exact email within scope | Results mask the email; INT-046, FR-CHK-036. |
 
 Technical compensation is a separate system policy with narrowly defined eligibility, audit and duplicate protection under DEC-049/068/087. It is not a staff permission to bypass approval by choosing a technical-failure reason. No customer or staff screen may manufacture a successful payment/refund outcome.
 
@@ -67,7 +73,9 @@ Technical compensation is a separate system policy with narrowly defined eligibi
 | PERM-032 | General stock management | View public availability only | View public availability only | No general adjustment grant; PERM-026 is narrow | Ordinary stock receipts/corrections with reason/audit (DEC-157) | No bypass of reservations or double restocking; INT-032, OPEN-001/003; separate resale scope retained. |
 | PERM-033 | Manage promotion codes/rules | Apply one eligible code at checkout | Same | View applied discounts on scoped orders only | Create/change/activate/disable with audit | Supported rules/history only; DEC-164 preserves admitted eligibility and consumed-plus-held capacity; exact edit/admission contracts remain open; INT-033, FR-ACC-028. |
 | PERM-034 | Manage staff access | Invitee journey only | Invitee journey only | No management grant | Invite and manage other staff roles/suspension/restoration (DEC-158) | Real demo invitations disabled; no self role/suspension change or last-active-admin removal; owner recovery remains separate; INT-034, FR-ACC-020. |
-| PERM-035 | Last-administrator lockout recovery | No application grant | No application grant | No application grant | No self-authorized bypass | Separate deployment-owner procedure missing; no new dashboard role/screen; INT-035, FR-ACC-024. |
+| PERM-035 | Last-administrator lockout recovery | No application grant | No application grant | No application grant | No self-authorized bypass | Owner procedure outside the application under DEC-172 (offline material, recorded reason, ended sessions, fresh enrollment); no new dashboard role/screen and no refund, stock or customer-data override; INT-035, FR-ACC-024. |
+| PERM-047 | View store overview | Not granted | Not granted | No grant; uses the work queues | Order activity and low-stock warnings | Composed from owner reads; INT-047, FR-ACC-054, FR-INV-017. |
+| PERM-048 | View audit history | Not granted | Not granted | No grant | Read-only staff-access and stock adjustment history | No secrets, codes or proof; INT-048, FR-ACC-053, FR-INV-018. |
 
 ## Demonstration restrictions across all roles
 

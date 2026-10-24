@@ -92,7 +92,9 @@ Discount/tax cent allocation and percentage-target rounding follow DEC-159/160/1
 
 ## EDI conformance requirement
 
-DEC-140 / PQA-153 adds EDI conformance to the product baseline. DEC-143 / PQA-156 clarifies its scope: JSON is the service exchange format, while common business properties and meanings in the shared domain model must align with EDI. DEC-144 / PQA-157 selects **UBL 2.4 as the semantic reference for NexShop's shared commerce profile**. **FR-DAT-001 (clarified):** Map applicable commerce domain concepts to UBL 2.4 definitions and preserve those semantics across service exchanges. Standard selection is resolved; detailed mappings and constraints remain under OPEN-016. No conformance is established today.
+DEC-140 / PQA-153 adds EDI conformance to the product baseline. DEC-143 / PQA-156 clarifies its scope: JSON is the service exchange format, while common business properties and meanings in the shared domain model must align with EDI. DEC-144 / PQA-157 selects **UBL 2.4 as the semantic reference for NexShop's shared commerce profile**. The requirement is stated below as FR-DAT-001. No conformance is established today.
+
+**FR-DAT-001 (clarified):** Map applicable commerce domain concepts to UBL 2.4 definitions and preserve those semantics across service exchanges. Standard selection is resolved; detailed mappings and constraints remain under OPEN-016.
 
 The later shared data dictionary must identify applicable commerce fields and their UBL 2.4 mappings: business and line references, party/product identifiers, quantities and units, prices/currency, dates, shipment references and monetary components. Exact field names, required/optional constraints and validation follow the accepted domain design and applicable UBL definitions. A familiar database column name alone does not establish semantic conformance. This does not require storing records in EDI syntax.
 

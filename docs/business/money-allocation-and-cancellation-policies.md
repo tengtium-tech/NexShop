@@ -1,6 +1,6 @@
 # Money, promotion, exchange and cancellation policies
 
-Version 0.1 | October 2026 | Status: discount/tax rounding, exchange valuation, admitted promotion terms and protected cancellation confirmed under DEC-159 through DEC-164; remaining exception and contract work stays explicit.
+Version 0.1 | October 2026 | Status: discount/tax rounding, exchange valuation, admitted promotion terms and protected cancellation confirmed under DEC-159 through DEC-164; unit funding, per-payment refunds and repeat exchanges confirmed under DEC-177; remaining exception and contract work stays explicit.
 
 ## Accepted money and component history
 
@@ -50,7 +50,44 @@ Reviewed settlement = replacement item value + replacement item tax + customer-p
 | Same original credit; different same-product variant $30.00 plus $2.40 tax; customer pays $5 delivery plus $0.40 tax | Replacement total $37.80 less $43.20 credit; ordinary difference-refund proposal $5.40. Approval and completion remain separate. |
 | Same original credit; identical confirmed-fault replacement with store-covered delivery | Replacement item/tax equals the $43.20 credit; no extra payment or difference refund. Store delivery costs are not charged to the customer. |
 
-These examples cover one first exchange. Multiple payment-source execution and repeat-exchange valuation/lineage still require explicit contracts and any missing business policy; do not reuse the same original credit for another replacement or a full item refund. Late extra-payment compensation covers only that qualifying extra payment, leaving original returned-item credit separately accounted for.
+These examples cover one first exchange. Repeat exchanges and refunds across several payments follow the next two sections (DEC-177). Never reuse the same original credit for another replacement or a full item refund. Late extra-payment compensation covers only that qualifying extra payment, leaving original returned-item credit separately accounted for.
+
+## Unit funding and refund sources
+
+DEC-177 gives every purchased unit a funding record. A unit's accepted value is its net item amount plus its recorded illustrative tax, held in whole cents. The record lists the payments that funded that value, and the amounts sum exactly to it. A unit from an original purchase is funded by the order's payment, or by no payment when the order total was zero. A replacement unit is funded by the exchange credit and any extra payment, as below. Delivery components are recorded separately against the payment that paid them.
+
+**Credit.** An exchange credit equals the returned unit's accepted value (DEC-163) and carries that unit's funding sources in the same proportions. It is a valuation inside the exchange, never a balance.
+
+**Applying credit.** Apply the credit in this order: the replacement item and its tax, then customer-paid replacement delivery and its tax, then any remainder becomes the difference refund. Extra payment funds whatever the credit does not cover, in the same order. Each portion funded by credit is split across the credit's sources pro rata.
+
+**Refunds.** Any refund of a unit's value, whole or partial, is split pro rata across that unit's funding sources, and each portion returns to its own payment's original test method. A delivery refund goes to the payment that paid that delivery. Each portion is limited by that payment's remaining refundable capacity. Never move value to another payment, a caller-chosen destination or store credit. If one source's refund fails definitively, its portion stays unresolved for staff review.
+
+**Rounding.** Split a cent amount in proportion to the funded amounts, assign whole cents, then give leftover cents to the largest fractional remainders. Ties go to the oldest payment. The portions always sum exactly to the amount.
+
+**Delivery.** A delivery component, original or replacement, is retained or refunded under the existing delivery rules for the case, judged against the units that parcel delivered, and only once. A later claim on another unit never reopens a delivery component that was already retained or refunded.
+
+## Repeat exchanges
+
+A replacement unit is an ordinary purchased unit with its own accepted value, funding record, recorded delivery and reporting windows. It may be returned, exchanged again or reported as faulty under the same rules, windows and staff authority as an original unit, measured from the delivery of its own replacement parcel. There is no cap on how many times a unit lineage is exchanged. Each exchange needs its own eligible claim, passed inspection, accepted quote and stock admission, and a unit is never in two exchanges at once.
+
+The credit for a repeat exchange is the replacement unit's accepted value as recorded in its quote, not the first purchase's value. Identical variants retain that recorded value (DEC-163). No new or repeated promotion applies at any step. Return postage, fault policy, delivery responsibility, hold deadlines, late extra-payment recovery and narrow compensation work as for a first exchange, and compensation covers only the late extra payment concerned.
+
+## Worked examples for repeat exchanges and several payments
+
+Original purchase: variant A with a net item $40.00 and tax $3.20 (unit value $43.20), delivery $5.00 plus $0.40 tax, all paid by payment P0 ($48.60). Replacement variants are B ($50.00 plus $4.00 tax, $54.00) and C ($30.00 plus $2.40 tax, $32.40). Replacement delivery is $5.00 plus $0.40 tax, customer-paid for change of mind.
+
+| Step | Calculation | Result |
+| --- | --- | --- |
+| 1. Exchange A for B, change of mind | $54.00 + $5.40 delivery - $43.20 credit | Extra payment P1 of $16.20. Unit B ($54.00) is funded P0 $43.20 and P1 $10.80. B's delivery $5.40 is paid by P1 |
+| 2. Return B for a change-of-mind refund | Refund the unit value $54.00; delivery is retained | P0 $43.20 and P1 $10.80 return to their own payments. P0 keeps $5.40 and P1 keeps $5.40 as retained delivery |
+| 2 alternative. Exchange B for cheaper C | $32.40 + $5.40 delivery - $54.00 credit = -$16.20 | Difference refund proposal $16.20. The $54.00 credit is 80% P0 and 20% P1, so C ($32.40) is funded P0 $25.92 and P1 $6.48, C's delivery $5.40 is funded P0 $4.32 and P1 $1.08, and the refund is P0 $12.96 and P1 $3.24 |
+| 3. Return B for a confirmed fault | Unit value $54.00; store pays postage; B's parcel delivery is refunded only if every unit in that parcel qualifies | P0 $43.20 and P1 $10.80 for the unit, plus $5.40 delivery to P1. The original delivery was retained at step 1 and stays so |
+| 4. Fault replacement of A with identical A', store-covered delivery | Credit $43.20 equals replacement value $43.20; no delivery charge | No extra payment and no refund. A' is funded P0 $43.20. A later change-of-mind return of A' refunds $43.20 to P0 and retains the original delivery |
+| 5. Zero-total original (unit value $0.00), identical exchange | Credit $0.00 + customer delivery $5.40 | Extra payment $5.40 only. The replacement unit is still worth $0.00 with no funding source. Returning it creates no refund proposal and retains its delivery |
+| 6. Zero-total original, exchange to a $25.00 + $2.00 tax variant | $27.00 + $5.40 - $0.00 | Extra payment $32.40. The replacement unit ($27.00) is funded entirely by that payment, and returning it later refunds $27.00 to that payment |
+| 7. Rounding | A $4.00 difference refund on a $10.01 unit funded $6.67 and $3.34 | Exact shares $2.6653 and $1.3347 become $2.66 and $1.33, leaving one cent for the larger remainder: $2.67 and $1.33 |
+
+These are demonstration calculations, not tax advice. Planned checks cover exact sums, per-source capacity, no movement of value between payments, chained credits using the replacement unit's recorded value, and no invented refund for a zero-value unit.
 
 ## Promotion changes and admitted terms
 
@@ -74,6 +111,6 @@ A later verified payment must honor the protected cancellation intent rather tha
 
 ## Planned checks and remaining inputs
 
-Check exact cent sums, percentage half-cent rounding before distribution, fractional-remainder ties, per-unit partial adjustments, unchanged accepted history, separately retained delivery tax, zero-total orders and duplicate refund protection. Check the exchange examples, no new exchange code, distinct difference-refund approval, edit/disable during a valid hold, admitted-eligibility late recovery, exhausted current capacity and rejection of an invalid limit reduction. Check that an eligible cancellation remains protected through unknown payment, does not allow packing, never starts another charge and does not trigger automatic technical compensation. All are planned outcomes, not executed application tests.
+Check exact cent sums, percentage half-cent rounding before distribution, fractional-remainder ties, per-unit partial adjustments, unchanged accepted history, separately retained delivery tax, zero-total orders and duplicate refund protection. Check the exchange examples, no new exchange code, distinct difference-refund approval, edit/disable during a valid hold, admitted-eligibility late recovery, exhausted current capacity and rejection of an invalid limit reduction. Check that pro-rata splits sum exactly, that a refund never moves to another payment and that chained exchanges use the replacement unit's recorded value. Check that an eligible cancellation remains protected through unknown payment, does not allow packing, never starts another charge and does not trigger automatic technical compensation. All are planned outcomes, not executed application tests.
 
 The [business review register](business-review-and-open-decisions.md) now records the closed percentage-rounding, exchange-valuation and promotion-edit choices alongside remaining case/security/notification policies. Exact fields/types and executable calculation contracts follow business review; no API or database structure is selected here.

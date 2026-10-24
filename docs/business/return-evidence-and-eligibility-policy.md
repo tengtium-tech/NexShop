@@ -50,7 +50,7 @@ DEC-166 selects no discretionary exceptions in the first release. Enforce the co
 
 For example, a standard return submitted on day 31 is outside its request window, while a request submitted exactly at the deadline is within it. An authorized return handed over on time remains timely even if the carrier delivers it later. A faulty item is reviewed under the separate fault policy, not rejected solely because the fault makes it damaged. This separate policy is not a discretionary exception.
 
-This decision does not authorize editing delivery/submission/handover facts to achieve eligibility. A controlled procedure for genuine factual corrections, evidence disputes and audit consequences still needs specification. Keep those cases unresolved/reviewable rather than inventing an override, deleting history or treating an uncertain fact as proven.
+This decision does not authorize editing delivery/submission/handover facts to achieve eligibility. Genuine factual corrections follow the controlled procedure confirmed under DEC-171 and BR-062 (a different administrator, independent evidence, preserved history, never extending a deadline); it is the only permitted route. Wider evidence disputes still need specification. Keep those cases unresolved/reviewable rather than inventing an override, deleting history or treating an uncertain fact as proven.
 
 ## Screen and verification inputs
 

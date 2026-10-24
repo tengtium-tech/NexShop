@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nexshop:schemas:event-envelope",
+  "title": "Event envelope",
+  "description": "Common envelope of every event. Events carry facts, never secrets, proof codes or raw payment data. Delivery is at least once and consumers deduplicate on event_id.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_code",
+    "event_name",
+    "event_version",
+    "source_service",
+    "operation_id",
+    "record",
+    "occurred_at",
+    "visit_id",
+    "correlation_id",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "$ref": "common.json#/$defs/Identifier",
+      "description": "Unique identity of this event, used for deduplication."
+    },
+    "event_code": {
+      "type": "string",
+      "pattern": "^EVT-[A-Z]{3}-[0-9]{3}$",
+      "description": "Registered event identifier."
+    },
+    "event_name": {
+      "type": "string",
+      "description": "Event name."
+    },
+    "event_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Contract version of the payload."
+    },
+    "source_service": {
+      "type": "string",
+      "enum": [
+        "access",
+        "demonstration",
+        "catalog-and-discovery",
+        "inventory",
+        "basket",
+        "ordering-and-promotions",
+        "payments",
+        "fulfillment",
+        "after-sales",
+        "notifications"
+      ],
+      "description": "Publishing service."
+    },
+    "operation_id": {
+      "$ref": "common.json#/$defs/OperationId",
+      "description": "Operation that caused the event."
+    },
+    "record": {
+      "$ref": "common.json#/$defs/Revisioned",
+      "description": "Source record and the revision that produced the event."
+    },
+    "occurred_at": {
+      "$ref": "common.json#/$defs/Timestamp",
+      "description": "Instant in UTC when the fact was recorded. Later arrival does not make it current."
+    },
+    "visit_id": {
+      "oneOf": [
+        {
+          "$ref": "common.json#/$defs/Identifier"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Demonstration visit scope, null for normal operation."
+    },
+    "correlation_id": {
+      "$ref": "common.json#/$defs/Identifier",
+      "description": "Groups events of one customer journey."
+    },
+    "payload": {
+      "type": "object",
+      "description": "Event-specific payload described in the service event schema."
+    }
+  }
+}

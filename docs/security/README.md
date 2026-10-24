@@ -8,14 +8,16 @@ Apply customer ownership, staff-role boundaries and visitor isolation to every b
 
 | Record | Shared coverage |
 | --- | --- |
+| [Privacy and data lifecycle](privacy-and-data-lifecycle.md) | Proposed classification/retirement procedure; existing retention periods linked, remaining purge clocks and protected history OPEN |
+| [Demonstration threat model](threat-model.md) | Assets, trust boundaries and Planned abuse checks mapped to existing rules/permissions; additional request budgets Proposed |
 | [Architecture trust/security view](../architecture/security-and-trust-boundaries.md) | Threat/control map, service/provider/resource/visit boundaries, proof secrecy and restricted operational replay |
-| [Role-permission matrix](role-permission-matrix.md) | Forty-one action records separating view/request/preparation/authorization/execution, with scoped and unresolved authority |
+| [Role-permission matrix](role-permission-matrix.md) | Forty-nine action records separating view/request/preparation/authorization/execution, with scoped and unresolved authority |
 | [Identity and permissions](../domains/access-and-identity.md) | Guest proof, verified accounts, normal staff factors and distinct refund identities |
 | [Authorization in workflow specs](../workflows/journeys/README.md) | Action-specific access and data exposure |
 | [Review gates](../project/decisions-and-open-questions.md#open-product-decisions) | Remaining action permissions, proof/session and recovery details |
 
 ## Work still needed
 
-The permission matrix summarizes confirmed authority and explicitly retains unresolved action/lifecycle gates. Review the drafted architecture threat/trust and secret-handling controls; complete remaining action rules, concrete service authorization and numerical abuse/security parameters before the applicable implementation. No enforced security or production-security certification is implied by the written matrix.
+The permission matrix summarizes Confirmed authority and explicitly retains unresolved action/lifecycle gates. DEC-172 fixes normal-access limits; the threat model links to their canonical policy and proposes separate non-access abuse budgets. Review the model, concrete service authorization, callback adapters and remaining input/retention controls before applicable implementation. No enforced security or certification is implied.
 
 Use the [documentation structure](../project/documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.

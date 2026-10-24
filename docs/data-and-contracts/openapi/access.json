@@ -1,0 +1,4643 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NexShop Access",
+    "version": "0.1.0",
+    "description": "Customer accounts, purpose-bound proofs, guest-order grants, staff invitation, authentication, recovery and suspension, and the identities of demonstration personas. Operations and fields are Proposed contracts for review. They select no implementation technology. See the contract conventions.",
+    "x-status": "Proposed",
+    "x-service": "SVC-001"
+  },
+  "servers": [
+    {
+      "url": "/access/v1",
+      "description": "Path prefix only. Hosts and routing belong to the implementation branch."
+    }
+  ],
+  "tags": [
+    {
+      "name": "command",
+      "description": "Requests a change."
+    },
+    {
+      "name": "query",
+      "description": "Reads facts."
+    },
+    {
+      "name": "integration",
+      "description": "Receives external evidence."
+    }
+  ],
+  "paths": {
+    "/registrations": {
+      "post": {
+        "operationId": "RegisterCustomer",
+        "summary": "Create an unverified account. Browsing and sign-in work while unverified.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-001",
+        "x-kind": "command",
+        "x-callers": "Public",
+        "x-permission": "access.register_customer",
+        "x-matrix": [
+          "PERM-005"
+        ],
+        "x-rules": [
+          "BR-005"
+        ],
+        "x-source": "FR-ACC-003, FR-ACC-011",
+        "security": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-004"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrationRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/customer-sessions": {
+      "post": {
+        "operationId": "SignInCustomer",
+        "summary": "Email and password. Grants no staff access. A retry with the same Operation-Id returns the recorded outcome and never a session credential.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-002",
+        "x-kind": "command",
+        "x-callers": "Public",
+        "x-permission": "access.sign_in_customer",
+        "x-matrix": [
+          "PERM-006"
+        ],
+        "x-rules": [
+          "BR-005",
+          "BR-063",
+          "BR-074"
+        ],
+        "x-source": "FR-ACC-014",
+        "security": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayedOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-005"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-006"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomerSignInRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/email-proofs": {
+      "post": {
+        "operationId": "RequestEmailProof",
+        "summary": "Request a purpose-bound code. For a guest order the destination is only the stored order email. A retry with the same Operation-Id never sends or reveals a second code.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-003",
+        "x-kind": "command",
+        "x-callers": "Public, customer",
+        "x-permission": "access.request_email_proof",
+        "x-matrix": [
+          "PERM-007",
+          "PERM-013"
+        ],
+        "x-rules": [
+          "BR-006",
+          "BR-063",
+          "BR-074"
+        ],
+        "x-source": "FR-ACC-008, FR-ACC-017, FR-ACC-023",
+        "security": [],
+        "responses": {
+          "202": {
+            "description": "Accepted; the outcome is unresolved and must be reconciled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailProofAccepted"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayedOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-003"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailProofRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/email-proof-submissions": {
+      "post": {
+        "operationId": "SubmitEmailProof",
+        "summary": "Verify and consume a proof once. The grant is limited to its purpose. A retry with the same Operation-Id returns the recorded outcome and never a second grant.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-004",
+        "x-kind": "command",
+        "x-callers": "Public, customer",
+        "x-permission": "access.submit_email_proof",
+        "x-matrix": [
+          "PERM-007",
+          "PERM-008",
+          "PERM-013"
+        ],
+        "x-rules": [
+          "BR-006",
+          "BR-063",
+          "BR-074"
+        ],
+        "x-source": "FR-ACC-008, FR-ACC-023",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProofOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-001",
+              "ERR-ACC-002"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailProofSubmission"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/password-resets": {
+      "post": {
+        "operationId": "ResetPassword",
+        "summary": "Set a new password. All sessions of the account end. A staff authenticator requirement is unaffected.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-005",
+        "x-kind": "command",
+        "x-callers": "Holder of a recovery grant",
+        "x-permission": "access.reset_password",
+        "x-matrix": [
+          "PERM-008"
+        ],
+        "x-rules": [
+          "BR-007",
+          "BR-063"
+        ],
+        "x-source": "FR-ACC-017",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasswordResetResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-001"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordResetRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/authorization-lookups": {
+      "post": {
+        "operationId": "GetAuthorizationContext",
+        "summary": "Identity facts for the owning service's own checks.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-ACC-006",
+        "x-kind": "query",
+        "x-callers": "Service",
+        "x-permission": "access.get_authorization_context",
+        "x-matrix": [
+          "PERM-006"
+        ],
+        "x-rules": [
+          "BR-005",
+          "BR-010"
+        ],
+        "x-source": "FR-ACC-007",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorizationContext"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthorizationLookup"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/guest-grant-checks": {
+      "post": {
+        "operationId": "ValidateGuestOrderGrant",
+        "summary": "Check a guest grant against the order's current association version. A grant for a linked order is denied.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-ACC-007",
+        "x-kind": "query",
+        "x-callers": "Service (Ordering, Fulfillment, After-sales, Notifications)",
+        "x-permission": "access.validate_guest_order_grant",
+        "x-matrix": [
+          "PERM-013"
+        ],
+        "x-rules": [
+          "BR-006"
+        ],
+        "x-source": "FR-ACC-007, FR-ACC-021",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuestGrantCheck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuestGrantCheckRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff-invitations": {
+      "post": {
+        "operationId": "InviteStaff",
+        "summary": "Issue a scoped invitation with the selected role and audit. A demonstration persona cannot send one.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-008",
+        "x-kind": "command",
+        "x-callers": "Administrator",
+        "x-permission": "access.invite_staff",
+        "x-matrix": [
+          "PERM-034"
+        ],
+        "x-rules": [
+          "BR-007",
+          "BR-049"
+        ],
+        "x-source": "FR-ACC-020, FR-ACC-048",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invitation"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invitation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvitationRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff-activations": {
+      "post": {
+        "operationId": "ActivateStaff",
+        "summary": "Set a password and enroll an authenticator, then receive ten single-use recovery codes once. A retry with the same Operation-Id returns a redacted recorded outcome without the codes.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-009",
+        "x-kind": "command",
+        "x-callers": "Invitee",
+        "x-permission": "access.activate_staff",
+        "x-matrix": [
+          "PERM-020"
+        ],
+        "x-rules": [
+          "BR-007",
+          "BR-063",
+          "BR-080"
+        ],
+        "x-source": "FR-ACC-020, FR-ACC-022",
+        "security": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivationResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayedOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-008",
+              "ERR-ACC-001"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActivationRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff-sessions": {
+      "post": {
+        "operationId": "SignInStaff",
+        "summary": "Password plus authenticator. No staff work is available before both succeed. A retry with the same Operation-Id returns the recorded outcome and never a session credential.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-010",
+        "x-kind": "command",
+        "x-callers": "Staff",
+        "x-permission": "access.sign_in_staff",
+        "x-matrix": [
+          "PERM-021"
+        ],
+        "x-rules": [
+          "BR-007",
+          "BR-063",
+          "BR-074"
+        ],
+        "x-source": "FR-ACC-018",
+        "security": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayedOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-005"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-007"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-006"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StaffSignInRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recovery-code-uses": {
+      "post": {
+        "operationId": "UseRecoveryCode",
+        "summary": "Consume one recovery code. It never bypasses the password or the replacement of the lost factor. A retry with the same Operation-Id never consumes a second code.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-011",
+        "x-kind": "command",
+        "x-callers": "Staff",
+        "x-permission": "access.use_recovery_code",
+        "x-matrix": [
+          "PERM-022"
+        ],
+        "x-rules": [
+          "BR-007",
+          "BR-074"
+        ],
+        "x-source": "FR-ACC-022",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecoveryOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-005"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-011"
+            ]
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-006"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecoveryCodeUse"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/{staff_id}/factor-recoveries": {
+      "post": {
+        "operationId": "AuthorizeFactorRecovery",
+        "summary": "Controlled identity verification, then a new enrollment offer, with audit. A staff member cannot authorize their own recovery.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-012",
+        "x-kind": "command",
+        "x-callers": "A different administrator",
+        "x-permission": "access.authorize_factor_recovery",
+        "x-matrix": [
+          "PERM-022"
+        ],
+        "x-rules": [
+          "BR-007"
+        ],
+        "x-source": "FR-ACC-024",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FactorRecovery"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FactorRecovery"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-012",
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/staff_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FactorRecoveryRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/{staff_id}/role-changes": {
+      "post": {
+        "operationId": "ChangeStaffRole",
+        "summary": "Change another staff member's role with audit.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-013",
+        "x-kind": "command",
+        "x-callers": "Administrator",
+        "x-permission": "access.change_staff_role",
+        "x-matrix": [
+          "PERM-034"
+        ],
+        "x-rules": [
+          "BR-049"
+        ],
+        "x-source": "FR-ACC-048",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffMember"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-009",
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-010"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/staff_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleChangeRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/{staff_id}/suspension": {
+      "post": {
+        "operationId": "SuspendStaff",
+        "summary": "Remove staff authority and end that person's staff sessions. History is kept.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-014",
+        "x-kind": "command",
+        "x-callers": "Administrator",
+        "x-permission": "access.suspend_staff",
+        "x-matrix": [
+          "PERM-034"
+        ],
+        "x-rules": [
+          "BR-049",
+          "BR-066"
+        ],
+        "x-source": "FR-ACC-048, FR-ACC-049",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffMember"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-009",
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-010"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/staff_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuspensionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/{staff_id}/restoration": {
+      "post": {
+        "operationId": "RestoreStaff",
+        "summary": "Restore authority while keeping password and authenticator protection.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-015",
+        "x-kind": "command",
+        "x-callers": "Administrator",
+        "x-permission": "access.restore_staff",
+        "x-matrix": [
+          "PERM-034"
+        ],
+        "x-rules": [
+          "BR-049"
+        ],
+        "x-source": "FR-ACC-049",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffMember"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-009",
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/staff_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ]
+      }
+    },
+    "/staff": {
+      "get": {
+        "operationId": "ListStaff",
+        "summary": "Staff, roles and states.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-ACC-016",
+        "x-kind": "query",
+        "x-callers": "Administrator",
+        "x-permission": "access.list_staff",
+        "x-matrix": [
+          "PERM-034"
+        ],
+        "x-rules": [
+          "BR-049"
+        ],
+        "x-source": "PERM-034",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ]
+      }
+    },
+    "/staff-action-checks": {
+      "post": {
+        "operationId": "ValidateStaffAction",
+        "summary": "Confirm an active staff identity with a role that permits the action at this moment.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-ACC-017",
+        "x-kind": "query",
+        "x-callers": "Service",
+        "x-permission": "access.validate_staff_action",
+        "x-matrix": [
+          "PERM-021"
+        ],
+        "x-rules": [
+          "BR-008",
+          "BR-049"
+        ],
+        "x-source": "FR-ACC-005, FR-ACC-012",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffActionCheck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StaffActionCheckRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/visits/{visit_id}/personas": {
+      "post": {
+        "operationId": "BindVisitPersonas",
+        "summary": "Create or reconcile the visit's two customers, one operations and two administrator identities. Safe to repeat.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-018",
+        "x-kind": "command",
+        "x-callers": "Service (Demonstration)",
+        "x-permission": "access.bind_visit_personas",
+        "x-matrix": [
+          "PERM-036"
+        ],
+        "x-rules": [
+          "BR-009",
+          "BR-010"
+        ],
+        "x-source": "FR-ACC-030, FR-ACC-034",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitPersonas"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitPersonas"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-008",
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/visit_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisitPersonasRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/visits/{visit_id}/personas-retirement": {
+      "post": {
+        "operationId": "RetireVisitPersonas",
+        "summary": "Revoke the visit's persona identities and sessions.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-019",
+        "x-kind": "command",
+        "x-callers": "Service (Demonstration)",
+        "x-permission": "access.retire_visit_personas",
+        "x-matrix": [
+          "PERM-040"
+        ],
+        "x-rules": [
+          "BR-011",
+          "BR-065"
+        ],
+        "x-source": "FR-ACC-025",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitScopeResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/visit_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisitScopeRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sessions/current": {
+      "delete": {
+        "operationId": "SignOut",
+        "summary": "End the current session only. A repeat after the credential is revoked gets the normal not-signed-in answer, which the client treats as signed out (DEC-206). A demonstration persona session is a grant separate from the visit grant, and ending it leaves the visit and its visit grant untouched (DEC-207).",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-020",
+        "x-kind": "command",
+        "x-callers": "Any signed-in actor",
+        "x-permission": "access.sign_out",
+        "x-matrix": [
+          "PERM-042"
+        ],
+        "x-rules": [
+          "BR-063"
+        ],
+        "x-source": "FR-ACC-050",
+        "security": [
+          {
+            "visitorAuth": []
+          },
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignOutResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        }
+      }
+    },
+    "/password-changes": {
+      "post": {
+        "operationId": "ChangePassword",
+        "summary": "Requires the current password. Ends the account's other sessions and keeps the current one.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-021",
+        "x-kind": "command",
+        "x-callers": "Customer",
+        "x-permission": "access.change_password",
+        "x-matrix": [
+          "PERM-043"
+        ],
+        "x-rules": [
+          "BR-005",
+          "BR-063"
+        ],
+        "x-source": "FR-ACC-051",
+        "security": [
+          {
+            "visitorAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasswordChangeResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-005",
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-014"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordChangeRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/saved-addresses": {
+      "get": {
+        "operationId": "ListSavedAddresses",
+        "summary": "The customer's own saved addresses.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-ACC-022",
+        "x-kind": "query",
+        "x-callers": "Customer",
+        "x-permission": "access.list_saved_addresses",
+        "x-matrix": [
+          "PERM-044"
+        ],
+        "x-rules": [
+          "BR-010"
+        ],
+        "x-source": "FR-ACC-052",
+        "security": [
+          {
+            "visitorAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedAddressList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        }
+      },
+      "post": {
+        "operationId": "SaveAddress",
+        "summary": "Save an address, at most five. Saving never sets the default by itself; only the customer's choice does (DEC-212). Eligibility is rechecked at checkout and an accepted order is never changed.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-023",
+        "x-kind": "command",
+        "x-callers": "Customer",
+        "x-permission": "access.save_address",
+        "x-matrix": [
+          "PERM-044"
+        ],
+        "x-rules": [
+          "BR-010",
+          "BR-025"
+        ],
+        "x-source": "FR-ACC-052",
+        "security": [
+          {
+            "visitorAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedAddress"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedAddress"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-013"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAddressRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/saved-addresses/{address_id}": {
+      "delete": {
+        "operationId": "RemoveSavedAddress",
+        "summary": "Remove one of the customer's saved addresses against its revision. If it was the default, no address is the default until the customer picks one. Accepted orders keep their own address.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-024",
+        "x-kind": "command",
+        "x-callers": "Customer",
+        "x-permission": "access.remove_saved_address",
+        "x-matrix": [
+          "PERM-044"
+        ],
+        "x-rules": [
+          "BR-010"
+        ],
+        "x-source": "FR-ACC-052",
+        "security": [
+          {
+            "visitorAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedAddressRemoval"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005",
+              "ERR-CMN-006"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/address_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "UpdateSavedAddress",
+        "summary": "Change a saved address or make it the default, against its revision. Eligibility is rechecked at checkout and an accepted order is never changed (DEC-208).",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-ACC-026",
+        "x-kind": "command",
+        "x-callers": "Customer",
+        "x-permission": "access.update_saved_address",
+        "x-matrix": [
+          "PERM-044"
+        ],
+        "x-rules": [
+          "BR-010",
+          "BR-025"
+        ],
+        "x-source": "FR-ACC-052",
+        "security": [
+          {
+            "visitorAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedAddress"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005",
+              "ERR-CMN-006"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/address_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAddressRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff-audit-history": {
+      "get": {
+        "operationId": "ListStaffAuditHistory",
+        "summary": "Read-only history of staff-access actions: invitations, activation, role changes, suspension, restoration and factor recovery.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-ACC-025",
+        "x-kind": "query",
+        "x-callers": "Administrator",
+        "x-permission": "access.list_staff_audit_history",
+        "x-matrix": [
+          "PERM-048"
+        ],
+        "x-rules": [
+          "BR-008"
+        ],
+        "x-source": "FR-ACC-053",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditEntryPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "serviceAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Calling workload identity with the original actor and visit delegated. Forwarding headers alone are never trusted."
+      },
+      "staffAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Normal staff access after password and authenticator, or a demonstration staff persona of the current visit."
+      },
+      "visitorAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Guest or customer access token. In a demonstration visit it carries subject, role and visit. For a normal account the visit claim is null and the visit checks do not apply. The token format is owned by the implementation branch."
+      }
+    },
+    "parameters": {
+      "address_id": {
+        "name": "address_id",
+        "in": "path",
+        "required": true,
+        "description": "Saved address identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
+        }
+      },
+      "cursor": {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "description": "Cursor from the previous page.",
+        "schema": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "limit": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "description": "Page size, 1 to 100, default 20.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        }
+      },
+      "staff_id": {
+        "name": "staff_id",
+        "in": "path",
+        "required": true,
+        "description": "Staff account identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
+        }
+      },
+      "visit_id": {
+        "name": "visit_id",
+        "in": "path",
+        "required": true,
+        "description": "Demonstration visit identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
+        }
+      },
+      "OperationIdHeader": {
+        "name": "Operation-Id",
+        "in": "header",
+        "required": true,
+        "description": "Caller-chosen identity of this logical operation. Repeating it returns the recorded outcome; reusing it with different terms is refused.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/OperationId"
+        }
+      },
+      "IfMatchHeader": {
+        "name": "If-Match",
+        "in": "header",
+        "required": true,
+        "description": "Revision the caller expects. A stale revision returns a conflict.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        }
+      }
+    },
+    "schemas": {
+      "RegistrationRequest": {
+        "type": "object",
+        "description": "Register a normal customer account. It starts unverified.",
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 120,
+            "description": "Email address."
+          },
+          "password": {
+            "type": "string",
+            "description": "Password. Never stored in clear and never logged.",
+            "minLength": 8,
+            "maxLength": 128,
+            "writeOnly": true
+          },
+          "display_name": {
+            "type": "string",
+            "description": "Name shown in the store.",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "display_name"
+        ]
+      },
+      "Account": {
+        "type": "object",
+        "description": "A customer account.",
+        "additionalProperties": false,
+        "properties": {
+          "account_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Account identifier.",
+            "x-ubl": "cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 120,
+            "description": "Email address.",
+            "x-ubl": "cac:Party/cac:Contact/cbc:ElectronicMail"
+          },
+          "email_verified": {
+            "type": "boolean",
+            "description": "True after the account email was verified."
+          },
+          "created_at": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "Creation instant."
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Account revision."
+          }
+        },
+        "required": [
+          "account_id",
+          "email",
+          "email_verified",
+          "created_at",
+          "outcome",
+          "revision"
+        ]
+      },
+      "CustomerSignInRequest": {
+        "type": "object",
+        "description": "Email and password sign-in.",
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 120,
+            "description": "Email address."
+          },
+          "password": {
+            "type": "string",
+            "description": "Password. Never stored in clear and never logged.",
+            "minLength": 8,
+            "maxLength": 128,
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "StaffSignInRequest": {
+        "type": "object",
+        "description": "Password plus authenticator code. Both are required before any staff work is available.",
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 120,
+            "description": "Email address."
+          },
+          "password": {
+            "type": "string",
+            "description": "Password. Never stored in clear and never logged.",
+            "minLength": 8,
+            "maxLength": 128,
+            "writeOnly": true
+          },
+          "authenticator_code": {
+            "type": "string",
+            "description": "Six-digit authenticator code. Its acceptance window belongs to the branch security profile (DEC-190); the email-proof lifetime does not define it.",
+            "pattern": "^[0-9]{6}$"
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "authenticator_code"
+        ]
+      },
+      "Session": {
+        "type": "object",
+        "description": "An authenticated session with its idle and absolute limits.",
+        "additionalProperties": false,
+        "properties": {
+          "session_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Session identifier."
+          },
+          "subject_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Account or staff identifier."
+          },
+          "role": {
+            "type": "string",
+            "description": "Role of the subject.",
+            "enum": [
+              "customer",
+              "operations",
+              "administrator"
+            ]
+          },
+          "access_token": {
+            "type": "string",
+            "description": "Bearer token for later calls. Confidential: shown once, never logged or published.",
+            "x-confidential": true
+          },
+          "idle_expires_at": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "Instant after which inactivity ends the session."
+          },
+          "absolute_expires_at": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "Instant after which the session ends regardless of activity."
+          },
+          "visit_id": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/Identifier",
+                "description": "Visit."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Visit of a demonstration persona, null for normal sign-in."
+          }
+        },
+        "required": [
+          "session_id",
+          "subject_id",
+          "role",
+          "access_token",
+          "idle_expires_at",
+          "absolute_expires_at",
+          "visit_id"
+        ]
+      },
+      "EmailProofRequest": {
+        "type": "object",
+        "description": "Request a purpose-bound proof. The response never reveals whether the email or order exists.",
+        "additionalProperties": false,
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "description": "What the proof is for.",
+            "enum": [
+              "account_verification",
+              "password_recovery",
+              "guest_order_access"
+            ]
+          },
+          "email": {
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "email",
+                "maxLength": 120,
+                "description": "Email address."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Account email for account purposes, null for a guest order."
+          },
+          "order_reference": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/OrderReference",
+                "description": "Order reference."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Order reference for a guest order, null otherwise. The code goes only to the stored order email."
+          }
+        },
+        "required": [
+          "purpose",
+          "email",
+          "order_reference"
+        ]
+      },
+      "EmailProofAccepted": {
+        "type": "object",
+        "description": "Generic acknowledgement of a proof request.",
+        "additionalProperties": false,
+        "properties": {
+          "accepted": {
+            "type": "boolean",
+            "description": "Always true when the request was well formed.",
+            "const": true
+          },
+          "resend_available_at": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "Earliest instant for another request, at least sixty seconds ahead."
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "accepted",
+          "resend_available_at",
+          "outcome"
+        ]
+      },
+      "EmailProofSubmission": {
+        "type": "object",
+        "description": "Submit a proof for its purpose.",
+        "additionalProperties": false,
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "description": "What the proof is for.",
+            "enum": [
+              "account_verification",
+              "password_recovery",
+              "guest_order_access"
+            ]
+          },
+          "email": {
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "email",
+                "maxLength": 120,
+                "description": "Email address."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Account email for account purposes, null for a guest order."
+          },
+          "order_reference": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/OrderReference",
+                "description": "Order reference."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Order reference for a guest order, null otherwise."
+          },
+          "code": {
+            "type": "string",
+            "description": "Six-digit single-use code, valid for ten minutes.",
+            "pattern": "^[0-9]{6}$"
+          }
+        },
+        "required": [
+          "purpose",
+          "email",
+          "order_reference",
+          "code"
+        ]
+      },
+      "ReplayedOutcome": {
+        "type": "object",
+        "description": "Recorded outcome of a repeated command that carries a secret. It never repeats a consumed proof, a recovery result or a session credential (BR-074).",
+        "additionalProperties": false,
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "description": "Outcome class of a repeat.",
+            "enum": [
+              "AlreadyApplied"
+            ]
+          },
+          "next_step": {
+            "type": "string",
+            "description": "What the caller does next. A staff member who lost their recovery codes asks a different administrator for factor recovery.",
+            "enum": [
+              "sign_in_again",
+              "request_new_code",
+              "request_factor_recovery"
+            ]
+          },
+          "recorded_at": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "When the original command was recorded."
+          }
+        },
+        "required": [
+          "outcome",
+          "next_step",
+          "recorded_at"
+        ]
+      },
+      "ProofOutcome": {
+        "description": "Either the proof result or, for a repeat, the recorded outcome without a second grant.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ProofResult",
+            "description": "Proof result."
+          },
+          {
+            "$ref": "#/components/schemas/ReplayedOutcome",
+            "description": "Recorded outcome of a repeat."
+          }
+        ]
+      },
+      "RecoveryOutcome": {
+        "description": "Either the recovery result or, for a repeat, the recorded outcome without consuming a second code.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/RecoveryCodeResult",
+            "description": "Recovery result."
+          },
+          {
+            "$ref": "#/components/schemas/ReplayedOutcome",
+            "description": "Recorded outcome of a repeat."
+          }
+        ]
+      },
+      "ProofResult": {
+        "type": "object",
+        "description": "Result of a proof. The grant is limited to its purpose.",
+        "additionalProperties": false,
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "description": "What the proof was for.",
+            "enum": [
+              "account_verification",
+              "password_recovery",
+              "guest_order_access"
+            ]
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "True when the proof was valid and has now been consumed."
+          },
+          "grant_id": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/Identifier",
+                "description": "Grant."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Identifier of a guest-order or password-reset grant, null for account verification."
+          },
+          "grant_token": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Bearer grant for the stated purpose only. Confidential: shown once, never logged or published.",
+            "x-confidential": true
+          },
+          "grant_expires_at": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/Timestamp",
+                "description": "Grant expiry."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the grant ends, null when none was issued."
+          },
+          "order_id": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/Identifier",
+                "description": "Order."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Order a guest grant opens, null otherwise."
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "purpose",
+          "verified",
+          "grant_id",
+          "grant_token",
+          "grant_expires_at",
+          "order_id",
+          "outcome"
+        ]
+      },
+      "PasswordResetRequest": {
+        "type": "object",
+        "description": "Reset a password with a recovery grant.",
+        "additionalProperties": false,
+        "properties": {
+          "grant_token": {
+            "type": "string",
+            "description": "Recovery grant from a valid proof. Confidential: shown once, never logged or published.",
+            "x-confidential": true
+          },
+          "new_password": {
+            "type": "string",
+            "description": "Password. Never stored in clear and never logged.",
+            "minLength": 8,
+            "maxLength": 128,
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "grant_token",
+          "new_password"
+        ]
+      },
+      "PasswordResetResult": {
+        "type": "object",
+        "description": "Result of a reset. All sessions of the account end (DEC-172).",
+        "additionalProperties": false,
+        "properties": {
+          "sessions_ended": {
+            "type": "boolean",
+            "description": "Always true after a successful reset.",
+            "const": true
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "sessions_ended",
+          "outcome"
+        ]
+      },
+      "AuthorizationLookup": {
+        "type": "object",
+        "description": "Whose context to resolve.",
+        "additionalProperties": false,
+        "properties": {
+          "subject_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Account, staff or persona identifier."
+          },
+          "visit_id": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/Identifier",
+                "description": "Visit."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Visit to scope the lookup, null for normal operation."
+          }
+        },
+        "required": [
+          "subject_id",
+          "visit_id"
+        ]
+      },
+      "AuthorizationContext": {
+        "type": "object",
+        "description": "Identity facts for an owning service's own checks. It grants nothing by itself.",
+        "additionalProperties": false,
+        "properties": {
+          "subject_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Subject."
+          },
+          "role": {
+            "type": "string",
+            "description": "Role.",
+            "enum": [
+              "guest",
+              "customer",
+              "operations",
+              "administrator"
+            ]
+          },
+          "email_verified": {
+            "type": "boolean",
+            "description": "Account email verification state."
+          },
+          "staff_state": {
+            "oneOf": [
+              {
+                "type": "string",
+                "description": "Staff access state.",
+                "enum": [
+                  "invited",
+                  "active",
+                  "suspended"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Staff state, null for a customer."
+          },
+          "visit_id": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/Identifier",
+                "description": "Visit."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Visit of the persona, null otherwise."
+          },
+          "persona_id": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/Identifier",
+                "description": "Persona."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Persona, null for normal identities."
+          }
+        },
+        "required": [
+          "subject_id",
+          "role",
+          "email_verified",
+          "staff_state",
+          "visit_id",
+          "persona_id"
+        ]
+      },
+      "GuestGrantCheckRequest": {
+        "type": "object",
+        "description": "Check a guest grant for an order.",
+        "additionalProperties": false,
+        "properties": {
+          "grant_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Guest grant."
+          },
+          "order_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Order."
+          }
+        },
+        "required": [
+          "grant_id",
+          "order_id"
+        ]
+      },
+      "GuestGrantCheck": {
+        "type": "object",
+        "description": "Current decision, using the order's association version from Ordering.",
+        "additionalProperties": false,
+        "properties": {
+          "allowed": {
+            "type": "boolean",
+            "description": "False when the order is linked or the grant is stale."
+          },
+          "association_version": {
+            "type": "integer",
+            "description": "Association version used for the decision.",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "allowed",
+          "association_version"
+        ]
+      },
+      "InvitationRequest": {
+        "type": "object",
+        "description": "Invite a staff member with a role.",
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 120,
+            "description": "Email address."
+          },
+          "role": {
+            "type": "string",
+            "description": "Selected role.",
+            "enum": [
+              "operations",
+              "administrator"
+            ]
+          }
+        },
+        "required": [
+          "email",
+          "role"
+        ]
+      },
+      "Invitation": {
+        "type": "object",
+        "description": "A staff invitation. The code goes out only through the confidential delivery path.",
+        "additionalProperties": false,
+        "properties": {
+          "invitation_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Invitation identifier."
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 120,
+            "description": "Email address."
+          },
+          "role": {
+            "type": "string",
+            "description": "Selected role.",
+            "enum": [
+              "operations",
+              "administrator"
+            ]
+          },
+          "expires_at": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "Twenty-four hours after issue."
+          },
+          "status": {
+            "type": "string",
+            "description": "Status.",
+            "enum": [
+              "issued",
+              "accepted",
+              "expired",
+              "replaced",
+              "revoked"
+            ]
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Revision."
+          }
+        },
+        "required": [
+          "invitation_id",
+          "email",
+          "role",
+          "expires_at",
+          "status",
+          "outcome",
+          "revision"
+        ]
+      },
+      "ActivationRequest": {
+        "type": "object",
+        "description": "Accept an invitation: set a password and prove the authenticator.",
+        "additionalProperties": false,
+        "properties": {
+          "invitation_code": {
+            "type": "string",
+            "description": "Code from the invitation. Confidential: shown once, never logged or published.",
+            "x-confidential": true
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 120,
+            "description": "Email address."
+          },
+          "password": {
+            "type": "string",
+            "description": "Password. Never stored in clear and never logged.",
+            "minLength": 8,
+            "maxLength": 128,
+            "writeOnly": true
+          },
+          "authenticator_code": {
+            "type": "string",
+            "description": "Six-digit authenticator code. Its acceptance window belongs to the branch security profile (DEC-190); the email-proof lifetime does not define it.",
+            "pattern": "^[0-9]{6}$"
+          }
+        },
+        "required": [
+          "invitation_code",
+          "email",
+          "password",
+          "authenticator_code"
+        ]
+      },
+      "ActivationResult": {
+        "type": "object",
+        "description": "Staff access is active. Recovery codes are shown once.",
+        "additionalProperties": false,
+        "properties": {
+          "staff_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Staff identifier."
+          },
+          "role": {
+            "type": "string",
+            "description": "Role.",
+            "enum": [
+              "operations",
+              "administrator"
+            ]
+          },
+          "recovery_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "One single-use recovery code."
+            },
+            "minItems": 10,
+            "maxItems": 10,
+            "description": "Ten single-use recovery codes. Confidential: shown once, never logged or published.",
+            "x-confidential": true
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "staff_id",
+          "role",
+          "recovery_codes",
+          "outcome"
+        ]
+      },
+      "RecoveryCodeUse": {
+        "type": "object",
+        "description": "Use a recovery code. It does not replace the password.",
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 120,
+            "description": "Email address."
+          },
+          "password": {
+            "type": "string",
+            "description": "Password. Never stored in clear and never logged.",
+            "minLength": 8,
+            "maxLength": 128,
+            "writeOnly": true
+          },
+          "recovery_code": {
+            "type": "string",
+            "description": "Single-use recovery code.",
+            "minLength": 6,
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "recovery_code"
+        ]
+      },
+      "RecoveryCodeResult": {
+        "type": "object",
+        "description": "A recovery code was consumed. Fresh enrollment is required.",
+        "additionalProperties": false,
+        "properties": {
+          "re_enrollment_required": {
+            "type": "boolean",
+            "description": "Always true.",
+            "const": true
+          },
+          "enrollment_token": {
+            "type": "string",
+            "description": "Token for enrolling a new authenticator. Confidential: shown once, never logged or published.",
+            "x-confidential": true
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "re_enrollment_required",
+          "enrollment_token",
+          "outcome"
+        ]
+      },
+      "FactorRecoveryRequest": {
+        "type": "object",
+        "description": "A different administrator authorizes new enrollment after identity checks.",
+        "additionalProperties": false,
+        "properties": {
+          "identity_checks": {
+            "type": "array",
+            "description": "Identity checks performed, recorded without secrets.",
+            "items": {
+              "type": "string",
+              "description": "Check performed.",
+              "maxLength": 120
+            },
+            "minItems": 1
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why the factor was lost.",
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "identity_checks",
+          "reason"
+        ]
+      },
+      "FactorRecovery": {
+        "type": "object",
+        "description": "Authorized factor recovery.",
+        "additionalProperties": false,
+        "properties": {
+          "staff_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Staff member."
+          },
+          "authorized_by": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Authorizing administrator."
+          },
+          "enrollment_expires_at": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "When the new enrollment offer ends."
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "staff_id",
+          "authorized_by",
+          "enrollment_expires_at",
+          "outcome"
+        ]
+      },
+      "RoleChangeRequest": {
+        "type": "object",
+        "description": "New role for another staff member.",
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "type": "string",
+            "description": "New role.",
+            "enum": [
+              "operations",
+              "administrator"
+            ]
+          }
+        },
+        "required": [
+          "role"
+        ]
+      },
+      "SuspensionRequest": {
+        "type": "object",
+        "description": "Suspend another staff member.",
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Recorded reason.",
+            "minLength": 3,
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "StaffMember": {
+        "type": "object",
+        "description": "A staff identity.",
+        "additionalProperties": false,
+        "properties": {
+          "staff_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Staff identifier."
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 120,
+            "description": "Email address."
+          },
+          "role": {
+            "type": "string",
+            "description": "Role.",
+            "enum": [
+              "operations",
+              "administrator"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "description": "Access state.",
+            "enum": [
+              "invited",
+              "active",
+              "suspended"
+            ]
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Staff revision."
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "staff_id",
+          "email",
+          "role",
+          "state",
+          "revision",
+          "outcome"
+        ]
+      },
+      "StaffPage": {
+        "type": "object",
+        "description": "A page of staff.",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "Staff.",
+            "items": {
+              "$ref": "#/components/schemas/StaffMember",
+              "description": "Staff member."
+            }
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "Cursor for the next page, empty at the end."
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ]
+      },
+      "StaffActionCheckRequest": {
+        "type": "object",
+        "description": "Ask whether a staff identity may perform an action now.",
+        "additionalProperties": false,
+        "properties": {
+          "staff_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Staff identity."
+          },
+          "permission": {
+            "type": "string",
+            "description": "Permission code from the permission catalog.",
+            "pattern": "^[a-z]+\\.[a-z_]+$"
+          }
+        },
+        "required": [
+          "staff_id",
+          "permission"
+        ]
+      },
+      "StaffActionCheck": {
+        "type": "object",
+        "description": "Current decision. Owners call this at consequential actions and do not trust a cached role.",
+        "additionalProperties": false,
+        "properties": {
+          "allowed": {
+            "type": "boolean",
+            "description": "True when the identity is active with a role that permits the action."
+          },
+          "role": {
+            "type": "string",
+            "description": "Current role.",
+            "enum": [
+              "operations",
+              "administrator"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "description": "Current state.",
+            "enum": [
+              "invited",
+              "active",
+              "suspended"
+            ]
+          }
+        },
+        "required": [
+          "allowed",
+          "role",
+          "state"
+        ]
+      },
+      "VisitPersonasRequest": {
+        "type": "object",
+        "description": "Bind the visit's synthetic identities.",
+        "additionalProperties": false,
+        "properties": {
+          "scenario_pack": {
+            "type": "string",
+            "description": "Scenario pack identifier.",
+            "pattern": "^sample-v[0-9]+$"
+          }
+        },
+        "required": [
+          "scenario_pack"
+        ]
+      },
+      "VisitPersonas": {
+        "type": "object",
+        "description": "The five synthetic identities of a visit.",
+        "additionalProperties": false,
+        "properties": {
+          "visit_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Visit."
+          },
+          "personas": {
+            "type": "array",
+            "description": "Two customers, one operations and two administrators.",
+            "items": {
+              "type": "object",
+              "description": "A persona.",
+              "additionalProperties": false,
+              "properties": {
+                "persona_id": {
+                  "$ref": "../schemas/common.json#/$defs/Identifier",
+                  "description": "Persona identifier."
+                },
+                "role": {
+                  "type": "string",
+                  "description": "Role.",
+                  "enum": [
+                    "customer",
+                    "operations",
+                    "administrator"
+                  ]
+                },
+                "display_name": {
+                  "type": "string",
+                  "description": "Display name."
+                },
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "maxLength": 120,
+                  "description": "Email address."
+                }
+              },
+              "required": [
+                "persona_id",
+                "role",
+                "display_name",
+                "email"
+              ]
+            },
+            "minItems": 5,
+            "maxItems": 5
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "visit_id",
+          "personas",
+          "outcome"
+        ]
+      },
+      "VisitScopeRequest": {
+        "type": "object",
+        "description": "Initialize or retire this service's records for one visit.",
+        "additionalProperties": false,
+        "properties": {
+          "scenario_pack": {
+            "type": "string",
+            "description": "Scenario pack identifier.",
+            "pattern": "^sample-v[0-9]+$"
+          }
+        },
+        "required": [
+          "scenario_pack"
+        ]
+      },
+      "VisitScopeResult": {
+        "type": "object",
+        "description": "Result of a visit-scope operation.",
+        "additionalProperties": false,
+        "properties": {
+          "visit_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Visit identifier."
+          },
+          "state": {
+            "type": "string",
+            "description": "State of this service's records for the visit.",
+            "enum": [
+              "initialized",
+              "already_initialized",
+              "retired",
+              "already_retired"
+            ]
+          },
+          "records": {
+            "type": "integer",
+            "description": "Records created or retired.",
+            "minimum": 0
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "visit_id",
+          "state",
+          "records",
+          "outcome"
+        ]
+      },
+      "SignOutResult": {
+        "type": "object",
+        "description": "Result of ending the current session.",
+        "additionalProperties": false,
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "description": "Outcome class.",
+            "enum": [
+              "Applied"
+            ]
+          },
+          "ended_at": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "When the session ended."
+          }
+        },
+        "required": [
+          "outcome",
+          "ended_at"
+        ]
+      },
+      "PasswordChangeRequest": {
+        "type": "object",
+        "description": "Change the signed-in customer's password. Other sessions of the account end.",
+        "additionalProperties": false,
+        "properties": {
+          "current_password": {
+            "type": "string",
+            "description": "Password. Never stored in clear and never logged.",
+            "minLength": 8,
+            "maxLength": 128,
+            "writeOnly": true
+          },
+          "new_password": {
+            "type": "string",
+            "description": "Password. Never stored in clear and never logged.",
+            "minLength": 8,
+            "maxLength": 128,
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "current_password",
+          "new_password"
+        ]
+      },
+      "PasswordChangeResult": {
+        "type": "object",
+        "description": "Result of a password change.",
+        "additionalProperties": false,
+        "properties": {
+          "sessions_ended": {
+            "type": "integer",
+            "description": "Other sessions of the account that were ended.",
+            "minimum": 0
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "sessions_ended",
+          "outcome"
+        ]
+      },
+      "SavedAddress": {
+        "type": "object",
+        "description": "A saved delivery address. Saving never changes an accepted order's address.",
+        "additionalProperties": false,
+        "properties": {
+          "address_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Saved address identifier."
+          },
+          "label": {
+            "type": "string",
+            "description": "Short customer label.",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "address": {
+            "$ref": "../schemas/common.json#/$defs/Address",
+            "description": "Saved delivery address inside the contiguous US or DC."
+          },
+          "is_default": {
+            "type": "boolean",
+            "description": "Whether the customer chose it as the default, so checkout offers it first. The system never sets a default by itself (DEC-212). At most one address is the default."
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Revision of the saved address, used to guard an update or removal."
+          }
+        },
+        "required": [
+          "address_id",
+          "label",
+          "address",
+          "is_default",
+          "revision"
+        ]
+      },
+      "SavedAddressList": {
+        "type": "object",
+        "description": "The customer's saved addresses.",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "Saved addresses, at most five.",
+            "items": {
+              "$ref": "#/components/schemas/SavedAddress",
+              "description": "Saved address."
+            },
+            "maxItems": 5
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "UpdateAddressRequest": {
+        "type": "object",
+        "description": "Change one saved address or make it the default. Fields left out stay as they are.",
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "New short customer label.",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "address": {
+            "$ref": "../schemas/common.json#/$defs/Address",
+            "description": "Saved delivery address inside the contiguous US or DC."
+          },
+          "make_default": {
+            "type": "boolean",
+            "description": "Make this the default address. The previous default stops being the default."
+          }
+        },
+        "required": [],
+        "minProperties": 1
+      },
+      "SaveAddressRequest": {
+        "type": "object",
+        "description": "Save a delivery address.",
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Short customer label.",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "address": {
+            "$ref": "../schemas/common.json#/$defs/Address",
+            "description": "Saved delivery address inside the contiguous US or DC."
+          },
+          "make_default": {
+            "type": "boolean",
+            "description": "Whether this becomes the default address. Without it the new address is not the default, even when it is the first or the latest one saved (DEC-212)."
+          }
+        },
+        "required": [
+          "label",
+          "address",
+          "make_default"
+        ]
+      },
+      "SavedAddressRemoval": {
+        "type": "object",
+        "description": "Result of removing a saved address.",
+        "additionalProperties": false,
+        "properties": {
+          "address_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Removed address."
+          },
+          "outcome": {
+            "type": "string",
+            "description": "Outcome class.",
+            "enum": [
+              "Applied",
+              "AlreadyApplied"
+            ]
+          }
+        },
+        "required": [
+          "address_id",
+          "outcome"
+        ]
+      },
+      "AuditEntry": {
+        "type": "object",
+        "description": "One recorded staff-access action. It never contains secrets, codes or proof.",
+        "additionalProperties": false,
+        "properties": {
+          "entry_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Entry identifier."
+          },
+          "occurred_at": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "When it was recorded."
+          },
+          "actor": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Staff identity that acted."
+          },
+          "action": {
+            "type": "string",
+            "description": "What was done.",
+            "enum": [
+              "invited",
+              "activated",
+              "role_changed",
+              "suspended",
+              "restored",
+              "factor_recovery_authorized",
+              "recovery_code_used"
+            ]
+          },
+          "target_staff": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Staff identity the action concerned."
+          },
+          "detail": {
+            "type": "string",
+            "description": "Redacted detail.",
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "entry_id",
+          "occurred_at",
+          "actor",
+          "action",
+          "target_staff",
+          "detail"
+        ]
+      },
+      "AuditEntryPage": {
+        "type": "object",
+        "description": "A page of staff-access audit entries.",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "Entries, newest first.",
+            "items": {
+              "$ref": "#/components/schemas/AuditEntry",
+              "description": "Entry."
+            }
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "Cursor for the next page, empty at the end."
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ]
+      }
+    }
+  }
+}

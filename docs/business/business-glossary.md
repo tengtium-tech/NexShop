@@ -60,6 +60,10 @@ Use these meanings consistently across workflows, screens and implementation bra
 | --- | --- | --- |
 | Label | Test/simulated shipping preparation record. | Does not establish dispatch or purchase live postage. |
 | Handover / dispatch | Recorded authorized carrier handover. | Establishes the dispatch boundary; not merely packing/label creation. |
+| Order receipt | The proof-of-purchase document for a purchase that has reached readiness, with committed cancellations and completed refunds listed apart. | It is a test purchase and not a tax invoice. It is not the customer's confirmation that the order arrived. |
+| Receipt confirmation | The customer's confirmation that the order arrived, allowed only after the carrier's delivery is recorded. | It is a status step only and never changes a deadline, eligibility or evidence. It is not the order receipt. |
+| Order timeline | The customer's view of an order from accepted to received, built from facts the owning services recorded, with closed and held states. | A step is done only when its fact is recorded. |
+| Case timeline | The customer's view of a return, exchange or delivery remedy from requested to resolved, with the inspection result once recorded. | Steps that do not apply to the case show as not applicable. |
 | Recorded delivery | Authoritative delivery evidence used for applicable request windows. | A non-receipt claim can still require investigation. |
 | Return authorization | Permitted staff decision allowing the return journey. | Different from timely carrier handover, warehouse receipt and inspection. |
 | Inspection | Recorded condition/evidence assessment of received goods. | Refund eligibility and separate resale eligibility are distinct findings. |

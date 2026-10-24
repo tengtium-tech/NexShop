@@ -4,6 +4,8 @@ Version 0.1 | October 2026 | Status: structured business draft produced; busines
 
 **Coverage clarification:** This review concerns the structured principal-journey writing task, not complete workflows/contracts for every future microservice. The [whole-system coverage assessment](documentation-coverage-assessment.md) records the missing area ownership, behavior, collaboration, foundation, data/contract and operational detail. The [shared section structure](../project/documentation-structure.md) now makes that broader documentation scope explicit.
 
+This review covers the workflow package only. For overall readiness by area and layer, use the [readiness dashboard](readiness-dashboard.md).
+
 ## Delivered documentation
 
 | Artifact | Coverage | Meaning |
@@ -34,8 +36,7 @@ Rendering and document checks validate artifacts, not commerce behavior. No VC, 
 
 The workflow writing/diagram/traceability task is complete as a structured shared draft. Business review and approval remain pending. Existing decisions are not reopened, and unresolved policy details are not silently supplied by proposed lifecycle labels.
 
-- Remaining action permissions, exact identity limits/recovery checks and demo retirement details stay explicit under OPEN-001/OPEN-002/OPEN-011/OPEN-012.
-- Exact monetary allocations/rounding, inspection/evidence exceptions and detailed fulfillment/refund/recovery transitions retain their existing gates in OPEN-004 through OPEN-007 and OPEN-014.
+- DEC-171 through DEC-178 answered the six remaining policy groups, the exchange and refund valuation and the search defaults. The OPEN items that remain are listed in the [business review](../business/business-review-and-open-decisions.md#remaining-open-items) and are not repeated here.
 - Catalog content, search evaluation and notification mappings remain their own design work. No new service-response or delivery guarantee is invented.
 - UBL 2.4 is the selected shared semantic reference. Exact field mappings/constraints under OPEN-016 follow the business review; JSON exchange alone does not establish UBL document conformance.
 - Endpoints, database columns, technical sequence diagrams and implementation mechanisms remain later shared/branch-specific design. Their absence is explicit scope control, not completed technical design.

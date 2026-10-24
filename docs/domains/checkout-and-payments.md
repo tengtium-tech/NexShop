@@ -4,6 +4,17 @@ Version 0.1 | October 2026 | Status: specification in progress, not implementati
 
 References: DEC-010, DEC-011, DEC-020, DEC-026, DEC-044 through DEC-053, DEC-056, DEC-057, DEC-059, DEC-060, DEC-068, DEC-074, DEC-077 through DEC-088, DEC-110, DEC-111; PQA-047 through PQA-056, PQA-059, PQA-060, PQA-062, PQA-063, PQA-071, PQA-077, PQA-080 through PQA-091, PQA-113, PQA-114. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [reliable checkout](https://github.com/tengtium-tech/NexShop/issues/10).
 
+## Purpose, areas and exclusions
+
+This document specifies two [business areas](domain-catalog.md): **Ordering and checkout** and **Promotions**. Payment settlement outcomes are covered here; refund proposals, approval and execution belong to [cancellation and refunds](cancellation-and-refunds.md).
+
+| Area | Responsible for | Does not control |
+| --- | --- | --- |
+| Ordering and checkout | The reviewed purchase snapshot, all-or-nothing admission, the fifteen-minute pending-payment deadline, payment outcome handling and zero-total acceptance (all other FR-CHK requirements, including FR-CHK-001 through FR-CHK-016 and FR-CHK-027 through FR-CHK-033) | Stock quantities (Inventory), shipment progress (Fulfillment) and refund approval. It coordinates their evidence rather than owning it |
+| Promotions | Administrator-managed item-code rules, eligibility, limited-use holds and consumption, and admitted-term protection (FR-CHK-017, FR-CHK-021 through FR-CHK-026, FR-CHK-034; FR-CHK-027 and FR-CHK-028 share stock and promotion recovery with Ordering) | Restoring a consumed use after a paid cancellation or refund, which never happens |
+
+Out of scope here: catalog prices and stock ([catalog and inventory](catalog-and-inventory.md)), delivery quotes and parcels ([shipping and fulfillment](shipping-and-fulfillment.md)), and real-payment or tax compliance (tax is illustrative).
+
 ## Confirmed checkout behavior
 
 Customers can use guest checkout or sign in. Account-based checkout requires verified email; guest checkout follows its separate ownership/access rules. See [access and identity](access-and-identity.md).
@@ -218,6 +229,13 @@ The following are planned cases, not executed tests:
 - **TV-CHK-036:** Percentage target half-up rounding precedes cap/distribution: 10% of $0.05 accepts a $0.01 discount, preserving net/unit sums.
 - **TV-CHK-037:** Editing/disabling preserves valid admitted holds and original deadlines; new admission uses changed rules, and late recovery honors admitted eligibility only with current capacity and no protected-cancellation conflict.
 - **TV-CHK-038:** Reject a limit below consumed uses plus active holds, including competing changes; exhausted late capacity cannot increase the accepted price, exceed the limit or both fulfill and compensate.
+- **TV-CHK-039:** A payment callback is accepted only through the authenticated adapter handoff. A request that merely claims signature verification, or whose association, amount, currency or replay check fails, creates no payment or refund fact (DEC-187).
+- **TV-CHK-040:** An order receipt shows the accepted terms and component amounts with later cancellations and refunds listed apart. It is labeled a test purchase and not a tax invoice. Another customer's receipt is reported as not found, and a guest needs order proof (DEC-196).
+- **TV-CHK-041:** Operations and administrators find an order by reference or exact customer email within their scope. Results mask the email, a customer is denied, and a search never reveals orders of another visit (DEC-196).
+- **TV-CHK-042:** The order timeline shows accepted, payment confirmed, packing, handed to the carrier, delivered and received in order, and marks a step done only when its owner has recorded it. Payment confirmed is not applicable for a zero total, an order cancelled before packing shows the later steps as not applicable, an order closed after a decline or an expired payment window ends on a closed step, and a paused step shows as held. Events of a replacement parcel never move it (DEC-203, DEC-217).
+- **TV-CHK-043:** A customer or proved guest can confirm receipt only after delivery is recorded. A repeat is harmless, another customer's order is reported as not found, and confirming changes no deadline, eligibility or evidence (DEC-204, DEC-205).
+- **TV-CHK-044:** A receipt is refused before the purchase has reached readiness. Afterwards it lists only committed cancellations and completed refunds, and pending payments and proposed refunds do not appear on it (DEC-209).
+- **TV-CHK-045:** An order lookup needs exactly one of an order reference or an exact customer email. A request with neither or both is refused, there is no status-only list, and results mask the email (DEC-210).
 
 The shared [checkout/payment collaboration draft](../architecture/checkout-and-payment-collaboration.md) maps BW-006 and these requirements to adopted service owners, three sequence views, recovery checkpoints and planned verification. It preserves the confirmed rules above; OPEN-004/014, detailed contracts and actual execution remain unfinished.
 
@@ -226,3 +244,21 @@ The [shared money/cancellation policy](../business/money-allocation-and-cancella
 ## Next decisions
 
 Define detailed states, concurrent edit/admission and partial recovery contracts, quote validity, exact promotion time/product mapping, stock consumption, return evidence/exceptions and repeat-exchange/payment lineage. Shared fifteen-minute expiry, combined late stock/promotion recovery and qualified compensation, and zero-total acceptance are confirmed alongside existing rules. Further compensation reasons require explicit policy. Concrete provider behavior belongs on implementation branches after validation.
+
+## Added capabilities (DEC-196)
+
+These requirements were added at the owner's request after a review found actor features that were never defined. The capability is Confirmed under DEC-196. The details marked Proposed are design choices for review, not decisions.
+
+| ID | Requirement |
+| --- | --- |
+| FR-CHK-035 | Let the owner of a purchase, or a guest with order proof, read a receipt once the purchase has reached readiness. It shows the accepted terms and component amounts, with committed cancellations and completed refunds listed apart. It is labeled a test purchase and not a tax invoice (DEC-209). |
+| FR-CHK-036 | Let operations and administrators find an order by exactly one of an order reference or an exact customer email, within their scope. Results mask the email, and there is no unfiltered or status-only list (DEC-210). |
+
+## Order timeline and receipt confirmation (DEC-203 to DEC-205)
+
+These requirements were added at the owner's request so that a customer can follow an order from acceptance to receipt. The capability is Confirmed. The step names and states are Proposed.
+
+| ID | Requirement |
+| --- | --- |
+| FR-CHK-037 | Show the customer one order timeline on the order page and in the order list: order accepted, payment confirmed, packing, handed to the carrier, delivered and received. Compose it from the owning services' recorded facts and mark a step done only when its fact is recorded. Payment confirmed does not apply to a zero total, and a cancelled order shows the later steps as not applicable. An order whose payment was declined or whose payment window expired ends on a closed step, and a paused step shows as held (DEC-217). Only the original parcel moves the shipping steps. |
+| FR-CHK-038 | Let the owner of an order, or a guest with order proof, confirm receipt after the carrier's delivery is recorded. The confirmation is a status step only and never changes a deadline, eligibility or evidence. A repeat is harmless. |

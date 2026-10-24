@@ -8,6 +8,8 @@ NexShop's current workflow package is a structured draft of the principal commer
 
 The [shared section structure](../project/documentation-structure.md) and [business-area catalog](../domains/domain-catalog.md) now establish that organization at the start of the remaining work. They make current content and gaps navigable; they do not claim that the missing specifications are written.
 
+The [readiness dashboard](readiness-dashboard.md) is the single current summary by area and layer; this assessment keeps the layer-level reasoning below.
+
 ## Coverage gap map
 
 | Layer | NexShop currently has | Missing for whole-system coverage |
@@ -18,7 +20,7 @@ The [shared section structure](../project/documentation-structure.md) and [busin
 | Shared architecture | [System-context draft](../architecture/system-context.md), adopted [DDD and branch architecture policy](../architecture/architecture-principles-and-design-approach.md), independence/data ownership and a [context/service ownership baseline](../architecture/bounded-contexts-and-service-boundaries.md) with journey handoffs | Review the drafted conceptual invariants, coordination/recovery, trust and operational designs; complete concrete ownership/API/event/security contracts, branch component decisions and execution evidence |
 | Platform foundation | Identity, isolation, audit and reliable-processing requirements in rules/workflows | Explicit cross-cutting specifications for authorization scope, event publication/consumption, retries/reconciliation, observability and configuration |
 | Data and contracts | JSON exchange direction and UBL 2.4 semantic reference | Shared glossary/dictionary/mappings, contract schemas and version/error/compatibility conventions; source-of-truth and precision decisions |
-| Experience and security | [41 role/interaction records](../experience/role-and-interaction-coverage.md), [41 permission records](../security/role-permission-matrix.md), [35 proposed screen families](../experience/screen-and-navigation-catalog.md), confirmed dedicated normal staff entry and shared role-based workspace | Close the grouped workflow/action/lifecycle gaps; complete forms/feedback/navigation/accessibility detail, threat/trust analysis and service authorization/security requirements before applicable design/implementation |
+| Experience and security | [41 role/interaction records](../experience/role-and-interaction-coverage.md), [49 permission records](../security/role-permission-matrix.md), [40 proposed screen families](../experience/screen-and-navigation-catalog.md), confirmed dedicated normal staff entry and shared role-based workspace | Close the grouped workflow/action/lifecycle gaps; complete forms/feedback/navigation/accessibility detail, threat/trust analysis and service authorization/security requirements before applicable design/implementation |
 | Verification and delivery | Planned AS/VC/domain-TV coverage, diagram/link checks, boards/milestones and hosting gates | Contract/integration/recovery/isolation tests and actual execution evidence, later operational runbooks and deployment verification |
 
 A mapped WF identifier proves navigation coverage, not that every participating service or business area has a complete behavior specification. A local document/render check is not an application test.
@@ -27,7 +29,7 @@ The [checkout/payment collaboration draft](../architecture/checkout-and-payment-
 
 The [architecture coverage and completion review](../architecture/architecture-review-and-completion.md) records complete first-draft architecture writing for all scoped views and all thirteen journeys. Remaining architecture work is design review and downstream policy/contract/branch/evidence closure, rather than another set of missing overview sections.
 
-The [business completion pass](../business/business-review-and-open-decisions.md) now supplies a glossary/capability map and fifteen confirmed business policies under DEC-156 through DEC-170. Remaining evidence, access, communication and case-exception choices stay open; no business-completion or executed acceptance claim is made.
+The [business completion pass](../business/business-review-and-open-decisions.md) now supplies a glossary/capability map and twenty-three confirmed business policies under DEC-156 through DEC-178. The remaining OPEN items are listed in the business review; no business-completion or executed acceptance claim is made.
 
 ## Priority from here
 

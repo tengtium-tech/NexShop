@@ -1,6 +1,6 @@
 # NexShop documentation
 
-Baseline v0.1 | October 2026
+Version 0.1 | October 2026 | Status: shared documentation index, reading order and status summary.
 
 This is the shared record for NexShop's discovery, confirmed decisions, delivery proposals, and future specifications. Documentation separates product discovery from technical design and implementation evidence.
 
@@ -10,7 +10,7 @@ The shared documentation uses named sections without numeric prefixes. Each docu
 
 | Section | Contents |
 | --- | --- |
-| [Project](project/README.md) | Purpose, discovery, decisions and documentation conventions |
+| [Project](project/README.md) | Purpose, discovery, decisions, the [documentation standard](project/documentation-standard.md), assumptions/risks and changelog |
 | [Business](business/README.md) | Consolidated product specification and shared business rules |
 | [Workflows](workflows/README.md) | Connected journey catalog, individual specifications, lifecycles and diagrams |
 | [Domains](domains/README.md) | Business-area catalog and detailed domain specifications |
@@ -21,7 +21,7 @@ The shared documentation uses named sections without numeric prefixes. Each docu
 | [Security](security/README.md) | Ownership, permissions, isolation and trust requirements |
 | [Testing](testing/README.md) | Planned acceptance scenarios and future verification evidence |
 | [Operations](operations/README.md) | Availability, recovery, quota and hosting-verification requirements |
-| [Delivery](delivery/README.md) | Milestones, GitHub planning and documentation coverage/review records |
+| [Delivery](delivery/README.md) | Milestones, GitHub planning, the [readiness dashboard](delivery/readiness-dashboard.md) and documentation coverage/review records |
 | [Traceability](traceability/README.md) | Workflow, rule, acceptance, case and diagram crosswalks |
 | [Reference](reference/README.md) | Standards evaluation and authoritative source references |
 
@@ -59,10 +59,10 @@ Business completion now includes a [glossary](business/business-glossary.md), [c
 | Project brief and discovery baseline | Documented project requirements |
 | Shared section structure | Named sections contain the authoritative documents; legacy and numbered layouts are consolidated, with identifiers preserved |
 | Consolidated product specification | First draft for review; confirmed behavior distinguished from proposed layout, guide and state labels |
-| Shared business catalogs | BR-001 through BR-061 rules, BW-001 through BW-013 workflows with diagrams, and AS-001 through AS-030 planned acceptance scenarios; business review precedes detailed technical design |
-| Structured workflow package | Thirteen individual business specifications, thirteen activity views, eleven lifecycle models/views, thirty-nine planned workflow cases and all 34 existing domain WF identifiers cross-referenced; business review pending |
-| Role-to-screen coverage | Forty-one interactions/permission records and thirty-five proposed screen families; normal staff entry and shared workspace confirmed, with explicit workflow/permission/screen gaps before prototype design |
-| Business completion pass | DEC-156 through DEC-170 and BR-047 through BR-061 recorded; glossary/capability and management/money, return-evidence/eligibility and commerce-email preference policies written, remaining material policy groups open |
+| Shared business catalogs | BR-001 through BR-085 rules, BW-001 through BW-013 workflows with diagrams, and AS-001 through AS-033 planned acceptance scenarios; business review precedes detailed technical design |
+| Structured workflow package | Thirteen individual business specifications, thirteen activity views, eleven lifecycle models/views, forty-one planned workflow cases and all 34 existing domain WF identifiers cross-referenced; business review pending |
+| Role-to-screen coverage | Forty-nine interactions/permission records and forty proposed screen families; normal staff entry and shared workspace confirmed, with explicit workflow/permission/screen gaps before prototype design |
+| Business completion pass | DEC-156 through DEC-178 and BR-047 through BR-068 recorded; glossary/capability and management/money, return-evidence/eligibility and commerce-email preference policies written, remaining items listed as OPEN in the business review |
 | Whole-system coverage | Incomplete; per-area ownership/behavior, cross-service collaboration, foundation, contracts and operational/verification detail remain. See the coverage assessment |
 | Product behavior and acceptance specifications | Access/identity, catalog/inventory, checkout/payment, shipping/fulfillment, cancellation/refund, return/exchange, search/discovery, and customer notifications specifications in progress; remaining workflows and detailed acceptance rules pending |
 | Service boundaries and contracts | [Boundary/ownership baseline](architecture/bounded-contexts-and-service-boundaries.md) adopts twelve contexts, ten service boundaries and all thirteen journey handoffs under DEC-153 through DEC-155; aggregate detail, contracts and implementation evidence remain unfinished |

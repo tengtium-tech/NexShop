@@ -1,0 +1,1708 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NexShop Basket",
+    "version": "0.1.0",
+    "description": "Guest and account baskets, requested quantities and the once-only merge at sign-in. Operations and fields are Proposed contracts for review. They select no implementation technology. See the contract conventions.",
+    "x-status": "Proposed",
+    "x-service": "SVC-005"
+  },
+  "servers": [
+    {
+      "url": "/basket/v1",
+      "description": "Path prefix only. Hosts and routing belong to the implementation branch."
+    }
+  ],
+  "tags": [
+    {
+      "name": "command",
+      "description": "Requests a change."
+    },
+    {
+      "name": "query",
+      "description": "Reads facts."
+    },
+    {
+      "name": "integration",
+      "description": "Receives external evidence."
+    }
+  ],
+  "paths": {
+    "/baskets/{basket_id}": {
+      "get": {
+        "operationId": "GetBasket",
+        "summary": "Lines with current price and flags. Creates no hold. A failed fact lookup shows unavailable and never an invented valid line.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-BSK-001",
+        "x-kind": "query",
+        "x-callers": "Guest (own basket), customer",
+        "x-permission": "basket.get_basket",
+        "x-matrix": [
+          "PERM-004"
+        ],
+        "x-rules": [
+          "BR-014",
+          "BR-015"
+        ],
+        "x-source": "FR-ACC-041, FR-ACC-042",
+        "security": [
+          {
+            "visitorAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Basket"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/basket_id"
+          }
+        ]
+      }
+    },
+    "/baskets/{basket_id}/lines/{sku}": {
+      "put": {
+        "operationId": "SetLineQuantity",
+        "summary": "Set the requested total of one variant against the expected revision. Adding from a product page adds to the existing quantity; different variants stay distinct. The sign-in merge stays additive. A product-page add reads the basket, computes the new total and submits it with the revision; a conflict leads to renewed review (DEC-200).",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-BSK-002",
+        "x-kind": "command",
+        "x-callers": "Guest, customer",
+        "x-permission": "basket.set_line_quantity",
+        "x-matrix": [
+          "PERM-003",
+          "PERM-004"
+        ],
+        "x-rules": [
+          "BR-014",
+          "BR-076"
+        ],
+        "x-source": "PERM-004",
+        "security": [
+          {
+            "visitorAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Basket"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-BSK-001"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/basket_id"
+          },
+          {
+            "$ref": "#/components/parameters/sku"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetQuantityRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "RemoveLine",
+        "summary": "Remove a line the customer chose to remove. Required for discontinued lines before checkout.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-BSK-003",
+        "x-kind": "command",
+        "x-callers": "Guest, customer",
+        "x-permission": "basket.remove_line",
+        "x-matrix": [
+          "PERM-004"
+        ],
+        "x-rules": [
+          "BR-015"
+        ],
+        "x-source": "FR-ACC-042",
+        "security": [
+          {
+            "visitorAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Basket"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/basket_id"
+          },
+          {
+            "$ref": "#/components/parameters/sku"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ]
+      }
+    },
+    "/basket-merges": {
+      "post": {
+        "operationId": "MergeGuestBasket",
+        "summary": "Add same-variant quantities against the latest account revision, save once, then retire the guest source only after a successful save.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-BSK-004",
+        "x-kind": "command",
+        "x-callers": "Customer at sign-in",
+        "x-permission": "basket.merge_guest_basket",
+        "x-matrix": [
+          "PERM-010"
+        ],
+        "x-rules": [
+          "BR-014"
+        ],
+        "x-source": "FR-ACC-040, FR-ACC-043, FR-ACC-045",
+        "security": [
+          {
+            "visitorAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MergeStatus"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MergeStatus"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Accepted; the outcome is unresolved and must be reconciled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MergeStatus"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-009"
+            ]
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-BSK-002",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MergeRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/basket-merges/{merge_id}": {
+      "get": {
+        "operationId": "GetMergeStatus",
+        "summary": "Merge outcome or the unresolved problem. Signed-in browsing continues.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-BSK-005",
+        "x-kind": "query",
+        "x-callers": "Customer",
+        "x-permission": "basket.get_merge_status",
+        "x-matrix": [
+          "PERM-010"
+        ],
+        "x-rules": [
+          "BR-015"
+        ],
+        "x-source": "FR-ACC-046",
+        "security": [
+          {
+            "visitorAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MergeStatus"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/merge_id"
+          }
+        ]
+      }
+    },
+    "/basket-merges/{merge_id}/retry": {
+      "post": {
+        "operationId": "RetryMerge",
+        "summary": "Resume the same merge. A lost acknowledgement resolves the existing receipt before any quantity is reapplied.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-BSK-006",
+        "x-kind": "command",
+        "x-callers": "Customer",
+        "x-permission": "basket.retry_merge",
+        "x-matrix": [
+          "PERM-010"
+        ],
+        "x-rules": [
+          "BR-014"
+        ],
+        "x-source": "FR-ACC-044",
+        "security": [
+          {
+            "visitorAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MergeStatus"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Accepted; the outcome is unresolved and must be reconciled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MergeStatus"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-009"
+            ]
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-BSK-002",
+              "ERR-BSK-003",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/merge_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ]
+      }
+    },
+    "/baskets/{basket_id}/checkout-input": {
+      "get": {
+        "operationId": "GetCheckoutInput",
+        "summary": "Reviewed shopping intent and its revision. Reports an unresolved merge so account checkout is blocked.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-BSK-007",
+        "x-kind": "query",
+        "x-callers": "Service (Ordering)",
+        "x-permission": "basket.get_checkout_input",
+        "x-matrix": [
+          "PERM-011"
+        ],
+        "x-rules": [
+          "BR-015"
+        ],
+        "x-source": "BR-015",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckoutInput"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/basket_id"
+          }
+        ]
+      }
+    },
+    "/baskets/{basket_id}/release": {
+      "post": {
+        "operationId": "ReleaseBasketAfterOrder",
+        "summary": "Clear lines at recorded purchase readiness, not at acceptance, and only when the basket is still at the revision the order was prepared from. A changed basket or a rejected attempt leaves the basket unchanged.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-BSK-008",
+        "x-kind": "command",
+        "x-callers": "Service (Ordering)",
+        "x-permission": "basket.release_basket_after_order",
+        "x-matrix": [
+          "PERM-011"
+        ],
+        "x-rules": [
+          "BR-017",
+          "BR-072"
+        ],
+        "x-source": "FR-CHK-006",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BasketReleaseResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/basket_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BasketReleaseRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/visits/{visit_id}/initialization": {
+      "post": {
+        "operationId": "InitializeVisitBaskets",
+        "summary": "Create the visit's scoped baskets. Safe to repeat.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-BSK-009",
+        "x-kind": "command",
+        "x-callers": "Service (Demonstration)",
+        "x-permission": "basket.initialize_visit_baskets",
+        "x-matrix": [
+          "PERM-036"
+        ],
+        "x-rules": [
+          "BR-011",
+          "BR-065"
+        ],
+        "x-source": "BR-011",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitScopeResult"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitScopeResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-008",
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/visit_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisitScopeRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/visits/{visit_id}/retirement": {
+      "post": {
+        "operationId": "RetireVisitBaskets",
+        "summary": "Retire the visit's baskets.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-BSK-010",
+        "x-kind": "command",
+        "x-callers": "Service (Demonstration)",
+        "x-permission": "basket.retire_visit_baskets",
+        "x-matrix": [
+          "PERM-040"
+        ],
+        "x-rules": [
+          "BR-011",
+          "BR-065"
+        ],
+        "x-source": "BR-011",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitScopeResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/visit_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisitScopeRequest"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "serviceAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Calling workload identity with the original actor and visit delegated. Forwarding headers alone are never trusted."
+      },
+      "visitorAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Guest or customer access token. In a demonstration visit it carries subject, role and visit. For a normal account the visit claim is null and the visit checks do not apply. The token format is owned by the implementation branch."
+      }
+    },
+    "parameters": {
+      "basket_id": {
+        "name": "basket_id",
+        "in": "path",
+        "required": true,
+        "description": "Basket identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
+        }
+      },
+      "merge_id": {
+        "name": "merge_id",
+        "in": "path",
+        "required": true,
+        "description": "Basket merge identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
+        }
+      },
+      "sku": {
+        "name": "sku",
+        "in": "path",
+        "required": true,
+        "description": "Variant identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Sku"
+        }
+      },
+      "visit_id": {
+        "name": "visit_id",
+        "in": "path",
+        "required": true,
+        "description": "Demonstration visit identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
+        }
+      },
+      "OperationIdHeader": {
+        "name": "Operation-Id",
+        "in": "header",
+        "required": true,
+        "description": "Caller-chosen identity of this logical operation. Repeating it returns the recorded outcome; reusing it with different terms is refused.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/OperationId"
+        }
+      },
+      "IfMatchHeader": {
+        "name": "If-Match",
+        "in": "header",
+        "required": true,
+        "description": "Revision the caller expects. A stale revision returns a conflict.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        }
+      }
+    },
+    "schemas": {
+      "BasketLine": {
+        "type": "object",
+        "description": "A requested variant and quantity. The requested quantity may exceed availability.",
+        "additionalProperties": false,
+        "properties": {
+          "sku": {
+            "$ref": "../schemas/common.json#/$defs/Sku",
+            "description": "Variant.",
+            "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+          },
+          "product_id": {
+            "$ref": "../schemas/common.json#/$defs/ProductId",
+            "description": "Product."
+          },
+          "quantity": {
+            "$ref": "../schemas/common.json#/$defs/Quantity",
+            "description": "Requested units. Never reduced silently.",
+            "x-ubl": "cbc:Quantity"
+          },
+          "unit_price_cents": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Current catalog price at review, null when facts are unavailable.",
+            "x-ubl": "cac:Price/cbc:PriceAmount"
+          },
+          "flags": {
+            "type": "array",
+            "description": "Explained flags: shortage, discontinued, price change or unavailable facts.",
+            "items": {
+              "type": "string",
+              "description": "Review flag.",
+              "enum": [
+                "short",
+                "discontinued",
+                "price_changed",
+                "facts_unavailable"
+              ]
+            }
+          }
+        },
+        "required": [
+          "sku",
+          "product_id",
+          "quantity",
+          "unit_price_cents",
+          "flags"
+        ]
+      },
+      "Basket": {
+        "type": "object",
+        "description": "A guest or account basket. It reserves no stock and freezes no price.",
+        "additionalProperties": false,
+        "properties": {
+          "basket_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Basket identifier."
+          },
+          "owner": {
+            "$ref": "../schemas/common.json#/$defs/OwnerRef",
+            "description": "Guest source or account."
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Basket revision."
+          },
+          "lines": {
+            "type": "array",
+            "description": "Lines.",
+            "items": {
+              "$ref": "#/components/schemas/BasketLine",
+              "description": "Line."
+            }
+          },
+          "merge_status": {
+            "type": "string",
+            "description": "State of the sign-in merge (LC-003).",
+            "enum": [
+              "none",
+              "saved",
+              "unresolved"
+            ]
+          },
+          "facts_as_of": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "When price and availability facts were read."
+          }
+        },
+        "required": [
+          "basket_id",
+          "owner",
+          "revision",
+          "lines",
+          "merge_status",
+          "facts_as_of"
+        ]
+      },
+      "SetQuantityRequest": {
+        "type": "object",
+        "description": "New requested total of one variant.",
+        "additionalProperties": false,
+        "properties": {
+          "quantity": {
+            "$ref": "../schemas/common.json#/$defs/Quantity",
+            "description": "Requested total units of this variant after the edit."
+          }
+        },
+        "required": [
+          "quantity"
+        ]
+      },
+      "MergeRequest": {
+        "type": "object",
+        "description": "Merge the guest basket into the signed-in account basket once.",
+        "additionalProperties": false,
+        "properties": {
+          "guest_basket_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Guest source."
+          },
+          "guest_source_revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Revision of the guest source the caller saw."
+          }
+        },
+        "required": [
+          "guest_basket_id",
+          "guest_source_revision"
+        ]
+      },
+      "MergeStatus": {
+        "type": "object",
+        "description": "Merge outcome. An unresolved merge blocks checkout while browsing continues.",
+        "additionalProperties": false,
+        "properties": {
+          "merge_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Merge identifier, stable for the guest source version and account."
+          },
+          "status": {
+            "type": "string",
+            "description": "Merge status.",
+            "enum": [
+              "saved",
+              "unresolved",
+              "not_started"
+            ]
+          },
+          "guest_basket_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Guest source."
+          },
+          "account_basket_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Account basket."
+          },
+          "retry_available": {
+            "type": "boolean",
+            "description": "True when the same merge can be retried."
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class of this command."
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Merge revision."
+          }
+        },
+        "required": [
+          "merge_id",
+          "status",
+          "guest_basket_id",
+          "account_basket_id",
+          "retry_available",
+          "outcome",
+          "revision"
+        ]
+      },
+      "CheckoutInput": {
+        "type": "object",
+        "description": "Reviewed shopping intent for checkout.",
+        "additionalProperties": false,
+        "properties": {
+          "basket_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Basket."
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Revision to confirm against."
+          },
+          "lines": {
+            "type": "array",
+            "description": "Requested lines.",
+            "items": {
+              "type": "object",
+              "description": "Requested line.",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "$ref": "../schemas/common.json#/$defs/Sku",
+                  "description": "Variant."
+                },
+                "quantity": {
+                  "$ref": "../schemas/common.json#/$defs/Quantity",
+                  "description": "Units."
+                }
+              },
+              "required": [
+                "sku",
+                "quantity"
+              ]
+            },
+            "minItems": 1
+          },
+          "merge_status": {
+            "type": "string",
+            "description": "Merge state.",
+            "enum": [
+              "none",
+              "saved",
+              "unresolved"
+            ]
+          },
+          "can_check_out": {
+            "type": "boolean",
+            "description": "False while a merge is unresolved or a line needs correction."
+          }
+        },
+        "required": [
+          "basket_id",
+          "revision",
+          "lines",
+          "merge_status",
+          "can_check_out"
+        ]
+      },
+      "BasketReleaseRequest": {
+        "type": "object",
+        "description": "Result of a confirmation for the basket. Lines are cleared only from the revision the order was prepared from (BR-072).",
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Order the confirmation produced or rejected."
+          },
+          "basket_revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Basket revision the accepted order was prepared from."
+          },
+          "result": {
+            "type": "string",
+            "description": "Confirmation result. Only a purchase that reached readiness may clear the basket.",
+            "enum": [
+              "purchase_ready",
+              "rejected"
+            ]
+          }
+        },
+        "required": [
+          "order_id",
+          "basket_revision",
+          "result"
+        ]
+      },
+      "BasketReleaseResult": {
+        "type": "object",
+        "description": "Basket state after the confirmation. A rejected attempt leaves the basket unchanged.",
+        "additionalProperties": false,
+        "properties": {
+          "basket_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Basket."
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Revision now."
+          },
+          "cleared": {
+            "type": "boolean",
+            "description": "True when lines were cleared. False when the basket changed after the order was prepared and was left intact."
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "basket_id",
+          "revision",
+          "cleared",
+          "outcome"
+        ]
+      },
+      "VisitScopeRequest": {
+        "type": "object",
+        "description": "Initialize or retire this service's records for one visit.",
+        "additionalProperties": false,
+        "properties": {
+          "scenario_pack": {
+            "type": "string",
+            "description": "Scenario pack identifier.",
+            "pattern": "^sample-v[0-9]+$"
+          }
+        },
+        "required": [
+          "scenario_pack"
+        ]
+      },
+      "VisitScopeResult": {
+        "type": "object",
+        "description": "Result of a visit-scope operation.",
+        "additionalProperties": false,
+        "properties": {
+          "visit_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Visit identifier."
+          },
+          "state": {
+            "type": "string",
+            "description": "State of this service's records for the visit.",
+            "enum": [
+              "initialized",
+              "already_initialized",
+              "retired",
+              "already_retired"
+            ]
+          },
+          "records": {
+            "type": "integer",
+            "description": "Records created or retired.",
+            "minimum": 0
+          },
+          "outcome": {
+            "$ref": "../schemas/common.json#/$defs/Outcome",
+            "description": "Outcome class."
+          }
+        },
+        "required": [
+          "visit_id",
+          "state",
+          "records",
+          "outcome"
+        ]
+      }
+    }
+  }
+}

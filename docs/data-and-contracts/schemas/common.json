@@ -1,0 +1,432 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nexshop:schemas:common",
+  "title": "Common definitions",
+  "description": "Shared definitions for the NexShop contracts. Money is whole US cents, times are UTC, identifiers are opaque.",
+  "$defs": {
+    "Identifier": {
+      "type": "string",
+      "description": "Opaque identifier assigned by the owning service.",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{5,63}$"
+    },
+    "OperationId": {
+      "type": "string",
+      "description": "Caller-chosen identity of one logical operation. Repeating it returns the recorded outcome.",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{7,63}$"
+    },
+    "Sku": {
+      "type": "string",
+      "description": "Sellable variant identifier.",
+      "pattern": "^[A-Z]{3}-[0-9]{2}-[A-Z0-9-]{3,12}$"
+    },
+    "ProductId": {
+      "type": "string",
+      "description": "Product identifier.",
+      "pattern": "^[A-Z]{3}-[0-9]{2}$"
+    },
+    "OrderReference": {
+      "type": "string",
+      "description": "Customer-facing order reference. It proves nothing about ownership.",
+      "pattern": "^NX-[0-9]{6}$"
+    },
+    "Revision": {
+      "type": "integer",
+      "description": "Monotonic revision of a record, starting at 1.",
+      "minimum": 1
+    },
+    "Timestamp": {
+      "type": "string",
+      "description": "Instant in UTC, RFC 3339.",
+      "format": "date-time"
+    },
+    "Cents": {
+      "type": "integer",
+      "description": "Signed amount in whole US cents."
+    },
+    "NonNegativeCents": {
+      "type": "integer",
+      "description": "Amount in whole US cents, zero or more.",
+      "minimum": 0
+    },
+    "Quantity": {
+      "type": "integer",
+      "description": "Whole units, one or more.",
+      "minimum": 1
+    },
+    "Currency": {
+      "type": "string",
+      "description": "ISO 4217 currency. The first release is USD only.",
+      "const": "USD"
+    },
+    "Outcome": {
+      "type": "string",
+      "description": "Outcome class of a command.",
+      "enum": [
+        "Applied",
+        "AlreadyApplied",
+        "Unresolved"
+      ]
+    },
+    "ComponentType": {
+      "type": "string",
+      "description": "Kind of money component.",
+      "enum": [
+        "item",
+        "item_tax",
+        "delivery",
+        "delivery_tax",
+        "difference"
+      ]
+    },
+    "Address": {
+      "type": "object",
+      "description": "Synthetic US delivery address inside the contiguous US or DC.",
+      "additionalProperties": false,
+      "properties": {
+        "line1": {
+          "type": "string",
+          "description": "First address line.",
+          "maxLength": 80,
+          "x-ubl": "cac:Address/cbc:StreetName"
+        },
+        "line2": {
+          "type": "string",
+          "description": "Second address line, empty when unused.",
+          "maxLength": 80
+        },
+        "city": {
+          "type": "string",
+          "description": "City.",
+          "maxLength": 60,
+          "x-ubl": "cac:Address/cbc:CityName"
+        },
+        "region": {
+          "type": "string",
+          "description": "Two-letter state code or DC.",
+          "pattern": "^[A-Z]{2}$",
+          "x-ubl": "cac:Address/cbc:CountrySubentityCode"
+        },
+        "postal_code": {
+          "type": "string",
+          "description": "Five-digit ZIP code.",
+          "pattern": "^[0-9]{5}$",
+          "x-ubl": "cac:Address/cbc:PostalZone"
+        },
+        "country": {
+          "type": "string",
+          "description": "Country code.",
+          "const": "US",
+          "x-ubl": "cac:Address/cac:Country/cbc:IdentificationCode"
+        }
+      },
+      "required": [
+        "line1",
+        "line2",
+        "city",
+        "region",
+        "postal_code",
+        "country"
+      ]
+    },
+    "OwnerRef": {
+      "type": "object",
+      "description": "Who owns a record.",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "Owner kind.",
+          "enum": [
+            "account",
+            "guest_order",
+            "visit_persona"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier",
+          "description": "Account, guest order or persona identifier."
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ]
+    },
+    "RecordRef": {
+      "type": "object",
+      "description": "Reference to a record of another service.",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Record type.",
+          "enum": [
+            "order",
+            "case",
+            "payment",
+            "allocation",
+            "proposal",
+            "cancellation",
+            "claim",
+            "adjustment",
+            "hold",
+            "sku",
+            "account",
+            "staff",
+            "visit",
+            "product",
+            "investigation",
+            "shipment",
+            "basket"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier",
+          "description": "Record identifier."
+        }
+      },
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "FundingLine": {
+      "type": "object",
+      "description": "Part of an amount funded by one payment.",
+      "additionalProperties": false,
+      "properties": {
+        "payment_id": {
+          "$ref": "#/$defs/Identifier",
+          "description": "Payment that funded this part."
+        },
+        "amount_cents": {
+          "$ref": "#/$defs/NonNegativeCents",
+          "description": "Amount funded by that payment."
+        }
+      },
+      "required": [
+        "payment_id",
+        "amount_cents"
+      ]
+    },
+    "Totals": {
+      "type": "object",
+      "description": "Accepted money components of an order. Item amounts are net of discount; tax is the illustrative 8% test tax.",
+      "additionalProperties": false,
+      "properties": {
+        "items_cents": {
+          "$ref": "#/$defs/NonNegativeCents",
+          "description": "Sum of unit prices times quantities before discount.",
+          "x-ubl": "cac:LegalMonetaryTotal/cbc:LineExtensionAmount"
+        },
+        "discount_cents": {
+          "$ref": "#/$defs/NonNegativeCents",
+          "description": "Accepted item discount.",
+          "x-ubl": "cac:AllowanceCharge/cbc:Amount"
+        },
+        "net_items_cents": {
+          "$ref": "#/$defs/NonNegativeCents",
+          "description": "Items after discount.",
+          "x-ubl": "cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount"
+        },
+        "item_tax_cents": {
+          "$ref": "#/$defs/NonNegativeCents",
+          "description": "Illustrative tax on net item lines, rounded per line.",
+          "x-ubl": "cac:TaxTotal/cbc:TaxAmount"
+        },
+        "delivery_cents": {
+          "$ref": "#/$defs/NonNegativeCents",
+          "description": "Customer-paid test delivery charge.",
+          "x-ubl": "cac:AllowanceCharge/cbc:Amount"
+        },
+        "delivery_tax_cents": {
+          "$ref": "#/$defs/NonNegativeCents",
+          "description": "Illustrative tax on delivery.",
+          "x-ubl": "cac:TaxTotal/cbc:TaxAmount"
+        },
+        "total_cents": {
+          "$ref": "#/$defs/NonNegativeCents",
+          "description": "Amount payable.",
+          "x-ubl": "cac:LegalMonetaryTotal/cbc:PayableAmount"
+        }
+      },
+      "required": [
+        "items_cents",
+        "discount_cents",
+        "net_items_cents",
+        "item_tax_cents",
+        "delivery_cents",
+        "delivery_tax_cents",
+        "total_cents"
+      ]
+    },
+    "UnitSelection": {
+      "type": "object",
+      "description": "A quantity of one order line.",
+      "additionalProperties": false,
+      "properties": {
+        "line_id": {
+          "$ref": "#/$defs/Identifier",
+          "description": "Order line identifier."
+        },
+        "sku": {
+          "$ref": "#/$defs/Sku",
+          "description": "Variant of that line.",
+          "x-ubl": "cac:Item/cac:SellersItemIdentification/cbc:ID"
+        },
+        "quantity": {
+          "$ref": "#/$defs/Quantity",
+          "description": "Units selected.",
+          "x-ubl": "cbc:Quantity"
+        }
+      },
+      "required": [
+        "line_id",
+        "sku",
+        "quantity"
+      ]
+    },
+    "Problem": {
+      "type": "object",
+      "description": "Problem details, RFC 9457 with NexShop extensions.",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Stable URI-style problem type, \"urn:nexshop:error:\" plus the error code."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short summary."
+        },
+        "status": {
+          "type": "integer",
+          "description": "HTTP status.",
+          "minimum": 400,
+          "maximum": 599
+        },
+        "code": {
+          "type": "string",
+          "description": "Error code from the error catalog.",
+          "pattern": "^ERR-[A-Z]{3}-[0-9]{3}$"
+        },
+        "outcome": {
+          "type": "string",
+          "description": "Outcome class.",
+          "enum": [
+            "Rejected",
+            "Denied",
+            "Conflict",
+            "Unresolved",
+            "Unavailable"
+          ]
+        },
+        "detail": {
+          "type": "string",
+          "description": "Explanation for the caller. Never contains secrets or another customer's data."
+        },
+        "retryable": {
+          "type": "boolean",
+          "description": "Whether the same operation may be repeated unchanged."
+        },
+        "revision": {
+          "$ref": "#/$defs/Revision",
+          "description": "Current revision when the error is a conflict."
+        },
+        "errors": {
+          "type": "array",
+          "description": "Per-field or per-item problems.",
+          "items": {
+            "type": "object",
+            "description": "One problem with a field or item.",
+            "additionalProperties": false,
+            "properties": {
+              "pointer": {
+                "type": "string",
+                "description": "JSON pointer to the field or item."
+              },
+              "code": {
+                "type": "string",
+                "description": "Error code."
+              },
+              "detail": {
+                "type": "string",
+                "description": "Explanation."
+              }
+            },
+            "required": [
+              "pointer",
+              "code",
+              "detail"
+            ]
+          }
+        }
+      },
+      "required": [
+        "type",
+        "title",
+        "status",
+        "code",
+        "outcome",
+        "retryable"
+      ]
+    },
+    "Page": {
+      "type": "object",
+      "description": "Cursor paging block.",
+      "additionalProperties": false,
+      "properties": {
+        "next_cursor": {
+          "type": "string",
+          "description": "Cursor for the next page, or empty when there is none."
+        }
+      },
+      "required": [
+        "next_cursor"
+      ]
+    },
+    "Revisioned": {
+      "type": "object",
+      "description": "A record reference with its revision.",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Record type.",
+          "enum": [
+            "order",
+            "case",
+            "payment",
+            "allocation",
+            "proposal",
+            "cancellation",
+            "claim",
+            "adjustment",
+            "hold",
+            "sku",
+            "account",
+            "staff",
+            "visit",
+            "product",
+            "investigation",
+            "shipment",
+            "basket"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier",
+          "description": "Record identifier."
+        },
+        "revision": {
+          "$ref": "#/$defs/Revision",
+          "description": "Revision of the record."
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "revision"
+      ]
+    }
+  }
+}

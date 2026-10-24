@@ -4,6 +4,17 @@ Version 0.1 | October 2026 | Status: specification in progress, not implementati
 
 References: DEC-005, DEC-010, DEC-041 through DEC-050, DEC-053, DEC-062, DEC-064 through DEC-069, DEC-086 through DEC-088, DEC-092, DEC-093, DEC-098 through DEC-100; PQA-008, PQA-015, PQA-043 through PQA-053, PQA-056, PQA-065, PQA-067 through PQA-072, PQA-089 through PQA-091, PQA-095, PQA-096, PQA-101 through PQA-103. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [catalog, basket, and staff stock](https://github.com/tengtium-tech/NexShop/issues/9).
 
+## Purpose, areas and exclusions
+
+This document specifies two [business areas](domain-catalog.md): **Catalog** and **Inventory**. Query interpretation, ranking and result explanation (Discovery) are specified in [search and discovery](search-and-discovery.md).
+
+| Area | Responsible for | Does not control |
+| --- | --- | --- |
+| Catalog | Products, variants, categories, attributes, current catalog prices and the draft/active/archived lifecycle (FR-CAT-001 through FR-CAT-007) | Accepted purchase prices, which are fixed by the order. Catalog data does not promise stock |
+| Inventory | The single stock location, saleable and available quantity, holds and allocations, releases, receipts and corrections (FR-INV-001 through FR-INV-016) | Whether a payment or refund succeeded. Payment or refund status alone never adjusts saleable stock, and receiving returned goods does not make them saleable |
+
+Out of scope here: basket contents ([access and identity](access-and-identity.md)), checkout admission sequencing and promotion capacity ([checkout and payments](checkout-and-payments.md)), and return inspection findings ([returns and exchanges](returns-and-exchanges.md)).
+
 ## Product model
 
 NexShop is one retailer selling physical tech accessories. Group related configurations on a product page and let the shopper select a sellable variant. Examples include keyboard color/layout or a headset's configuration; exact product specifications and variant attributes remain to be specified.
@@ -23,7 +34,7 @@ Use twenty-four fictional products with fictional brands across these six catego
 - USB hubs
 - Chargers
 
-Count distinct product-page groupings, not sellable variants. Variant configurations add to the number of purchasable choices; twenty-four variants distributed among fewer products would not meet this baseline. All six categories must be represented, but an equal four-product allocation per category has not been selected.
+Count distinct product-page groupings, not sellable variants. Variant configurations add to the number of purchasable choices; twenty-four variants distributed among fewer products would not meet this baseline. All six categories must be represented, but DEC-174 selects four products in each category for the stable demonstration scenario pack.
 
 Clearly identify these as fictional sample products in the demonstration. Keep specifications, prices, and images consistent across browse cards, product pages, selected variants, and search evidence. A fictional specification is a property of the sample catalog, not a measured claim about an actual manufactured product. Images must correspond to the represented sample product/options; a sample label does not establish image ownership or permission. Exact names, category counts, attribute values, assets and their permitted use, prices, variant counts, and starting stock remain preparation work. No product dataset or image assets have been created by this decision.
 
@@ -125,12 +136,28 @@ These are planned cases, not executed tests:
 - **TV-CAT-003:** A changed price is shown for review and reconfirmation; no stale browser amount or silently changed total is charged.
 - **TV-CAT-004:** The prepared baseline contains twenty-four distinct products and represents all six confirmed categories; extra variants do not inflate the product count.
 - **TV-CAT-005:** Fictional sample labeling is visible and specifications, prices, images, and selected variant agree across browse, detail, and search views; missing evidence cannot become an asserted product quality.
+- **TV-CAT-006:** Creating or editing a draft, and activating, archiving or restoring a product or variant, follow the lifecycle rules: archived items stay visible on existing orders and cases, cannot be admitted to new purchases, and nothing is permanently deleted.
 - **TV-INV-008:** Refresh, delayed cleanup, or a sleeping worker cannot extend a pending-payment reservation beyond fifteen minutes.
 - **TV-INV-009:** A stale expiry/release action cannot release inventory committed to a paid order or a later recovery allocation.
 - **TV-INV-010:** Late-payment reacquisition is all-or-nothing under concurrency; a failed reacquisition leaves no provisional partial allocation and proceeds to the compensation path.
 - **TV-INV-011:** Exchange top-up holds enforce the fixed fifteen-minute deadline, release unpaid stock once while preserving the case, and protect committed allocation against stale expiry.
 - **TV-INV-012:** Returned goods reach saleable stock only through an authorized, audited resale check; replay/concurrency cannot credit more eligible units than received.
+- **TV-INV-013:** A recorded carrier handover moves committed units to shipped once. Physical on-hand and committed decrease, shipped increases, available stock is unchanged, and on-hand plus shipped equals the opening quantity plus receipts, corrections and resale credits. A repeat or an expiry cannot move or release shipped units (DEC-194).
+- **TV-INV-014:** Only an administrator records ordinary stock receipts, corrections and discrepancies, each with a reason and audit. A correction cannot oversell, create negative availability or release another commitment, and a repeated request cannot credit twice.
+- **TV-INV-015:** The low-stock list shows active variants at or below the threshold (default five), lowest first. Archived variants are excluded, and the list holds nothing and changes no availability (DEC-196).
+- **TV-INV-016:** The stock adjustment history is administrator-only and newest first. It shows reason and actor for every receipt, correction and resale credit, and it cannot be edited (DEC-196).
+- **TV-INV-017:** A handover may progress part of an allocation. The remaining committed units stay committed until their own handover or release, the allocation lines keep their original quantities, shipped totals appear in the stock view, and an expiry never releases shipped units (DEC-199).
+- **TV-INV-018:** Physically returned units that fail the resale check are recorded as a return-receipt ledger entry, stay on hand as non-saleable and keep on-hand plus shipped equal to the opening quantity plus receipts, corrections, resale credits and return receipts. Operations gain no ordinary receipt authority (DEC-202).
 
 ## Next decisions
 
 Define detailed payment/compensation races; basket merge conflicts; exact fictional catalog contents, category distribution, attributes, images, prices, variant counts and starting quantities; general stock adjustments and paid-allocation consumption; detailed resale criteria and controlled correction validation (non-saleable hold confirmed under DEC-169); exchange decline and expired-approval recovery transitions. The twenty-four-product, six-category fictional catalog baseline is confirmed alongside operations/admin resale-restocking authority, exchange stock limits, late-extra-payment recovery, and shortage choices. Shipping and post-purchase states will connect these workflows to the order lifecycle.
+
+## Added capabilities (DEC-196)
+
+These requirements were added at the owner's request after a review found actor features that were never defined. The capability is Confirmed under DEC-196. The details marked Proposed are design choices for review, not decisions.
+
+| ID | Requirement |
+| --- | --- |
+| FR-INV-017 | Warn administrators about active variants whose saleable stock is at or below a threshold. The default is five units (DEC-213) and the administrator may change it in the view. The warning holds nothing and changes no availability. |
+| FR-INV-018 | Let administrators read the history of stock receipts, corrections and resale credits with reason and actor, read-only. |

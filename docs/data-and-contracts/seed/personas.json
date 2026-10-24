@@ -1,0 +1,39 @@
+{
+  "status": "Proposed",
+  "label": "Synthetic sample identities; sample credentials open only the current isolated visit",
+  "sample_password": "sample-only-123",
+  "personas": [
+    {
+      "id": "cust-1",
+      "role": "customer",
+      "name": "Casey Rivera",
+      "email": "casey.rivera@demo.test",
+      "email_verified": true
+    },
+    {
+      "id": "cust-2",
+      "role": "customer",
+      "name": "Sam Okafor",
+      "email": "sam.okafor@demo.test",
+      "email_verified": true
+    },
+    {
+      "id": "ops-1",
+      "role": "operations",
+      "name": "Taylor Brooks",
+      "email": "taylor.brooks@demo.test"
+    },
+    {
+      "id": "admin-1",
+      "role": "administrator",
+      "name": "Morgan Hale",
+      "email": "morgan.hale@demo.test"
+    },
+    {
+      "id": "admin-2",
+      "role": "administrator",
+      "name": "Jamie Quinn",
+      "email": "jamie.quinn@demo.test"
+    }
+  ]
+}

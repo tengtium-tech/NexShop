@@ -17,6 +17,7 @@ Read the [coverage and completion review](architecture-review-and-completion.md)
 | [Bounded contexts and service boundaries](bounded-contexts-and-service-boundaries.md) | Adopted twelve-context/ten-service grouping, authoritative ownership and coordination under DEC-153 through DEC-155. |
 | [Components and deployment view](system-components-and-deployment-view.md) | Logical frontend/service/process/storage/integration boundaries; no approved provider/resource footprint. |
 | [Domain model and consistency boundaries](domain-model-and-consistency-boundaries.md) | Conceptual record families, local invariants, purchase-unit/financial guards and conditional updates. |
+| [Service specifications](services/README.md) | One specification for each of the ten services: boundary, owned records, operations, events, permissions, enforced rules, recovery and open items. Operations and events are Proposed. |
 
 ## Journey collaboration and recovery
 

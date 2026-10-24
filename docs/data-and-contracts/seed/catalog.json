@@ -1,0 +1,835 @@
+{
+  "status": "Proposed",
+  "currency": "USD",
+  "label": "Fictional sample products; not real products or brands",
+  "categories": [
+    {
+      "id": "keyboards",
+      "name": "Keyboards"
+    },
+    {
+      "id": "mice",
+      "name": "Mice"
+    },
+    {
+      "id": "headsets",
+      "name": "Headsets"
+    },
+    {
+      "id": "webcams",
+      "name": "Webcams"
+    },
+    {
+      "id": "usb-hubs",
+      "name": "USB hubs"
+    },
+    {
+      "id": "chargers",
+      "name": "Chargers"
+    }
+  ],
+  "attribute_schema": {
+    "keyboards": {
+      "layout": [
+        "60%",
+        "75%",
+        "tenkeyless",
+        "full"
+      ],
+      "switch_type": [
+        "linear",
+        "tactile",
+        "membrane"
+      ],
+      "wireless": "bool",
+      "backlit": "bool",
+      "color": [
+        "black",
+        "white",
+        "gray",
+        "silver",
+        "blue",
+        "pink",
+        "sage",
+        "cream",
+        "space_gray"
+      ]
+    },
+    "mice": {
+      "wireless": "bool",
+      "ergonomic": "bool",
+      "dpi_max": "int_min",
+      "color": [
+        "black",
+        "white",
+        "gray",
+        "silver",
+        "blue",
+        "pink",
+        "sage",
+        "cream",
+        "space_gray"
+      ]
+    },
+    "headsets": {
+      "wireless": "bool",
+      "noise_cancelling": "bool",
+      "microphone": "bool",
+      "color": [
+        "black",
+        "white",
+        "gray",
+        "silver",
+        "blue",
+        "pink",
+        "sage",
+        "cream",
+        "space_gray"
+      ]
+    },
+    "webcams": {
+      "resolution": [
+        "720p",
+        "1080p",
+        "4k"
+      ],
+      "autofocus": "bool",
+      "built_in_mic": "bool",
+      "privacy_shutter": "bool",
+      "color": [
+        "black",
+        "white",
+        "gray",
+        "silver",
+        "blue",
+        "pink",
+        "sage",
+        "cream",
+        "space_gray"
+      ]
+    },
+    "usb-hubs": {
+      "ports": "int_min",
+      "host_connection": [
+        "usb_a",
+        "usb_c"
+      ],
+      "hdmi": "bool",
+      "ethernet": "bool",
+      "power_delivery_w": "int_min",
+      "color": [
+        "black",
+        "white",
+        "gray",
+        "silver",
+        "blue",
+        "pink",
+        "sage",
+        "cream",
+        "space_gray"
+      ]
+    },
+    "chargers": {
+      "wattage": "int_min",
+      "ports": "int_min",
+      "usb_c": "bool",
+      "gan": "bool",
+      "cable_included": "bool",
+      "color": [
+        "black",
+        "white",
+        "gray",
+        "silver",
+        "blue",
+        "pink",
+        "sage",
+        "cream",
+        "space_gray"
+      ]
+    }
+  },
+  "products": [
+    {
+      "id": "KEY-01",
+      "category": "keyboards",
+      "brand": "Northkey",
+      "name": "Northkey Quiet 75",
+      "description": "Compact 75% wireless keyboard with low-noise linear switches and backlighting.",
+      "attributes": {
+        "layout": "75%",
+        "switch_type": "linear",
+        "wireless": true,
+        "backlit": true
+      },
+      "variants": [
+        {
+          "sku": "KEY-01-BLK",
+          "attributes": {
+            "color": "black"
+          },
+          "price_cents": 7900,
+          "stock": 12
+        },
+        {
+          "sku": "KEY-01-WHT",
+          "attributes": {
+            "color": "white"
+          },
+          "price_cents": 7900,
+          "stock": 8
+        },
+        {
+          "sku": "KEY-01-SGE",
+          "attributes": {
+            "color": "sage"
+          },
+          "price_cents": 8400,
+          "stock": 0
+        }
+      ]
+    },
+    {
+      "id": "KEY-02",
+      "category": "keyboards",
+      "brand": "Northkey",
+      "name": "Northkey Tenkey Mech",
+      "description": "Wired tenkeyless mechanical keyboard with backlighting and a choice of switch feel.",
+      "attributes": {
+        "layout": "tenkeyless",
+        "wireless": false,
+        "backlit": true
+      },
+      "variants": [
+        {
+          "sku": "KEY-02-LIN-BLK",
+          "attributes": {
+            "color": "black",
+            "switch_type": "linear"
+          },
+          "price_cents": 6900,
+          "stock": 15
+        },
+        {
+          "sku": "KEY-02-TAC-BLK",
+          "attributes": {
+            "color": "black",
+            "switch_type": "tactile"
+          },
+          "price_cents": 6900,
+          "stock": 9
+        },
+        {
+          "sku": "KEY-02-TAC-WHT",
+          "attributes": {
+            "color": "white",
+            "switch_type": "tactile"
+          },
+          "price_cents": 7200,
+          "stock": 3
+        }
+      ]
+    },
+    {
+      "id": "KEY-03",
+      "category": "keyboards",
+      "brand": "Zentri",
+      "name": "Zentri Compact 60",
+      "description": "Small 60% wireless keyboard with tactile switches for desks with little space.",
+      "attributes": {
+        "layout": "60%",
+        "switch_type": "tactile",
+        "wireless": true,
+        "backlit": false
+      },
+      "variants": [
+        {
+          "sku": "KEY-03-GRY",
+          "attributes": {
+            "color": "gray"
+          },
+          "price_cents": 5400,
+          "stock": 20
+        },
+        {
+          "sku": "KEY-03-PNK",
+          "attributes": {
+            "color": "pink"
+          },
+          "price_cents": 5400,
+          "stock": 0
+        }
+      ]
+    },
+    {
+      "id": "KEY-04",
+      "category": "keyboards",
+      "brand": "Quillon",
+      "name": "Quillon Full Office",
+      "description": "Full-size wired keyboard with soft membrane keys for shared offices.",
+      "attributes": {
+        "layout": "full",
+        "switch_type": "membrane",
+        "wireless": false,
+        "backlit": false
+      },
+      "variants": [
+        {
+          "sku": "KEY-04-BLK",
+          "attributes": {
+            "color": "black"
+          },
+          "price_cents": 3900,
+          "stock": 30
+        },
+        {
+          "sku": "KEY-04-SLV",
+          "attributes": {
+            "color": "silver"
+          },
+          "price_cents": 4200,
+          "stock": 14
+        }
+      ]
+    },
+    {
+      "id": "MSE-01",
+      "category": "mice",
+      "brand": "Voltra",
+      "name": "Voltra Glide",
+      "description": "Light wireless mouse for everyday work.",
+      "attributes": {
+        "wireless": true,
+        "ergonomic": false,
+        "dpi_max": 4000
+      },
+      "variants": [
+        {
+          "sku": "MSE-01-BLK",
+          "attributes": {
+            "color": "black"
+          },
+          "price_cents": 2900,
+          "stock": 25
+        },
+        {
+          "sku": "MSE-01-BLU",
+          "attributes": {
+            "color": "blue"
+          },
+          "price_cents": 2900,
+          "stock": 10
+        }
+      ]
+    },
+    {
+      "id": "MSE-02",
+      "category": "mice",
+      "brand": "Voltra",
+      "name": "Voltra Ergo Vertical",
+      "description": "Vertical wireless mouse that keeps the wrist in a handshake position.",
+      "attributes": {
+        "wireless": true,
+        "ergonomic": true,
+        "dpi_max": 3200
+      },
+      "variants": [
+        {
+          "sku": "MSE-02-BLK",
+          "attributes": {
+            "color": "black"
+          },
+          "price_cents": 5400,
+          "stock": 7
+        },
+        {
+          "sku": "MSE-02-GRY",
+          "attributes": {
+            "color": "gray"
+          },
+          "price_cents": 5400,
+          "stock": 0
+        }
+      ]
+    },
+    {
+      "id": "MSE-03",
+      "category": "mice",
+      "brand": "Peakwave",
+      "name": "Peakwave Pro Gaming",
+      "description": "Wired gaming mouse with a high-resolution sensor.",
+      "attributes": {
+        "wireless": false,
+        "ergonomic": false,
+        "dpi_max": 16000
+      },
+      "variants": [
+        {
+          "sku": "MSE-03-BLK",
+          "attributes": {
+            "color": "black"
+          },
+          "price_cents": 4900,
+          "stock": 11
+        },
+        {
+          "sku": "MSE-03-WHT",
+          "attributes": {
+            "color": "white"
+          },
+          "price_cents": 4900,
+          "stock": 6
+        }
+      ]
+    },
+    {
+      "id": "MSE-04",
+      "category": "mice",
+      "brand": "Quillon",
+      "name": "Quillon Basic Wired",
+      "description": "Simple wired mouse.",
+      "attributes": {
+        "wireless": false,
+        "ergonomic": false,
+        "dpi_max": 1600
+      },
+      "variants": [
+        {
+          "sku": "MSE-04-BLK",
+          "attributes": {
+            "color": "black"
+          },
+          "price_cents": 1200,
+          "stock": 40
+        }
+      ]
+    },
+    {
+      "id": "HDS-01",
+      "category": "headsets",
+      "brand": "Lumio",
+      "name": "Lumio Focus ANC",
+      "description": "Wireless over-ear headset with active noise cancelling.",
+      "attributes": {
+        "wireless": true,
+        "noise_cancelling": true,
+        "microphone": true
+      },
+      "variants": [
+        {
+          "sku": "HDS-01-BLK",
+          "attributes": {
+            "color": "black"
+          },
+          "price_cents": 12900,
+          "stock": 6
+        },
+        {
+          "sku": "HDS-01-CRM",
+          "attributes": {
+            "color": "cream"
+          },
+          "price_cents": 12900,
+          "stock": 2
+        }
+      ]
+    },
+    {
+      "id": "HDS-02",
+      "category": "headsets",
+      "brand": "Lumio",
+      "name": "Lumio Call USB",
+      "description": "Wired USB headset with a boom microphone for calls.",
+      "attributes": {
+        "wireless": false,
+        "noise_cancelling": false,
+        "microphone": true
+      },
+      "variants": [
+        {
+          "sku": "HDS-02-BLK",
+          "attributes": {
+            "color": "black"
+          },
+          "price_cents": 4900,
+          "stock": 18
+        }
+      ]
+    },
+    {
+      "id": "HDS-03",
+      "category": "headsets",
+      "brand": "Peakwave",
+      "name": "Peakwave Studio Wired",
+      "description": "Wired listening headset without a microphone.",
+      "attributes": {
+        "wireless": false,
+        "noise_cancelling": false,
+        "microphone": false
+      },
+      "variants": [
+        {
+          "sku": "HDS-03-BLK",
+          "attributes": {
+            "color": "black"
+          },
+          "price_cents": 7900,
+          "stock": 9
+        },
+        {
+          "sku": "HDS-03-BLU",
+          "attributes": {
+            "color": "blue"
+          },
+          "price_cents": 7900,
+          "stock": 0
+        }
+      ]
+    },
+    {
+      "id": "HDS-04",
+      "category": "headsets",
+      "brand": "Zentri",
+      "name": "Zentri Air Wireless",
+      "description": "Light wireless headset with an inline microphone.",
+      "attributes": {
+        "wireless": true,
+        "noise_cancelling": false,
+        "microphone": true
+      },
+      "variants": [
+        {
+          "sku": "HDS-04-BLK",
+          "attributes": {
+            "color": "black"
+          },
+          "price_cents": 5900,
+          "stock": 14
+        },
+        {
+          "sku": "HDS-04-WHT",
+          "attributes": {
+            "color": "white"
+          },
+          "price_cents": 5900,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "CAM-01",
+      "category": "webcams",
+      "brand": "Brightfold",
+      "name": "Brightfold 1080 Stream",
+      "description": "1080p webcam with autofocus and a built-in microphone.",
+      "attributes": {
+        "resolution": "1080p",
+        "autofocus": true,
+        "built_in_mic": true,
+        "privacy_shutter": false
+      },
+      "variants": [
+        {
+          "sku": "CAM-01-BLK",
+          "attributes": {
+            "color": "black"
+          },
+          "price_cents": 5900,
+          "stock": 13
+        }
+      ]
+    },
+    {
+      "id": "CAM-02",
+      "category": "webcams",
+      "brand": "Brightfold",
+      "name": "Brightfold 4K Pro",
+      "description": "4K webcam with autofocus, microphone and a privacy shutter.",
+      "attributes": {
+        "resolution": "4k",
+        "autofocus": true,
+        "built_in_mic": true,
+        "privacy_shutter": true
+      },
+      "variants": [
+        {
+          "sku": "CAM-02-BLK",
+          "attributes": {
+            "color": "black"
+          },
+          "price_cents": 12900,
+          "stock": 4
+        }
+      ]
+    },
+    {
+      "id": "CAM-03",
+      "category": "webcams",
+      "brand": "Tessara",
+      "name": "Tessara Basic 720",
+      "description": "720p fixed-focus webcam with a privacy shutter.",
+      "attributes": {
+        "resolution": "720p",
+        "autofocus": false,
+        "built_in_mic": true,
+        "privacy_shutter": true
+      },
+      "variants": [
+        {
+          "sku": "CAM-03-BLK",
+          "attributes": {
+            "color": "black"
+          },
+          "price_cents": 2400,
+          "stock": 22
+        }
+      ]
+    },
+    {
+      "id": "CAM-04",
+      "category": "webcams",
+      "brand": "Tessara",
+      "name": "Tessara Meeting 1080",
+      "description": "1080p meeting webcam with autofocus and a privacy shutter, no microphone.",
+      "attributes": {
+        "resolution": "1080p",
+        "autofocus": true,
+        "built_in_mic": false,
+        "privacy_shutter": true
+      },
+      "variants": [
+        {
+          "sku": "CAM-04-BLK",
+          "attributes": {
+            "color": "black"
+          },
+          "price_cents": 4400,
+          "stock": 10
+        },
+        {
+          "sku": "CAM-04-WHT",
+          "attributes": {
+            "color": "white"
+          },
+          "price_cents": 4400,
+          "stock": 0
+        }
+      ]
+    },
+    {
+      "id": "HUB-01",
+      "category": "usb-hubs",
+      "brand": "Orbix",
+      "name": "Orbix 4-Port A",
+      "description": "Four USB-A ports for older laptops.",
+      "attributes": {
+        "ports": 4,
+        "host_connection": "usb_a",
+        "hdmi": false,
+        "ethernet": false,
+        "power_delivery_w": 0
+      },
+      "variants": [
+        {
+          "sku": "HUB-01-GRY",
+          "attributes": {
+            "color": "gray"
+          },
+          "price_cents": 1800,
+          "stock": 35
+        }
+      ]
+    },
+    {
+      "id": "HUB-02",
+      "category": "usb-hubs",
+      "brand": "Orbix",
+      "name": "Orbix 7-in-1 USB-C",
+      "description": "USB-C hub with HDMI and 100 W pass-through charging.",
+      "attributes": {
+        "ports": 7,
+        "host_connection": "usb_c",
+        "hdmi": true,
+        "ethernet": false,
+        "power_delivery_w": 100
+      },
+      "variants": [
+        {
+          "sku": "HUB-02-SLV",
+          "attributes": {
+            "color": "silver"
+          },
+          "price_cents": 5900,
+          "stock": 12
+        },
+        {
+          "sku": "HUB-02-SGR",
+          "attributes": {
+            "color": "space_gray"
+          },
+          "price_cents": 5900,
+          "stock": 7
+        }
+      ]
+    },
+    {
+      "id": "HUB-03",
+      "category": "usb-hubs",
+      "brand": "Orbix",
+      "name": "Orbix Dock Ethernet",
+      "description": "USB-C dock with HDMI, Ethernet and 100 W pass-through charging.",
+      "attributes": {
+        "ports": 9,
+        "host_connection": "usb_c",
+        "hdmi": true,
+        "ethernet": true,
+        "power_delivery_w": 100
+      },
+      "variants": [
+        {
+          "sku": "HUB-03-BLK",
+          "attributes": {
+            "color": "black"
+          },
+          "price_cents": 9900,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": "HUB-04",
+      "category": "usb-hubs",
+      "brand": "Peakwave",
+      "name": "Peakwave Mini USB-C",
+      "description": "Pocket USB-C hub with three ports.",
+      "attributes": {
+        "ports": 3,
+        "host_connection": "usb_c",
+        "hdmi": false,
+        "ethernet": false,
+        "power_delivery_w": 60
+      },
+      "variants": [
+        {
+          "sku": "HUB-04-SLV",
+          "attributes": {
+            "color": "silver"
+          },
+          "price_cents": 2900,
+          "stock": 20
+        },
+        {
+          "sku": "HUB-04-BLK",
+          "attributes": {
+            "color": "black"
+          },
+          "price_cents": 2900,
+          "stock": 1
+        }
+      ]
+    },
+    {
+      "id": "CHG-01",
+      "category": "chargers",
+      "brand": "Voltra",
+      "name": "Voltra GaN 65W",
+      "description": "Two-port GaN wall charger with a USB-C cable included.",
+      "attributes": {
+        "wattage": 65,
+        "ports": 2,
+        "usb_c": true,
+        "gan": true,
+        "cable_included": true
+      },
+      "variants": [
+        {
+          "sku": "CHG-01-WHT",
+          "attributes": {
+            "color": "white"
+          },
+          "price_cents": 3900,
+          "stock": 16
+        },
+        {
+          "sku": "CHG-01-BLK",
+          "attributes": {
+            "color": "black"
+          },
+          "price_cents": 3900,
+          "stock": 11
+        }
+      ]
+    },
+    {
+      "id": "CHG-02",
+      "category": "chargers",
+      "brand": "Voltra",
+      "name": "Voltra Wall 20W",
+      "description": "Single-port 20 W USB-C wall charger.",
+      "attributes": {
+        "wattage": 20,
+        "ports": 1,
+        "usb_c": true,
+        "gan": false,
+        "cable_included": false
+      },
+      "variants": [
+        {
+          "sku": "CHG-02-WHT",
+          "attributes": {
+            "color": "white"
+          },
+          "price_cents": 1500,
+          "stock": 50
+        }
+      ]
+    },
+    {
+      "id": "CHG-03",
+      "category": "chargers",
+      "brand": "Zentri",
+      "name": "Zentri Travel 100W",
+      "description": "Three-port 100 W GaN charger for travel, with a cable.",
+      "attributes": {
+        "wattage": 100,
+        "ports": 3,
+        "usb_c": true,
+        "gan": true,
+        "cable_included": true
+      },
+      "variants": [
+        {
+          "sku": "CHG-03-BLK",
+          "attributes": {
+            "color": "black"
+          },
+          "price_cents": 6900,
+          "stock": 8
+        }
+      ]
+    },
+    {
+      "id": "CHG-04",
+      "category": "chargers",
+      "brand": "Quillon",
+      "name": "Quillon Desk 4-Port",
+      "description": "Four-port desk charger with USB-A ports only.",
+      "attributes": {
+        "wattage": 40,
+        "ports": 4,
+        "usb_c": false,
+        "gan": false,
+        "cable_included": false
+      },
+      "variants": [
+        {
+          "sku": "CHG-04-WHT",
+          "attributes": {
+            "color": "white"
+          },
+          "price_cents": 2400,
+          "stock": 0
+        }
+      ]
+    }
+  ]
+}

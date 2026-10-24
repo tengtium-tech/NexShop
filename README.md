@@ -40,6 +40,7 @@ For the selected stack, integrations, hosting candidates, and setup status, refe
 | --- | --- |
 | [Business completion and decisions](docs/business/business-review-and-open-decisions.md) | Current business-policy completion, confirmed management/money choices and grouped remaining decisions |
 | [Complete shared architecture draft](docs/architecture/README.md) | All scoped views and thirteen journeys, with a coverage/review checklist and explicit remaining contract/business/evidence gates |
+| [Portfolio overview](docs/project/portfolio-overview.md) | One-page summary for a reviewer: what exists, what is Proposed or open and what is not built |
 | [Documentation index](docs/README.md) | Reading order, document status, and maintenance workflow |
 | [Shared documentation structure](docs/project/documentation-structure.md) | Named sections and modular business-area coverage before detailed design |
 | [System context](docs/architecture/system-context.md) | People, system boundary, external integrations and trust/evidence limits |

@@ -4,6 +4,12 @@ Version 0.1 | October 2026 | Status: specification in progress, not implementati
 
 References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-049, DEC-052 through DEC-060, DEC-063, DEC-064, DEC-068, DEC-074 through DEC-078, DEC-084, DEC-087, DEC-088, DEC-102 through DEC-104, DEC-110, DEC-111; PQA-025 through PQA-029, PQA-038, PQA-052, PQA-055 through PQA-063, PQA-066, PQA-067, PQA-071, PQA-077 through PQA-081, PQA-087, PQA-090, PQA-091, PQA-105 through PQA-107, PQA-113, PQA-114. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
 
+## Purpose and exclusions
+
+This document specifies order cancellation and the **Payments and refunds** responsibilities for ordinary refunds: eligibility routes, refund components and destination, and the separation of proposal, approval and execution.
+
+Out of scope here: purchase admission and payment settlement ([checkout and payments](checkout-and-payments.md)), packing and dispatch progress ([shipping and fulfillment](shipping-and-fulfillment.md)), and return or exchange case decisions ([returns and exchanges](returns-and-exchanges.md)). A refund never by itself cancels units, dispatches goods or restocks them, and an ordinary refund is never approved by the identity that prepared it.
+
 ## Confirmed cancellation boundary
 
 Customers may cancel the whole order, individual items, or part of an item's quantity while preserving the remaining purchase. Self-service is available before operations starts packing. After packing starts and before dispatch, submit a request for staff review. Dispatch occurs at recorded test/simulated carrier handover, not label creation. After dispatch, received items use the return process; loss or non-receipt uses the [delivery-problem workflow](shipping-and-fulfillment.md#wf-shp-003-report-and-resolve-loss-or-non-receipt). Selecting fewer items does not grant a later cancellation cutoff or permission to cancel dispatched quantities.
@@ -55,7 +61,7 @@ Keep the original commercial snapshot and record quantity cancellations and subs
 
 The authorized customer submits a request while the purchase is not yet dispatched. Staff review whether fulfillment can still be stopped. Submission does not automatically cancel the purchase, release stock, complete a refund, or guarantee approval.
 
-An approval must recheck the authoritative fulfillment state and coordinate stopping work before dispatch can commit. If dispatch wins, apply the post-dispatch return path. Exact reviewer authority, review deadlines, dispatch holds during review, and rejection reasons remain open. Do not infer that a pending review automatically pauses dispatch.
+An approval must recheck the authoritative fulfillment state and coordinate stopping work before dispatch can commit. If dispatch wins, apply the post-dispatch return path. Under DEC-175, operations staff or an administrator decides an eligible request after packing starts and before handover, rechecking the authoritative packing and handover state; this grants no financial approval. Either may also initiate cancellation of the affected units of a paid purchase that cannot be fulfilled, followed by an ordinary refund (BR-066). Review deadlines, dispatch holds during review, and rejection reasons remain open. Do not infer that a pending review automatically pauses dispatch.
 
 ## Refund authority and evidence
 
@@ -115,6 +121,7 @@ These are planned cases, not executed tests:
 - **TV-RFD-008:** Approved partial fault refunds retain original delivery; if all purchased items qualify for fault refund, refund original delivery in full once alongside eligible original item amounts and associated test tax.
 - **TV-RFD-009:** Mixed reasons, staged claims, or prior cancellations/refunds cannot falsely establish whole-order fault eligibility, duplicate delivery refunds, or exceed eligible paid amounts.
 - **TV-RFD-010:** An approved whole-original-parcel non-delivery refund includes the remaining actual paid item, original delivery, and associated illustrative-tax amounts, retaining distinct-administrator approval and reconciling prior/pending refunds without requiring receipt of missing goods or fabricating uncaptured funds.
+- **TV-RFD-011:** A customer reading a refund on their own order or case sees only its status and total. Preparer, approver and per-payment funding detail are visible to staff only, and another customer's refund is reported as not found (DEC-193).
 
 ## Next decisions
 

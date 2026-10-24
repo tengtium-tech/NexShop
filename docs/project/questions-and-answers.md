@@ -1,6 +1,6 @@
 # NexShop product questions and answers
 
-Version 0.1 | October 2026. This register captures product decisions and their rationale. Detailed workflow specifications are in progress.
+Version 0.1 | October 2026 | Status: In progress; this register captures product decisions and their rationale, with answers through PQA-189.
 
 | ID | Product question | Decision and rationale |
 | --- | --- | --- |
@@ -187,6 +187,54 @@ Version 0.1 | October 2026. This register captures product decisions and their r
 | PQA-181 | How does muting and re-enabling commerce email affect sending? | Check before sending; skip unsent updates while muted. Re-enable for future milestones only, without resending a muted backlog or sending a catch-up summary. Messages already handed off cannot be recalled. Keep in-app progress and requested verification/recovery available. |
 | PQA-182 | What happens to returned goods that fail the separate resale check? | Record and hold as non-saleable: preserve quantity, condition and reason and keep them unavailable for purchase. Disposal/repair are outside the first release. Refund and exchange progress remain separate. |
 | PQA-183 | What remedy applies when staff confirms some purchased units are missing from a delivered parcel? | Offer store-funded replacement of the exact missing variants when available or an ordinary approved refund of their original net paid value and associated tax. Retain original delivery charges for a partial missing-content refund and prevent duplicate remedies. |
+| PQA-184 | How are factual corrections to return and delivery evidence handled? | A different administrator authorizes a material correction with independent evidence, preserving the original fact and history. A correction never extends a deadline or waives a condition. Replacement parcels start their own reporting windows and late arrival stays under staff review. A store-funded return of surplus goods remains open. |
+| PQA-185 | What access and recovery limits apply to normal accounts and staff? | Six-digit ten-minute single-use email proof with five attempts, resend limits, thirty-minute customer and fifteen-minute staff idle sessions, twenty-four-hour invitations, ten recovery codes, progressive sign-in throttling with no indefinite lockout, and sessions ended by a password reset. Last-administrator recovery is an owner procedure outside the application. |
+| PQA-186 | Who receives an order's notifications and how long are messages kept? | The recipient of an accepted order stays fixed and the first release has no account-email change. Message content is kept thirty days, delivery metadata ninety days and diagnostic logs seven days; demonstration inboxes are purged within twenty-four hours of retirement. Financial and approval record retention remains open. |
+| PQA-187 | What does every demonstration visit contain and what counts as activity? | One stable scenario pack with four products per category and named sample cases. Intentional authorized actions count as activity and background polling does not. Retired synthetic content is purged within twenty-four hours where safe. |
+| PQA-188 | Who may cancel after packing starts, and how are stock discrepancies and revoked authority handled? | Operations or an administrator may authorize cancellation before handover and may cancel an unfulfillable paid purchase, followed by an ordinary refund. Discrepancies pause unsafe work without overwriting commitments. Suspension ends staff sessions, and a not-yet-handed-off refund needs fresh approval if its approver loses authority. |
+| PQA-189 | Does the coding gate stay system-wide and what is the build order? | Yes. DEC-150 stays. Build in milestones M0 to M9 of the delivery plan with the deployment proof at M1, staff administration in M2 to M4 and notifications from M5. The recruiter-ready release keeps the full scope. |
+| PQA-190 | How are repeat exchanges and refunds across several payments handled? | Each unit records the payments that funded it. Credits and refunds split pro rata across those payments, each portion going back only to its own payment. A replacement unit can be returned or exchanged again with no cap, using its own delivery for the windows. |
+| PQA-191 | What are the search vocabulary, negation, tie and paging rules? | Filter on category, price, in-stock and per-category attributes. Negation only for yes/no attributes, and subjective words only rank. The featured variant is the lowest-priced qualifying one. Twelve cards per page in a stable order. Empty only when hard filters match nothing. |
+| PQA-192 | Should the twelve quality profiles become targets now? | No. They stay Proposed until the hosting evidence of milestone M1 is reviewed. |
+| PQA-193 | Should the proposed request budgets be adopted? | Not yet. They wait until normal guided tasks have been measured. |
+| PQA-194 | What retention and purge clocks apply to protected history? | Content and log clocks start at creation. Minimal redacted history is kept ninety days after safe resolution, and longer while a replay horizon or unresolved reference remains. |
+| PQA-195 | How is a normal customer account retired or deleted? | Through an authenticated, owner-reviewed request. No automatic period and no new erase operation. |
+| PQA-196 | How long is an unaccepted exchange quote valid? | Fifteen minutes from issue. |
+| PQA-197 | How long is a delivery choice valid before purchase acceptance? | Ten minutes from issue or until its source's earlier expiry. |
+| PQA-198 | When is the basket cleared after a purchase? | At readiness, only from the revision the order was prepared from. |
+| PQA-199 | How are the field-level UBL notes handled? | They stay Proposed and are reviewed before any mapping is adopted. |
+| PQA-200 | How do adapters prove callback origin to a service? | The adapter verifies the original signature and hands over the result under its own authenticated identity. |
+| PQA-201 | Which error does an invalid shipping or email callback return? | One shared invalid-callback error. |
+| PQA-202 | How are lost responses handled for sign-in and proof commands? | A retry returns the recorded outcome and never replays a secret. |
+| PQA-203 | What window do staff authenticator codes accept? | The branch security profile decides it. |
+| PQA-204 | How does catalog browsing relate to isolated demo data? | Baseline browsing before a visit, visit-scoped reads afterwards. |
+| PQA-205 | What does editing a basket quantity mean? | It sets the total. Adding from a product page adds. The merge stays additive. |
+| PQA-206 | What may a customer see of a refund proposal? | A separate outcome view with status and total only. |
+| PQA-207 | What stock change does a carrier handover make? | Committed units move to shipped once. |
+| PQA-208 | May Ordering request delivery quotes? | Yes, as a scoped service caller for a visitor. |
+| PQA-209 | Which missing actor features should the design add? | Sign-out, password change, saved addresses, an order receipt, staff order lookup, an administrator store overview with a low-stock warning and an audit history view. Not reviews, wishlists, a customer directory, data export, email change or advanced reports. |
+| PQA-210 | Do customers see per-payment funding detail on exchange quotes and case results? | No. Payment identifiers and funding lines stay staff-only in every customer response. |
+| PQA-211 | What does a retry return after a lost staff activation response? | A redacted recorded outcome without recovery codes; lost codes need factor recovery by a different administrator. |
+| PQA-212 | How does an allocation result show shipped units? | It keeps the original quantities as intent; shipped totals appear in the stock view. |
+| PQA-213 | How does a product-page add use the absolute basket command? | The page reads the basket, computes the total and submits it with the revision. |
+| PQA-214 | How are original and replacement parcels selected for packing? | Each fulfillment order has its own identifier used throughout. |
+| PQA-215 | How are returned non-saleable units counted in the stock equation? | As a separate return-receipt ledger entry that stays on hand as non-saleable. |
+| PQA-216 | Should the storefront show the order's status from acceptance to receipt? | Yes. One timeline: order accepted, payment confirmed, packing, handed to the carrier, delivered, received. |
+| PQA-217 | What does the customer's receipt confirmation do? | It is a status step only and never changes a deadline, eligibility or evidence. |
+| PQA-218 | When may the customer confirm receipt? | Only after the carrier's delivery is recorded. |
+| PQA-219 | What does a repeat sign-out do after the credential is revoked? | It gets the normal not-signed-in answer, which counts as signed out. |
+| PQA-220 | How does demo sign-out end a persona but keep the visit? | The persona session and the visit grant are separate grants; only the persona session is revoked. |
+| PQA-221 | How is a saved address changed or made the default? | Through a guarded update with a revision check; removal is guarded the same way. |
+| PQA-222 | When is an order receipt available and what does it show? | Once the purchase has reached readiness; only committed cancellations and completed adjustments. |
+| PQA-223 | What does staff need to look up an order? | Exactly one of an order reference or an exact customer email. |
+| PQA-224 | How does the store overview count order activity? | UTC acceptance-time cohorts reported with their current states. |
+| PQA-225 | Should the first or the latest saved address become the default automatically? | No. A saved address is the default only when the customer chooses it. |
+| PQA-226 | What is the default low-stock threshold? | Five saleable units, which the administrator may change in the view. |
+| PQA-227 | Do administrators get a change history of products and prices? | Not in the first release. They see every product with its current state and revision. |
+| PQA-228 | What should the customer see of a return or exchange case? | A timeline from requested to resolved, with the inspection result once recorded. |
+| PQA-229 | How do we avoid confusing the order receipt with the receipt confirmation? | Keep both names and distinguish them in the glossary. |
+| PQA-230 | What does the order timeline show for a declined, expired or paused order? | A closed step for a declined or expired order, and a held state for a paused step. |
+| PQA-231 | How does a demo order reach delivered without a real carrier? | The labeled simulator reports tracking updates on a short timer after handover. |
 
 ## Baseline and outstanding detail
 

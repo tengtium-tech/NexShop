@@ -8,9 +8,17 @@ Keep the shared baseline, implementation work and recruiter publication evidence
 
 | Record | Shared coverage |
 | --- | --- |
+| [Status and next steps](status-and-next-steps.md) | Hand-off page: current state, working agreements, how to validate and the order of remaining work |
+| [Coding gate checklist](coding-gate-checklist.md) | Each DEC-150 gate item with its status, blockers, completion test and reviewer |
+| [Decision application plans](decision-application-plans.md) | What each owner answer would change, option by option, so an answer can be applied in one pass |
+| [Contract review findings](contract-review-findings.md) | Static ten-service comparison, corrections, severity and owner-decision gates |
+| [Owner decisions needed](owner-decisions-needed.md) | Proposed options, affected operations and explicit blocked behavior; no new policy adoption |
 | [Documentation and GitHub plan](documentation-and-github-plan.md) | Milestones, boards, workflow and publication requirements |
 | [Specification completeness](specification-completeness-review.md) | Written coverage versus unfinished business/design/evidence |
 | [Structure and coverage assessment](documentation-coverage-assessment.md) | Current coverage, gaps and scope of the documentation structure |
+| [Readiness dashboard](readiness-dashboard.md) | Single summary of readiness by business area and cross-cutting layer, with the DEC-150 gate |
+| [Validation report](validation-report.md) | Generated structural checks, completeness gaps and counts from `scripts/validate-docs.py` |
+| [Documentation audit and completion plan](documentation-audit-and-completion-plan.md) | Link/identifier checks, defects found and prioritized missing specifications |
 
 ## Work still needed
 

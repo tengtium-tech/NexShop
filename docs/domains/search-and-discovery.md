@@ -105,6 +105,37 @@ Use the confirmed [initial sample catalog](catalog-and-inventory.md#initial-samp
 
 The exact query set, judgment scale, ranking metrics, result count, no-match threshold, latency/startup targets, and release acceptance thresholds remain open. Do not publish improvements or performance figures before measurement. Concrete model/runtime research and free deployment verification belong to the implementation branch.
 
+## Confirmed search defaults (DEC-178)
+
+DEC-178 and BR-068 fix the vocabulary and result rules below. They apply to both semantic and keyword mode, and the sample catalog in [demonstration sample data](../business/demonstration-sample-data.md) is the evidence base.
+
+**Supported filters.** Category, price range, in-stock and the attributes of the chosen category. Price bounds are inclusive and use the current catalog unit price of a qualifying variant. A query with no category may use an attribute only against categories that define it, so another category's products never match through an attribute they do not have.
+
+| Category | Yes/no attributes | Listed values | Numeric minimums |
+| --- | --- | --- | --- |
+| Keyboards | wireless, backlit | layout (60%, 75%, tenkeyless, full), switch type (linear, tactile, membrane), color | none |
+| Mice | wireless, ergonomic | color | maximum dpi |
+| Headsets | wireless, noise cancelling, microphone | color | none |
+| Webcams | autofocus, built-in microphone, privacy shutter | resolution (720p, 1080p, 4K), color | none |
+| USB hubs | HDMI, Ethernet | host connection (USB-A, USB-C), color | ports, power delivery watts |
+| Chargers | USB-C, GaN, cable included | color | wattage, ports |
+
+**Numbers.** A bare number with a unit, such as "65W", means at least that value. "Under $50" means at most $50.00.
+
+**Negation.** The words not, without and no apply only to yes/no attributes ("without a microphone" sets microphone to no). Negating a listed value or a number is not supported and triggers a clarification.
+
+**Subjective words.** Words such as quiet, comfortable, gaming or good for calls never become hard filters and never appear as product facts. In semantic mode they influence ranking only. Match details still use only stored catalog facts and satisfied filters.
+
+**Unsupported constraints.** A constraint outside this vocabulary, such as a number of mouse buttons, is not applied and is not claimed as applied. Ask for clarification or manual input and keep the confirmed filters.
+
+**Featured variant.** All hard filters must hold on one variant. The featured variant is the lowest-priced qualifying variant, and ties go to the earlier variant in catalog order. Out-of-stock variants qualify unless an in-stock filter is set.
+
+**Order and paging.** Show twelve cards per page from one stable ordering of the whole matching set. Relevance, price low to high and price high to low are computed over the whole set, never over a single page, and ties break by ascending product identifier. Show the total match count.
+
+**Empty results.** A result is empty only when the hard filters match nothing. No relevance cutoff hides a product that satisfies them. An outage or an unresolved clarification is never shown as an empty catalog.
+
+**Evaluation.** The [search evaluation set](../testing/search-evaluation-set.md) holds judged queries. Hard-filter correctness must be exact in both modes. Ranking quality uses judgments of 0, 1 and 2 and reports precision at five and mean graded rank for semantic and keyword mode separately. No improvement or latency figure is claimed before measurement. Latency and startup targets stay open for the quality requirements.
+
 ## Verification catalog
 
 These are planned cases, not executed tests:
@@ -131,7 +162,12 @@ These are planned cases, not executed tests:
 - **TV-SRC-020:** Explanation, price, selected variant, filters, and actual search mode remain consistent across fallback and catalog/query changes without unmeasured quality/performance claims.
 - **TV-SRC-021:** Relevance and ascending/descending price sorts preserve hard filters and one card per product, using displayed qualifying-variant pre-tax/code/delivery prices for price ordering.
 - **TV-SRC-022:** A changed sort or delayed response cannot silently replace the active context, use a nonmatching variant's price, or misrepresent page-local sorting as ordering the matching result set.
+- **TV-SRC-023:** Negation applies only to yes/no attributes; negating a listed value or a number triggers a clarification.
+- **TV-SRC-024:** Subjective words rank results but never filter them or appear as product facts.
+- **TV-SRC-025:** The featured variant is the lowest-priced qualifying variant with ties by catalog order, and pages hold twelve cards in one stable order with ties by product identifier.
+- **TV-SRC-026:** A result is empty only when the hard filters match nothing, and no relevance cutoff hides a match.
+- **TV-SRC-027:** Before a visit starts a read returns the baseline catalog. Once a visit exists every catalog and search read returns only that visit's data and never another visit's changes (DEC-191).
 
 ## Next decisions
 
-Define supported attributes/operators, clarification details, negation and subjective preferences, qualifying-variant choice, unavailable/deleted-variant presentation, explanation presentation, deterministic ties/pagination, query judgments, thresholds, and latency/startup acceptance. Catalog-backed match details and relevance/price sorting are confirmed alongside clarification, price basis, grouping, and explicit-filter precedence. Confirm the actual free implementation independently of this product specification.
+DEC-178 fixes the supported attributes, negation, subjective words, qualifying-variant choice, ties and pagination. Still to define: exact clarification wording, unavailable/deleted-variant presentation, explanation presentation, and latency and startup acceptance. Catalog-backed match details and relevance/price sorting are confirmed alongside clarification, price basis, grouping, and explicit-filter precedence. Confirm the actual free implementation independently of this product specification.

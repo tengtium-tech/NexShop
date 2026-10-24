@@ -122,6 +122,8 @@ For another variant of the same product, use the original item's net paid amount
 
 This credit is valuation within the exchange, not a spendable store-credit balance. Difference refunds follow the original-payment-method and distinct-administrator approval rules. Replacement delivery responsibility is defined above and does not change the item-price comparison. DEC-159/160/162 preserve unit allocations and rounding. DEC-163 adds original recorded item tax to the exchange credit; an identical replacement retains original net item/tax values and another variant uses accepted current price plus newly calculated illustrative 8% tax. Do not apply a new code or repeat the original discount. Include customer-paid replacement delivery and its separately rounded tax when computing reviewed extra payment or difference refund. Original outbound delivery/tax and return postage remain outside this item credit. Follow the [canonical settlement examples](../business/money-allocation-and-cancellation-policies.md#exchange-quote-and-settlement). Multiple payment-source execution and later repeat-exchange valuation/lineage still require specification.
 
+DEC-177 specifies repeat exchanges, unit funding records and per-payment refund splits in the [money policy](../business/money-allocation-and-cancellation-policies.md#unit-funding-and-refund-sources). A replacement unit may be exchanged or returned again under the same rules, measured from its own delivery.
+
 ## WF-EXC-002: confirm, reserve, settle, and dispatch
 
 1. Verify authorized case access, passed inspection, and eligibility under the final exchange rules.
@@ -195,12 +197,24 @@ These are planned cases, not executed tests:
 - **TV-RET-021:** Partial confirmed-fault refunds retain original delivery; a fully qualifying purchased order refunds it once, without confusing all-selected or mixed-reason cases with whole-order fault eligibility.
 
 - **TV-EXC-019:** Reproduce the DEC-163 original item/tax credit, identical/alternate variant and delivery examples, reject a new promotion, preserve distinct-administrator difference-refund approval and prevent duplicate original credit. Written scenario only; no application test executed.
+- **TV-EXC-020:** An exchange quote older than fifteen minutes is refused and a new quote is reviewed. Refreshing a quote never extends or revives a stock hold (DEC-183).
+- **TV-EXC-021:** A customer's exchange quote and case results show credits, prices and the settlement amount but no payment identifier and no per-payment funding line (DEC-197).
 
 - **TV-RET-022:** Required structured reason/items/quantities/description are validated; no photo or file upload is required, and staff inspection findings remain separate from claim submission.
 - **TV-RET-023:** Deny discretionary deadline/condition overrides for operations and administrators; preserve inclusive deadlines, timely handover through late transit, separate fault review and distinct refund approval.
 
 - **TV-RET-024:** Failed-resale received units retain quantity/condition/reason and remain unavailable for purchase even after refund/exchange progress. Mixed passed/failed quantities and repeated processing cannot create duplicate or saleable stock; no disposal/repair control is provided.
+- **TV-RET-025:** Confirming receipt never changes the return or fault window. The thirty elapsed days still count from the carrier's recorded delivery, and a customer cannot supply a different delivery date (DEC-204).
+- **TV-RET-026:** A case timeline shows requested, authorized, handed over, received, inspected and resolved and marks a step done only when its fact is recorded. It shows the inspection result once recorded, shows handover, receipt and inspection as not applicable for a delivery remedy and later steps as not applicable after a rejection, and never changes a deadline or eligibility (DEC-215).
 
 ## Next decisions
 
-Define controlled factual correction, handover evidence validation and dispute handling, quantity-level claim/valuation transitions, instructions/receipt and late/no-handover outcomes, fault confirmation evidence and dispute handling (without discretionary deadline/condition overrides), missing-delivery handling, mixed-case/payment lineage and concrete allocation contracts, detailed resale criteria and controlled corrections (DEC-169 fixes the non-saleable hold), quote lifetime, and recovery transitions. Inclusive thirty-elapsed-day request/report deadlines, fourteen-day authorized-return handover, and fault refund item/delivery components are confirmed. Keep unresolved details visible while preserving the full post-purchase scope.
+Apply the controlled factual-correction procedure of DEC-171 and define handover evidence validation and dispute handling, quantity-level claim/valuation transitions, instructions/receipt and late/no-handover outcomes, fault confirmation evidence and dispute handling (without discretionary deadline/condition overrides), missing-delivery handling, mixed-case/payment lineage and concrete allocation contracts, detailed resale criteria and controlled corrections (DEC-169 fixes the non-saleable hold), quote lifetime, and recovery transitions. Inclusive thirty-elapsed-day request/report deadlines, fourteen-day authorized-return handover, and fault refund item/delivery components are confirmed. Keep unresolved details visible while preserving the full post-purchase scope.
+
+## Added case timeline (DEC-215)
+
+This requirement was added at the owner's request so that a customer can follow a return, exchange or delivery remedy from request to resolution. The capability is Confirmed. The step names are Proposed.
+
+| ID | Requirement |
+| --- | --- |
+| FR-RET-019 | Show the customer a timeline on every return, exchange and delivery-remedy case: requested, authorized, handed over, received, inspected and resolved, each done only when its fact is recorded, with the inspection result once recorded. Steps that do not apply, or that follow a rejection, show as not applicable. The timeline never changes a deadline or eligibility. |

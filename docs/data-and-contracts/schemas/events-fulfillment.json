@@ -1,0 +1,346 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nexshop:schemas:events-fulfillment",
+  "title": "Fulfillment events",
+  "description": "Payload schemas of the events published by Fulfillment. Status: Proposed. Each x-events entry carries one example that the validator checks against the envelope and the payload.",
+  "$defs": {
+    "PackingStarted": {
+      "type": "object",
+      "description": "Event payload.",
+      "additionalProperties": false,
+      "properties": {
+        "order_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Order."
+        },
+        "fulfillment_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Fulfillment order."
+        },
+        "kind": {
+          "type": "string",
+          "description": "Parcel kind. Only the original parcel moves the order timeline.",
+          "enum": [
+            "original",
+            "replacement"
+          ]
+        },
+        "started_at": {
+          "$ref": "common.json#/$defs/Timestamp",
+          "description": "When packing started."
+        }
+      },
+      "required": [
+        "order_id",
+        "fulfillment_id",
+        "kind",
+        "started_at"
+      ]
+    },
+    "ParcelHandedOver": {
+      "type": "object",
+      "description": "Event payload.",
+      "additionalProperties": false,
+      "properties": {
+        "order_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Order."
+        },
+        "fulfillment_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Fulfillment order."
+        },
+        "shipment_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Shipment."
+        },
+        "kind": {
+          "type": "string",
+          "description": "Parcel kind.",
+          "enum": [
+            "original",
+            "replacement"
+          ]
+        },
+        "handed_over_at": {
+          "$ref": "common.json#/$defs/Timestamp",
+          "description": "Recorded handover."
+        },
+        "units": {
+          "type": "array",
+          "description": "Units.",
+          "items": {
+            "$ref": "common.json#/$defs/UnitSelection",
+            "description": "Units."
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "order_id",
+        "fulfillment_id",
+        "shipment_id",
+        "kind",
+        "handed_over_at",
+        "units"
+      ]
+    },
+    "DeliveryRecorded": {
+      "type": "object",
+      "description": "Event payload.",
+      "additionalProperties": false,
+      "properties": {
+        "order_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Order."
+        },
+        "fulfillment_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Fulfillment order."
+        },
+        "shipment_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Shipment."
+        },
+        "kind": {
+          "type": "string",
+          "description": "Parcel kind. Only the original parcel moves the order timeline and allows receipt confirmation.",
+          "enum": [
+            "original",
+            "replacement"
+          ]
+        },
+        "delivered_at": {
+          "$ref": "common.json#/$defs/Timestamp",
+          "description": "Recorded delivery."
+        }
+      },
+      "required": [
+        "order_id",
+        "fulfillment_id",
+        "shipment_id",
+        "kind",
+        "delivered_at"
+      ]
+    },
+    "InvestigationFindingRecorded": {
+      "type": "object",
+      "description": "Event payload.",
+      "additionalProperties": false,
+      "properties": {
+        "investigation_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Investigation."
+        },
+        "order_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Order."
+        },
+        "kind": {
+          "type": "string",
+          "description": "Finding.",
+          "enum": [
+            "loss",
+            "non_receipt",
+            "missing_units"
+          ]
+        },
+        "units": {
+          "type": "array",
+          "description": "Units.",
+          "items": {
+            "$ref": "common.json#/$defs/UnitSelection",
+            "description": "Units."
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "investigation_id",
+        "order_id",
+        "kind",
+        "units"
+      ]
+    },
+    "LateArrivalRecorded": {
+      "type": "object",
+      "description": "Event payload.",
+      "additionalProperties": false,
+      "properties": {
+        "investigation_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Investigation."
+        },
+        "order_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Order."
+        },
+        "shipment_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Shipment."
+        }
+      },
+      "required": [
+        "investigation_id",
+        "order_id",
+        "shipment_id"
+      ]
+    }
+  },
+  "x-events": {
+    "EVT-FUL-001": {
+      "name": "PackingStarted",
+      "version": 1,
+      "trigger": "Packing was recorded.",
+      "payload": "#/$defs/PackingStarted",
+      "example": {
+        "event_id": "evt-ful-001A1",
+        "event_code": "EVT-FUL-001",
+        "event_name": "PackingStarted",
+        "event_version": 1,
+        "source_service": "fulfillment",
+        "operation_id": "op-ful-001-demo01",
+        "record": {
+          "type": "order",
+          "id": "ord-8Kq2Zp41",
+          "revision": 1
+        },
+        "occurred_at": "2026-10-24T10:06:30Z",
+        "visit_id": "vis-1Ab2Cd34",
+        "correlation_id": "cor-ful-00191",
+        "payload": {
+          "order_id": "ord-8Kq2Zp41",
+          "fulfillment_id": "ful-4Gh7Bc52",
+          "kind": "original",
+          "started_at": "2026-10-24T11:00:00Z"
+        }
+      }
+    },
+    "EVT-FUL-002": {
+      "name": "ParcelHandedOver",
+      "version": 1,
+      "trigger": "Carrier handover was recorded.",
+      "payload": "#/$defs/ParcelHandedOver",
+      "example": {
+        "event_id": "evt-ful-002A1",
+        "event_code": "EVT-FUL-002",
+        "event_name": "ParcelHandedOver",
+        "event_version": 1,
+        "source_service": "fulfillment",
+        "operation_id": "op-ful-002-demo01",
+        "record": {
+          "type": "order",
+          "id": "ord-8Kq2Zp41",
+          "revision": 1
+        },
+        "occurred_at": "2026-10-24T10:06:30Z",
+        "visit_id": "vis-1Ab2Cd34",
+        "correlation_id": "cor-ful-00291",
+        "payload": {
+          "order_id": "ord-8Kq2Zp41",
+          "fulfillment_id": "ful-4Gh7Bc52",
+          "shipment_id": "shp-6Rt2Mn80",
+          "kind": "original",
+          "handed_over_at": "2026-10-25T09:30:00Z",
+          "units": [
+            {
+              "line_id": "lin-0001Aa",
+              "sku": "HDS-04-BLK",
+              "quantity": 1
+            }
+          ]
+        }
+      }
+    },
+    "EVT-FUL-003": {
+      "name": "DeliveryRecorded",
+      "version": 1,
+      "trigger": "Delivery evidence was recorded.",
+      "payload": "#/$defs/DeliveryRecorded",
+      "example": {
+        "event_id": "evt-ful-003A1",
+        "event_code": "EVT-FUL-003",
+        "event_name": "DeliveryRecorded",
+        "event_version": 1,
+        "source_service": "fulfillment",
+        "operation_id": "op-ful-003-demo01",
+        "record": {
+          "type": "order",
+          "id": "ord-8Kq2Zp41",
+          "revision": 1
+        },
+        "occurred_at": "2026-10-24T10:06:30Z",
+        "visit_id": "vis-1Ab2Cd34",
+        "correlation_id": "cor-ful-00391",
+        "payload": {
+          "order_id": "ord-8Kq2Zp41",
+          "fulfillment_id": "ful-4Gh7Bc52",
+          "shipment_id": "shp-6Rt2Mn80",
+          "kind": "original",
+          "delivered_at": "2026-10-27T15:10:00Z"
+        }
+      }
+    },
+    "EVT-FUL-004": {
+      "name": "InvestigationFindingRecorded",
+      "version": 1,
+      "trigger": "A staff finding was recorded.",
+      "payload": "#/$defs/InvestigationFindingRecorded",
+      "example": {
+        "event_id": "evt-ful-004A1",
+        "event_code": "EVT-FUL-004",
+        "event_name": "InvestigationFindingRecorded",
+        "event_version": 1,
+        "source_service": "fulfillment",
+        "operation_id": "op-ful-004-demo01",
+        "record": {
+          "type": "investigation",
+          "id": "inv-5Dc9Lw12",
+          "revision": 1
+        },
+        "occurred_at": "2026-10-24T10:06:30Z",
+        "visit_id": "vis-1Ab2Cd34",
+        "correlation_id": "cor-ful-00491",
+        "payload": {
+          "investigation_id": "inv-5Dc9Lw12",
+          "order_id": "ord-8Kq2Zp41",
+          "kind": "loss",
+          "units": [
+            {
+              "line_id": "lin-0001Aa",
+              "sku": "HDS-04-BLK",
+              "quantity": 1
+            }
+          ]
+        }
+      }
+    },
+    "EVT-FUL-005": {
+      "name": "LateArrivalRecorded",
+      "version": 1,
+      "trigger": "Late arrival after a started remedy was recorded.",
+      "payload": "#/$defs/LateArrivalRecorded",
+      "example": {
+        "event_id": "evt-ful-005A1",
+        "event_code": "EVT-FUL-005",
+        "event_name": "LateArrivalRecorded",
+        "event_version": 1,
+        "source_service": "fulfillment",
+        "operation_id": "op-ful-005-demo01",
+        "record": {
+          "type": "investigation",
+          "id": "inv-5Dc9Lw12",
+          "revision": 1
+        },
+        "occurred_at": "2026-10-24T10:06:30Z",
+        "visit_id": "vis-1Ab2Cd34",
+        "correlation_id": "cor-ful-00591",
+        "payload": {
+          "investigation_id": "inv-5Dc9Lw12",
+          "order_id": "ord-8Kq2Zp41",
+          "shipment_id": "shp-6Rt2Mn80"
+        }
+      }
+    }
+  }
+}

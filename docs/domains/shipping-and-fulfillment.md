@@ -114,7 +114,7 @@ Use elapsed time independent of visitor timezone and retain the submission time 
 1. Record the late-arrival report/evidence against the original parcel and existing case in its authorized workspace. A new tracking message is evidence to review rather than an automatic charge or proof that every earlier action was wrong.
 2. Before further remedy action, route the case for staff review and reconcile current refund, replacement, and shipment outcomes. Prevent further duplicate remedies where possible; an operation already completed or in flight must not be represented as safely stopped without verified evidence.
 3. Preserve the history of completed refunds, dispatches, and staff findings. Do not automatically recharge the customer, reverse a recorded refund, create another replacement, or silently treat goods as returned/restocked merely because the original parcel arrived.
-4. Record the staff resolution and any authorized next steps. Detailed return-versus-retention policy, remedy cancellation feasibility, carrier interception, and handling when both parcels arrived remain open; the review decision does not bypass ordinary refund approval or resale checks.
+4. Record the staff resolution and any authorized next steps. DEC-171 fixes staff review and the replacement-parcel reporting windows. A store-funded return of surplus goods, remedy cancellation feasibility, carrier interception, and handling when both parcels arrived remain open; the review decision does not bypass ordinary refund approval or resale checks.
 
 ## Verification catalog
 
@@ -146,6 +146,10 @@ These are planned cases, not executed tests:
 
 - **TV-SHP-024:** Staff-confirmed missing units in a delivered parcel offer stock-dependent store-funded exact replacement or an ordinary original-net-item/tax refund, retaining delivery/tax for the partial-content refund. Reproduce the $21.60 refund/$48.60 retained-value example without repricing received goods.
 - **TV-SHP-025:** Competing or repeated missing-unit claims cannot both replace/refund the same entitlement, refund received units or duplicate value from other cases. Stock shortage cannot cause a silent variant substitute/backorder; no return inspection of never-received units or automatic original-stock credit is fabricated.
+- **TV-SHP-026:** A delivery choice older than ten minutes, or past its source's earlier expiry, needs renewed review before purchase acceptance, and an accepted order is never repriced (DEC-184).
+- **TV-SHP-027:** A tracking update is accepted only through the authenticated adapter handoff. One that only claims verification, or is stale, replayed or for an unrelated parcel, changes no shipment fact and is rejected with the shared invalid-callback error (DEC-187, DEC-188).
+- **TV-SHP-028:** Ordering may request delivery quotes for a visitor only as a scoped service caller. The quote keeps its test or simulated source label and cannot be used for another visitor's order (DEC-195).
+- **TV-SHP-029:** An original order and each replacement case have separate fulfillment orders with their own identifiers. Packing and shipment creation act on exactly the selected one, and a repeated or concurrent replacement case never selects another (DEC-201).
 
 ## Next decisions
 
