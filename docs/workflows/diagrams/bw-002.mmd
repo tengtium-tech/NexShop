@@ -13,3 +13,6 @@ flowchart TD
  J -->|Yes| M["Allow new password"]
  J -->|No| L
  F --> N["Linked orders require owning account"]
+ C --> Z1{"Signed in: sign out or change password?"}
+ Z1 -->|Sign out| Z2["End current session only; a repeat counts as signed out"]
+ Z1 -->|Change password| Z3["Require current password; end other sessions"]

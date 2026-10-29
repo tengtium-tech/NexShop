@@ -66,7 +66,7 @@ Stock admission is all-or-nothing for the confirmed purchase. If any requested l
 | FR-CHK-031 | Preserve proportional eligible-item discount allocations, largest-remainder leftover cents/deterministic order and accepted per-unit shares under DEC-159. |
 | FR-CHK-032 | Apply illustrative 8% tax and round each net item line/customer-paid delivery separately to nearest cent with half cents up; preserve component/unit totals for refunds under DEC-160. |
 | FR-CHK-033 | Round the percentage item-discount target to nearest cent with exact half cents up, cap at eligible subtotal and apply the preserved proportional allocation under DEC-162. |
-| FR-CHK-034 | Promotion edits/disabling apply to new admission; valid holds keep original terms/deadlines. Eligible late recovery honors admitted eligibility only within current capacity. Reject limits below consumed plus active-held uses; failed late capacity follows qualifying compensation (DEC-164). |
+| FR-CHK-034 | Promotion edits/disabling apply to new admission; valid holds keep original terms/deadlines. Eligible late recovery honors admitted eligibility only within current capacity. Reject limits below consumed plus active-held uses; failed late capacity follows qualifying compensation (DEC-164). An existing code changes only its minimum eligible spend, its dates and its global limit; any other rule change is a new code (DEC-223). |
 
 ## Demonstration totals and promotion codes
 

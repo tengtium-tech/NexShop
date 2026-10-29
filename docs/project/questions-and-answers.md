@@ -235,6 +235,11 @@ Version 0.1 | October 2026 | Status: In progress; this register captures product
 | PQA-229 | How do we avoid confusing the order receipt with the receipt confirmation? | Keep both names and distinguish them in the glossary. |
 | PQA-230 | What does the order timeline show for a declined, expired or paused order? | A closed step for a declined or expired order, and a held state for a paused step. |
 | PQA-231 | How does a demo order reach delivered without a real carrier? | The labeled simulator reports tracking updates on a short timer after handover. |
+| PQA-232 | What happens to the field-level UBL review that blocks coding? | The owner narrowed the scope: UBL is a semantic reference only, the field notes stay Proposed hints and no review is required before coding. |
+| PQA-233 | Do the three evidence-based deferrals block the coding gate? | No. The quality profiles, the request budgets and the authenticator window stay deferred and are accepted as non-blocking. |
+| PQA-234 | Is the independent review required, and is the coding gate signed off? | The owner waived the independent review and signed off the gate. Hosting stays free with no card and is proven at M1, the first build step. |
+| PQA-235 | How is a return or exchange of several products at once handled when the contract has one replacement per exchange? | One ordinary request per product line, checked together by the screen; no batch operation. |
+| PQA-236 | Which fields of an existing promotion code may an administrator change? | Only the minimum eligible spend, the dates and the global limit; other rule changes are a new code. |
 
 ## Baseline and outstanding detail
 

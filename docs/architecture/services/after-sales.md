@@ -49,7 +49,7 @@ It does not own money, stock or shipment. A timely request is not an approved cl
 | OP-AFT-006 | RecordInspection | Command | Operations, administrator | Findings before any refund is prepared. Reasonable tryout is allowed for change of mind if undamaged with accessories. Faults use separate review. A fault is not confirmed by the claim alone | FR-RET-003, FR-RET-004, FR-RET-016; PERM-025 |
 | OP-AFT-007 | RecordResaleDecision | Command | Operations, administrator | Records condition, saleability, quantity and identity once. Eligible quantity goes to [OP-INV-010](inventory.md); failed-resale units go to OP-INV-011. Repeated facts cannot credit twice | FR-RET-010, FR-RET-018; PERM-026 |
 | OP-AFT-008 | GetRefundEligibility | Query | Service (Payments) | The authoritative eligible components for a case, with their funding payments: net item values and tax, and delivery only where the case rule says so. Change of mind retains the delivering parcel's delivery (DEC-177) | FR-RET-007, FR-RET-009, FR-RET-015 |
-| OP-AFT-009 | RequestExchange | Command | Order owner | Same product only: the same variant or another variant of that product. Selection does not reserve stock or freeze a price | FR-EXC-001, FR-EXC-002; PERM-017 |
+| OP-AFT-009 | RequestExchange | Command | Order owner | Same product only: the same variant or another variant of that product. Selection does not reserve stock or freeze a price. Several products at once are several requests, one per product line (DEC-222) | FR-EXC-001, FR-EXC-002; PERM-017 |
 | OP-AFT-010 | GetExchangeQuote | Query | Order owner | Available after passed inspection and valid for fifteen minutes from issue; a new quote is needed after that, and refreshing never extends a stock hold (DEC-183). Credits the returned unit's accepted value (original, or the replacement's recorded value in a repeat exchange, with no cap on repeats), split by funding payment. An identical variant keeps those recorded item and tax values in the quote; another variant uses the accepted current price and new illustrative tax. No new promotion. Change-of-mind replacement delivery is customer-paid and store-covered for confirmed fault. The split across payments stays inside Payments and is never shown to the customer (DEC-197) | FR-EXC-004, FR-EXC-011, FR-EXC-012; BR-054 |
 | OP-AFT-011 | AcceptExchangeQuote | Command | Order owner | Reserves the replacement through [OP-INV-002](inventory.md) before collecting any extra payment. Hold is 15 minutes with extra payment, 24 hours awaiting refund approval, with no refresh extension. Then uses [OP-PAY-005](payments.md) or a difference-refund proposal | FR-EXC-003, FR-EXC-007, FR-EXC-010; PERM-017 |
 | OP-AFT-012 | SelectReplacementAlternative | Command | Order owner | At shortage, chooses another available same-product variant or an eligible refund. No backorder | FR-EXC-008 |
@@ -103,7 +103,7 @@ Order owner (account or proved guest): OP-AFT-001, 002, 009 to 016. Operations o
 
 ## 9. Verification links
 
-AS-019 to AS-027; VC-BW-009-01 to 03, VC-BW-010-01 to 03, VC-BW-011-01 to 03; the TV-RET, TV-EXC and TV-SHP families. All are Planned.
+AS-019 to AS-027; VC-BW-009-01 to 04, VC-BW-010-01 to 05, VC-BW-011-01 to 04; the TV-RET, TV-EXC and TV-SHP families. All are Planned.
 
 ## 10. Open items
 

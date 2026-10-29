@@ -10,3 +10,7 @@ flowchart TD
  I --> J{"Non-receipt reported?"}
  J -->|Yes| K["Use delivery investigation"]
  J -->|No| L["Show actual shipment progress"]
+ L --> Z1["Show one order timeline from recorded facts"]
+ Z1 --> Z2{"Original parcel delivery recorded?"}
+ Z2 -->|Yes| Z3["Customer may confirm receipt; status step only"]
+ Z2 -->|No| Z4["No confirmation offered"]

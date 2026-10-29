@@ -11,3 +11,7 @@ flowchart TD
  C --> I{"Shortage or discontinued line?"}
  I -->|Yes| J["Keep explained line; customer corrects before checkout"]
  I -->|No| K["Proceed to purchase review"]
+ C --> Z1["Edit sets the total; a page add submits the computed total with the revision"]
+ Z1 --> Z2{"Basket revision changed?"}
+ Z2 -->|Yes| Z3["Renewed review; no silent overwrite"]
+ Z2 -->|No| Z4["Save requested total"]

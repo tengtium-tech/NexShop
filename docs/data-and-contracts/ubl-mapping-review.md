@@ -26,7 +26,7 @@ A local inspection found sixty-one x-ubl annotations on top-level component/comm
 
 ## Proposed review procedure
 
-DEC-186 keeps the notes Proposed and calls for this review before adoption. For each applicable field, record the exact source field, owner, business meaning, proposed reference context, scale/unit/currency/time transformation, optionality and evidence. Record non-applicability for internal fields. Review representative order, cancellation, return/exchange and per-payment refund examples before adopting the profile.
+DEC-186 keeps the notes Proposed and calls for this review before adoption of any mapping; DEC-219 narrows the scope so that the review is not required before coding. For each applicable field, record the exact source field, owner, business meaning, proposed reference context, scale/unit/currency/time transformation, optionality and evidence. Record non-applicability for internal fields. Review representative order, cancellation, return/exchange and per-payment refund examples before adopting the profile.
 
 Any approved change to machine-readable notes must also update the derived dictionary and affected contract/service catalogs as required by the hand-maintained process. A source example or schema validator cannot settle the semantic choice. No x-ubl annotation, schema count or business rule changes in this batch.
 

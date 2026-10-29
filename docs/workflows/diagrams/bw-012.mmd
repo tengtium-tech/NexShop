@@ -7,3 +7,4 @@ flowchart TD
     F -->|Completed| G["Record refund completion"]
     F -->|Failed| H["Record failure and follow-up"]
     F -->|Unknown| I["Reconcile; avoid duplicate execution"]
+    E --> Z1["Customer sees status and total only; preparer, approver and funding detail stay staff-only"]

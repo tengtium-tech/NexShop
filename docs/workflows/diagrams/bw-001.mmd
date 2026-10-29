@@ -7,3 +7,4 @@ flowchart TD
     F --> G{"Reset or access expired?"}
     G -->|No| F
     G -->|Confirmed reset or expired| H["Retire own visit safely and start fresh"]
+    F --> Z1["Persona can sign out; only the persona session ends and the visit stays"]

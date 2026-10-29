@@ -1,8 +1,8 @@
 # Contract and lifecycle decisions
 
-Version 0.1 | October 2026 | Status: Confirmed under DEC-179 through DEC-218, the owner's answers to the questions in the owner decision queue (seventeen first, then six follow-ups from an independent review); the numeric values are product choices, not security, legal or compliance claims.
+Version 0.1 | October 2026 | Status: Confirmed under DEC-179 through DEC-223, the owner's answers to the questions in the owner decision queue (seventeen first, then six follow-ups from an independent review); the numeric values are product choices, not security, legal or compliance claims.
 
-This document is the canonical record of the owner's answers to the questions that the contract review and the continuous documentation pass left open. The project owner answered each question separately and accepted the recommended option every time. Each answer is recorded as one decision (DEC-179 to DEC-218, PQA-192 to PQA-231, with DEC-196 and PQA-209 recording the added actor features) and, where it is a rule, as a business rule (BR-069 to BR-085). Where an answer defers a choice, the decision says so and the choice stays with the named owner of that work.
+This document is the canonical record of the owner's answers to the questions that the contract review and the continuous documentation pass left open. The project owner answered each question separately and accepted the recommended option every time. Each answer is recorded as one decision (DEC-179 to DEC-223, PQA-192 to PQA-236, with DEC-196 and PQA-209 recording the added actor features) and, where it is a rule, as a business rule (BR-069 to BR-085). Where an answer defers a choice, the decision says so and the choice stays with the named owner of that work.
 
 Written text is authoritative; diagrams add no rule. Existing decisions stay in force, including DEC-150, and anything not stated here stays OPEN. The [owner decision queue](../delivery/owner-decisions-needed.md) keeps each question with its options, and the [decision application plans](../delivery/decision-application-plans.md) say what each answer changed.
 
@@ -17,7 +17,7 @@ Written text is authoritative; diagrams add no rule. Existing decisions stay in 
 | Exchange quote validity | DEC-183 | BR-070 | Fifteen minutes |
 | Delivery choice validity | DEC-184 | BR-071 | Ten minutes or the source's earlier expiry |
 | Basket clearing | DEC-185 | BR-072 | At readiness, from an unchanged revision only |
-| Field-level UBL notes | DEC-186 | None | Stay Proposed and are reviewed before adoption |
+| Field-level UBL notes | DEC-186 | None | Stay Proposed; DEC-219 later removes the review requirement |
 | Callback trust | DEC-187 | BR-073 | Authenticated adapter handoff |
 | Callback errors | DEC-188 | None | One shared invalid-callback error |
 | Lost responses | DEC-189 | BR-074 | Recorded outcome, never a replayed secret |
@@ -49,6 +49,11 @@ Written text is authoritative; diagrams add no rule. Existing decisions stay in 
 | Receipt wording | DEC-216 | None | Keep both names and distinguish them in the glossary |
 | Closed and held orders | DEC-217 | None | A closed step and a held state on the order timeline |
 | Demo tracking pace | DEC-218 | None | The labeled simulator advances tracking on a timer |
+| UBL scope | DEC-219 | None | Semantic reference only; field notes stay Proposed hints; no review before coding |
+| Accepted deferrals | DEC-220 | None | DEC-179, DEC-180 and DEC-190 stay deferred and do not block the gate |
+| Gate sign-off | DEC-221 | None | Independent review waived; the gate signed off by the owner; M1 is the first build step |
+| Several products in one request | DEC-222 | None | One ordinary request per product line, checked together by the screen |
+| Promotion edit fields | DEC-223 | None | Minimum spend, dates and global limit only |
 
 ## Quality profiles and request budgets
 
@@ -78,7 +83,7 @@ The basket is cleared at purchase readiness, and only when it is still at the re
 
 ## Field-level UBL notes
 
-The sixty-one field-level notes that reference UBL 2.4 stay Proposed. The party, signed-settlement, unit, currency-scale and date questions are reviewed before any mapping is adopted. Nothing claims conformance (DEC-186).
+The sixty-one field-level notes that reference UBL 2.4 stay Proposed. Nothing claims conformance (DEC-186). The owner later narrowed the scope in writing: see UBL scope below (DEC-219).
 
 ## Callback trust and errors
 
@@ -193,3 +198,23 @@ The order timeline also covers orders that do not run to delivery. An order whos
 ## Demo tracking pace
 
 In the demonstration, the labeled simulator advances a new order's tracking by itself on a short timer after handover: in transit, out for delivery, then delivered, all marked simulated. It uses the same tracking input a real provider would. The pace is simulator configuration and is not decided here (DEC-218).
+
+## UBL scope
+
+UBL 2.4 stays the semantic reference for shared commerce meanings only (DEC-144), and JSON stays the service exchange format. The field-level notes in the contracts are Proposed hints that point to the closest UBL meaning. They are not a mapping profile, no review of them is required before coding, and no conformance is claimed. A later decision may adopt a real mapping (DEC-219).
+
+## Accepted deferrals
+
+Three choices stay deferred and do not block the coding gate: the quality profiles wait for the hosting evidence of milestone M1 (DEC-179), the request budgets wait for measurement of normal tasks (DEC-180), and the staff authenticator window belongs to the implementation branch's security profile (DEC-190). The owner accepted these as deferrals, so each stays recorded as a deferred choice rather than an open question (DEC-220).
+
+## Gate sign-off
+
+The owner waived the independent human review of the baseline and signed off the coding gate of DEC-150 for the demonstration. No independent review took place, and no row was read by someone who did not write the documents. The owner accepts the remaining Partial and Drafted rows, the OPEN records and the screens beyond the demonstration path as non-blocking. The hosting proof of milestone M1 is the first build step and not a documentation prerequisite. Hosting must stay free with no payment card and no paid fallback (DEC-119), and the quality profiles and request budgets are measured there (DEC-221).
+
+## Several products in one request
+
+A customer may choose a whole eligible purchase, selected items or part quantities in one screen. The screen sends one ordinary return or exchange request per product line, each exchanged line with its own replacement of the same product. Every case then has its own quote, hold, inspection and refund. The screen checks every line against the eligible units first and reports the outcome of each line. The contract has no batch operation and is unchanged (DEC-222).
+
+## Promotion edit fields
+
+An existing promotion code may change only its minimum eligible spend, its start and end dates and its global limit. Its discount type, value and eligible products stay fixed after creation. A different rule is a new code, and the old code is disabled. Edits still apply to new purchases only, and the existing limit floor stays (DEC-223, DEC-164).

@@ -10,7 +10,7 @@ Everything below is a document or a data file in this repository. The [documenta
 
 | Area | What is written | Where to start |
 | --- | --- | --- |
-| Product and rules | Scope, 85 business rules, a glossary, 218 recorded decisions and the money, return and cancellation policies | [Product specification](../business/product-specification.md), [business rules](../business/business-rules.md) |
+| Product and rules | Scope, 85 business rules, a glossary, 223 recorded decisions and the money, return and cancellation policies | [Product specification](../business/product-specification.md), [business rules](../business/business-rules.md) |
 | Workflows | Thirteen end-to-end journeys with activity diagrams and written verification cases | [Journey specifications](../workflows/journeys/README.md) |
 | Architecture | Ten service boundaries, ownership, sequence views, a reliability protocol and a trust view | [Architecture index](../architecture/README.md) |
 | Services | A specification for each of the ten services: 175 operations and 34 events | [Service specifications](../architecture/services/README.md) |
@@ -24,7 +24,7 @@ The documents are checked by a script that runs 35 structural checks: links, ide
 
 ## What is deliberately Proposed or open
 
-The design makes choices that are still Proposed, and it says so. The contracts, the quality targets and the request budgets are Proposed. The project owner has answered all thirty-two open questions so far, for example how long quotes stay valid, how a lost sign-in response is retried and what a customer may see of a refund; the answers are in the [contract and lifecycle decisions](../business/contract-and-lifecycle-decisions.md). Four answers defer a choice until evidence exists: the quality targets, the request budgets, the staff authenticator window and the field-level UBL review. One contract review finding remains open, and it blocks coding. The [coding gate checklist](../delivery/coding-gate-checklist.md) shows what must still happen before application coding may start.
+The design makes choices that are still Proposed, and it says so. The contracts, the quality targets and the request budgets are Proposed. The project owner has answered all thirty-four open questions so far, for example how long quotes stay valid, how a lost sign-in response is retried and what a customer may see of a refund; the answers are in the [contract and lifecycle decisions](../business/contract-and-lifecycle-decisions.md). Three answers defer a choice until evidence exists, and the owner accepted them as non-blocking: the quality targets, the request budgets and the staff authenticator window. The field-level UBL notes are Proposed hints with no review required. No contract review finding remains open. The owner signed off the coding gate and waived the independent review (DEC-221), so nobody who did not write the documents has read them. The [coding gate checklist](../delivery/coding-gate-checklist.md) shows what the owner accepted and what the first build step, the free hosting proof, still has to show.
 
 This is intentional. The project rule is that nothing is marked decided until the owner decides it, and nothing is marked verified until evidence exists.
 

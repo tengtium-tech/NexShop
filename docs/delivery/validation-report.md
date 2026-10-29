@@ -8,9 +8,9 @@ This report is rewritten each time the script runs with `--write-report`. Do not
 
 | ID | Check | Result | Detail |
 | --- | --- | --- | --- |
-| V01 | Every relative Markdown link and heading anchor resolves | PASS | 1997 relative links checked |
+| V01 | Every relative Markdown link and heading anchor resolves | PASS | 2010 relative links checked |
 | V02 | The identifier register parses and every canonical location exists | PASS | 33 identifier families registered |
-| V03 | Every referenced identifier is defined in its canonical location | PASS | 1862 distinct identifiers checked |
+| V03 | Every referenced identifier is defined in its canonical location | PASS | 1887 distinct identifiers checked |
 | V04 | Every identifier prefix in use is registered | PASS | prefixes found compared with the register |
 | V05 | Sequential identifiers are contiguous from 001 | PASS | 23 sequences checked |
 | V06 | Every stated "X-001 through X-nnn" catalog range ends at the real maximum | PASS | 26 stated ranges checked |
@@ -18,13 +18,13 @@ This report is rewritten each time the script runs with `--write-report`. Do not
 | V08 | Every domain workflow appears in the workflow verification matrix | PASS | 34 domain workflows |
 | V09 | Each business workflow has a specification, 16 sections, diagram pair and catalog entry | PASS | 13 workflows |
 | V10 | Every diagram source has a non-empty render, a valid type and a registry entry | PASS | 24 sources, 24 renders |
-| V11 | Every document carries a version, month and year header | PASS | 121 documents |
+| V11 | Every document carries a version, month and year header | PASS | 122 documents |
 | V12 | Dates are month and year only | PASS | ISO and long-form dates scanned |
 | V13 | No placeholder or unfinished text | PASS | placeholder markers scanned |
-| V14 | No stub document (under 600 bytes) | PASS | 122 Markdown files |
+| V14 | No stub document (under 600 bytes) | PASS | 123 Markdown files |
 | V15 | Every document is linked from another document | PASS | inbound links from documents and the root README |
 | V16 | No technology or provider names in the shared baseline | PASS | 28 terms scanned; 3 reference documents exempt |
-| V17 | Text files are UTF-8 without a byte order mark | PASS | 122 files |
+| V17 | Text files are UTF-8 without a byte order mark | PASS | 123 files |
 | V18 | Test-case counts in the readiness dashboard match the domain documents | PASS | 11 stated counts |
 | V19 | Service operation and event counts agree with the services index and are contiguous | PASS | 175 operations, 34 events across the services index |
 | V20 | Each journey lists the same business rules in its header, section 14 and the verification matrix | PASS | 13 journeys |
@@ -39,8 +39,8 @@ This report is rewritten each time the script runs with `--write-report`. Do not
 | V29 | Every event of every service has a schema and an example that validates against the envelope and its payload | PASS | 34 events |
 | V30 | Every property in the contracts has a description and the data dictionary counts match the schemas | PASS | 226 component schemas, 856 top-level fields |
 | V31 | Counts in the API, permission and event catalogs match the contracts | PASS | catalog counts compared with the contract files |
-| V32 | Markdown tables are well formed: no blank line between rows and the same number of columns in every row | PASS | 583 tables checked |
-| V33 | The owner-decision queue, the contract review findings and the quality profiles have the required shape | PASS | 32 owner decisions, 73 review findings, 12 quality profiles |
+| V32 | Markdown tables are well formed: no blank line between rows and the same number of columns in every row | PASS | 584 tables checked |
+| V33 | The owner-decision queue, the contract review findings and the quality profiles have the required shape | PASS | 34 owner decisions, 73 review findings, 12 quality profiles |
 | V34 | The operation coverage matrix lists every public operation once and its counts, classes and gaps agree | PASS | 167 matrix rows, 0 gaps |
 | V35 | Counts of operations, errors, events, interactions, permissions and screens stated in current documents match the records | PASS | 29 stated counts compared with the contracts |
 
@@ -59,13 +59,13 @@ Gaps are measured against the documentation standard. They do not fail the run.
 
 | Item | Count |
 | --- | --- |
-| Markdown documents | 122 |
+| Markdown documents | 123 |
 | Diagram sources (.mmd) | 24 |
 | Rendered diagrams (.svg) | 24 |
-| Relative links checked | 1997 |
+| Relative links checked | 2010 |
 | Identifier families registered | 33 |
-| DEC identifiers defined | 218 |
-| PQA identifiers defined | 231 |
+| DEC identifiers defined | 223 |
+| PQA identifiers defined | 236 |
 | OPEN identifiers defined | 16 |
 | VERIFY identifiers defined | 10 |
 | ASM identifiers defined | 4 |
@@ -82,7 +82,7 @@ Gaps are measured against the documentation standard. They do not fail the run.
 | FR identifiers defined | 211 |
 | WF identifiers defined | 34 |
 | TV identifiers defined | 276 |
-| VC-BW identifiers defined | 41 |
+| VC-BW identifiers defined | 54 |
 
 ## How to run
 

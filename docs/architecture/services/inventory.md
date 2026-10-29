@@ -106,7 +106,7 @@ Added under DEC-196 (details Proposed): OP-INV-016 and OP-INV-017 administrator.
 
 ## 9. Verification links
 
-AS-011, AS-012, AS-013, AS-014, AS-017, AS-018, AS-022, AS-024, AS-025; VC-BW-006-01 to 03, VC-BW-008, VC-BW-009 and VC-BW-010 cases; the TV-INV family. All are Planned.
+AS-011, AS-012, AS-013, AS-014, AS-017, AS-018, AS-022, AS-024, AS-025; VC-BW-006-01 to 04, VC-BW-008, VC-BW-009 and VC-BW-010 cases; the TV-INV family. All are Planned.
 
 ## 10. Open items
 

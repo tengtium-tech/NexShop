@@ -6,7 +6,7 @@ Version 0.1 | October 2026 | Status: planned business acceptance; no scenarios e
 
 Use these scenarios to review business outcomes across every implementation branch. AS identifiers connect the [business rules](../business/business-rules.md) and [business workflows](../workflows/workflow-catalog.md) to the existing CAP release checklist and GitHub delivery issues. Existing domain TV cases retain their more detailed checks; this catalog does not replace them or claim full technical-test coverage.
 
-The [workflow verification matrix](../traceability/workflow-verification-matrix.md) now maps these outcomes to individual business specifications, three planned VC cases per journey, activity views and lifecycle models. Thirty-nine workflow cases are specified, not executed; existing domain TV cases remain applicable.
+The [workflow verification matrix](../traceability/workflow-verification-matrix.md) now maps these outcomes to individual business specifications, its planned VC cases for each journey, activity views and lifecycle models. Fifty-four workflow cases are specified, not executed; existing domain TV cases remain applicable.
 
 All scenarios are planned. AS-029 requires later deployment evidence; AS-030 uses the selected UBL 2.4 semantic reference and requires later field-mapping/data-model review. Discount/tax allocation and rounding follow DEC-159/160/162, first-exchange settlement follows DEC-163 and admitted promotion terms follow DEC-164. Identity limits, remaining policy exceptions and concrete contracts remain gated work.
 

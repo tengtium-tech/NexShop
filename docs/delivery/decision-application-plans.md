@@ -108,7 +108,7 @@ The owner answered all seventeen questions with the recommended option, so the r
 - **Callbacks (DEC-187, DEC-188):** the new security scheme replaced the provider signature scheme on the three callback operations, because the provider signature is checked by the adapter. One shared error, ERR-CMN-011, was added.
 - **Lost responses (DEC-189):** the five commands gained an operation identity and a recorded-outcome response that never repeats a secret.
 - **Refund outcome view (DEC-193):** a new operation, OP-PAY-019, serves the customer; OP-PAY-012 became staff-only.
-- **Deferred answers (DEC-179, DEC-180, DEC-186, DEC-190):** only the decision records and status text changed.
+- **Deferred answers (DEC-179, DEC-180, DEC-186, DEC-190):** only the decision records and status text changed. DEC-219 and DEC-220 later narrowed the UBL scope and accepted three of these deferrals as non-blocking.
 
 ## Follow-up answers (ODN-018 to ODN-023)
 

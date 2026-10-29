@@ -61,6 +61,6 @@ The [validation report](../delivery/validation-report.md) checks that every oper
 ## Not covered yet
 
 - Basket and Notifications publish no events, so they have no event schema. A consumer of their records reads the owning service's operations.
-- The open contract inputs are settled (DEC-183 to DEC-185). Still open are the field-level UBL review (DEC-186) and the staff authenticator window, which belongs to the branch security profile (DEC-190).
+- The open contract inputs are settled (DEC-183 to DEC-185). The field-level UBL notes are Proposed hints with no review required (DEC-219), and the staff authenticator window belongs to the branch security profile (DEC-190).
 - Quality requirements (latency and capacity), the threat model and numeric rate limits. `ERR-CMN-010` reserves the response.
 - Exact request validation limits beyond those stated, and concrete provider adapters. The [provider-neutral port draft](integration-ports.md) maps payment, shipping and email to the existing operations; it does not amend the JSON contracts.

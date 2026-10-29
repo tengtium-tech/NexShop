@@ -10,14 +10,14 @@ The project is documentation only. The business baseline, thirteen workflows, te
 
 | Layer | State today |
 | --- | --- |
-| Business rules and decisions | 85 rules (BR-001 to BR-085) and 218 decisions (DEC-001 to DEC-218). All thirty-two questions of the owner queue are answered (DEC-179 to DEC-195, DEC-197 to DEC-202, DEC-206 to DEC-211 and DEC-216 to DEC-218), DEC-196 adds seven missing actor features, DEC-203 to DEC-205 add the customer order timeline and receipt confirmation, DEC-212 and DEC-213 fix two small defaults, and DEC-214 and DEC-215 settle product history and the customer case timeline |
+| Business rules and decisions | 85 rules (BR-001 to BR-085) and 223 decisions (DEC-001 to DEC-223). All thirty-four questions of the owner queue are answered (DEC-179 to DEC-195, DEC-197 to DEC-202, DEC-206 to DEC-211, DEC-216 to DEC-218, DEC-222 and DEC-223), DEC-196 adds seven missing actor features, DEC-203 to DEC-205 add the customer order timeline and receipt confirmation, DEC-212 and DEC-213 fix two small defaults, DEC-214 and DEC-215 settle product history and the customer case timeline, DEC-219 narrows the UBL scope, DEC-220 accepts three deferrals and DEC-221 signs off the gate, DEC-222 settles grouped returns and DEC-223 the promotion edit fields |
 | Service specifications | Ten services with 175 operations (167 public, 8 internal) and 34 events, all Proposed |
 | Contracts | Ten OpenAPI 3.1 files, 34 event schemas, 95 error codes, permission and event catalogs, data dictionary |
 | Quality, security, privacy, tests | Proposed quality profiles, a threat model, a privacy draft, a test strategy and an operation coverage matrix in which every public operation has at least one TV case |
 | Screens | Demonstration-path screen details, wireframes and a guided demo script; the full screen catalog is still Partial |
 | Validation | 35 structural checks, all passing; see the [validation report](validation-report.md) |
 
-The gate in DEC-150 (specifications complete and reviewed before coding) is **not met**. The [coding gate checklist](coding-gate-checklist.md) lists each item and its blockers.
+The owner signed off the gate in DEC-150 (DEC-221) and waived the independent review, so no review by someone who did not write the documents has happened. The [coding gate checklist](coding-gate-checklist.md) lists each item and what the owner accepted as non-blocking.
 
 ## Working agreements
 
@@ -44,17 +44,17 @@ The contract JSON and the catalogs are maintained by hand. A contract change mus
 
 The owner decisions are answered, but some answers defer a choice, and some work is not started.
 
-- **Deferred by decision:** the quality profiles wait for the hosting evidence of milestone M1 (DEC-179), the request budgets wait for measurement (DEC-180), the staff authenticator window belongs to the branch security profile (DEC-190), and the field-level UBL notes stay Proposed until they are reviewed (DEC-186).
-- **Finding still open:** one of the 73 [contract review findings](contract-review-findings.md), CRF-012 (the field-level UBL review), which blocks coding and waits for the review itself.
-- **Open business items:** the OPEN records in the [decision register](../project/decisions-and-open-questions.md) that no answer closed, and GAP-EXP-001 to GAP-EXP-009 for screens beyond the demonstration path.
-- **Not started:** an independent review of the whole baseline, a full comparison of the field notes against the external UBL standard, and the deployment proof (milestone M1, Deferred).
+- **Deferred by decision:** the quality profiles wait for the hosting evidence of milestone M1 (DEC-179), the request budgets wait for measurement (DEC-180), the staff authenticator window belongs to the branch security profile (DEC-190), and all three are accepted as non-blocking (DEC-220). The field-level UBL notes are Proposed hints with no review required (DEC-219).
+- **Findings:** none open. The 73 [contract review findings](contract-review-findings.md) are all fixed or settled; CRF-012 was settled by the owner narrowing the UBL scope (DEC-219).
+- **Open business items:** the OPEN records in the [decision register](../project/decisions-and-open-questions.md) that no answer closed, and GAP-EXP-001 to GAP-EXP-009 for screens beyond the demonstration path. The owner plans to have a prototype drafted for every user role, which would cover these screens; its output needs review against the repo before use.
+- **Waived or not started:** the independent review of the whole baseline is waived (DEC-221). The deployment proof (milestone M1, Deferred) is the first build step and must stay free with no payment card.
 
 ## Next steps, in order
 
-1. The owner reviews the changes, in particular the [contract and lifecycle decisions](../business/contract-and-lifecycle-decisions.md), the seven capabilities added under DEC-196, the changed contracts and the [coverage matrix](../traceability/operation-coverage-matrix.md) (its mapping from operations to test cases is a judgment).
-2. An independent reviewer who did not write the documents reads the baseline and records findings. New findings become CRF rows, and new owner questions become ODN rows.
-3. The owner reviews the deferred items when their evidence exists: the M1 hosting evidence for the quality profiles and request budgets, and the field-level UBL review.
-4. The owner marks the gate checklist row by row. The deployment proof (milestone M1) then starts the build order of DEC-176.
+1. Start milestone M1: prove the free hosting with no payment card, in the implementation branch (DEC-176).
+2. Use the M1 evidence to adopt or amend the quality profiles and request budgets (DEC-179, DEC-180).
+3. Review the drafted prototype for each user role against the repo before using it for the screens beyond the demonstration path.
+4. Follow the build order of DEC-176, and record any new finding or question as a CRF or ODN row.
 
 ## Where things are
 

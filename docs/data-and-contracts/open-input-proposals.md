@@ -1,6 +1,6 @@
 # Contract input resolutions
 
-Version 0.1 | October 2026 | Status: Confirmed under DEC-183, DEC-184, DEC-185 and DEC-186; the field-level UBL review itself is not done.
+Version 0.1 | October 2026 | Status: Confirmed under DEC-183, DEC-184, DEC-185 and DEC-186; the owner narrowed the UBL scope in DEC-219, so no field-level review is required before coding.
 
 This page records how four contract inputs that were open were settled by the owner, and what each answer means for the contracts and the Planned cases. The canonical wording of each decision is in the [contract and lifecycle decisions](../business/contract-and-lifecycle-decisions.md). The [owner decision queue](../delivery/owner-decisions-needed.md) keeps the questions with their options.
 
@@ -26,7 +26,7 @@ Contract effect: the release request now carries the basket revision the order w
 
 ## UBL mapping review
 
-DEC-144 remains the selected semantic-reference decision, and JSON exchange remains separate. The owner decided that the sixty-one field-level notes stay Proposed and are reviewed before any mapping is adopted (DEC-186). OPEN-016 is not closed by having an x-ubl note or a generated dictionary. Use the [local mapping review](ubl-mapping-review.md). The review does not assert standard conformance, change field meanings or select an external document-exchange workflow.
+DEC-144 remains the selected semantic-reference decision, and JSON exchange remains separate. The owner decided that the sixty-one field-level notes stay Proposed (DEC-186) and later narrowed the scope so that they are hints and need no review before coding (DEC-219). OPEN-016 is not closed by having an x-ubl note or a generated dictionary. Use the [local mapping review](ubl-mapping-review.md). The review does not assert standard conformance, change field meanings or select an external document-exchange workflow.
 
 ## Planned verification
 

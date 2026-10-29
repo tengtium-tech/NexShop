@@ -16,7 +16,7 @@ Nothing here reports an executed test, a built service or a verified deployment.
 
 ## Readiness gate
 
-DEC-150 requires the required specifications to be complete and reviewed before application coding. **That gate is not met.** The blocking items are the open business decisions, the missing contract layer and the unspecified quality and security parameters shown below.
+DEC-150 requires the required specifications to be complete and reviewed before application coding. **The owner signed the gate off without an independent review (DEC-221).** The items shown below that are not Reviewed are accepted as non-blocking for the demonstration, and the hosting proof of milestone M1 is the first build step.
 
 ## By business area
 
@@ -33,7 +33,7 @@ DEC-150 requires the required specifications to be complete and reviewed before 
 | Returns and exchanges (SVC-009) | Partial | Drafted: [BW-009](../workflows/journeys/bw-009.md), [BW-010](../workflows/journeys/bw-010.md) | Partial: [returns and exchanges](../domains/returns-and-exchanges.md) | Drafted: [returns, exchanges and delivery](../architecture/returns-exchanges-and-delivery-collaboration.md) | Specification Drafted; operations and events Proposed; contracts Proposed | 26 (TV-RET), 21 (TV-EXC) | OPEN-006, 014; GAP-EXP-003 |
 | Customer notifications (SVC-010) | Partial | Drafted: [BW-013](../workflows/journeys/bw-013.md) | Partial: [customer notifications](../domains/customer-notifications.md) | Drafted: [refund and notification](../architecture/refund-and-notification-collaboration.md) | Specification Drafted; operations and events Proposed; contracts Proposed | 13 (TV-NTF) | OPEN-015; GAP-EXP-009 |
 
-Planned test cases are written cases, none executed. Thirty-nine workflow cases (VC) and thirty-three acceptance scenarios (AS) sit across these areas in the [verification matrix](../traceability/workflow-verification-matrix.md) and [acceptance scenarios](../testing/acceptance-scenarios.md).
+Planned test cases are written cases, none executed. Fifty-four workflow cases (VC) and thirty-three acceptance scenarios (AS) sit across these areas in the [verification matrix](../traceability/workflow-verification-matrix.md) and [acceptance scenarios](../testing/acceptance-scenarios.md).
 
 ## Cross-cutting layers
 
@@ -42,7 +42,7 @@ Planned test cases are written cases, none executed. Thirty-nine workflow cases 
 | Business rules and glossary | Drafted | [Rules BR-001 to BR-085](../business/business-rules.md), [glossary](../business/business-glossary.md); remaining policy groups are in the [business review](../business/business-review-and-open-decisions.md) |
 | Role, permission and screen coverage | Partial | [Existing catalog](../experience/screen-and-navigation-catalog.md), [demo-path details](../experience/demo-path-screen-details.md) and [wireframes](../experience/demo-path-wireframes.md) cover the selected scenario tasks. Other families, policy gates and design review remain; no application prototype |
 | Shared architecture views | Drafted | [Architecture index](../architecture/README.md); review of the new engineering designs is unchecked |
-| Data dictionary and UBL 2.4 mapping | Partial | [Dictionary](../data-and-contracts/data-dictionary.md) and [local review](../data-and-contracts/ubl-mapping-review.md); DEC-186 keeps the field-level notes Proposed until the review is done. No adopted mapping claim |
+| Data dictionary and UBL 2.4 mapping | Partial | [Dictionary](../data-and-contracts/data-dictionary.md) and [local review](../data-and-contracts/ubl-mapping-review.md); DEC-186 and DEC-219 keep the field-level notes as Proposed hints with no review required before coding. No adopted mapping claim |
 | API, event and error contracts | Partial | All ten Proposed contracts are static-reviewed ([findings](contract-review-findings.md)). The owner's answers (DEC-179 to DEC-195) and the added capabilities (DEC-196) are applied: 167 public operations, 34 events, 95 errors. One finding remains open and blocks coding (CRF-012, the field-level UBL review); the six follow-up questions are answered (DEC-197 to DEC-202). No contract test has run |
 | Service specifications | Drafted | [Ten specifications](../architecture/services/README.md) retain 175 Proposed operations and 34 Proposed events, updated for the owner's answers. Implementation review remains |
 | Quality requirements with numbers | Proposed | [Demonstration quality profile](../operations/quality-requirements.md): latency, concurrency/startup measurement, controlled workload availability, data volume and recovery. DEC-179 keeps the new targets Proposed until the hosting evidence of milestone M1 is reviewed; existing Confirmed thresholds are unchanged; nothing is measured |
@@ -51,7 +51,7 @@ Planned test cases are written cases, none executed. Thirty-nine workflow cases 
 | Platform foundation | Partial | [Reliability protocol](../architecture/messaging-reliability-and-recovery.md); [platform foundation](../platform-foundation/README.md) is an index only |
 | Test strategy | Drafted | [Strategy](../testing/test-strategy.md) maps AS, VC-BW and TV sources to Planned owner/contract/collaboration/task/operational levels and M0 through M9 exits. No application tests Executed |
 | Operation-to-test traceability | Partial | [Coverage matrix](../traceability/operation-coverage-matrix.md): all 167 public operations tied to journeys and TV cases. A derived judgment, Planned, not evidence |
-| Coding gate checklist | Drafted | [Checklist](coding-gate-checklist.md) lists each DEC-150 item with its blockers and reviewer; no item is Reviewed and the gate is not met |
+| Coding gate checklist | Drafted | [Checklist](coding-gate-checklist.md) lists each DEC-150 item with its blockers and reviewer; the owner signed off the gate (DEC-221) without an independent review |
 | Decision application plans | Drafted | [Plans](decision-application-plans.md) record the method used to apply the seventeen answers and what each option would have changed |
 | Guided demo script | Proposed | [Script](../experience/guided-demo-script.md): sixteen steps from entry to reset using the sample personas, orders and cases. Nothing has been run |
 | Portfolio overview | Drafted | [Overview](../project/portfolio-overview.md) summarizes what exists, what is open and what is not built |
@@ -67,6 +67,6 @@ Planned test cases are written cases, none executed. Thirty-nine workflow cases 
 | Risk and assumption register | Drafted | [Assumptions and risks](../project/assumptions-and-risks.md); ratings are proposed and unreviewed |
 | Business-policy decision batch | Confirmed | [Six groups answered](../business/remaining-business-policy-decision-batch.md) as DEC-171 to DEC-176; per-screen detail and the remaining OPEN items are not closed, and DEC-150 is unchanged |
 | Added actor capabilities | Proposed | DEC-196 adds sign-out, password change, saved addresses, an order receipt, staff order lookup, an administrator store overview with low-stock warnings and an audit history view: FR-ACC-050 to FR-ACC-054, FR-CHK-035, FR-CHK-036, FR-INV-017, FR-INV-018, PERM-042 to PERM-048, SCR-036 to SCR-040, eleven operations and nine TV cases. The capability is Confirmed; the details are Proposed |
-| Contract and lifecycle decisions | Confirmed | [Seventeen answers](../business/contract-and-lifecycle-decisions.md) as DEC-179 to DEC-195 and DEC-197 to DEC-218, with BR-069 to BR-085. Four answers defer a choice: DEC-179, DEC-180, DEC-186 and DEC-190 |
+| Contract and lifecycle decisions | Confirmed | [Seventeen answers](../business/contract-and-lifecycle-decisions.md) as DEC-179 to DEC-195 and DEC-197 to DEC-220, with BR-069 to BR-085. Three answers defer a choice that the owner accepted as non-blocking: DEC-179, DEC-180 and DEC-190 |
 | Release slicing | Drafted | DEC-176: milestones M0 to M9 are the build order; accurate scope labels for earlier releases remain required (OPEN-010) |
 | Application code and executed tests | Not started | None |

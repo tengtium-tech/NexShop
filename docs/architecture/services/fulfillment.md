@@ -103,7 +103,7 @@ Operations or administrator: OP-FUL-003, 005, 006, 007, 013, 014, 019. A differe
 
 ## 9. Verification links
 
-AS-016, AS-017, AS-027; VC-BW-007-01 to 03, VC-BW-008-01 to 03, VC-BW-011-01 to 03; the TV-SHP family. All are Planned. No real shipment is claimed.
+AS-016, AS-017, AS-027; VC-BW-007-01 to 04, VC-BW-008-01 to 05, VC-BW-011-01 to 04; the TV-SHP family. All are Planned. No real shipment is claimed.
 
 ## 10. Open items
 

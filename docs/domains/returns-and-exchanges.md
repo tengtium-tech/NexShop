@@ -60,7 +60,7 @@ Request submission is not evidence of return authorization, physical receipt, in
 
 ### Quantity scope and claim ownership
 
-Whole-purchase selection covers only currently eligible units, not previously cancelled, already claimed, or resolved quantities. Each exchanged line selects a replacement variant of its own original product; selecting multiple products does not permit cross-product exchanges. Preserve unaffected lines and quantities.
+Whole-purchase selection covers only currently eligible units, not previously cancelled, already claimed, or resolved quantities. Each exchanged line selects a replacement variant of its own original product; selecting multiple products does not permit cross-product exchanges. A screen that selects several products sends one ordinary request per product line, and every case then has its own quote, hold, inspection and refund (DEC-222). Preserve unaffected lines and quantities.
 
 Authoritatively coordinate claim ownership across active return/exchange work and recorded resolutions. A stale page, concurrent request, or replay cannot consume the same units twice. Recording a return claim is not an inventory reservation for a replacement. Exact unit/quantity records, claim release after withdrawal/rejection, mixed case handling, and repeat-exchange lineage require the final state model.
 

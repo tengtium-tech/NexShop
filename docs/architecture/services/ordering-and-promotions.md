@@ -60,7 +60,7 @@ It coordinates rather than owns money, stock or shipping evidence. Inventory own
 | OP-ORD-016 | DecideCancellationReview | Command | Operations or administrator (DEC-175) | Decides a post-packing, pre-handover cancellation request after rechecking the authoritative phase. Grants no financial approval and no role-name override | FR-CAN-002; BR-027 |
 | OP-ORD-017 | GetCancellation | Query | Order owner, staff | Cancellation progress, kept separate from refund progress | FR-CAN-005 |
 | OP-ORD-018 | CreatePromotion | Command | Administrator | Creates a code rule with audit | FR-CHK-022; PERM-033 |
-| OP-ORD-019 | UpdatePromotion | Command | Administrator | Edits apply to new admission. Valid holds keep original terms. A limit below consumed plus held uses is rejected | FR-CHK-034, DEC-164 |
+| OP-ORD-019 | UpdatePromotion | Command | Administrator | Edits apply to new admission. Valid holds keep original terms. A limit below consumed plus held uses is rejected. Changes only the minimum eligible spend, the dates and the global limit (DEC-223) | FR-CHK-034, DEC-164 |
 | OP-ORD-020 | SetPromotionStatus | Command | Administrator | Activates or disables a code, with the same effect on holds | FR-CHK-022, FR-CHK-034 |
 | OP-ORD-021 | ListPromotions | Query | Administrator | Rules, status and use. Operations may view applied discounts on authorized orders only | PERM-033 |
 | OP-ORD-022 | InitializeVisitOrders | Command | Service (Demonstration) | Creates the visit's labeled sample orders. Safe to repeat | FR-ACC-033 |
