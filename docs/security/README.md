@@ -11,7 +11,7 @@ Apply customer ownership, staff-role boundaries and visitor isolation to every b
 | [Privacy and data lifecycle](privacy-and-data-lifecycle.md) | Proposed classification/retirement procedure; existing retention periods linked, remaining purge clocks and protected history OPEN |
 | [Demonstration threat model](threat-model.md) | Assets, trust boundaries and Planned abuse checks mapped to existing rules/permissions; additional request budgets Proposed |
 | [Architecture trust/security view](../architecture/security-and-trust-boundaries.md) | Threat/control map, service/provider/resource/visit boundaries, proof secrecy and restricted operational replay |
-| [Role-permission matrix](role-permission-matrix.md) | Forty-nine action records separating view/request/preparation/authorization/execution, with scoped and unresolved authority |
+| [Role-permission matrix](role-permission-matrix.md) | Fifty-seven action records separating view/request/preparation/authorization/execution, with scoped and unresolved authority |
 | [Identity and permissions](../domains/access-and-identity.md) | Guest proof, verified accounts, normal staff factors and distinct refund identities |
 | [Authorization in workflow specs](../workflows/journeys/README.md) | Action-specific access and data exposure |
 | [Review gates](../project/decisions-and-open-questions.md#open-product-decisions) | Remaining action permissions, proof/session and recovery details |

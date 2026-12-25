@@ -13,8 +13,8 @@ Everything below is a document or a data file in this repository. The [documenta
 | Product and rules | Scope, 85 business rules, a glossary, 223 recorded decisions and the money, return and cancellation policies | [Product specification](../business/product-specification.md), [business rules](../business/business-rules.md) |
 | Workflows | Thirteen end-to-end journeys with activity diagrams and written verification cases | [Journey specifications](../workflows/journeys/README.md) |
 | Architecture | Ten service boundaries, ownership, sequence views, a reliability protocol and a trust view | [Architecture index](../architecture/README.md) |
-| Services | A specification for each of the ten services: 175 operations and 34 events | [Service specifications](../architecture/services/README.md) |
-| Contracts | Ten OpenAPI 3.1 documents, 34 event schemas, 95 error codes, permission and event catalogs and a data dictionary | [Data and contracts](../data-and-contracts/README.md) |
+| Services | A specification for each of the ten services: 199 operations and 35 events | [Service specifications](../architecture/services/README.md) |
+| Contracts | Ten OpenAPI 3.1 documents, 35 event schemas, 102 error codes, permission and event catalogs and a data dictionary | [Data and contracts](../data-and-contracts/README.md) |
 | Experience | A permission matrix, a screen catalog, detailed screens for the demonstration path and a sixteen-step guided demo script | [Demonstration path screens](../experience/demo-path-screen-details.md) |
 | Security and privacy | A threat model, a privacy and data lifecycle draft and the access limits | [Threat model](../security/threat-model.md) |
 | Quality and tests | Proposed performance and recovery profiles, a test strategy and an operation-to-test coverage matrix | [Test strategy](../testing/test-strategy.md), [coverage matrix](../traceability/operation-coverage-matrix.md) |

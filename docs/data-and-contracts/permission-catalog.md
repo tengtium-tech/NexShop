@@ -2,22 +2,22 @@
 
 Version 0.1 | October 2026 | Status: Proposed; generated from the OpenAPI files. It restates the [role-permission matrix](../security/role-permission-matrix.md) at operation level and adds no authority.
 
-Counts: 167 permissions
+Counts: 191 permissions
 
 A permission code is `<service>.<operation>`. The caller column says who may call it. The service still checks the resource owner, the current state and, for demonstration data, the live visit on every call. A role label or menu entry grants nothing.
 
 | Permission | Operation | Callers | Matrix records | Source |
 | --- | --- | --- | --- | --- |
 | `access.register_customer` | OP-ACC-001 RegisterCustomer | Public | PERM-005 | FR-ACC-003, FR-ACC-011 |
-| `access.sign_in_customer` | OP-ACC-002 SignInCustomer | Public | PERM-006 | FR-ACC-014 |
+| `access.sign_in_customer` | OP-ACC-002 SignInCustomer | Public | PERM-006 | FR-ACC-014, FR-ACC-055 |
 | `access.request_email_proof` | OP-ACC-003 RequestEmailProof | Public, customer | PERM-007, PERM-013 | FR-ACC-008, FR-ACC-017, FR-ACC-023 |
 | `access.submit_email_proof` | OP-ACC-004 SubmitEmailProof | Public, customer | PERM-007, PERM-008, PERM-013 | FR-ACC-008, FR-ACC-023 |
 | `access.reset_password` | OP-ACC-005 ResetPassword | Holder of a recovery grant | PERM-008 | FR-ACC-017 |
 | `access.get_authorization_context` | OP-ACC-006 GetAuthorizationContext | Service | PERM-006 | FR-ACC-007 |
 | `access.validate_guest_order_grant` | OP-ACC-007 ValidateGuestOrderGrant | Service (Ordering, Fulfillment, After-sales, Notifications) | PERM-013 | FR-ACC-007, FR-ACC-021 |
 | `access.invite_staff` | OP-ACC-008 InviteStaff | Administrator | PERM-034 | FR-ACC-020, FR-ACC-048 |
-| `access.activate_staff` | OP-ACC-009 ActivateStaff | Invitee | PERM-020 | FR-ACC-020, FR-ACC-022 |
-| `access.sign_in_staff` | OP-ACC-010 SignInStaff | Staff | PERM-021 | FR-ACC-018 |
+| `access.activate_staff` | OP-ACC-009 ActivateStaff | Invitee | PERM-020 | FR-ACC-020, FR-ACC-022, FR-ACC-056 |
+| `access.sign_in_staff` | OP-ACC-010 SignInStaff | Staff | PERM-021 | FR-ACC-018, FR-ACC-056 |
 | `access.use_recovery_code` | OP-ACC-011 UseRecoveryCode | Staff | PERM-022 | FR-ACC-022 |
 | `access.authorize_factor_recovery` | OP-ACC-012 AuthorizeFactorRecovery | A different administrator | PERM-022 | FR-ACC-024 |
 | `access.change_staff_role` | OP-ACC-013 ChangeStaffRole | Administrator | PERM-034 | FR-ACC-048 |
@@ -71,7 +71,7 @@ A permission code is `<service>.<operation>`. The caller column says who may cal
 | `inventory.get_stock_for_management` | OP-INV-012 GetStockForManagement | Administrator, operations | PERM-032 | PERM-032 |
 | `inventory.initialize_visit_stock` | OP-INV-014 InitializeVisitStock | Service (Demonstration) | PERM-036 | BR-003 |
 | `inventory.retire_visit_stock` | OP-INV-015 RetireVisitStock | Service (Demonstration) | PERM-040 | BR-011 |
-| `inventory.list_low_stock` | OP-INV-016 ListLowStock | Administrator | PERM-047 | FR-INV-017 |
+| `inventory.list_low_stock` | OP-INV-016 ListLowStock | Operations, administrator | PERM-047 | FR-INV-017 |
 | `inventory.list_stock_adjustments` | OP-INV-017 ListStockAdjustments | Administrator | PERM-048 | FR-INV-018 |
 | `basket.get_basket` | OP-BSK-001 GetBasket | Guest (own basket), customer | PERM-004 | FR-ACC-041, FR-ACC-042 |
 | `basket.set_line_quantity` | OP-BSK-002 SetLineQuantity | Guest, customer | PERM-003, PERM-004 | PERM-004 |
@@ -108,8 +108,10 @@ A permission code is `<service>.<operation>`. The caller column says who may cal
 | `ordering.initiate_staff_cancellation` | OP-ORD-024 InitiateStaffCancellation | Operations, administrator | PERM-024 | DEC-175 |
 | `ordering.get_order_receipt` | OP-ORD-025 GetOrderReceipt | Order owner, guest with grant | PERM-045 | FR-CHK-035 |
 | `ordering.search_orders` | OP-ORD-026 SearchOrders | Operations, administrator | PERM-046 | FR-CHK-036 |
-| `ordering.get_order_activity_summary` | OP-ORD-027 GetOrderActivitySummary | Administrator | PERM-047 | FR-ACC-054 |
+| `ordering.get_order_activity_summary` | OP-ORD-027 GetOrderActivitySummary | Operations, administrator | PERM-047 | FR-ACC-054 |
 | `ordering.confirm_receipt` | OP-ORD-028 ConfirmReceipt | Order owner, guest with grant | PERM-049 | FR-CHK-038 |
+| `ordering.list_customers` | OP-ORD-029 ListCustomers | Operations, administrator | PERM-057 | FR-CHK-043 |
+| `ordering.get_customer` | OP-ORD-030 GetCustomer | Operations, administrator | PERM-057 | FR-CHK-043 |
 | `payments.initiate_payment` | OP-PAY-001 InitiatePayment | Service (Ordering) | PERM-012 | FR-CHK-008, FR-CHK-029 |
 | `payments.get_payment_status` | OP-PAY-002 GetPaymentStatus | Service, staff | PERM-012 | FR-CHK-007 |
 | `payments.receive_provider_callback` | OP-PAY-004 ReceiveProviderCallback | Integration adapter for the external test environment | PERM-012 | FR-CHK-007 |
@@ -126,6 +128,11 @@ A permission code is `<service>.<operation>`. The caller column says who may cal
 | `payments.initialize_visit_payments` | OP-PAY-017 InitializeVisitPayments | Service (Demonstration) | PERM-036 | BR-011 |
 | `payments.retire_visit_payments` | OP-PAY-018 RetireVisitPayments | Service (Demonstration) | PERM-040 | BR-011 |
 | `payments.get_refund_outcome` | OP-PAY-019 GetRefundOutcome | Order owner (own outcome only) | PERM-014 | DEC-193 |
+| `payments.get_payment_providers` | OP-PAY-020 GetPaymentProviders | Administrator | PERM-055 | FR-CHK-040 |
+| `payments.change_payment_provider` | OP-PAY-021 ChangePaymentProvider | Administrator | PERM-055 | FR-CHK-040 |
+| `payments.list_payment_provider_messages` | OP-PAY-022 ListPaymentProviderMessages | Administrator | PERM-056 | FR-CHK-041 |
+| `payments.list_order_payment_messages` | OP-PAY-023 ListOrderPaymentMessages | Order owner | PERM-056 | FR-CHK-041 |
+| `payments.get_order_payment_providers` | OP-PAY-024 GetOrderPaymentProviders | Operations, administrator | PERM-023 | FR-CHK-042 |
 | `fulfillment.get_delivery_quotes` | OP-FUL-001 GetDeliveryQuotes | Guest, customer, service (Ordering, for a visitor) | PERM-011 | FR-SHP-001, FR-SHP-002, FR-SHP-008 |
 | `fulfillment.validate_delivery_choice` | OP-FUL-002 ValidateDeliveryChoice | Service (Ordering) | PERM-011 | FR-SHP-003 |
 | `fulfillment.list_fulfillment_queue` | OP-FUL-003 ListFulfillmentQueue | Operations, administrator, service (Ordering) | PERM-023 | PERM-023 |
@@ -146,6 +153,14 @@ A permission code is `<service>.<operation>`. The caller column says who may cal
 | `fulfillment.retire_visit_fulfillment` | OP-FUL-018 RetireVisitFulfillment | Service (Demonstration) | PERM-040 | BR-011 |
 | `fulfillment.request_evidence_correction` | OP-FUL-019 RequestEvidenceCorrection | Operations, administrator | PERM-027 | DEC-171 |
 | `fulfillment.decide_evidence_correction` | OP-FUL-020 DecideEvidenceCorrection | An administrator other than the requester | PERM-027 | DEC-171 |
+| `fulfillment.list_courier_parcels` | OP-FUL-021 ListCourierParcels | Courier (demonstration) | PERM-050 | FR-SHP-020 |
+| `fulfillment.accept_courier_parcel` | OP-FUL-022 AcceptCourierParcel | Courier (demonstration) | PERM-051 | FR-SHP-020 |
+| `fulfillment.record_out_for_delivery` | OP-FUL-023 RecordOutForDelivery | Courier (demonstration) | PERM-051 | FR-SHP-020 |
+| `fulfillment.record_failed_attempt` | OP-FUL-024 RecordFailedAttempt | Courier (demonstration) | PERM-051 | FR-SHP-020 |
+| `fulfillment.record_courier_delivery` | OP-FUL-025 RecordCourierDelivery | Courier (demonstration) | PERM-052 | FR-SHP-020 |
+| `fulfillment.list_delivery_company_messages` | OP-FUL-026 ListDeliveryCompanyMessages | Administrator | PERM-056 | FR-CHK-041 |
+| `fulfillment.list_order_delivery_messages` | OP-FUL-027 ListOrderDeliveryMessages | Order owner | PERM-056 | FR-CHK-041 |
+| `fulfillment.count_parcels_by_delivery_company` | OP-FUL-028 CountParcelsByDeliveryCompany | Operations, administrator | PERM-047 | FR-ACC-054 |
 | `after_sales.get_eligible_units` | OP-AFT-001 GetEligibleUnits | Order owner | PERM-016 | FR-RET-012 |
 | `after_sales.submit_return_request` | OP-AFT-002 SubmitReturnRequest | Order owner | PERM-016 | FR-RET-001, FR-RET-002, FR-RET-013, FR-RET-016 |
 | `after_sales.decide_return_authorization` | OP-AFT-003 DecideReturnAuthorization | Operations, administrator | PERM-025 | FR-RET-011, FR-RET-017 |
@@ -166,6 +181,15 @@ A permission code is `<service>.<operation>`. The caller column says who may cal
 | `after_sales.retire_visit_cases` | OP-AFT-019 RetireVisitCases | Service (Demonstration) | PERM-040 | BR-011 |
 | `after_sales.request_case_correction` | OP-AFT-020 RequestCaseCorrection | Operations, administrator | PERM-025 | DEC-171 |
 | `after_sales.decide_case_correction` | OP-AFT-021 DecideCaseCorrection | An administrator other than the requester | PERM-025 | DEC-171 |
+| `after_sales.record_return_drop_off` | OP-AFT-022 RecordReturnDropOff | Order owner | PERM-016 | FR-RET-020 |
+| `after_sales.set_return_warehouse` | OP-AFT-023 SetReturnWarehouse | Operations, administrator | PERM-025 | FR-RET-020, FR-RET-021 |
+| `after_sales.list_return_pickups` | OP-AFT-024 ListReturnPickups | Courier (demonstration) | PERM-053 | FR-RET-020 |
+| `after_sales.record_return_collection` | OP-AFT-025 RecordReturnCollection | Courier (demonstration) | PERM-053 | FR-RET-020 |
+| `after_sales.list_return_warehouses` | OP-AFT-026 ListReturnWarehouses | Operations, administrator | PERM-025, PERM-054 | FR-RET-021 |
+| `after_sales.add_return_warehouse` | OP-AFT-027 AddReturnWarehouse | Administrator | PERM-054 | FR-RET-021 |
+| `after_sales.change_return_warehouse` | OP-AFT-028 ChangeReturnWarehouse | Administrator | PERM-054 | FR-RET-021 |
+| `after_sales.remove_return_warehouse` | OP-AFT-029 RemoveReturnWarehouse | Administrator | PERM-054 | FR-RET-021 |
+| `after_sales.send_fault_replacement` | OP-AFT-030 SendFaultReplacement | Operations, administrator | PERM-025 | FR-RET-022 |
 | `notifications.list_in_app_updates` | OP-NTF-001 ListInAppUpdates | Account customer, guest with grant | PERM-019 | FR-NTF-001, FR-NTF-008 |
 | `notifications.get_commerce_preference` | OP-NTF-002 GetCommercePreference | Account customer, guest for the proved order | PERM-019 | FR-NTF-010 |
 | `notifications.set_commerce_preference` | OP-NTF-003 SetCommercePreference | Account customer, guest with order proof | PERM-019 | FR-NTF-008, FR-NTF-010 |

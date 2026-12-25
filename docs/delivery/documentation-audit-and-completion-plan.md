@@ -15,7 +15,7 @@ Run over all 127 tracked files under the repository root.
 | Check | Result |
 | --- | --- |
 | Relative Markdown links and heading anchors in `docs/` | 0 broken |
-| BR-001 to BR-085, BW-001 to BW-013, AS-001 to AS-033, DEC-001 to DEC-223, PQA-001 to PQA-236, OPEN-001 to OPEN-016, VERIFY-001 to VERIFY-010, INT/PERM-001 to 041, SCR-001 to 035, LC-001 to 011, SVC-001 to 010, BC-001 to 012 | Every referenced identifier has a definition |
+| BR-001 to BR-085, BW-001 to BW-013, AS-001 to AS-033, DEC-001 to DEC-225, PQA-001 to PQA-238, OPEN-001 to OPEN-016, VERIFY-001 to VERIFY-010, INT/PERM-001 to 041, SCR-001 to 035, LC-001 to 011, SVC-001 to 010, BC-001 to 012 | Every referenced identifier has a definition |
 | BW and LC diagrams | 24 source/render pairs present |
 | Counts stated in the README and docs index | Match the catalogs |
 
@@ -57,7 +57,7 @@ These are document checks only; no application behavior exists to test.
     - Test strategy: levels, contract and consistency tests, environments, definition of done.
     - Seed data: the 24 products with variants and stock, the five personas, sample orders and cases (OPEN-003), as machine-readable files. This is both product content and the fixture set for tests.
     - Search relevance: a labeled query set for OPEN-008.
-11. **Low-fidelity screens.** Wireframes for the 40 screen families, once GAP-EXP-001 to GAP-EXP-006 are closed, plus copy and accessibility notes.
+11. **Low-fidelity screens.** Wireframes for the 42 screen families, once GAP-EXP-001 to GAP-EXP-006 are closed, plus copy and accessibility notes.
 
 ### P2: planning and hygiene
 
@@ -81,7 +81,7 @@ HMO built up in stages: v0.1 foundation and workflows, v0.2 module specification
 | 03-domain | Ubiquitous language, context map, aggregates and invariants, commands and queries, domain events, integration patterns, 19 module specifications on a fixed template | Glossary, context map, conceptual model | No commands-and-queries catalog, no domain-event catalog, no per-service specification |
 | 04-architecture | Solution view, modular design, isolation, trust boundaries, deployment, quality attributes, contract conventions, nine ADRs | Strong: 16 architecture documents | No ADR records, no contract conventions, quality attributes without numbers |
 | 05-data | Conceptual model, data classification, audit and evidence model, retention and legal hold | Conceptual model in architecture only | Add classification, audit-record model and retention |
-| 06-ui-ux | Surface catalog, principles, localization and formats, then 197 screen specifications | 40 screen families and a prototype checklist, which already goes beyond HMO's surface catalog | No per-screen specifications, design principles, or format and accessibility rules. HRIS adds a design system, navigation model and HTML wireframes |
+| 06-ui-ux | Surface catalog, principles, localization and formats, then 197 screen specifications | 42 screen families and a prototype checklist, which already goes beyond HMO's surface catalog | No per-screen specifications, design principles, or format and accessibility rules. HRIS adds a design system, navigation model and HTML wireframes |
 | 07-security-and-privacy | Security architecture, access-control model, privacy controls, threat model, fraud and abuse controls | Permission matrix and architecture trust view | No threat model, privacy controls or abuse controls |
 | 08-testing | Test strategy, verification-case register, gate verification, control cases | AS-001 to AS-033, 230 TV cases in domain documents, 39 VC cases | No strategy and no single verification register |
 | 09-devops and operations | Delivery pipeline, 24 runbooks, vendor procedures | Operational qualities in architecture; runbooks belong to branches | Shared pipeline rules only (synthetic-data guard, rollback, evidence) |

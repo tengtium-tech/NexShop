@@ -15,7 +15,7 @@ Version 0.1 | October 2026 | Status: Drafted; operations and events are Proposed
 
 Access owns who someone is and what proof they hold: normal customer accounts, verified email, purpose-bound proof codes, guest-order access grants, staff identities with their role, state and authentication factors, and the identity contexts used by demonstration personas.
 
-Access does not own order ownership, which belongs to Ordering. A verified identity is evidence, not an automatic attachment to an order. Access does not approve refunds, own visit validity (Demonstration), send messages (Notifications delivers confidential proof messages for it), or hold any commerce record. It grants no role beyond guest, customer, operations and administrator, and there is no owner or superuser role in the application.
+Access does not own order ownership, which belongs to Ordering. It gives Ordering the name and email of people who signed up, on a call between services only, for the staff customer list (DEC-237). A verified identity is evidence, not an automatic attachment to an order. Access does not approve refunds, own visit validity (Demonstration), send messages (Notifications delivers confidential proof messages for it), or hold any commerce record. It grants no role beyond guest, customer, operations and administrator, and there is no owner or superuser role in the application.
 
 ## 2. Workflows served
 
@@ -29,8 +29,8 @@ Access does not own order ownership, which belongs to Ordering. A verified ident
 
 | Record family | Meaning | Lifecycle |
 | --- | --- | --- |
-| Customer account | Email, password credential state, verified-email state | LC-002 |
-| Staff identity | Role (operations or administrator), access state (invited, active, suspended), authenticator enrollment, recovery-code set | LC-002 |
+| Customer account | Email, password credential state, verified-email state, linked external identifier | LC-002 |
+| Staff identity | Role (operations or administrator), access state (invited, active, suspended), authenticator enrollment, recovery-code set, or linked external identifier | LC-002 |
 | Proof grant | A purpose-bound proof for one recipient and purpose: account verification, password recovery, guest-order access or staff invitation. Single use, with a validity period | LC-002 |
 | Guest-order grant | Access to one unlinked order, bound to the order association version that Ordering holds | LC-002 |
 | Session | Authenticated access context for a customer or staff identity | LC-002 |
@@ -42,16 +42,16 @@ Access does not own order ownership, which belongs to Ordering. A verified ident
 | ID | Operation | Kind | Caller and authority | Outcome and key rules | Source |
 | --- | --- | --- | --- | --- | --- |
 | OP-ACC-001 | RegisterCustomer | Command | Public | Creates an unverified account. Browsing and sign-in work while unverified | FR-ACC-003, FR-ACC-011; PERM-005 |
-| OP-ACC-002 | SignInCustomer | Command | Customer | Email and password. Does not grant staff access. A retry with the same operation identity returns the recorded outcome and never a session credential, a consumed proof or a second code (DEC-189). | FR-ACC-014; PERM-006 |
+| OP-ACC-002 | SignInCustomer | Command | Customer | Email and password, or external sign-in evidence. A first external sign-in creates a customer account; a matching existing email needs that account's password once (DEC-224). Does not grant staff access. A retry with the same operation identity returns the recorded outcome and never a session credential, a consumed proof or a second code (DEC-189). | FR-ACC-014, FR-ACC-055; PERM-006 |
 | OP-ACC-003 | RequestEmailProof | Command | Public or customer | Purpose-bound request for verification, password recovery or guest-order access. Generic response before verification. For a guest order, Ordering supplies the stored recipient through [OP-ORD-007](ordering-and-promotions.md); the caller cannot choose the destination. The code goes out through [OP-NTF-006](notifications.md). Code validity, attempt and resend limits follow DEC-172. A retry with the same operation identity returns the recorded outcome and never a session credential, a consumed proof or a second code (DEC-189). | FR-ACC-008, FR-ACC-017, FR-ACC-023; PERM-007, PERM-013 |
 | OP-ACC-004 | SubmitEmailProof | Command | Public or customer | Verifies and consumes the proof once. Result is limited to its purpose. A guest-order code cannot verify an account or reset a password. A retry with the same operation identity returns the recorded outcome and never a session credential, a consumed proof or a second code (DEC-189). | FR-ACC-008, FR-ACC-023; TV-ACC family |
 | OP-ACC-005 | ResetPassword | Command | Holder of valid recovery proof | Sets a new password only after valid recovery proof. Does not remove a staff authenticator requirement. A successful reset ends all of the account's sessions (DEC-172) | FR-ACC-017; PERM-008 |
 | OP-ACC-006 | GetAuthorizationContext | Query | Service | Returns the caller's identity, verified-email state, staff role and state, and visit persona, for the owning service's own checks | FR-ACC-007 |
 | OP-ACC-007 | ValidateGuestOrderGrant | Query | Service (Ordering, Fulfillment, After-sales, Notifications) | Confirms a guest grant against the current order association version obtained from [OP-ORD-010](ordering-and-promotions.md). A grant for a linked order is denied | FR-ACC-007, FR-ACC-021 |
 | OP-ACC-008 | InviteStaff | Command | Administrator | Records a scoped invitation with the selected role and audit. A demonstration persona cannot send one | FR-ACC-020, FR-ACC-048; PERM-034 |
-| OP-ACC-009 | ActivateStaff | Command | Invitee | Requires invitation proof, password setup and authenticator enrollment, then issues single-use recovery codes. An invitation is not an active administrator. The authenticator acceptance window belongs to the branch security profile (DEC-190). A retry with the same operation identity returns a redacted recorded outcome without the codes; a staff member who lost them asks a different administrator for factor recovery (DEC-198) | FR-ACC-020, FR-ACC-022; PERM-020 |
-| OP-ACC-010 | SignInStaff | Command | Staff | Password plus authenticator. No staff work is available before both succeed. The authenticator acceptance window belongs to the branch security profile (DEC-190). A retry with the same operation identity returns the recorded outcome and never a session credential, a consumed proof or a second code (DEC-189). | FR-ACC-018; PERM-021 |
-| OP-ACC-011 | UseRecoveryCode | Command | Staff | Consumes one code conditionally. Does not bypass password proof or the controls for replacing the factor. A retry with the same operation identity returns the recorded outcome and never a session credential, a consumed proof or a second code (DEC-189). | FR-ACC-022; PERM-022 |
+| OP-ACC-009 | ActivateStaff | Command | Invitee | Requires invitation proof, password setup and authenticator enrollment, then issues single-use recovery codes. External staff evidence may replace password and authenticator, and then no codes are issued (DEC-224). An invitation is not an active administrator. The authenticator acceptance window belongs to the branch security profile (DEC-190). A retry with the same operation identity returns a redacted recorded outcome without the codes; a staff member who lost them asks a different administrator for factor recovery (DEC-198) | FR-ACC-020, FR-ACC-022, FR-ACC-056; PERM-020 |
+| OP-ACC-010 | SignInStaff | Command | Staff | Password plus authenticator, or external evidence of both (DEC-224). No staff work is available before both succeed. The authenticator acceptance window belongs to the branch security profile (DEC-190). A retry with the same operation identity returns the recorded outcome and never a session credential, a consumed proof or a second code (DEC-189). | FR-ACC-018, FR-ACC-056; PERM-021 |
+| OP-ACC-011 | UseRecoveryCode | Command | Staff | Consumes one code conditionally. Not used with external staff sign-in. Does not bypass password proof or the controls for replacing the factor. A retry with the same operation identity returns the recorded outcome and never a session credential, a consumed proof or a second code (DEC-189). | FR-ACC-022; PERM-022 |
 | OP-ACC-012 | AuthorizeFactorRecovery | Command | A different administrator | Controlled identity verification, then new enrollment, with audit. A staff member cannot authorize their own recovery. Last-administrator lockout is outside the application (PERM-035) | FR-ACC-024 |
 | OP-ACC-013 | ChangeStaffRole | Command | Administrator | Changes another staff member's role with audit. Denied for self and for any change that removes the last active administrator | FR-ACC-048, DEC-158; PERM-034 |
 | OP-ACC-014 | SuspendStaff | Command | Administrator | Removes staff authority without erasing history. Same denials as role change. Ends that person's staff sessions (DEC-175) | FR-ACC-048, FR-ACC-049 |
@@ -94,9 +94,9 @@ Normal customer account retirement (DEC-182) is a controlled, owner-reviewed pro
 
 | Rule | Enforcement in Access |
 | --- | --- |
-| BR-005 | Email and password for customers; verified email required before account checkout and guest-order linking (checked by Ordering through OP-ACC-006) |
+| BR-005 | Email and password or external sign-in for customers; verified email required before account checkout and guest-order linking (checked by Ordering through OP-ACC-006) |
 | BR-006 | Guest access needs a short-lived code to the order's stored email; linked orders become account-only |
-| BR-007 | Normal staff are invited, then need password and authenticator; single-use recovery codes; different-administrator recovery |
+| BR-007 | Normal staff are invited, then need password and authenticator or external evidence of both; single-use recovery codes; different-administrator recovery |
 | BR-008, BR-049 | Role separation; no self role or suspension change; last active administrator protected |
 | BR-010 | Ownership and visit isolation for every persona; role switching cannot change a refund preparer |
 

@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: Proposed; the shared error codes and those of all ten services.
 
-Counts: 95 errors
+Counts: 102 errors
 
 Every error response is `application/problem+json` with the code, an outcome class and a retryable flag. A response never contains secrets, proof codes or another customer's data. Another customer's or visit's record is reported as not found, never as forbidden. An unresolved outcome means the effect may or may not have happened: repeat the same operation or read its status, and never treat it as a failure. See [contract conventions](contract-conventions.md).
 
@@ -20,6 +20,7 @@ Every error response is `application/problem+json` with the code, an outcome cla
 | ERR-CMN-010 | RateLimited | 429 | Rejected | yes | BR-063 | Too many requests. Retry after the stated delay. |
 | ERR-ACC-013 | AddressLimitReached | 422 | Rejected | no | none | The account already has five saved addresses. Remove one first. |
 | ERR-ACC-014 | PasswordNotAccepted | 422 | Rejected | no | BR-005 | The new password does not meet the password rule or equals the current one. Nothing changed. |
+| ERR-ACC-015 | ExistingAccountProofRequired | 422 | Rejected | no | BR-005 | An account already uses this email. Prove its password once to connect external sign-in. Nothing was created or connected. |
 | ERR-CMN-011 | CallbackRejected | 401 | Denied | no | BR-073 | The callback evidence could not be trusted: it did not arrive through the authenticated adapter, or its association or replay check failed. No business effect occurred. |
 | ERR-ORD-001 | TermsChanged | 409 | Conflict | no | BR-016 | The reviewed terms differ from the current authoritative terms. Review again before confirming. |
 | ERR-ORD-002 | BasketMergeUnresolved | 422 | Rejected | no | BR-015 | Account checkout is blocked while the basket merge is unresolved. |
@@ -55,13 +56,15 @@ Every error response is `application/problem+json` with the code, an outcome cla
 | ERR-PAY-008 | CompensationNotQualified | 422 | Rejected | no | BR-020 | The case is not one of the accepted qualifying exceptions or lacks independent evidence. |
 | ERR-PAY-009 | CallbackInvalid | 401 | Denied | no | BR-019 | Origin, association, amount, currency or replay check failed. Nothing was recorded. |
 | ERR-PAY-010 | ProposalNotApproved | 409 | Conflict | no | BR-040 | The proposal is not in the approved state for this step. |
+| ERR-PAY-011 | ProviderNotReady | 422 | Rejected | no | BR-019 | The payment provider is unknown or not set up (DEC-232). |
+| ERR-PAY-012 | ProviderAlreadyActive | 409 | Conflict | no | BR-019 | This provider already takes new payments (DEC-232). |
 | ERR-ACC-001 | ProofInvalid | 422 | Rejected | no | BR-006 | The code is wrong, expired, already used or for another purpose. Nothing is granted. |
 | ERR-ACC-002 | ProofAttemptsExhausted | 422 | Rejected | no | BR-063 | Five wrong attempts invalidated the code. Request a new one. |
 | ERR-ACC-003 | ResendTooSoon | 429 | Rejected | yes | BR-063 | A code was requested too recently or too often. Retry after the stated delay. |
 | ERR-ACC-004 | RegistrationNotAccepted | 422 | Rejected | no | BR-005 | The registration could not be completed. The response does not reveal whether the email already exists. |
 | ERR-ACC-005 | CredentialsInvalid | 401 | Denied | no | BR-005 | Sign-in failed. The response does not say which part was wrong. |
 | ERR-ACC-006 | SignInThrottled | 429 | Rejected | yes | BR-063 | Too many failed sign-ins. Further attempts are delayed, up to fifteen minutes, with no indefinite lockout. |
-| ERR-ACC-007 | StaffFactorRequired | 403 | Denied | no | BR-007 | Normal staff access needs the password and an authenticator code. A password alone grants nothing. |
+| ERR-ACC-007 | StaffFactorRequired | 403 | Denied | no | BR-007 | Normal staff access needs the password and an authenticator code, or external evidence of both. A password alone grants nothing. |
 | ERR-ACC-008 | InvitationInvalid | 422 | Rejected | no | BR-063 | The invitation is expired, revoked, replaced or already used. |
 | ERR-ACC-009 | SelfChangeDenied | 403 | Denied | no | BR-049 | A staff member cannot change their own role or suspension. |
 | ERR-ACC-010 | LastAdministratorProtected | 422 | Rejected | no | BR-049 | The change would leave no active administrator. |
@@ -100,6 +103,10 @@ Every error response is `application/problem+json` with the code, an outcome cla
 | ERR-AFT-010 | RemedyAlreadyChosen | 409 | Conflict | no | BR-061 | A remedy already covers these units. One entitlement is never both replaced and refunded. |
 | ERR-AFT-011 | DeadlineNotExtendable | 422 | Rejected | no | BR-057 | A correction or request cannot extend a deadline or waive a condition. |
 | ERR-AFT-012 | CorrectionNotAuthorized | 403 | Denied | no | BR-062 | A correction must be decided by an administrator other than its requester. |
+| ERR-AFT-013 | WarehouseUnknown | 422 | Rejected | no | BR-033 | A drop-off needs a warehouse from the current list (DEC-230). |
+| ERR-AFT-014 | LastWarehouse | 409 | Conflict | no | BR-033 | The last warehouse cannot be removed (DEC-230). |
+| ERR-AFT-015 | WarehouseNameTaken | 409 | Conflict | no | BR-033 | Another warehouse already has this name (DEC-230). |
+| ERR-AFT-016 | ReplacementAvailable | 409 | Conflict | no | BR-034 | The faulty item is in stock, so a replacement is authorized instead of a refund (DEC-231). |
 | ERR-NTF-001 | PreferenceScopeDenied | 403 | Denied | no | BR-058 | The caller may not change this preference. Staff and other personas have no override. |
 | ERR-NTF-002 | RecipientNotAuthorized | 403 | Denied | no | BR-043 | The recipient is not authorized for this message, so nothing is sent. |
 | ERR-NTF-003 | MessageKindInvalid | 422 | Rejected | no | BR-043 | The message reference is not a confidential message. |

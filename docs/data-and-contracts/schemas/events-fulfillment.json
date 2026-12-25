@@ -185,6 +185,64 @@
         "order_id",
         "shipment_id"
       ]
+    },
+    "CourierProgressRecorded": {
+      "type": "object",
+      "description": "Event payload.",
+      "additionalProperties": false,
+      "properties": {
+        "order_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Order."
+        },
+        "fulfillment_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Fulfillment order."
+        },
+        "shipment_id": {
+          "$ref": "common.json#/$defs/Identifier",
+          "description": "Shipment."
+        },
+        "kind": {
+          "type": "string",
+          "description": "Parcel kind. Only the original parcel moves the order timeline and allows receipt confirmation.",
+          "enum": [
+            "original",
+            "replacement"
+          ]
+        },
+        "step": {
+          "type": "string",
+          "description": "Courier step. Delivery is DeliveryRecorded.",
+          "enum": [
+            "accepted",
+            "out_for_delivery",
+            "attempt_failed",
+            "returned"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Why an attempt failed, null otherwise.",
+          "maxLength": 200
+        },
+        "recorded_at": {
+          "$ref": "common.json#/$defs/Timestamp",
+          "description": "When the courier recorded it."
+        }
+      },
+      "required": [
+        "order_id",
+        "fulfillment_id",
+        "shipment_id",
+        "kind",
+        "step",
+        "reason",
+        "recorded_at"
+      ]
     }
   },
   "x-events": {
@@ -339,6 +397,37 @@
           "investigation_id": "inv-5Dc9Lw12",
           "order_id": "ord-8Kq2Zp41",
           "shipment_id": "shp-6Rt2Mn80"
+        }
+      }
+    },
+    "EVT-FUL-006": {
+      "name": "CourierProgressRecorded",
+      "version": 1,
+      "trigger": "A courier accepted a parcel, went out for delivery or recorded a failed attempt.",
+      "payload": "#/$defs/CourierProgressRecorded",
+      "example": {
+        "event_id": "evt-ful-006A1",
+        "event_code": "EVT-FUL-006",
+        "event_name": "CourierProgressRecorded",
+        "event_version": 1,
+        "source_service": "fulfillment",
+        "operation_id": "op-ful-006-demo01",
+        "record": {
+          "type": "order",
+          "id": "ord-8Kq2Zp41",
+          "revision": 1
+        },
+        "occurred_at": "2026-10-24T10:06:30Z",
+        "visit_id": "vis-1Ab2Cd34",
+        "correlation_id": "cor-ful-00691",
+        "payload": {
+          "order_id": "ord-8Kq2Zp41",
+          "fulfillment_id": "ful-4Gh7Bc52",
+          "shipment_id": "shp-6Rt2Mn80",
+          "kind": "original",
+          "step": "out_for_delivery",
+          "reason": null,
+          "recorded_at": "2026-10-27T15:10:00Z"
         }
       }
     }

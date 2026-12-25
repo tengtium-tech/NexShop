@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: Proposed; generated from the event schemas of the eight services that publish events. Basket and Notifications publish none.
 
-Counts: 34 events
+Counts: 35 events
 
 Every event uses the [common envelope](schemas/event-envelope.json) and carries facts only. Delivery is at least once, so consumers deduplicate on the event identity. A late or repeated event never makes an older status look current. Consumers are listed in each [service specification](../architecture/services/README.md).
 
@@ -39,6 +39,7 @@ Every event uses the [common envelope](schemas/event-envelope.json) and carries 
 | EVT-FUL-003 | DeliveryRecorded | SVC-008 Shipping and fulfillment | 1 | order_id, fulfillment_id, shipment_id, kind, delivered_at | Delivery evidence was recorded. | [DeliveryRecorded](schemas/events-fulfillment.json) |
 | EVT-FUL-004 | InvestigationFindingRecorded | SVC-008 Shipping and fulfillment | 1 | investigation_id, order_id, kind, units | A staff finding was recorded. | [InvestigationFindingRecorded](schemas/events-fulfillment.json) |
 | EVT-FUL-005 | LateArrivalRecorded | SVC-008 Shipping and fulfillment | 1 | investigation_id, order_id, shipment_id | Late arrival after a started remedy was recorded. | [LateArrivalRecorded](schemas/events-fulfillment.json) |
+| EVT-FUL-006 | CourierProgressRecorded | SVC-008 Shipping and fulfillment | 1 | order_id, fulfillment_id, shipment_id, kind, step, reason, recorded_at | A courier accepted a parcel, went out for delivery or recorded a failed attempt. | [CourierProgressRecorded](schemas/events-fulfillment.json) |
 | EVT-AFT-001 | CaseDecisionRecorded | SVC-009 After-sales | 1 | case_id, order_id, kind, decision, units | A return or exchange authorization, rejection, inspection result or resolution was recorded. | [CaseDecisionRecorded](schemas/events-after-sales.json) |
 | EVT-AFT-002 | ReplacementDispatchEligible | SVC-009 After-sales | 1 | case_id, order_id, units | Every dispatch gate for a replacement holds. | [ReplacementDispatchEligible](schemas/events-after-sales.json) |
 | EVT-AFT-003 | CaseResolved | SVC-009 After-sales | 1 | case_id, order_id, claim_id, outcome | A case reached a terminal outcome. | [CaseResolved](schemas/events-after-sales.json) |

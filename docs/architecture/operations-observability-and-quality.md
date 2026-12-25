@@ -43,6 +43,8 @@ Carry safe correlation across customer action, purchase/case, owner operation, p
 
 Monitor at least: readiness and initialization progress; pending/old outgoing work; failed/duplicate processing; expired-but-unresolved allocation work; unknown payment/refund operations; active cancellation/change guards; case replacement/refund gates; notification backlog/failure; owner data/connectivity and free-resource limits. Alerts and dashboards are operational aids, not new staff financial authority. Exact alert thresholds, storage retention and external tooling remain branch/security inputs, with no paid service assumed.
 
+The demonstration branch (December 2026) monitors within free limits: each service and the gateway send requests and correlated traces to a capped telemetry store; the hosting platform emails the owner when an app or database becomes unavailable; and each service reports its own problems (outgoing work stuck for over five minutes, messages that could not be handled, refunds waiting on the payment provider for over an hour, disputes needing a response). A checker in Notifications looks every five minutes and emails administrators, and texts them when a phone number is set, once when a problem starts and once when it clears. Paid alert rules and availability probes are not used.
+
 ## Backup, restore and dependency recovery
 
 Each owner exports/restores its authoritative records, operation identities, approval/claim history and outstanding publication/recovery intent with protected access. Shared-host backup must preserve owner isolation rather than grant a combined application credential. Search/read projections can be rebuilt; financial/claim/proof history cannot be recreated by guessing from projections.

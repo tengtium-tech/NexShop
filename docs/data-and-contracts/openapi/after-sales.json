@@ -382,7 +382,8 @@
             "x-error-codes": [
               "ERR-AFT-009",
               "ERR-CMN-006",
-              "ERR-CMN-005"
+              "ERR-CMN-005",
+              "ERR-AFT-016"
             ]
           },
           "422": {
@@ -395,7 +396,9 @@
               }
             },
             "x-error-codes": [
-              "ERR-AFT-011"
+              "ERR-AFT-011",
+              "ERR-AFT-013",
+              "ERR-AFT-007"
             ]
           },
           "503": {
@@ -2746,6 +2749,1180 @@
           }
         }
       }
+    },
+    "/cases/{case_id}/drop-off": {
+      "post": {
+        "operationId": "RecordReturnDropOff",
+        "summary": "Give or correct the drop-off receipt number. The case stays authorized until staff record the handover.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-AFT-022",
+        "x-kind": "command",
+        "x-callers": "Order owner",
+        "x-permission": "after_sales.record_return_drop_off",
+        "x-matrix": [
+          "PERM-016"
+        ],
+        "x-rules": [
+          "BR-033"
+        ],
+        "x-source": "FR-RET-020",
+        "security": [
+          {
+            "visitorAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Case"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-AFT-009",
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-AFT-003"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/case_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReturnDropOffRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/courier/return-pickups": {
+      "get": {
+        "operationId": "ListReturnPickups",
+        "summary": "Returns the courier's delivery company picks up and the warehouse has not received.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-AFT-024",
+        "x-kind": "query",
+        "x-callers": "Courier (demonstration)",
+        "x-permission": "after_sales.list_return_pickups",
+        "x-matrix": [
+          "PERM-053"
+        ],
+        "x-rules": [
+          "BR-033"
+        ],
+        "x-source": "FR-RET-020",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReturnPickupPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ]
+      }
+    },
+    "/courier/return-pickups/{case_id}/collection": {
+      "post": {
+        "operationId": "RecordReturnCollection",
+        "summary": "Record that the courier collected the items. This is the return handover.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-AFT-025",
+        "x-kind": "command",
+        "x-callers": "Courier (demonstration)",
+        "x-permission": "after_sales.record_return_collection",
+        "x-matrix": [
+          "PERM-053"
+        ],
+        "x-rules": [
+          "BR-033"
+        ],
+        "x-source": "FR-RET-020",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReturnPickup"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-AFT-009",
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-AFT-003"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/case_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ]
+      }
+    },
+    "/cases/{case_id}/warehouse": {
+      "post": {
+        "operationId": "SetReturnWarehouse",
+        "summary": "Choose or change the warehouse a drop-off goes to. It also turns an uncollected pickup into a drop-off. The handover deadline does not change.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-AFT-023",
+        "x-kind": "command",
+        "x-callers": "Operations, administrator",
+        "x-permission": "after_sales.set_return_warehouse",
+        "x-matrix": [
+          "PERM-025"
+        ],
+        "x-rules": [
+          "BR-033"
+        ],
+        "x-source": "FR-RET-021",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Case"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-AFT-009",
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-AFT-013"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/case_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReturnWarehouseRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/warehouses": {
+      "get": {
+        "operationId": "ListReturnWarehouses",
+        "summary": "The warehouses a return can go to.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-AFT-026",
+        "x-kind": "query",
+        "x-callers": "Operations, administrator",
+        "x-permission": "after_sales.list_return_warehouses",
+        "x-matrix": [
+          "PERM-025",
+          "PERM-054"
+        ],
+        "x-rules": [
+          "BR-033"
+        ],
+        "x-source": "FR-RET-021",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarehousePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ]
+      },
+      "post": {
+        "operationId": "AddReturnWarehouse",
+        "summary": "Add a warehouse.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-AFT-027",
+        "x-kind": "command",
+        "x-callers": "Administrator",
+        "x-permission": "after_sales.add_return_warehouse",
+        "x-matrix": [
+          "PERM-054"
+        ],
+        "x-rules": [
+          "BR-033"
+        ],
+        "x-source": "FR-RET-021",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Warehouse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Warehouse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-AFT-015",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WarehouseRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/warehouses/{warehouse_id}": {
+      "put": {
+        "operationId": "ChangeReturnWarehouse",
+        "summary": "Change the name or address. Existing cases keep their copy.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-AFT-028",
+        "x-kind": "command",
+        "x-callers": "Administrator",
+        "x-permission": "after_sales.change_return_warehouse",
+        "x-matrix": [
+          "PERM-054"
+        ],
+        "x-rules": [
+          "BR-033"
+        ],
+        "x-source": "FR-RET-021",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Warehouse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-AFT-015",
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/warehouse_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WarehouseRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "RemoveReturnWarehouse",
+        "summary": "Remove a warehouse. The last one cannot be removed, and existing cases keep their copy.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-AFT-029",
+        "x-kind": "command",
+        "x-callers": "Administrator",
+        "x-permission": "after_sales.remove_return_warehouse",
+        "x-matrix": [
+          "PERM-054"
+        ],
+        "x-rules": [
+          "BR-033"
+        ],
+        "x-source": "FR-RET-021",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarehousePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-AFT-014",
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/warehouse_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ]
+      }
+    },
+    "/cases/{case_id}/replacement": {
+      "post": {
+        "operationId": "SendFaultReplacement",
+        "summary": "Send a replacement for a confirmed fault that was heading for a refund. Repeating it creates no second parcel.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-AFT-030",
+        "x-kind": "command",
+        "x-callers": "Operations, administrator",
+        "x-permission": "after_sales.send_fault_replacement",
+        "x-matrix": [
+          "PERM-025"
+        ],
+        "x-rules": [
+          "BR-034"
+        ],
+        "x-source": "FR-RET-022",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Case"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-AFT-009",
+              "ERR-AFT-010",
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-AFT-007"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/case_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -2831,6 +4008,15 @@
         "in": "path",
         "required": true,
         "description": "Demonstration visit identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
+        }
+      },
+      "warehouse_id": {
+        "name": "warehouse_id",
+        "in": "path",
+        "required": true,
+        "description": "Warehouse identifier.",
         "schema": {
           "$ref": "../schemas/common.json#/$defs/Identifier"
         }
@@ -3113,6 +4299,62 @@
             ],
             "description": "Authorization plus 14 days, null before authorization."
           },
+          "return_method": {
+            "oneOf": [
+              {
+                "type": "string",
+                "description": "Way back.",
+                "enum": [
+                  "drop_off",
+                  "pickup"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How the items come back, null before authorization, after a rejection and for a delivery remedy (DEC-229)."
+          },
+          "pickup_company": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Delivery company that picks the items up, null for a drop-off. It is the company that delivered the order.",
+            "maxLength": 80
+          },
+          "return_address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name and address of the chosen warehouse, copied when it was chosen. Null for a pickup and until staff choose one (DEC-230).",
+            "maxLength": 400
+          },
+          "drop_off_receipt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Drop-off receipt number the buyer gave, null until then. It proves nothing until staff record the handover.",
+            "maxLength": 80
+          },
+          "fault_remedy": {
+            "oneOf": [
+              {
+                "type": "string",
+                "description": "Remedy.",
+                "enum": [
+                  "replacement",
+                  "refund"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What a fault report earns, null for other cases and before authorization. A planned replacement becomes a refund if the stock runs out before the inspection passes (DEC-231)."
+          },
           "quote": {
             "oneOf": [
               {
@@ -3167,6 +4409,11 @@
           "units",
           "claim_id",
           "handover_deadline_at",
+          "return_method",
+          "pickup_company",
+          "return_address",
+          "drop_off_receipt",
+          "fault_remedy",
           "quote",
           "timeline",
           "inspection_result",
@@ -3261,6 +4508,27 @@
             "type": "string",
             "description": "Recorded reason.",
             "maxLength": 80
+          },
+          "return_method": {
+            "type": "string",
+            "description": "How the items come back when authorizing: buyer drop-off, the default, or courier pickup, which is available in the demonstration only (DEC-229). Ignored for a rejection.",
+            "enum": [
+              "drop_off",
+              "pickup"
+            ],
+            "default": "drop_off"
+          },
+          "warehouse_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Warehouse the buyer sends the items to. Required when authorizing a drop-off, ignored otherwise (DEC-230)."
+          },
+          "fault_remedy": {
+            "type": "string",
+            "description": "What a confirmed fault earns when authorizing. Required for a fault report and must match the stock: replacement while the units are in stock, refund only when they are not. Ignored otherwise (DEC-231).",
+            "enum": [
+              "replacement",
+              "refund"
+            ]
           }
         },
         "required": [
@@ -3862,6 +5130,200 @@
           "state",
           "records",
           "outcome"
+        ]
+      },
+      "ReturnDropOffRequest": {
+        "type": "object",
+        "description": "The buyer's statement that the items were dropped off (DEC-229).",
+        "additionalProperties": false,
+        "properties": {
+          "receipt_number": {
+            "type": "string",
+            "description": "Number on the drop-off receipt.",
+            "minLength": 3,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "receipt_number"
+        ]
+      },
+      "ReturnPickup": {
+        "type": "object",
+        "description": "A return the courier's delivery company picks up (DEC-229).",
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Case identifier."
+          },
+          "order_reference": {
+            "$ref": "../schemas/common.json#/$defs/OrderReference",
+            "description": "Customer-facing order reference."
+          },
+          "pickup_address": {
+            "$ref": "../schemas/common.json#/$defs/Address",
+            "description": "Buyer and address, taken from the order's accepted delivery address."
+          },
+          "units": {
+            "type": "array",
+            "description": "Units to collect.",
+            "items": {
+              "$ref": "../schemas/common.json#/$defs/UnitSelection",
+              "description": "Units."
+            }
+          },
+          "collect_by": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "Handover deadline of the case."
+          },
+          "collected_at": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/Timestamp",
+                "description": "Collection."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Recorded collection, null until then."
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Case revision."
+          }
+        },
+        "required": [
+          "case_id",
+          "order_reference",
+          "pickup_address",
+          "units",
+          "collect_by",
+          "collected_at",
+          "revision"
+        ]
+      },
+      "ReturnPickupPage": {
+        "type": "object",
+        "description": "A page of the courier's return pickups. A pickup leaves the list when the warehouse receipt is recorded.",
+        "additionalProperties": false,
+        "properties": {
+          "delivery_company": {
+            "type": "string",
+            "description": "Delivery company the courier works for.",
+            "maxLength": 80
+          },
+          "items": {
+            "type": "array",
+            "description": "Pickups.",
+            "items": {
+              "$ref": "#/components/schemas/ReturnPickup",
+              "description": "Pickup."
+            }
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "Cursor for the next page, empty at the end."
+          }
+        },
+        "required": [
+          "delivery_company",
+          "items",
+          "next_cursor"
+        ]
+      },
+      "ReturnWarehouseRequest": {
+        "type": "object",
+        "description": "The warehouse a drop-off goes to (DEC-230).",
+        "additionalProperties": false,
+        "properties": {
+          "warehouse_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Chosen warehouse."
+          }
+        },
+        "required": [
+          "warehouse_id"
+        ]
+      },
+      "WarehouseRequest": {
+        "type": "object",
+        "description": "Name and address of a return warehouse (DEC-230).",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Unique name.",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "address": {
+            "type": "string",
+            "description": "Full address as the buyer sees it. Line breaks are kept.",
+            "minLength": 10,
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "name",
+          "address"
+        ]
+      },
+      "Warehouse": {
+        "type": "object",
+        "description": "A place buyers send returns to. It holds no stock figures (DEC-230).",
+        "additionalProperties": false,
+        "properties": {
+          "warehouse_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Warehouse identifier."
+          },
+          "name": {
+            "type": "string",
+            "description": "Unique name.",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "address": {
+            "type": "string",
+            "description": "Full address as the buyer sees it. Line breaks are kept.",
+            "minLength": 10,
+            "maxLength": 300
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Warehouse revision."
+          }
+        },
+        "required": [
+          "warehouse_id",
+          "name",
+          "address",
+          "revision"
+        ]
+      },
+      "WarehousePage": {
+        "type": "object",
+        "description": "A page of return warehouses, by name.",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "Warehouses.",
+            "items": {
+              "$ref": "#/components/schemas/Warehouse",
+              "description": "Warehouse."
+            }
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "Cursor for the next page, empty at the end."
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
         ]
       }
     }

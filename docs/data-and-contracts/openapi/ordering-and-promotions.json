@@ -3179,13 +3179,13 @@
     "/management/order-activity": {
       "get": {
         "operationId": "GetOrderActivitySummary",
-        "summary": "Counts of recent orders for the administrator's store overview.",
+        "summary": "Counts of recent orders for the store overview that operations staff and administrators see (DEC-226).",
         "tags": [
           "query"
         ],
         "x-op": "OP-ORD-027",
         "x-kind": "query",
-        "x-callers": "Administrator",
+        "x-callers": "Operations, administrator",
         "x-permission": "ordering.get_order_activity_summary",
         "x-matrix": [
           "PERM-047"
@@ -3418,6 +3418,217 @@
           }
         ]
       }
+    },
+    "/management/customers": {
+      "get": {
+        "operationId": "ListCustomers",
+        "summary": "Customers with paid totals, newest order first, then people who signed up but never ordered (DEC-235, DEC-237).",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-ORD-029",
+        "x-kind": "query",
+        "x-callers": "Operations, administrator",
+        "x-permission": "ordering.list_customers",
+        "x-matrix": [
+          "PERM-057"
+        ],
+        "x-rules": [
+          "BR-008",
+          "BR-010",
+          "BR-085"
+        ],
+        "x-source": "FR-CHK-043",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/customer_search"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ]
+      }
+    },
+    "/management/customers/{customer_id}": {
+      "get": {
+        "operationId": "GetCustomer",
+        "summary": "One customer with paid totals and orders (DEC-235).",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-ORD-030",
+        "x-kind": "query",
+        "x-callers": "Operations, administrator",
+        "x-permission": "ordering.get_customer",
+        "x-matrix": [
+          "PERM-057"
+        ],
+        "x-rules": [
+          "BR-008",
+          "BR-010",
+          "BR-085"
+        ],
+        "x-source": "FR-CHK-043",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/customer_id"
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -3559,6 +3770,25 @@
           "type": "string",
           "pattern": "^[0-9]+$"
         }
+      },
+      "customer_id": {
+        "name": "customer_id",
+        "in": "path",
+        "required": true,
+        "description": "Customer identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
+        }
+      },
+      "customer_search": {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "description": "Part of a name, or one complete email address.",
+        "schema": {
+          "type": "string",
+          "maxLength": 254
+        }
       }
     },
     "schemas": {
@@ -3590,6 +3820,16 @@
           "valid_until": {
             "$ref": "../schemas/common.json#/$defs/Timestamp",
             "description": "End of the choice's validity at review: ten minutes after issue or the source's earlier expiry (BR-071). An accepted order is never repriced."
+          },
+          "business_days_min": {
+            "type": "integer",
+            "description": "Fewest business days quoted from handover to delivery (DEC-228).",
+            "minimum": 1
+          },
+          "business_days_max": {
+            "type": "integer",
+            "description": "Most business days quoted from handover to delivery (DEC-228).",
+            "minimum": 1
           }
         },
         "required": [
@@ -3597,7 +3837,9 @@
           "service_code",
           "rate_cents",
           "source",
-          "valid_until"
+          "valid_until",
+          "business_days_min",
+          "business_days_max"
         ]
       },
       "CheckoutReviewRequest": {
@@ -4258,10 +4500,34 @@
             },
             "minItems": 6
           },
+          "courier_step": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CourierStep",
+                "description": "Step."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The courier's latest step for the original parcel, null before a courier accepts it (DEC-227)."
+          },
           "association_version": {
             "type": "integer",
             "description": "Authorization version. It changes when the order is linked to an account.",
             "minimum": 1
+          },
+          "estimated_delivery": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EstimatedDelivery",
+                "description": "Range."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Estimated delivery, null when the order is unpaid, delivered, cancelled or closed (DEC-228)."
           }
         },
         "required": [
@@ -4279,7 +4545,9 @@
           "delivery",
           "progress",
           "timeline",
-          "association_version"
+          "courier_step",
+          "association_version",
+          "estimated_delivery"
         ]
       },
       "OrderSummary": {
@@ -4323,11 +4591,24 @@
               "payment_confirmed",
               "packing",
               "handed_over",
+              "out_for_delivery",
               "delivered",
               "received",
               "cancelled",
               "closed"
             ]
+          },
+          "estimated_delivery": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EstimatedDelivery",
+                "description": "Range."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Estimated delivery, null when the order is unpaid, delivered, cancelled or closed (DEC-228)."
           }
         },
         "required": [
@@ -4336,7 +4617,8 @@
           "status",
           "placed_at",
           "total_cents",
-          "current_step"
+          "current_step",
+          "estimated_delivery"
         ]
       },
       "OrderPage": {
@@ -5479,6 +5761,7 @@
               "payment_confirmed",
               "packing",
               "handed_over",
+              "out_for_delivery",
               "delivered",
               "received",
               "cancelled",
@@ -5487,7 +5770,7 @@
           },
           "state": {
             "type": "string",
-            "description": "Where the order is with this step. Payment confirmed is not applicable for a zero total, and later steps are not applicable once an order is cancelled or closed. Held means the step is current but paused, for example during a protected cancellation or a blocked fulfillment.",
+            "description": "Where the order is with this step. Payment confirmed is not applicable for a zero total, and later steps are not applicable once an order is cancelled or closed. Held means the step is current but paused, for example during a protected cancellation or a blocked fulfillment. Out for delivery is not applicable when the parcel was delivered without that record (DEC-228).",
             "enum": [
               "done",
               "current",
@@ -5515,6 +5798,61 @@
           "recorded_at"
         ]
       },
+      "CourierStep": {
+        "type": "object",
+        "description": "The courier's latest recorded step for the original parcel, in the demonstration (DEC-227). Delivery is a timeline step, not a courier step.",
+        "additionalProperties": false,
+        "properties": {
+          "step": {
+            "type": "string",
+            "description": "The step.",
+            "enum": [
+              "accepted",
+              "out_for_delivery",
+              "attempt_failed",
+              "returned"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why an attempt failed, null otherwise.",
+            "maxLength": 200
+          },
+          "recorded_at": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "When the courier recorded the step."
+          }
+        },
+        "required": [
+          "step",
+          "reason",
+          "recorded_at"
+        ]
+      },
+      "EstimatedDelivery": {
+        "type": "object",
+        "description": "Estimated delivery range in business days, never a guarantee (DEC-228).",
+        "additionalProperties": false,
+        "properties": {
+          "earliest": {
+            "type": "string",
+            "format": "date",
+            "description": "Earliest expected day."
+          },
+          "latest": {
+            "type": "string",
+            "format": "date",
+            "description": "Latest expected day."
+          }
+        },
+        "required": [
+          "earliest",
+          "latest"
+        ]
+      },
       "ReceiptConfirmation": {
         "type": "object",
         "description": "The customer's confirmation that the order arrived. It is a status step only (BR-083).",
@@ -5537,6 +5875,167 @@
           "order_id",
           "confirmed_at",
           "outcome"
+        ]
+      },
+      "CustomerSummary": {
+        "type": "object",
+        "description": "One customer with totals, also before a first order (DEC-235, DEC-237).",
+        "additionalProperties": false,
+        "properties": {
+          "customer_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Customer identifier."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name on the newest order, or the sign-up name before a first order.",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "email": {
+            "type": "string",
+            "description": "Email on the newest order, or the sign-up email before a first order. Whole for an administrator, masked for operations (DEC-236).",
+            "maxLength": 120,
+            "x-confidential": true
+          },
+          "paid_orders": {
+            "type": "integer",
+            "description": "Number of paid orders.",
+            "minimum": 0
+          },
+          "spent_cents": {
+            "$ref": "../schemas/common.json#/$defs/NonNegativeCents",
+            "description": "Sum of the totals of paid orders, before refunds."
+          },
+          "refunded_cents": {
+            "$ref": "../schemas/common.json#/$defs/NonNegativeCents",
+            "description": "Sum refunded on those orders."
+          },
+          "last_order_at": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/Timestamp"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the newest order was placed, null before a first order."
+          }
+        },
+        "required": [
+          "customer_id",
+          "name",
+          "email",
+          "paid_orders",
+          "spent_cents",
+          "refunded_cents",
+          "last_order_at"
+        ]
+      },
+      "CustomerPage": {
+        "type": "object",
+        "description": "A page of customers.",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "Customers, newest order first, then people without an order.",
+            "items": {
+              "$ref": "#/components/schemas/CustomerSummary",
+              "description": "Customer."
+            }
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "Cursor for the next page, empty at the end."
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ]
+      },
+      "CustomerOrder": {
+        "type": "object",
+        "description": "One order on the page of a customer.",
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Order identifier."
+          },
+          "order_reference": {
+            "$ref": "../schemas/common.json#/$defs/OrderReference",
+            "description": "Customer-facing reference."
+          },
+          "status": {
+            "type": "string",
+            "description": "Order status.",
+            "enum": [
+              "awaiting_payment",
+              "accepted",
+              "closed_after_decline",
+              "admission_expired",
+              "fulfillment_blocked",
+              "cancelled"
+            ]
+          },
+          "placed_at": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "When placed."
+          },
+          "total_cents": {
+            "$ref": "../schemas/common.json#/$defs/NonNegativeCents",
+            "description": "Order total."
+          },
+          "refunded_cents": {
+            "$ref": "../schemas/common.json#/$defs/NonNegativeCents",
+            "description": "Refunded on this order."
+          }
+        },
+        "required": [
+          "order_id",
+          "order_reference",
+          "status",
+          "placed_at",
+          "total_cents",
+          "refunded_cents"
+        ]
+      },
+      "CustomerDetails": {
+        "type": "object",
+        "description": "One customer with totals and orders. Cases and delivery problems are read from their own services (DEC-235).",
+        "additionalProperties": false,
+        "properties": {
+          "summary": {
+            "$ref": "#/components/schemas/CustomerSummary",
+            "description": "The customer and the totals."
+          },
+          "first_order_at": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/Timestamp"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the first order was placed, null before a first order."
+          },
+          "orders": {
+            "type": "array",
+            "description": "Every order, newest first.",
+            "items": {
+              "$ref": "#/components/schemas/CustomerOrder",
+              "description": "Order."
+            }
+          }
+        },
+        "required": [
+          "summary",
+          "first_order_at",
+          "orders"
         ]
       }
     }

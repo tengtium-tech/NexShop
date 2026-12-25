@@ -15,10 +15,10 @@ The services come from DEC-153 through DEC-155 and the [boundary baseline](../bo
 | SVC-003 Catalog and discovery | [catalog-and-discovery.md](catalog-and-discovery.md) | BC-003, BC-004 | CAT | 14 | 3 |
 | SVC-004 Inventory | [inventory.md](inventory.md) | BC-005 | INV | 17 | 6 |
 | SVC-005 Basket | [basket.md](basket.md) | BC-006 | BSK | 10 | 0 |
-| SVC-006 Ordering and promotions | [ordering-and-promotions.md](ordering-and-promotions.md) | BC-007, BC-008 | ORD | 28 | 6 |
-| SVC-007 Payments | [payments.md](payments.md) | BC-009 | PAY | 19 | 6 |
-| SVC-008 Fulfillment | [fulfillment.md](fulfillment.md) | BC-010 | FUL | 20 | 5 |
-| SVC-009 After-sales | [after-sales.md](after-sales.md) | BC-011 | AFT | 21 | 3 |
+| SVC-006 Ordering and promotions | [ordering-and-promotions.md](ordering-and-promotions.md) | BC-007, BC-008 | ORD | 30 | 6 |
+| SVC-007 Payments | [payments.md](payments.md) | BC-009 | PAY | 24 | 6 |
+| SVC-008 Fulfillment | [fulfillment.md](fulfillment.md) | BC-010 | FUL | 28 | 6 |
+| SVC-009 After-sales | [after-sales.md](after-sales.md) | BC-011 | AFT | 30 | 3 |
 | SVC-010 Notifications | [notifications.md](notifications.md) | BC-012 | NTF | 10 | 0 |
 
 ## Identifiers
@@ -82,7 +82,7 @@ Solid arrows are requests that need an authoritative answer. Dotted arrows are r
 | EVT-INV-001 to EVT-INV-006 | Inventory | Ordering, After-sales, Catalog |
 | EVT-ORD-001 to EVT-ORD-006 | Ordering | Fulfillment, Inventory, Payments, Access, Notifications |
 | EVT-PAY-001 to EVT-PAY-006 | Payments | Ordering, After-sales, Notifications |
-| EVT-FUL-001 to EVT-FUL-005 | Fulfillment | Ordering, Inventory, After-sales, Notifications |
+| EVT-FUL-001 to EVT-FUL-006 | Fulfillment | Ordering, Inventory, After-sales, Notifications |
 | EVT-AFT-001 to EVT-AFT-003 | After-sales | Notifications, Fulfillment, Ordering |
 
 Each specification lists its own events with their triggers and consumers. Basket and Notifications publish no events that another service needs.

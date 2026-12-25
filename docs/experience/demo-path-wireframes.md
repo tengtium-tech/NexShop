@@ -95,9 +95,10 @@ Muted email does not hide progress. A message cannot grant ownership or reverse 
 ## Order and case timeline
 
 ```text
-Order NX-000123 | Timeline
+Order NX-000123 | Timeline | Estimated delivery: {earliest day} to {latest day}
 [done] Order accepted  [done] Payment confirmed  [current] Packing
-[pending] Handed to the carrier  [pending] Delivered  [pending] Received
+[pending] Handed to the carrier  [pending] Out for delivery
+[pending] Delivered, expected by {latest day}  [pending] Received
 Closed (declined or expired) or Cancelled replaces the later steps when it applies
 [I received my order] appears only after delivery is recorded
 Case timeline: Requested > Authorized > Handed over > Received > Inspected > Resolved | Inspection result
@@ -119,6 +120,6 @@ Header: [Sign out]
 
 ```text
 Order lookup: [Reference] or [Customer email] [Search] -> masked results
-Store overview: orders accepted today / 7 days with current states | queue links | low stock (threshold 5)
-Audit history: staff-access actions | stock adjustments | newest first, read-only
+Store overview (operations home, administrator overview): period choice | orders accepted with current states | queue links | low stock at 5
+Audit history: staff-access actions | stock adjustments | payment provider changes | newest first, read-only
 ```

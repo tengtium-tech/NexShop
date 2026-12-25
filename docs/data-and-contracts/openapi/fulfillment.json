@@ -2557,6 +2557,930 @@
           }
         }
       }
+    },
+    "/courier/parcels": {
+      "get": {
+        "operationId": "ListCourierParcels",
+        "summary": "Parcels handed to the courier's delivery company, with the deliveries of the last day.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-FUL-021",
+        "x-kind": "query",
+        "x-callers": "Courier (demonstration)",
+        "x-permission": "fulfillment.list_courier_parcels",
+        "x-matrix": [
+          "PERM-050"
+        ],
+        "x-rules": [
+          "BR-026"
+        ],
+        "x-source": "FR-SHP-020",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourierParcels"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ]
+      }
+    },
+    "/courier/parcels/{shipment_id}/acceptance": {
+      "post": {
+        "operationId": "AcceptCourierParcel",
+        "summary": "Accept a handed-over parcel. Required once per handover, before any other courier step.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-FUL-022",
+        "x-kind": "command",
+        "x-callers": "Courier (demonstration)",
+        "x-permission": "fulfillment.accept_courier_parcel",
+        "x-matrix": [
+          "PERM-051"
+        ],
+        "x-rules": [
+          "BR-026"
+        ],
+        "x-source": "FR-SHP-020",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourierParcel"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-FUL-001",
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/shipment_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ]
+      }
+    },
+    "/courier/parcels/{shipment_id}/out-for-delivery": {
+      "post": {
+        "operationId": "RecordOutForDelivery",
+        "summary": "Record that an accepted parcel left for the customer.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-FUL-023",
+        "x-kind": "command",
+        "x-callers": "Courier (demonstration)",
+        "x-permission": "fulfillment.record_out_for_delivery",
+        "x-matrix": [
+          "PERM-051"
+        ],
+        "x-rules": [
+          "BR-026"
+        ],
+        "x-source": "FR-SHP-020",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourierParcel"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-FUL-001",
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/shipment_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ]
+      }
+    },
+    "/courier/parcels/{shipment_id}/failed-attempts": {
+      "post": {
+        "operationId": "RecordFailedAttempt",
+        "summary": "Record a failed attempt with a reason, tried again or returned to the warehouse.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-FUL-024",
+        "x-kind": "command",
+        "x-callers": "Courier (demonstration)",
+        "x-permission": "fulfillment.record_failed_attempt",
+        "x-matrix": [
+          "PERM-051"
+        ],
+        "x-rules": [
+          "BR-026"
+        ],
+        "x-source": "FR-SHP-020",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourierParcel"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-FUL-001",
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/shipment_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FailedAttemptRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/courier/parcels/{shipment_id}/delivery": {
+      "post": {
+        "operationId": "RecordCourierDelivery",
+        "summary": "Record the delivery of an accepted parcel. This is the delivery evidence.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-FUL-025",
+        "x-kind": "command",
+        "x-callers": "Courier (demonstration)",
+        "x-permission": "fulfillment.record_courier_delivery",
+        "x-matrix": [
+          "PERM-052"
+        ],
+        "x-rules": [
+          "BR-026"
+        ],
+        "x-source": "FR-SHP-020",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourierParcel"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-FUL-001",
+              "ERR-CMN-006",
+              "ERR-CMN-005"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/shipment_id"
+          },
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatchHeader"
+          }
+        ]
+      }
+    },
+    "/provider-messages": {
+      "get": {
+        "operationId": "ListDeliveryCompanyMessages",
+        "summary": "The newest messages exchanged with delivery companies.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-FUL-026",
+        "x-kind": "query",
+        "x-callers": "Administrator",
+        "x-permission": "fulfillment.list_delivery_company_messages",
+        "x-matrix": [
+          "PERM-056"
+        ],
+        "x-rules": [
+          "BR-026"
+        ],
+        "x-source": "FR-CHK-041",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderMessagePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ]
+      }
+    },
+    "/delivery-company-counts": {
+      "get": {
+        "operationId": "CountParcelsByDeliveryCompany",
+        "summary": "How many parcels each delivery company received in the chosen period.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-FUL-028",
+        "x-kind": "query",
+        "x-callers": "Operations, administrator",
+        "x-permission": "fulfillment.count_parcels_by_delivery_company",
+        "x-matrix": [
+          "PERM-047"
+        ],
+        "x-rules": [
+          "BR-026"
+        ],
+        "x-source": "FR-ACC-054",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryCompanyCounts"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "description": "Days counted back from now; without it, all time.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 366
+            }
+          }
+        ]
+      }
+    },
+    "/orders/{order_id}/provider-messages": {
+      "get": {
+        "operationId": "ListOrderDeliveryMessages",
+        "summary": "The messages exchanged with the delivery company about the buyer's own order.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-FUL-027",
+        "x-kind": "query",
+        "x-callers": "Order owner",
+        "x-permission": "fulfillment.list_order_delivery_messages",
+        "x-matrix": [
+          "PERM-056"
+        ],
+        "x-rules": [
+          "BR-026"
+        ],
+        "x-source": "FR-CHK-041",
+        "security": [
+          {
+            "visitorAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderMessagePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/order_id"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -2777,6 +3701,16 @@
           "valid_until": {
             "$ref": "../schemas/common.json#/$defs/Timestamp",
             "description": "End of validity: ten minutes after issue, or the source's own earlier expiry (BR-071)."
+          },
+          "business_days_min": {
+            "type": "integer",
+            "description": "Fewest business days quoted from handover to delivery (DEC-228).",
+            "minimum": 1
+          },
+          "business_days_max": {
+            "type": "integer",
+            "description": "Most business days quoted from handover to delivery (DEC-228).",
+            "minimum": 1
           }
         },
         "required": [
@@ -2784,7 +3718,9 @@
           "service_code",
           "rate_cents",
           "source",
-          "valid_until"
+          "valid_until",
+          "business_days_min",
+          "business_days_max"
         ]
       },
       "DeliveryQuotes": {
@@ -3326,6 +4262,14 @@
                     }
                   ],
                   "description": "Recorded delivery, null when none."
+                },
+                "delivery_company": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Delivery company that got the parcel at the latest handover, null when none. A return pickup goes to the company of the delivered original parcel (DEC-229).",
+                  "maxLength": 80
                 }
               },
               "required": [
@@ -3333,7 +4277,8 @@
                 "fulfillment_id",
                 "kind",
                 "handed_over_at",
-                "delivered_at"
+                "delivered_at",
+                "delivery_company"
               ]
             }
           }
@@ -3757,6 +4702,336 @@
           "records",
           "outcome"
         ]
+      },
+      "CourierParcel": {
+        "type": "object",
+        "description": "A parcel handed to the courier's delivery company (DEC-227).",
+        "additionalProperties": false,
+        "properties": {
+          "shipment_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Shipment identifier."
+          },
+          "order_reference": {
+            "$ref": "../schemas/common.json#/$defs/OrderReference",
+            "description": "Customer-facing order reference."
+          },
+          "delivery_address": {
+            "$ref": "../schemas/common.json#/$defs/Address",
+            "description": "Recipient and accepted delivery address."
+          },
+          "service": {
+            "type": "string",
+            "description": "Delivery service the customer chose.",
+            "maxLength": 80
+          },
+          "tracking_label": {
+            "type": "string",
+            "description": "Test or simulated tracking label."
+          },
+          "units": {
+            "type": "array",
+            "description": "Units in the parcel.",
+            "items": {
+              "$ref": "../schemas/common.json#/$defs/UnitSelection",
+              "description": "Units."
+            }
+          },
+          "step": {
+            "type": "string",
+            "description": "Where the parcel is with the courier. Awaiting acceptance means handed over and not yet accepted.",
+            "enum": [
+              "awaiting_acceptance",
+              "accepted",
+              "out_for_delivery",
+              "attempt_failed",
+              "returned",
+              "delivered"
+            ]
+          },
+          "failed_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Reason of the latest failed attempt, null when there is none.",
+            "maxLength": 200
+          },
+          "handed_over_at": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/Timestamp",
+                "description": "Latest carrier handover, null after a return to the warehouse."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Latest carrier handover, null after a return to the warehouse."
+          },
+          "delivered_at": {
+            "oneOf": [
+              {
+                "$ref": "../schemas/common.json#/$defs/Timestamp",
+                "description": "Recorded delivery."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Recorded delivery."
+          },
+          "revision": {
+            "$ref": "../schemas/common.json#/$defs/Revision",
+            "description": "Shipment revision."
+          }
+        },
+        "required": [
+          "shipment_id",
+          "order_reference",
+          "delivery_address",
+          "service",
+          "tracking_label",
+          "units",
+          "step",
+          "failed_reason",
+          "handed_over_at",
+          "delivered_at",
+          "revision"
+        ]
+      },
+      "CourierParcels": {
+        "type": "object",
+        "description": "A page of the courier's parcels, open ones first.",
+        "additionalProperties": false,
+        "properties": {
+          "delivery_company": {
+            "type": "string",
+            "description": "Delivery company the courier works for.",
+            "maxLength": 80
+          },
+          "items": {
+            "type": "array",
+            "description": "Parcels.",
+            "items": {
+              "$ref": "#/components/schemas/CourierParcel",
+              "description": "Parcel."
+            }
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "Cursor for the next page, empty at the end."
+          }
+        },
+        "required": [
+          "delivery_company",
+          "items",
+          "next_cursor"
+        ]
+      },
+      "FailedAttemptRequest": {
+        "type": "object",
+        "description": "A delivery attempt that failed.",
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Why the parcel could not be delivered. The customer sees it.",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "return_to_warehouse": {
+            "type": "boolean",
+            "description": "True returns the parcel to the warehouse for a new handover. False keeps it with the courier for another try."
+          }
+        },
+        "required": [
+          "reason",
+          "return_to_warehouse"
+        ]
+      },
+      "ProviderMessage": {
+        "type": "object",
+        "description": "One message exchanged with a payment provider or delivery company, limited to listed safe fields (DEC-233).",
+        "additionalProperties": false,
+        "properties": {
+          "message_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Message identifier."
+          },
+          "order_reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Order the message is about, null when it names no single order.",
+            "maxLength": 40
+          },
+          "provider": {
+            "type": "string",
+            "description": "Company the message was exchanged with.",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "sent",
+              "received"
+            ],
+            "description": "Whether the message was sent to the company or received from it."
+          },
+          "purpose": {
+            "type": "string",
+            "description": "What the message is for, in plain words.",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "method": {
+            "type": "string",
+            "description": "Request method.",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "address": {
+            "type": "string",
+            "description": "Address of the call without its query. A buyer sees only the company's host for payment messages (DEC-197).",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "result_code": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Status code of the answer, null when no answer came."
+          },
+          "request": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Listed fields of the request, laid out for reading. Null when none may be shown.",
+            "maxLength": 4100
+          },
+          "answer": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Listed fields of the answer, laid out for reading. Null when none may be shown.",
+            "maxLength": 4100
+          },
+          "company_request_number": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The company's own number for the call. Null when it sent none, and always in a buyer's view of payment messages (DEC-197).",
+            "maxLength": 100
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Time until the answer, in milliseconds."
+          },
+          "occurred_at": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "When the message was first exchanged."
+          },
+          "times": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "How often the same question had the same answer."
+          },
+          "last_occurred_at": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "When it was last exchanged."
+          }
+        },
+        "required": [
+          "message_id",
+          "order_reference",
+          "provider",
+          "direction",
+          "purpose",
+          "method",
+          "address",
+          "result_code",
+          "request",
+          "answer",
+          "company_request_number",
+          "duration_ms",
+          "occurred_at",
+          "times",
+          "last_occurred_at"
+        ]
+      },
+      "ProviderMessagePage": {
+        "type": "object",
+        "description": "A page of provider messages.",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "Messages.",
+            "items": {
+              "$ref": "#/components/schemas/ProviderMessage",
+              "description": "One entry."
+            }
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "Cursor for the next page, empty at the end."
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ]
+      },
+      "DeliveryCompanyCount": {
+        "type": "object",
+        "description": "Parcels one delivery company received in the period.",
+        "additionalProperties": false,
+        "required": [
+          "delivery_company",
+          "parcels",
+          "delivered"
+        ],
+        "properties": {
+          "delivery_company": {
+            "type": "string",
+            "description": "Name of the delivery company."
+          },
+          "parcels": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Parcels handed over in the period."
+          },
+          "delivered": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many of those are delivered."
+          }
+        }
+      },
+      "DeliveryCompanyCounts": {
+        "type": "object",
+        "description": "Parcels by delivery company, most first.",
+        "additionalProperties": false,
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "One entry for each company with parcels in the period.",
+            "items": {
+              "$ref": "#/components/schemas/DeliveryCompanyCount"
+            }
+          }
+        }
       }
     }
   }

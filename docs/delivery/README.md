@@ -9,6 +9,7 @@ Keep the shared baseline, implementation work and recruiter publication evidence
 | Record | Shared coverage |
 | --- | --- |
 | [Status and next steps](status-and-next-steps.md) | Hand-off page: current state, working agreements, how to validate and the order of remaining work |
+| [Customer view plan](customer-view-plan.md) | Proposed customer section for staff: steps with their status, proposed roles and owner questions |
 | [Coding gate checklist](coding-gate-checklist.md) | Each DEC-150 gate item with its status, blockers, completion test and reviewer |
 | [Decision application plans](decision-application-plans.md) | What each owner answer would change, option by option, so an answer can be applied in one pass |
 | [Contract review findings](contract-review-findings.md) | Static ten-service comparison, corrections, severity and owner-decision gates |

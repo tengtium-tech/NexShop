@@ -39,7 +39,7 @@ Each isolated visit provides two customer personas, one operations persona and t
 
 When the frontend is reachable but the backend is unavailable, retain the project overview, valid documentation/source links, truthful status and retry. That overview is not a usable demo and does not satisfy the startup target.
 
-**Confirmed staff structure (DEC-148/149):** keep customer work separate from one staff workspace with role-based sections and shared screens for common tasks. Normal operations staff and administrators use dedicated staff sign-in with password and authenticator proof. Demonstration personas remain isolated and do not turn public sample credentials into normal staff access. Exact demo factor presentation remains open.
+**Confirmed staff structure (DEC-148/149):** keep customer work separate from one staff workspace with role-based sections and shared screens for common tasks. Normal operations staff and administrators use dedicated staff sign-in with password and authenticator proof, held by NexShop or an external provider (DEC-224). Demonstration personas remain isolated and do not turn public sample credentials into normal staff access. Exact demo factor presentation remains open.
 
 The [role and interaction coverage](../experience/role-and-interaction-coverage.md), [permission matrix](../security/role-permission-matrix.md) and [screen catalog](../experience/screen-and-navigation-catalog.md) connect accepted capabilities to UI/UX preparation. DEC-150 requires completing affected workflow/screen details before prototype design, updating specifications from prototype findings, and completing/reviewing required specifications before application coding.
 
@@ -59,7 +59,7 @@ The [complete shared architecture draft](../architecture/README.md) now covers a
 | Administrator | Staff duties plus catalog, prices, stock, promotions and staff access; approve ordinary refunds only when another identity prepared them |
 | Demo visitor | Explore the above through synthetic personas within one isolated visit; no real invitations, global settings or another visitor's data |
 
-Normal staff use administrator invitations, password setup and authenticator enrollment; sign-in requires the authenticator. Recovery uses single-use recovery codes or controlled authorization by another administrator. Last-administrator recovery needs a separate owner procedure. A demonstration role switch never grants global operator authority or makes self-approval valid.
+Normal staff use administrator invitations, password setup and authenticator enrollment; sign-in requires the authenticator. External staff sign-in may replace both (DEC-224). Recovery uses single-use recovery codes or controlled authorization by another administrator. Last-administrator recovery needs a separate owner procedure. A demonstration role switch never grants global operator authority or makes self-approval valid.
 
 The [action-level permission matrix](../security/role-permission-matrix.md) now records confirmed authority and explicitly unresolved actions under OPEN-001 and related gates. It is not permission to invent operational overrides or treat every management lifecycle as fully specified.
 
@@ -84,7 +84,7 @@ Use USD and a clearly labeled illustrative 8% tax on net items and customer-paid
 
 Ordinary refunds go to the original test payment method, with preparation and approval by different staff identities. Approval and completion are separate states. Technical compensation is restricted to the already accepted failure cases, with audit records and duplicate protection; ambiguous cases need review.
 
-Standard change-of-mind returns retain original outbound delivery and customer-paid return postage. Confirmed faults have store-paid return postage; refund original outbound delivery only when all purchased items qualify for the fault refund. Replacement delivery is customer-paid for change of mind and store-paid for confirmed faults. Prior/pending remedies must prevent duplicate quantity claims or excessive refunds.
+Standard change-of-mind returns retain original outbound delivery and customer-paid return postage. Confirmed faults have store-paid return postage and a replacement while the item is in stock, with a refund only when it is not (DEC-231); refund original outbound delivery only when all purchased items qualify for the fault refund. Replacement delivery is customer-paid for change of mind and store-paid for confirmed faults. Prior/pending remedies must prevent duplicate quantity claims or excessive refunds.
 
 Exchange holds last 15 minutes when extra payment is due, or 24 hours when no extra payment is due but difference-refund approval is required. Expiry releases the uncommitted replacement stock and keeps the case open. An approved difference refund can complete separately after replacement dispatch gates are satisfied. Late extra-payment compensation covers only that extra payment when the exact replacement cannot be recovered. Returned goods enter saleable stock only after a separate audited resale check.
 

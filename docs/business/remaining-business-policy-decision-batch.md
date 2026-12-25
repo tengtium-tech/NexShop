@@ -40,7 +40,7 @@ Not selected: leaving corrections, replacement-parcel and late-arrival resolutio
 
 Decision: DEC-172. Rule: BR-063. Sources: OPEN-011, OPEN-012, GAP-EXP-002/005; [access and identity](../domains/access-and-identity.md), [trust boundaries](../architecture/security-and-trust-boundaries.md), BW-002/003, BR-005 through BR-008. Affects SCR-001 through SCR-004, SCR-010, SCR-012 and SCR-018 through SCR-020.
 
-Existing constraints stay unchanged: email and password customer sign-in; purpose-specific emailed codes; mandatory normal-staff authenticator; one-use recovery codes; different-administrator factor recovery; no public owner-recovery bypass. Demonstration expiry stays at two hours idle and one day absolute. The limits below apply to normal sign-in only.
+Existing constraints stay unchanged: email and password customer sign-in; purpose-specific emailed codes; mandatory normal-staff authenticator; one-use recovery codes; different-administrator factor recovery; no public owner-recovery bypass. Demonstration expiry stays at two hours idle and one day absolute. The limits below apply to normal sign-in only. DEC-224 later added external sign-in; the session, invitation and failed sign-in limits still apply to it.
 
 | Normal-access parameter | Confirmed value |
 | --- | --- |

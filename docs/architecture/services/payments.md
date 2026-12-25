@@ -7,7 +7,7 @@ Version 0.1 | October 2026 | Status: Drafted; operations and events are Proposed
 | Context | BC-009 Payments and refunds |
 | Code | PAY |
 | Workflows | BW-006 (payment), BW-012, BW-008/009/010/011 (refund and extra payment); WF-CHK-002 to WF-CHK-003 |
-| Operations | 19 (OP-PAY-001 to OP-PAY-019) |
+| Operations | 24 (OP-PAY-001 to OP-PAY-024) |
 | Events published | 6 (EVT-PAY-001 to EVT-PAY-006) |
 | Domain records | [Checkout and payments](../../domains/checkout-and-payments.md), [Cancellation and refunds](../../domains/cancellation-and-refunds.md) |
 
@@ -36,6 +36,8 @@ It does not decide whether a refund is deserved. Ordering and After-sales supply
 | Refundable-capacity claim | Value claimed against approved, executing, unresolved and completed refunds | LC-010 |
 | Refund execution | Execution intent, provider reference and actual outcome | LC-010 |
 | Compensation record | An accepted qualifying exception with its evidence | LC-010 |
+| Payment provider choice | Every change of the provider for new payments, with reason, administrator and time. The newest is in use (DEC-232) | None |
+| Provider message | Listed safe fields of a message exchanged with a payment provider; evidence only (DEC-233) | None |
 
 ## 4. Operations
 
@@ -60,6 +62,11 @@ It does not decide whether a refund is deserved. Ordering and After-sales supply
 | OP-PAY-017 | InitializeVisitPayments | Command | Service (Demonstration) | Creates the visit's labeled sample financial records. No provider evidence is implied | BR-011 |
 | OP-PAY-018 | RetireVisitPayments | Command | Service (Demonstration) | Retires the visit's scoped records. Recorded unresolved effects are reconciled first | BR-011 |
 | OP-PAY-019 | GetRefundOutcome | Query | Order owner (own outcome only) | The customer view of a refund on their own order or case: status and total. Preparer, approver and per-payment funding detail are never shown (DEC-193, BR-077) | PERM-014 |
+| OP-PAY-020 | GetPaymentProviders | Query | Administrator | Active provider, connected providers with whether each is set up, and changes | FR-CHK-040; PERM-055 |
+| OP-PAY-021 | ChangePaymentProvider | Command | Administrator | Chooses a provider that is set up, with a reason. New payments only; earlier payments and refunds keep their provider | FR-CHK-040; PERM-055 |
+| OP-PAY-022 | ListPaymentProviderMessages | Query | Administrator | Newest messages with payment providers, listed safe fields only | FR-CHK-041; PERM-056 |
+| OP-PAY-023 | ListOrderPaymentMessages | Query | Order owner | Messages about the owner's order without payment identifiers (DEC-197). Another customer's order answers as not found | FR-CHK-041; PERM-056 |
+| OP-PAY-024 | GetOrderPaymentProviders | Query | Operations, administrator | Provider name for each paid order or exchange in a list of up to 500; the others are left out. No payment identifier (DEC-234) | FR-CHK-042; PERM-023 |
 
 Operations used from other services: [OP-ORD-014](ordering-and-promotions.md) and [OP-AFT-008](after-sales.md) for eligibility; [OP-ACC-017](access.md) for staff authority; [OP-DEM-004](demonstration.md).
 
@@ -80,7 +87,7 @@ Consumed: EVT-ORD-004 PurchaseAdmissionExpired, EVT-ORD-005 CancellationCommitte
 
 ## 6. Permissions and scope
 
-Operations or administrator: OP-PAY-006, 007, 012, 013. Order owner: 019. A different administrator only: 008, 009. Services: 001, 005, 014, 015, 016. Services or staff: 002. Internal: 003, 010, 011. Integration (authenticated adapter): 004. The staff dashboard has no generic replay, refund or data-edit override (BW-012). Demo role switching never erases the original preparer identity.
+Operations or administrator: OP-PAY-006, 007, 012, 013, 024. Order owner: 019, 023. Administrator: 020, 021 (DEC-232), 022 (DEC-233). A different administrator only: 008, 009. Services: 001, 005, 014, 015, 016. Services or staff: 002. Internal: 003, 010, 011. Integration (authenticated adapter): 004. The staff dashboard has no generic replay, refund or data-edit override (BW-012). Demo role switching never erases the original preparer identity.
 
 ## 7. Rules enforced here
 

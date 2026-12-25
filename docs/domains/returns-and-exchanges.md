@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: specification in progress, not implementation evidence.
 
-References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-052, DEC-054 through DEC-076, DEC-103 through DEC-109; PQA-025 through PQA-029, PQA-038, PQA-055, PQA-057 through PQA-079, PQA-106 through PQA-112. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
+References: DEC-013, DEC-023 through DEC-027, DEC-036, DEC-052, DEC-054 through DEC-076, DEC-103 through DEC-109, DEC-229 through DEC-231; PQA-025 through PQA-029, PQA-038, PQA-055, PQA-057 through PQA-079, PQA-106 through PQA-112, PQA-242 through PQA-244. Delivery tasks: [commerce rules](https://github.com/tengtium-tech/NexShop/issues/3) and [post-purchase implementation](https://github.com/tengtium-tech/NexShop/issues/13).
 
 ## Confirmed standard return policy
 
@@ -32,7 +32,7 @@ Defective, damaged-on-arrival, and incorrect-item reports have a thirty-day wind
 | FR-EXC-005 | Require passed inspection, committed replacement stock, verified extra payment when due, and required approval of a cheaper-variant refund before dispatch. |
 | FR-EXC-006 | An approved difference refund may complete after replacement dispatch; retain an outstanding refund/reconciliation record until verified completion without duplicate execution. |
 | FR-EXC-007 | Replacement holds awaiting extra payment expire fifteen minutes from creation without refresh extension; release unpaid replacement stock while preserving the open case. |
-| FR-EXC-008 | At replacement shortage, offer another available same-product variant or an eligible refund; require customer choice and the applicable quote/return/approval checks. |
+| FR-EXC-008 | At replacement shortage of an exchange, offer another available same-product variant or an eligible refund; require customer choice and the applicable quote/return/approval checks. |
 | FR-RET-010 | Operations staff or administrators may restock eligible received goods only after a separate resale check with audited condition, saleability, quantity, and staff identity. |
 | FR-RET-011 | Operations staff or administrators may authorize return/exchange requests and record inspection results with an audit record; this does not grant refund execution or policy-override authority. |
 | FR-EXC-009 | After verified extra payment and prior stock release, recover the exact accepted replacement only if the case remains eligible; otherwise apply audited, duplicate-protected compensation only to the eligible late extra payment. |
@@ -74,7 +74,7 @@ Missing or undelivered parcels use the [delivery-problem workflow](shipping-and-
 
 ## Authorized-return carrier handover
 
-After staff authorizes a return, the customer has fourteen days to hand the goods to the return carrier, using recorded carrier handover as the relevant event. This applies to authorized return shipment for refund or exchange and is separate from timely request/report submission. A label or set of instructions being generated is not proof of carrier handover.
+After staff authorizes a return, the customer has fourteen days to hand the goods to the return carrier, using recorded carrier handover as the relevant event. This applies to authorized return shipment for refund or exchange and is separate from timely request/report submission. A label or set of instructions being generated is not proof of carrier handover. Staff choose at authorization whether the buyer drops the items off or a courier picks them up (DEC-229, [how a return comes back](../business/contract-and-lifecycle-decisions.md#how-a-return-comes-back)).
 
 Later carrier transit, warehouse receipt, or inspection does not make an on-time handover late. Preserve the recorded authorization, handover, and subsequent receipt/inspection evidence distinctly. Replayed notices or resending the same instructions do not create a new authorization timestamp. Carrier/test-adapter or labeled simulator evidence, delayed/missing events, exact handover-cutoff validation, extensions/re-authorization, and late/no-handover outcomes still require explicit rules. No immediate automatic refund, destruction, case closure, or live label purchase is selected by this deadline.
 
@@ -206,6 +206,10 @@ These are planned cases, not executed tests:
 - **TV-RET-024:** Failed-resale received units retain quantity/condition/reason and remain unavailable for purchase even after refund/exchange progress. Mixed passed/failed quantities and repeated processing cannot create duplicate or saleable stock; no disposal/repair control is provided.
 - **TV-RET-025:** Confirming receipt never changes the return or fault window. The thirty elapsed days still count from the carrier's recorded delivery, and a customer cannot supply a different delivery date (DEC-204).
 - **TV-RET-026:** A case timeline shows requested, authorized, handed over, received, inspected and resolved and marks a step done only when its fact is recorded. It shows the inspection result once recorded, shows handover, receipt and inspection as not applicable for a delivery remedy and later steps as not applicable after a rejection, and never changes a deadline or eligibility (DEC-215).
+- **TV-RET-027:** An authorization without a chosen way back is a drop-off. The buyer sees the return address and gives a receipt number; the case stays authorized until staff record the handover, and the number cannot change afterwards. An empty number and another customer are refused. A number given in time and confirmed after the 14 days is still a timely handover (DEC-229).
+- **TV-RET-028:** A pickup goes to the delivery company that delivered the order, without anyone selecting it, and is refused when none is on record. A courier of another company neither sees nor collects it, and staff cannot record its handover. The courier's collection records the handover once, and the pickup stays listed until the warehouse receipt. Staff can turn an uncollected pickup into a drop-off without changing the deadline (DEC-229).
+- **TV-RET-029:** Only an administrator adds, changes or removes a warehouse; operations can read the list. A second warehouse with the same name and removing the last one are refused. Authorizing a drop-off without a warehouse, or with an unknown one, is refused and the case stays requested. The buyer sees the chosen name and address, and changing or removing that warehouse later leaves the case unchanged. Staff can choose another warehouse until the buyer gives a receipt number, and not afterwards (DEC-230).
+- **TV-RET-030:** For a fault report whose item is in stock, authorizing a refund is refused; when it is out of stock, authorizing a replacement is refused. A passed inspection creates one replacement parcel, or a refund entitlement if the stock has run out. The buyer sees the replacement being packed, with the carrier, out for delivery and delivered. A case with a replacement has nothing to refund. A replacement is refused while a refund is prepared, allowed after that refund is declined and stock is back, and repeating the request creates no second parcel (DEC-231).
 
 ## Next decisions
 
@@ -218,3 +222,27 @@ This requirement was added at the owner's request so that a customer can follow 
 | ID | Requirement |
 | --- | --- |
 | FR-RET-019 | Show the customer a timeline on every return, exchange and delivery-remedy case: requested, authorized, handed over, received, inspected and resolved, each done only when its fact is recorded, with the inspection result once recorded. Steps that do not apply, or that follow a rejection, show as not applicable. The timeline never changes a deadline or eligibility. |
+
+## Added way back (DEC-229)
+
+This requirement was added at the owner's request. The capability is Confirmed. The wording of the choices is Proposed.
+
+| ID | Requirement |
+| --- | --- |
+| FR-RET-020 | Let staff choose at authorization how the items come back: the buyer drops them off, or, in the demonstration, a courier picks them up. For a drop-off, show the buyer the return address and deadline and take their receipt number, which staff confirm before the handover is recorded. A pickup goes only to the delivery company that delivered the order, and its courier's collection is the handover. Staff can turn an uncollected pickup into a drop-off. The choice changes no deadline, postage responsibility or refund amount. |
+
+## Added return warehouses (DEC-230)
+
+This requirement was added at the owner's request. The capability is Confirmed. The limits and wording are Proposed.
+
+| ID | Requirement |
+| --- | --- |
+| FR-RET-021 | Let an administrator add, change and remove the warehouses that returns go to, each with a unique name and an address, and always keep at least one. Require staff to choose one when they authorize a buyer drop-off or turn a pickup into one, and show the buyer its name and address. Keep a copy on the case so later changes to the list do not affect it, and let staff choose another until the buyer gives a receipt number. These warehouses carry no stock (DEC-042). |
+
+## Added remedy for a confirmed fault (DEC-231)
+
+This requirement was added at the owner's request. The capability is Confirmed. The wording and the handling of several units in one case are Proposed.
+
+| ID | Requirement |
+| --- | --- |
+| FR-RET-022 | For a fault report, authorize a store-paid replacement while the reported units are in stock and a refund only when they are not. Check the stock again when the inspection passes, then create the replacement parcel or, if the stock has run out, the refund entitlement. Let staff send a replacement later when stock is back and no refund is prepared. Never both replace and refund a case. Show the buyer what to expect and each delivery step of the replacement. |

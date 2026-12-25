@@ -56,7 +56,7 @@ It does not decide whether a payment succeeded, whether a return passed inspecti
 | OP-INV-013 | ExpireHolds | Internal | Internal | Expires unused holds at their fixed deadline, conditionally on current state | FR-INV-008 |
 | OP-INV-014 | InitializeVisitStock | Command | Service (Demonstration) | Creates the visit's scoped starting balances. Safe to repeat | BR-003 |
 | OP-INV-015 | RetireVisitStock | Command | Service (Demonstration) | Retires the visit's scoped stock | BR-011 |
-| OP-INV-016 | ListLowStock | Query | Administrator | Active variants whose saleable stock is at or below a threshold (default five, DEC-213). Informational and holds nothing | FR-INV-017; PERM-047 |
+| OP-INV-016 | ListLowStock | Query | Operations, administrator | Active variants whose saleable stock is at or below a threshold (default five, DEC-213). Informational and holds nothing | FR-INV-017; PERM-047 |
 | OP-INV-017 | ListStockAdjustments | Query | Administrator | Read-only history of receipts, corrections and resale credits with reason and actor | FR-INV-018; PERM-048 |
 
 Operations used from other services: [OP-DEM-004](demonstration.md) for visit scope; [OP-ACC-017](access.md) for staff authority.

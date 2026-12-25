@@ -16,7 +16,7 @@ One reviewer walked the prototype in a browser as a guest, two customers (Casey 
 | Basket | No stock is reserved by the basket; the basket is cleared once the purchase is ready | BR-072 |
 | Checkout money | Illustrative 8% tax per net item line and on delivery; the KEY5 code gave $8.24 item tax, $0.40 delivery tax and a $116.64 total, which recompute | BR-022, BR-050, BR-051 |
 | Checkout timing | The delivery choice counted down from 10 minutes with a note that refreshing does not extend it; the payment window is stated as 15 minutes | BR-071, BR-018 |
-| Order timeline | Accepted, payment confirmed, packing, handed to carrier, delivered and received, each done only when recorded; a cancelled order shows later steps as not applicable | DEC-203, DEC-217 |
+| Order timeline | Accepted, payment confirmed, packing, handed to carrier, out for delivery, delivered and received, each done only when recorded; a cancelled order shows later steps as not applicable | DEC-203, DEC-217, DEC-228 |
 | Delivery and receipt | The labeled simulator advanced a handed-over order to delivered within seconds; confirming receipt was offered only after delivery, left the return deadline unchanged (30 days after the recorded delivery) and was not offered before delivery | BR-083, DEC-218 |
 | Receipt | Original totals plus a separate list of completed refunds | BR-084 |
 | Operations | The workspace has no stock, catalog or approval pages, and has order lookup; a shipment label is shown as prepared but not dispatched; only the recorded handover counts; the staff screen creates no delivery event | BR-026, BR-027, BR-082 |

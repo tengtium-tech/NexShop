@@ -1985,6 +1985,524 @@
           }
         ]
       }
+    },
+    "/payment-providers": {
+      "get": {
+        "operationId": "GetPaymentProviders",
+        "summary": "The payment provider for new payments, the connected providers and the history of changes.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-PAY-020",
+        "x-kind": "query",
+        "x-callers": "Administrator",
+        "x-permission": "payments.get_payment_providers",
+        "x-matrix": [
+          "PERM-055"
+        ],
+        "x-rules": [
+          "BR-019"
+        ],
+        "x-source": "FR-CHK-040",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentProviderChoice"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/payment-providers/changes": {
+      "post": {
+        "operationId": "ChangePaymentProvider",
+        "summary": "Choose the payment provider for new payments. Payments already started keep theirs.",
+        "tags": [
+          "command"
+        ],
+        "x-op": "OP-PAY-021",
+        "x-kind": "command",
+        "x-callers": "Administrator",
+        "x-permission": "payments.change_payment_provider",
+        "x-matrix": [
+          "PERM-055"
+        ],
+        "x-rules": [
+          "BR-019"
+        ],
+        "x-source": "FR-CHK-040",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentProviderChoice"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-PAY-012",
+              "ERR-CMN-005"
+            ]
+          },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-PAY-011"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OperationIdHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentProviderChangeRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/provider-messages": {
+      "get": {
+        "operationId": "ListPaymentProviderMessages",
+        "summary": "The newest messages exchanged with payment providers.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-PAY-022",
+        "x-kind": "query",
+        "x-callers": "Administrator",
+        "x-permission": "payments.list_payment_provider_messages",
+        "x-matrix": [
+          "PERM-056"
+        ],
+        "x-rules": [
+          "BR-019"
+        ],
+        "x-source": "FR-CHK-041",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderMessagePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ]
+      }
+    },
+    "/orders/{order_id}/provider-messages": {
+      "get": {
+        "operationId": "ListOrderPaymentMessages",
+        "summary": "The messages exchanged with the payment provider about the buyer's own order.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-PAY-023",
+        "x-kind": "query",
+        "x-callers": "Order owner",
+        "x-permission": "payments.list_order_payment_messages",
+        "x-matrix": [
+          "PERM-056"
+        ],
+        "x-rules": [
+          "BR-019"
+        ],
+        "x-source": "FR-CHK-041",
+        "security": [
+          {
+            "visitorAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderMessagePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002",
+              "ERR-CMN-008"
+            ]
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-003"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/order_id"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ]
+      }
+    },
+    "/order-payment-providers": {
+      "post": {
+        "operationId": "GetOrderPaymentProviders",
+        "summary": "The payment provider of each paid order in a list, by name.",
+        "tags": [
+          "query"
+        ],
+        "x-op": "OP-PAY-024",
+        "x-kind": "query",
+        "x-callers": "Operations, administrator",
+        "x-permission": "payments.get_order_payment_providers",
+        "x-matrix": [
+          "PERM-023"
+        ],
+        "x-rules": [
+          "BR-019"
+        ],
+        "x-source": "FR-CHK-042",
+        "security": [
+          {
+            "staffAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Applied or read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderPaymentProviders"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-001"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-002"
+            ]
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-CMN-007"
+            ]
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderPaymentProvidersRequest"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2109,6 +2627,15 @@
         "schema": {
           "type": "string",
           "pattern": "^[0-9]+$"
+        }
+      },
+      "order_id": {
+        "name": "order_id",
+        "in": "path",
+        "required": true,
+        "description": "Order identifier.",
+        "schema": {
+          "$ref": "../schemas/common.json#/$defs/Identifier"
         }
       }
     },
@@ -2880,6 +3407,324 @@
           "state",
           "records",
           "outcome"
+        ]
+      },
+      "PaymentProviderChoice": {
+        "type": "object",
+        "description": "The payment provider for new payments, what can be chosen, and the history (DEC-232).",
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "type": "string",
+            "description": "Provider that takes new payments.",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "providers": {
+            "type": "array",
+            "description": "Providers that are connected.",
+            "items": {
+              "$ref": "#/components/schemas/PaymentProviderOption",
+              "description": "One entry."
+            }
+          },
+          "changes": {
+            "type": "array",
+            "description": "Newest changes first.",
+            "items": {
+              "$ref": "#/components/schemas/PaymentProviderChange",
+              "description": "One entry."
+            }
+          }
+        },
+        "required": [
+          "active",
+          "providers",
+          "changes"
+        ]
+      },
+      "PaymentProviderOption": {
+        "type": "object",
+        "description": "A connected payment provider.",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the payment provider.",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "ready": {
+            "type": "boolean",
+            "description": "Whether it is set up and can be chosen."
+          }
+        },
+        "required": [
+          "name",
+          "ready"
+        ]
+      },
+      "PaymentProviderChange": {
+        "type": "object",
+        "description": "One change of the payment provider for new payments.",
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "type": "string",
+            "description": "Provider chosen.",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "previous_provider": {
+            "type": "string",
+            "description": "Provider used before.",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "reason": {
+            "type": "string",
+            "description": "Reason the administrator gave.",
+            "minLength": 3,
+            "maxLength": 300
+          },
+          "changed_by": {
+            "type": "string",
+            "description": "Display name of the administrator.",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "changed_at": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "When it was changed."
+          }
+        },
+        "required": [
+          "provider",
+          "previous_provider",
+          "reason",
+          "changed_by",
+          "changed_at"
+        ]
+      },
+      "PaymentProviderChangeRequest": {
+        "type": "object",
+        "description": "Choose the payment provider for new payments (DEC-232).",
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "type": "string",
+            "description": "Provider to use, one that is set up.",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why it is changed.",
+            "minLength": 3,
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "provider",
+          "reason"
+        ]
+      },
+      "ProviderMessage": {
+        "type": "object",
+        "description": "One message exchanged with a payment provider or delivery company, limited to listed safe fields (DEC-233).",
+        "additionalProperties": false,
+        "properties": {
+          "message_id": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Message identifier."
+          },
+          "order_reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Order the message is about, null when it names no single order.",
+            "maxLength": 40
+          },
+          "provider": {
+            "type": "string",
+            "description": "Company the message was exchanged with.",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "sent",
+              "received"
+            ],
+            "description": "Whether the message was sent to the company or received from it."
+          },
+          "purpose": {
+            "type": "string",
+            "description": "What the message is for, in plain words.",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "method": {
+            "type": "string",
+            "description": "Request method.",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "address": {
+            "type": "string",
+            "description": "Address of the call without its query. A buyer sees only the company's host for payment messages (DEC-197).",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "result_code": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Status code of the answer, null when no answer came."
+          },
+          "request": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Listed fields of the request, laid out for reading. Null when none may be shown.",
+            "maxLength": 4100
+          },
+          "answer": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Listed fields of the answer, laid out for reading. Null when none may be shown.",
+            "maxLength": 4100
+          },
+          "company_request_number": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The company's own number for the call. Null when it sent none, and always in a buyer's view of payment messages (DEC-197).",
+            "maxLength": 100
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Time until the answer, in milliseconds."
+          },
+          "occurred_at": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "When the message was first exchanged."
+          },
+          "times": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "How often the same question had the same answer."
+          },
+          "last_occurred_at": {
+            "$ref": "../schemas/common.json#/$defs/Timestamp",
+            "description": "When it was last exchanged."
+          }
+        },
+        "required": [
+          "message_id",
+          "order_reference",
+          "provider",
+          "direction",
+          "purpose",
+          "method",
+          "address",
+          "result_code",
+          "request",
+          "answer",
+          "company_request_number",
+          "duration_ms",
+          "occurred_at",
+          "times",
+          "last_occurred_at"
+        ]
+      },
+      "ProviderMessagePage": {
+        "type": "object",
+        "description": "A page of provider messages.",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "Messages.",
+            "items": {
+              "$ref": "#/components/schemas/ProviderMessage",
+              "description": "One entry."
+            }
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "Cursor for the next page, empty at the end."
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ]
+      },
+      "OrderPaymentProvidersRequest": {
+        "type": "object",
+        "description": "The paid items to look up (DEC-234).",
+        "additionalProperties": false,
+        "properties": {
+          "payment_for": {
+            "type": "array",
+            "description": "Identifiers of orders, or of exchanges with their own payment.",
+            "maxItems": 500,
+            "items": {
+              "$ref": "../schemas/common.json#/$defs/Identifier",
+              "description": "One identifier."
+            }
+          }
+        },
+        "required": [
+          "payment_for"
+        ]
+      },
+      "OrderPaymentProvider": {
+        "type": "object",
+        "description": "The payment provider of one paid order or exchange (DEC-234).",
+        "additionalProperties": false,
+        "properties": {
+          "payment_for": {
+            "$ref": "../schemas/common.json#/$defs/Identifier",
+            "description": "Identifier of the order or exchange that was paid."
+          },
+          "provider": {
+            "type": "string",
+            "description": "Name of the payment provider.",
+            "minLength": 1,
+            "maxLength": 30
+          }
+        },
+        "required": [
+          "payment_for",
+          "provider"
+        ]
+      },
+      "OrderPaymentProviders": {
+        "type": "object",
+        "description": "Payment providers by order (DEC-234).",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "One entry for each paid order or exchange. The others are left out.",
+            "items": {
+              "$ref": "#/components/schemas/OrderPaymentProvider",
+              "description": "One entry."
+            }
+          }
+        },
+        "required": [
+          "items"
         ]
       }
     }

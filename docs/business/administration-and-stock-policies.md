@@ -36,7 +36,7 @@ Operations may view authorized stock facts needed for their tasks and perform th
 
 | Action | Permitted business flow | Denied / incomplete outcome |
 | --- | --- | --- |
-| Invite other staff | Administrator selects the permitted operations/admin role and records an invitation. Recipient sets a password and enrolls an authenticator before staff activation. | No real invitations from public demo personas; incomplete enrollment grants no staff authority. |
+| Invite other staff | Administrator selects the permitted operations/admin role and records an invitation. Recipient sets a password and enrolls an authenticator, or completes external staff sign-in (DEC-224), before staff activation. | No real invitations from public demo personas; incomplete enrollment grants no staff authority. |
 | Change another staff role | Administrator reviews target/current role and intended permitted role, then confirms a scoped audited change. Subsequent staff actions use current authority. | No self-directed role change; cannot remove the last active administrator. |
 | Suspend other staff | Administrator reviews the target and records suspension/reason; deny active staff authority thereafter. | No self-suspension and no suspension that removes the last active administrator. No history deletion. |
 | Restore other staff | Administrator reviews the suspended staff context and restores permitted authority, retaining required password/authenticator protection. | Restoration cannot bypass enrollment/factor recovery or create global demo authority. |

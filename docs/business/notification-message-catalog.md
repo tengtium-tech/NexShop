@@ -37,7 +37,7 @@ This catalog turns the six milestone groups of DEC-112 and the confidential proo
 | MSG-013 | Account email verification | OP-ACC-003 | Six-digit code, ten-minute validity | Single purpose; a guest or recovery code cannot be used here |
 | MSG-014 | Password recovery | OP-ACC-003 | Six-digit code, ten-minute validity, a notice that all sessions end after a reset | Single purpose; never sent to a caller-chosen address |
 | MSG-015 | Guest order access | OP-ACC-003 | Order reference, six-digit code, ten-minute validity | Sent only to the order's stored email; the reference alone grants nothing |
-| MSG-016 | Staff invitation | OP-ACC-008 | Selected role, 24-hour validity, steps to set a password and enroll an authenticator | A demonstration persona can never send one |
+| MSG-016 | Staff invitation | OP-ACC-008 | Selected role, 24-hour validity, steps to set a password and enroll an authenticator, or to use external staff sign-in (DEC-224) | A demonstration persona can never send one |
 
 ## Draft wording
 
@@ -60,7 +60,7 @@ Placeholders are in braces. Each in-app update reuses the subject as its headlin
 | MSG-013 | Your verification code | Your NexShop verification code is {code}. It works for ten minutes and only for verifying your email. |
 | MSG-014 | Your password recovery code | Your recovery code is {code}. It works for ten minutes. After you reset your password, all your sessions end. |
 | MSG-015 | Your order access code | Your code for order {order_reference} is {code}. It works for ten minutes. |
-| MSG-016 | You are invited to NexShop staff access | An administrator invited you as {role}. This invitation expires in 24 hours. Set a password and enroll an authenticator to continue. |
+| MSG-016 | You are invited to NexShop staff access | An administrator invited you as {role}. This invitation expires in 24 hours. Follow the steps on the activation page to continue. |
 
 ## Gaps this catalog does not close
 

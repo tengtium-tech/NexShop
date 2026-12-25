@@ -29,6 +29,10 @@ Payments checks the recorded reference, expected amount/currency, proposal appro
 
 If the source cannot find an effect by an existing reference or cannot safely correlate an initiation timeout, leave the operation unresolved and block a fresh financial effect. Record the unsupported capability for branch verification. A simulator may exercise the owner protocol with labelled synthetic evidence, but it cannot establish external test-payment support or replace an unresolved provider effect.
 
+### Choosing the payment provider
+
+Each payment provider has its own adapter behind this port. An administrator chooses the one that takes new payments through OP-PAY-021 (DEC-232). Every payment records its provider, and later queries, refunds and incoming evidence always use that adapter, whatever is chosen now. Adding a provider needs no new operation or contract.
+
 ## Shipping port
 
 Authority: [Fulfillment](../architecture/services/fulfillment.md). All quotes, shipments and tracking stay test or simulated. No live postage purchase or real delivery follows from a port action.
@@ -43,6 +47,31 @@ Authority: [Fulfillment](../architecture/services/fulfillment.md). All quotes, s
 Resolve a tracking label to the expected scoped parcel before applying evidence. Preserve duplicate, stale and correction handling. Only Fulfillment publishes EVT-FUL facts; an adapter cannot restock units, approve a refund or decide a non-receipt investigation. A delivery scan does not dismiss a customer's report.
 
 When test quotes are unavailable, offer the existing labelled simulator fallback for renewed review. Never switch the source or rate of an accepted purchase silently. If a source cannot reconcile a lost shipment response, leave it pending rather than create a second shipment. Voiding/interception capabilities are not selected by this document.
+
+### Delivery companies in the demonstration
+
+Each delivery company has its own adapter behind this port. It may be a shipping platform that covers several carriers, or one carrier connected directly. Staff choose among the companies that are set up at each handover, and an administrator sets the default. Adding a company needs no new operation or contract.
+
+| Adapter behavior | Rule |
+| --- | --- |
+| The company creates its own test label at handover | Its tracking label replaces the prepared one. If it refuses the parcel, no handover is recorded and staff can try again or choose another company. The label alone is still not the handover. |
+| The test environment answers every parcel with the same tracking label | Keep the label as test evidence, never identify a parcel by it alone, and show no public tracking link. |
+| The company sends no tracking updates on a free plan | Refuse anything that claims to be an update from it. The courier's record delivers the parcel (DEC-227). |
+| The company has no visible difference between test and live credentials | Fix the adapter to the company's test address, so live credentials cannot work. |
+| The company's test environment ignores the recipient | Send sample contact details with only the real city, state and ZIP code. |
+
+## Messages kept as evidence
+
+The payment and shipping adapters keep each message they exchange (DEC-233, FR-CHK-041). Recording sits under the adapters, so an adapter cannot forget it, and it is separate from the work that made the call.
+
+| Rule | Reason |
+| --- | --- |
+| Keep only fields on a fixed list; judge a field with a general name, such as value, by the field that contains it | A new or renamed field is left out until someone reviews it. |
+| Keep the address without its query, and no headers except the company's request number | Queries and headers can carry credentials or personal data. |
+| Keep a refused incoming message without its content | Anyone could have written it. |
+| Never fail the payment or handover when keeping a message fails | The message is evidence, not part of the work. |
+
+Read operations: OP-PAY-022 and OP-FUL-026 for an administrator, OP-PAY-023 and OP-FUL-027 for the order's buyer. The email port keeps no such messages.
 
 ## Email port
 

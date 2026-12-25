@@ -14,10 +14,10 @@ The [architecture approach](../architecture/architecture-principles-and-design-a
 | [Checkout/payment collaboration draft](../architecture/checkout-and-payment-collaboration.md) | Required owner evidence, operation correlation, deadline and conditional outcome contracts to specify; no schemas selected |
 | [Provider-neutral integration ports](integration-ports.md) | Proposed payment, shipping and email adapter actions, callback field mappings, uncertainty and labelled modes; existing contracts unchanged |
 | [Contract conventions](contract-conventions.md) | Proposed conventions: money, time, identifiers, operation identity, revision guards, outcome classes, errors, paging, versions and security schemes |
-| [API catalog](api-catalog.md) | Generated list of the 167 public operations and 8 internal operations of all ten services, each defined in its OpenAPI document under [openapi](openapi/access.json) (one file per service) |
+| [API catalog](api-catalog.md) | Generated list of the 191 public operations and 8 internal operations of all ten services, each defined in its OpenAPI document under [openapi](openapi/access.json) (one file per service) |
 | [Permission catalog](permission-catalog.md) | One permission code for each operation, tied to the role-permission matrix |
-| [Error catalog](error-catalog.md) | 95 shared and service error codes with HTTP status, outcome class and rule |
-| [Event catalog](event-catalog.md) | 34 events with [schemas](schemas/events-ordering-and-promotions.json) for the eight services that publish events, the [common envelope](schemas/event-envelope.json) and [shared definitions](schemas/common.json) |
+| [Error catalog](error-catalog.md) | 102 shared and service error codes with HTTP status, outcome class and rule |
+| [Event catalog](event-catalog.md) | 35 events with [schemas](schemas/events-ordering-and-promotions.json) for the eight services that publish events, the [common envelope](schemas/event-envelope.json) and [shared definitions](schemas/common.json) |
 | [Privacy and data lifecycle](../security/privacy-and-data-lifecycle.md) | Record classification, owner scope and cleanup/recovery handling; clocks and account retirement follow DEC-181 and DEC-182 |
 | [Contract review findings](../delivery/contract-review-findings.md) | Ten-service static comparison and narrowly scoped corrections; other changes require owner review |
 | [Contract input resolutions](open-input-proposals.md) | How quote validity, basket clearing and the UBL review were settled (DEC-183 to DEC-186) |

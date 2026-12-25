@@ -11,8 +11,8 @@ Translate accepted journeys into screens and navigation while preserving actual 
 | [Demo-path screen details](demo-path-screen-details.md) | Proposed task/input/action/state/navigation detail for BW-001 through BW-013 and the scenario pack only |
 | [Guided demo script](guided-demo-script.md) | Proposed sixteen-step walkthrough of the demonstration from entry to reset, tying personas, sample orders and cases to screens, operations and rules |
 | [Demo-path wireframe notes](demo-path-wireframes.md) | Proposed low-fidelity layouts that illustrate task details; no application prototype or additional permissions |
-| [Role and interaction coverage](role-and-interaction-coverage.md) | Forty-nine interactions, actor/access-state distinctions, workflow sources, coverage labels and grouped gaps |
-| [Screen and navigation catalog](screen-and-navigation-catalog.md) | Forty proposed screen families, dedicated normal staff entry, shared role-based staff workspace and planned prototype checklist |
+| [Role and interaction coverage](role-and-interaction-coverage.md) | Fifty-seven interactions, actor/access-state distinctions, workflow sources, coverage labels and grouped gaps |
+| [Screen and navigation catalog](screen-and-navigation-catalog.md) | Forty-five proposed screen families, dedicated normal staff entry, shared role-based staff workspace and planned prototype checklist |
 | [Role-permission matrix](../security/role-permission-matrix.md) | Action stages, ownership, staff authority, demonstration restrictions and unresolved permissions |
 | [Proposed screen inventory](../business/product-specification.md#proposed-screen-inventory) | Customer, staff, administration and demo views |
 | [Login-first recruiter entry](../domains/access-and-identity.md#login-first-recruiter-entry) | Sample credentials, guest/guide/project links |

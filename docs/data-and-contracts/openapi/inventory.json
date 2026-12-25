@@ -1934,13 +1934,13 @@
     "/management/low-stock": {
       "get": {
         "operationId": "ListLowStock",
-        "summary": "Active variants whose saleable stock is at or below the threshold, which is five unless the administrator changes it (DEC-213). Informational; it holds nothing.",
+        "summary": "Active variants whose saleable stock is at or below the threshold, which is five (DEC-213, DEC-226). Informational; it holds nothing.",
         "tags": [
           "query"
         ],
         "x-op": "OP-INV-016",
         "x-kind": "query",
-        "x-callers": "Administrator",
+        "x-callers": "Operations, administrator",
         "x-permission": "inventory.list_low_stock",
         "x-matrix": [
           "PERM-047"

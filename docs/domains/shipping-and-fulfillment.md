@@ -35,6 +35,7 @@ First-release synthetic destinations are limited to the contiguous US and Washin
 | FR-SHP-017 | Record late arrival after a refund/replacement has started and require staff review before further action; prevent further duplicate remedies where possible without automatically charging the customer. |
 | FR-SHP-018 | Keep an accepted original order's delivery address fixed. A different address requires cancellation under existing cutoffs/refund rules and a new order with fresh delivery, price, and stock admission; staff or demonstration roles cannot bypass this through an in-place edit. |
 | FR-SHP-019 | After staff confirms missing purchased units in a delivered parcel, offer store-funded exact-variant replacement when available or an ordinary approved original-net-item/associated-tax refund. Retain original delivery for a partial missing-content refund; guard affected quantities/value against overlapping remedies (DEC-170). |
+| FR-SHP-020 | In the demonstration, a handed-over parcel waits for a courier of its delivery company to accept it. After accepting, the courier records out for delivery, a failed attempt with a reason (tried again, or returned to the warehouse for a new handover) or the delivery. A courier sees and works only their own company's parcels. Only the courier's record delivers the parcel; tracking updates are kept for reference. The customer sees each step (DEC-227). |
 
 ## WF-SHP-001: select delivery
 
@@ -73,6 +74,7 @@ Delivered-item fault reports have an inclusive deadline of recorded delivery plu
 2. Apply the order's payment/admission and fulfillment gates. The one-parcel rule cannot authorize shipping unpaid, cancelled, or unallocated items, or bypass concurrent cancellation checks.
 3. Keep label preparation separate from dispatch. Record the parcel's authorized test or simulated carrier handover before showing the order as dispatched, preserving the source of that evidence.
 4. Reconcile repeated handover actions and callbacks against the same original shipment; replay must not create another parcel, consume stock twice, or commit contradictory cancellation/dispatch outcomes.
+5. In the demonstration, the parcel then waits for its delivery company's courier (DEC-227). The courier accepts it before recording anything else. A failed attempt keeps the parcel with the courier or returns it to the warehouse, where staff hand it over again, to the same company or another. The courier's delivery record is the delivery evidence.
 
 No initial split shipments are permitted, including splitting a line's quantity. Exact one-parcel weights/dimensions and service limits remain design work. If a purchase cannot satisfy the eventual one-parcel rules, do not silently split it or invent carrier eligibility; admission and recovery behavior require specification. Returns, exchange replacements, and approved non-delivery replacements are separate journeys rather than a split of original-order fulfillment.
 
@@ -150,6 +152,8 @@ These are planned cases, not executed tests:
 - **TV-SHP-027:** A tracking update is accepted only through the authenticated adapter handoff. One that only claims verification, or is stale, replayed or for an unrelated parcel, changes no shipment fact and is rejected with the shared invalid-callback error (DEC-187, DEC-188).
 - **TV-SHP-028:** Ordering may request delivery quotes for a visitor only as a scoped service caller. The quote keeps its test or simulated source label and cannot be used for another visitor's order (DEC-195).
 - **TV-SHP-029:** An original order and each replacement case have separate fulfillment orders with their own identifiers. Packing and shipment creation act on exactly the selected one, and a repeated or concurrent replacement case never selects another (DEC-201).
+- **TV-SHP-030:** A handed-over parcel waits for its delivery company's courier. Recording out for delivery, a failed attempt or the delivery is refused until the courier accepts it, and a second acceptance is refused. A courier of another company cannot see or work the parcel. A tracking update that says delivered leaves it undelivered (DEC-227).
+- **TV-SHP-031:** After a failed attempt the courier can go out again. A parcel returned to the warehouse leaves the courier's list, can be handed over again and must be accepted again. The customer sees each recorded step and the reason for a failed attempt, and the courier's delivery record moves the order to delivered once (DEC-227).
 
 ## Next decisions
 

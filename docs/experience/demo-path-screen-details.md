@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: Proposed
 
-Scope: the existing BW-001 through BW-013 paths exercised by the [sample pack](../business/demonstration-sample-data.md). This is a bounded task specification, not a replacement for all forty screen families. Existing [permissions](../security/role-permission-matrix.md), [screen catalog](screen-and-navigation-catalog.md) and written workflows remain authoritative. Unanswered behavior stays OPEN in the [owner-decision queue](../delivery/owner-decisions-needed.md).
+Scope: the existing BW-001 through BW-013 paths exercised by the [sample pack](../business/demonstration-sample-data.md). This is a bounded task specification, not a replacement for all forty-five screen families. Existing [permissions](../security/role-permission-matrix.md), [screen catalog](screen-and-navigation-catalog.md) and written workflows remain authoritative. Unanswered behavior stays OPEN in the [owner-decision queue](../delivery/owner-decisions-needed.md).
 
 The [wireframes](demo-path-wireframes.md) illustrate these details and add no rule. No application UI or complete prototype is built here. Full staff-management/catalog forms, all recovery variants and unrelated screens remain outside this batch.
 
@@ -76,9 +76,11 @@ Before packing, an owning customer/guest can request the eligible cancellation. 
 
 ### Return, receipt, inspection and resale — BW-009
 
-Families: SCR-014/023/024; PERM-016/025/026. Use OP-AFT-001 through OP-AFT-007. The pack's authorized return is a resume path, not a second overlapping request for the same units. For a new eligible request, show reason, affected quantities and description with no file-upload control.
+Families: SCR-014/023/024; PERM-016/025/026. Use OP-AFT-001 through OP-AFT-007 and OP-AFT-022 through OP-AFT-026 and OP-AFT-030. The pack's authorized return is a resume path, not a second overlapping request for the same units. For a new eligible request, show reason, affected quantities and description with no file-upload control.
 
 The staff view distinguishes authorization, recorded handover, physical receipt and inspection findings. Show recorded timestamps and applicable deadline, condition/accessory findings and a reasoned outcome. Do not enable discretionary deadline/condition overrides. A separate resale action records eligible or non-saleable quantities and reason; refund progress cannot automatically restock. No disposal/repair controls exist.
+
+Authorizing also sets how the items come back, with drop-off preselected (DEC-229). A drop-off also needs a warehouse; none is preselected, and the address the buyer will see is shown once one is chosen (DEC-230). For a fault the action names what the stock allows, replacement or refund (DEC-231). After a passed inspection the view shows the replacement parcel and its status, or the pending refund with the choice to send a replacement when stock is back. For a pickup the staff view names the delivery company that delivered the order, waits for its courier and offers only the change to a drop-off. For a drop-off the buyer's receipt number is filled in for staff to confirm.
 
 Material factual correction uses OP-AFT-020 for the requester and OP-AFT-021 for the different-administrator decision; a handover, delivery or tracking fact uses OP-FUL-019 and OP-FUL-020. Show original fact, requested change and decision history without fabricating supporting evidence. Detailed disputed-evidence criteria remain OPEN.
 
@@ -116,7 +118,7 @@ Families: SCR-036; PERM-042 through PERM-044. Use OP-ACC-020 to OP-ACC-024 and O
 
 ### Follow an order from acceptance to receipt — BW-006, BW-007, BW-013
 
-Families: SCR-011, SCR-037; PERM-045 and PERM-049. Use OP-ORD-004, OP-ORD-005, OP-ORD-025 and OP-ORD-028. The order page and the order list show one timeline: accepted, payment confirmed, packing, handed to the carrier, delivered, received. A step is done only when its fact is recorded. Payment confirmed does not apply to a zero total. A cancelled order shows the later steps as not applicable, a declined or expired order ends on closed, and a paused step shows as held. Only the original parcel moves the shipping steps. After the carrier's delivery is recorded, the customer can choose that the order arrived; this is a status step and shows no change to any deadline. The order receipt is available once the purchase has reached readiness and lists only committed cancellations and completed refunds, labeled a test purchase and not a tax invoice. Pending payments and proposed refunds stay on the order page.
+Families: SCR-011, SCR-037; PERM-045 and PERM-049. Use OP-ORD-004, OP-ORD-005, OP-ORD-025 and OP-ORD-028. The order page and the order list show one timeline: accepted, payment confirmed, packing, handed to the carrier, out for delivery, delivered, received. Both also show the estimated delivery range while the order is on its way (DEC-228). A step is done only when its fact is recorded. Payment confirmed does not apply to a zero total. A cancelled order shows the later steps as not applicable, a declined or expired order ends on closed, and a paused step shows as held. Only the original parcel moves the shipping steps. After the carrier's delivery is recorded, the customer can choose that the order arrived; this is a status step and shows no change to any deadline. The order receipt is available once the purchase has reached readiness and lists only committed cancellations and completed refunds, labeled a test purchase and not a tax invoice. Pending payments and proposed refunds stay on the order page.
 
 ### Follow a return, exchange or delivery remedy — BW-009, BW-010, BW-011
 
@@ -124,7 +126,7 @@ Families: SCR-014, SCR-015, SCR-016. Use OP-AFT-015 and OP-AFT-016. The case pag
 
 ### Staff lookup, store overview and audit — BW-003, BW-012
 
-Families: SCR-038, SCR-039, SCR-040; PERM-046 through PERM-048. Use OP-ORD-026, OP-ORD-027, OP-INV-016, OP-INV-017 and OP-ACC-025. Operations and administrators find an order by exactly one of a reference or an exact customer email; the results mask the email and there is no list of all orders. The administrator's overview shows orders accepted today or in the last seven UTC days with their current states, links to the work queues, and low-stock warnings at five units unless changed. The audit view is read-only: staff-access actions and stock adjustments, newest first, with no secrets. There is no product or price change history in the first release.
+Families: SCR-038, SCR-039, SCR-040; PERM-046 through PERM-048. Use OP-ORD-026, OP-ORD-027, OP-INV-016, OP-INV-017 and OP-ACC-025. Operations and administrators find an order by exactly one of a reference or an exact customer email; the results mask the email and there is no list of all orders. Operations staff and administrators share one overview; for operations it is the workspace home page. It shows orders accepted in the chosen period with their current states, links to the work queues, and low-stock warnings at five units. Only the period can be changed (DEC-226). The audit view is read-only: staff-access actions, stock adjustments and payment provider changes (DEC-232), newest first, with no secrets. There is no product or price change history in the first release.
 
 ## Coverage and review gates
 

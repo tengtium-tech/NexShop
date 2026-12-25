@@ -18,7 +18,7 @@ For current status by area and layer, see the [readiness dashboard](readiness-da
 
 ## Alignment with the agreed structure
 
-The [interaction coverage](../experience/role-and-interaction-coverage.md), [permission matrix](../security/role-permission-matrix.md) and [screen catalog](../experience/screen-and-navigation-catalog.md) now map 49 interactions/permission records and 40 proposed screen families. They expose partially specified management, staff lifecycle, financial and UI detail, including the missing last-administrator procedure. Dedicated normal staff sign-in and one role-based staff workspace are confirmed. The coverage draft does not close OPEN-001 or establish prototype/application readiness.
+The [interaction coverage](../experience/role-and-interaction-coverage.md), [permission matrix](../security/role-permission-matrix.md) and [screen catalog](../experience/screen-and-navigation-catalog.md) now map 57 interactions/permission records and 45 proposed screen families. They expose partially specified management, staff lifecycle, financial and UI detail, including the missing last-administrator procedure. Dedicated normal staff sign-in and one role-based staff workspace are confirmed. The coverage draft does not close OPEN-001 or establish prototype/application readiness.
 
 | Layer | Current record | Assessment |
 | --- | --- | --- |

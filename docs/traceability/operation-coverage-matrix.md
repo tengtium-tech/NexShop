@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: Partial; a derived trace of Planned cases, not execution evidence.
 
-Counts: 167 operations, 167 with journey and TV cases, 0 with journey cases only, 0 not yet mapped
+Counts: 191 operations, 191 with journey and TV cases, 0 with journey cases only, 0 not yet mapped
 
 This matrix connects every public operation in the [API catalog](../data-and-contracts/api-catalog.md) to the verification cases that exercise it. It is a Planned trace: no case has been executed and no operation exists as running software. It supports the contract-test approach in the [test strategy](../testing/test-strategy.md) and the [workflow verification matrix](workflow-verification-matrix.md).
 
@@ -33,15 +33,15 @@ Coverage classes: Journey and TV (at least one TV case describes the behavior); 
 | OP | Operation | Journeys | TV cases | Coverage | Primary level | Milestone |
 | --- | --- | --- | --- | --- | --- | --- |
 | OP-ACC-001 | RegisterCustomer | BW-002 | TV-ACC-003, TV-ACC-013, TV-ACC-016 | Journey and TV | Owner rules | M2 |
-| OP-ACC-002 | SignInCustomer | BW-002 | TV-ACC-003, TV-ACC-016, TV-ACC-017, TV-ACC-056 | Journey and TV | Owner rules | M2 |
+| OP-ACC-002 | SignInCustomer | BW-002 | TV-ACC-003, TV-ACC-016, TV-ACC-017, TV-ACC-056, TV-ACC-070, TV-ACC-071, TV-ACC-072 | Journey and TV | Owner rules | M2 |
 | OP-ACC-003 | RequestEmailProof | BW-002 | TV-ACC-007, TV-ACC-008, TV-ACC-009, TV-ACC-019, TV-ACC-025, TV-ACC-056 | Journey and TV | Owner rules | M4 |
 | OP-ACC-004 | SubmitEmailProof | BW-002 | TV-ACC-009, TV-ACC-013, TV-ACC-019, TV-ACC-025, TV-ACC-056 | Journey and TV | Owner rules | M4 |
 | OP-ACC-005 | ResetPassword | BW-002 | TV-ACC-019 | Journey and TV | Owner rules | M4 |
 | OP-ACC-006 | GetAuthorizationContext | BW-001, BW-002, BW-003 | TV-ACC-004, TV-ACC-005, TV-ACC-012, TV-ACC-014, TV-ACC-017, TV-ACC-053 | Journey and TV | Owner rules | M2 |
 | OP-ACC-007 | ValidateGuestOrderGrant | BW-002 | TV-ACC-007, TV-ACC-023 | Journey and TV | Owner rules | M4 |
 | OP-ACC-008 | InviteStaff | BW-003 | TV-ACC-022 | Journey and TV | Owner rules | M2 |
-| OP-ACC-009 | ActivateStaff | BW-003 | TV-ACC-020, TV-ACC-022, TV-ACC-064 | Journey and TV | Owner rules | M2 |
-| OP-ACC-010 | SignInStaff | BW-003 | TV-ACC-020, TV-ACC-052, TV-ACC-056 | Journey and TV | Owner rules | M2 |
+| OP-ACC-009 | ActivateStaff | BW-003 | TV-ACC-020, TV-ACC-022, TV-ACC-064, TV-ACC-073 | Journey and TV | Owner rules | M2 |
+| OP-ACC-010 | SignInStaff | BW-003 | TV-ACC-020, TV-ACC-052, TV-ACC-056, TV-ACC-072, TV-ACC-073 | Journey and TV | Owner rules | M2 |
 | OP-ACC-011 | UseRecoveryCode | BW-003 | TV-ACC-024, TV-ACC-056 | Journey and TV | Persistence and concurrency | M2 |
 | OP-ACC-012 | AuthorizeFactorRecovery | BW-003 | TV-ACC-026 | Journey and TV | Owner rules | M2 |
 | OP-ACC-013 | ChangeStaffRole | BW-003 | TV-ACC-004, TV-ACC-053 | Journey and TV | Owner rules | M2 |
@@ -65,8 +65,8 @@ Coverage classes: Journey and TV (at least one TV case describes the behavior); 
 | --- | --- | --- | --- | --- | --- | --- |
 | OP-AFT-001 | GetEligibleUnits | BW-009, BW-010 | TV-RET-001, TV-RET-002, TV-RET-015, TV-RET-019 | Journey and TV | Owner rules | M7 |
 | OP-AFT-002 | SubmitReturnRequest | BW-009 | TV-RET-001, TV-RET-002, TV-RET-005, TV-RET-006, TV-RET-015, TV-RET-017, TV-RET-019, TV-RET-022 | Journey and TV | Owner rules | M7 |
-| OP-AFT-003 | DecideReturnAuthorization | BW-009 | TV-RET-014, TV-RET-023, TV-ACC-004 | Journey and TV | Owner rules | M7 |
-| OP-AFT-004 | RecordReturnHandover | BW-009 | TV-RET-020, TV-SHP-009 | Journey and TV | Owner rules | M7 |
+| OP-AFT-003 | DecideReturnAuthorization | BW-009 | TV-RET-014, TV-RET-023, TV-RET-027, TV-RET-028, TV-RET-029, TV-RET-030, TV-ACC-004 | Journey and TV | Owner rules | M7 |
+| OP-AFT-004 | RecordReturnHandover | BW-009 | TV-RET-020, TV-RET-027, TV-SHP-009 | Journey and TV | Owner rules | M7 |
 | OP-AFT-005 | RecordReturnReceipt | BW-009 | TV-RET-007 | Journey and TV | Owner rules | M7 |
 | OP-AFT-006 | RecordInspection | BW-009 | TV-RET-003, TV-RET-004, TV-RET-007, TV-RET-009, TV-RET-014 | Journey and TV | Owner rules | M7 |
 | OP-AFT-007 | RecordResaleDecision | BW-009 | TV-RET-007, TV-RET-012, TV-RET-013, TV-RET-024, TV-INV-012 | Journey and TV | Collaboration | M7 |
@@ -83,6 +83,15 @@ Coverage classes: Journey and TV (at least one TV case describes the behavior); 
 | OP-AFT-019 | RetireVisitCases | BW-001 | TV-ACC-027 | Journey and TV | Collaboration | M2 |
 | OP-AFT-020 | RequestCaseCorrection | BW-009 | TV-RET-023 | Journey and TV | Owner rules | M7 |
 | OP-AFT-021 | DecideCaseCorrection | BW-009 | TV-RET-023 | Journey and TV | Owner rules | M7 |
+| OP-AFT-022 | RecordReturnDropOff | BW-009 | TV-RET-027 | Journey and TV | Owner rules | M7 |
+| OP-AFT-023 | SetReturnWarehouse | BW-009 | TV-RET-028, TV-RET-029 | Journey and TV | Owner rules | M7 |
+| OP-AFT-024 | ListReturnPickups | BW-009 | TV-RET-028 | Journey and TV | Owner rules | M7 |
+| OP-AFT-025 | RecordReturnCollection | BW-009 | TV-RET-028 | Journey and TV | Owner rules | M7 |
+| OP-AFT-026 | ListReturnWarehouses | BW-009 | TV-RET-029 | Journey and TV | Owner rules | M7 |
+| OP-AFT-027 | AddReturnWarehouse | BW-009 | TV-RET-029 | Journey and TV | Owner rules | M7 |
+| OP-AFT-028 | ChangeReturnWarehouse | BW-009 | TV-RET-029 | Journey and TV | Owner rules | M7 |
+| OP-AFT-029 | RemoveReturnWarehouse | BW-009 | TV-RET-029 | Journey and TV | Owner rules | M7 |
+| OP-AFT-030 | SendFaultReplacement | BW-009 | TV-RET-030 | Journey and TV | Owner rules | M7 |
 
 ## SVC-005 Basket
 
@@ -156,6 +165,14 @@ Coverage classes: Journey and TV (at least one TV case describes the behavior); 
 | OP-FUL-018 | RetireVisitFulfillment | BW-001 | TV-ACC-027 | Journey and TV | Collaboration | M2 |
 | OP-FUL-019 | RequestEvidenceCorrection | BW-009, BW-011 | TV-RET-023 | Journey and TV | Owner rules | M7 |
 | OP-FUL-020 | DecideEvidenceCorrection | BW-009, BW-011 | TV-RET-023 | Journey and TV | Owner rules | M7 |
+| OP-FUL-021 | ListCourierParcels | BW-007 | TV-SHP-030, TV-ACC-074 | Journey and TV | Owner rules | M6 |
+| OP-FUL-022 | AcceptCourierParcel | BW-007 | TV-SHP-030, TV-SHP-031 | Journey and TV | Owner rules | M6 |
+| OP-FUL-023 | RecordOutForDelivery | BW-007 | TV-SHP-030, TV-SHP-031 | Journey and TV | Owner rules | M6 |
+| OP-FUL-024 | RecordFailedAttempt | BW-007 | TV-SHP-030, TV-SHP-031 | Journey and TV | Owner rules | M6 |
+| OP-FUL-025 | RecordCourierDelivery | BW-007 | TV-SHP-030, TV-SHP-031 | Journey and TV | Owner rules | M6 |
+| OP-FUL-026 | ListDeliveryCompanyMessages | BW-007 | TV-CHK-049 | Journey and TV | Owner rules | M6 |
+| OP-FUL-027 | ListOrderDeliveryMessages | BW-007 | TV-CHK-049 | Journey and TV | Owner rules | M6 |
+| OP-FUL-028 | CountParcelsByDeliveryCompany | BW-003 | TV-ACC-063 | Journey and TV | Owner rules | M6 |
 
 ## SVC-004 Inventory
 
@@ -199,8 +216,8 @@ Coverage classes: Journey and TV (at least one TV case describes the behavior); 
 | OP-ORD-001 | PrepareCheckoutReview | BW-006 | TV-CHK-001, TV-CHK-003, TV-CHK-016, TV-CHK-017, TV-CHK-018, TV-CHK-020, TV-CHK-028, TV-CHK-035, TV-INV-006, TV-SHP-026 | Journey and TV | Owner rules | M4 |
 | OP-ORD-002 | EvaluatePromotionCode | BW-006 | TV-CHK-017, TV-CHK-021, TV-CHK-022, TV-CHK-028, TV-CHK-036 | Journey and TV | Owner rules | M4 |
 | OP-ORD-003 | ConfirmPurchase | BW-006 | TV-CHK-002, TV-CHK-005, TV-CHK-006, TV-CHK-007, TV-CHK-013, TV-CHK-014, TV-CHK-015, TV-CHK-025, TV-CHK-029, TV-CHK-033, TV-CHK-034, TV-INV-007, TV-ACC-002 | Journey and TV | Persistence and concurrency | M4 |
-| OP-ORD-004 | GetOrder | BW-006, BW-013 | TV-ACC-007, TV-ACC-008, TV-ACC-033, TV-CHK-004, TV-NTF-005, TV-CHK-042 | Journey and TV | Owner rules | M4 |
-| OP-ORD-005 | ListOrders | BW-002, BW-013 | TV-ACC-033, TV-NTF-010, TV-CHK-042 | Journey and TV | Owner rules | M4 |
+| OP-ORD-004 | GetOrder | BW-006, BW-013 | TV-ACC-007, TV-ACC-008, TV-ACC-033, TV-CHK-004, TV-NTF-005, TV-CHK-042, TV-CHK-046, TV-CHK-047 | Journey and TV | Owner rules | M4 |
+| OP-ORD-005 | ListOrders | BW-002, BW-013 | TV-ACC-033, TV-NTF-010, TV-CHK-042, TV-CHK-046, TV-CHK-047 | Journey and TV | Owner rules | M4 |
 | OP-ORD-007 | LookupGuestOrderAssociation | BW-002 | TV-ACC-008 | Journey and TV | Owner rules | M4 |
 | OP-ORD-008 | ListLinkableGuestOrders | BW-002 | TV-ACC-010 | Journey and TV | Owner rules | M4 |
 | OP-ORD-009 | LinkGuestOrders | BW-002 | TV-ACC-010, TV-ACC-011, TV-ACC-023 | Journey and TV | Persistence and concurrency | M4 |
@@ -223,6 +240,8 @@ Coverage classes: Journey and TV (at least one TV case describes the behavior); 
 | OP-ORD-026 | SearchOrders | BW-003 | TV-CHK-041, TV-CHK-045 | Journey and TV | Owner rules | M4 |
 | OP-ORD-027 | GetOrderActivitySummary | BW-003 | TV-ACC-063, TV-ACC-068 | Journey and TV | Owner rules | M4 |
 | OP-ORD-028 | ConfirmReceipt | BW-007, BW-013 | TV-CHK-043, TV-RET-025 | Journey and TV | Owner rules | M6 |
+| OP-ORD-029 | ListCustomers | BW-003 | TV-CHK-051 | Journey and TV | Owner rules | M4 |
+| OP-ORD-030 | GetCustomer | BW-003 | TV-CHK-051 | Journey and TV | Owner rules | M4 |
 
 ## SVC-007 Payments
 
@@ -244,6 +263,11 @@ Coverage classes: Journey and TV (at least one TV case describes the behavior); 
 | OP-PAY-017 | InitializeVisitPayments | BW-001 | TV-ACC-032 | Journey and TV | Collaboration | M2 |
 | OP-PAY-018 | RetireVisitPayments | BW-001 | TV-ACC-027, TV-ACC-057 | Journey and TV | Collaboration | M2 |
 | OP-PAY-019 | GetRefundOutcome | BW-012, BW-013 | TV-RFD-011, TV-CAN-005 | Journey and TV | Owner rules | M7 |
+| OP-PAY-020 | GetPaymentProviders | BW-006 | TV-CHK-048 | Journey and TV | Owner rules | M4 |
+| OP-PAY-021 | ChangePaymentProvider | BW-006 | TV-CHK-048 | Journey and TV | Owner rules | M4 |
+| OP-PAY-022 | ListPaymentProviderMessages | BW-006 | TV-CHK-049 | Journey and TV | Owner rules | M4 |
+| OP-PAY-023 | ListOrderPaymentMessages | BW-006 | TV-CHK-049 | Journey and TV | Owner rules | M4 |
+| OP-PAY-024 | GetOrderPaymentProviders | BW-007 | TV-CHK-050 | Journey and TV | Owner rules | M4 |
 
 ## Coverage gaps
 

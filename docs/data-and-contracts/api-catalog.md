@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: Proposed; generated from the OpenAPI files of all ten services.
 
-Counts: 167 operations in OpenAPI, 8 internal operations without a public contract
+Counts: 191 operations in OpenAPI, 8 internal operations without a public contract
 
 Each operation is defined in its OpenAPI document and described in its [service specification](../architecture/services/README.md). Conventions are in [contract conventions](contract-conventions.md).
 
@@ -153,6 +153,8 @@ Document: [ordering-and-promotions.json](openapi/ordering-and-promotions.json). 
 | OP-ORD-026 | SearchOrders | `GET /management/orders` | query | Operations, administrator | `ordering.search_orders` | none |
 | OP-ORD-027 | GetOrderActivitySummary | `GET /management/order-activity` | query | Administrator | `ordering.get_order_activity_summary` | none |
 | OP-ORD-028 | ConfirmReceipt | `POST /orders/{order_id}/receipt-confirmation` | command | Order owner, guest with grant | `ordering.confirm_receipt` | Operation-Id |
+| OP-ORD-029 | ListCustomers | `GET /management/customers` | query | Operations, administrator | `ordering.list_customers` | none |
+| OP-ORD-030 | GetCustomer | `GET /management/customers/{customer_id}` | query | Operations, administrator | `ordering.get_customer` | none |
 
 Internal operations, not exposed: OP-ORD-006 ReconcilePurchase.
 
@@ -178,6 +180,11 @@ Document: [payments.json](openapi/payments.json). Path prefix `/payments/v1`.
 | OP-PAY-017 | InitializeVisitPayments | `POST /visits/{visit_id}/initialization` | command | Service (Demonstration) | `payments.initialize_visit_payments` | Operation-Id |
 | OP-PAY-018 | RetireVisitPayments | `POST /visits/{visit_id}/retirement` | command | Service (Demonstration) | `payments.retire_visit_payments` | Operation-Id |
 | OP-PAY-019 | GetRefundOutcome | `GET /refund-outcomes/{proposal_id}` | query | Order owner (own outcome only) | `payments.get_refund_outcome` | none |
+| OP-PAY-020 | GetPaymentProviders | `GET /payment-providers` | query | Administrator | `payments.get_payment_providers` | none |
+| OP-PAY-021 | ChangePaymentProvider | `POST /payment-providers/changes` | command | Administrator | `payments.change_payment_provider` | Operation-Id |
+| OP-PAY-022 | ListPaymentProviderMessages | `GET /provider-messages` | query | Administrator | `payments.list_payment_provider_messages` | none |
+| OP-PAY-023 | ListOrderPaymentMessages | `GET /orders/{order_id}/provider-messages` | query | Order owner | `payments.list_order_payment_messages` | none |
+| OP-PAY-024 | GetOrderPaymentProviders | `POST /order-payment-providers` | query | Operations, administrator | `payments.get_order_payment_providers` | none |
 
 Internal operations, not exposed: OP-PAY-003 ReconcilePayment, OP-PAY-010 SubmitRefundExecution, OP-PAY-011 ReconcileRefund.
 
@@ -207,6 +214,14 @@ Document: [fulfillment.json](openapi/fulfillment.json). Path prefix `/fulfillmen
 | OP-FUL-018 | RetireVisitFulfillment | `POST /visits/{visit_id}/retirement` | command | Service (Demonstration) | `fulfillment.retire_visit_fulfillment` | Operation-Id |
 | OP-FUL-019 | RequestEvidenceCorrection | `POST /evidence-corrections` | command | Operations, administrator | `fulfillment.request_evidence_correction` | Operation-Id |
 | OP-FUL-020 | DecideEvidenceCorrection | `POST /evidence-corrections/{correction_id}/decision` | command | An administrator other than the requester | `fulfillment.decide_evidence_correction` | Operation-Id, If-Match |
+| OP-FUL-021 | ListCourierParcels | `GET /courier/parcels` | query | Courier (demonstration) | `fulfillment.list_courier_parcels` | none |
+| OP-FUL-022 | AcceptCourierParcel | `POST /courier/parcels/{shipment_id}/acceptance` | command | Courier (demonstration) | `fulfillment.accept_courier_parcel` | Operation-Id, If-Match |
+| OP-FUL-023 | RecordOutForDelivery | `POST /courier/parcels/{shipment_id}/out-for-delivery` | command | Courier (demonstration) | `fulfillment.record_out_for_delivery` | Operation-Id, If-Match |
+| OP-FUL-024 | RecordFailedAttempt | `POST /courier/parcels/{shipment_id}/failed-attempts` | command | Courier (demonstration) | `fulfillment.record_failed_attempt` | Operation-Id, If-Match |
+| OP-FUL-025 | RecordCourierDelivery | `POST /courier/parcels/{shipment_id}/delivery` | command | Courier (demonstration) | `fulfillment.record_courier_delivery` | Operation-Id, If-Match |
+| OP-FUL-026 | ListDeliveryCompanyMessages | `GET /provider-messages` | query | Administrator | `fulfillment.list_delivery_company_messages` | none |
+| OP-FUL-027 | ListOrderDeliveryMessages | `GET /orders/{order_id}/provider-messages` | query | Order owner | `fulfillment.list_order_delivery_messages` | none |
+| OP-FUL-028 | CountParcelsByDeliveryCompany | `GET /delivery-company-counts` | query | Operations, administrator | `fulfillment.count_parcels_by_delivery_company` | none |
 
 ## SVC-009 After-sales
 
@@ -234,6 +249,15 @@ Document: [after-sales.json](openapi/after-sales.json). Path prefix `/after-sale
 | OP-AFT-019 | RetireVisitCases | `POST /visits/{visit_id}/retirement` | command | Service (Demonstration) | `after_sales.retire_visit_cases` | Operation-Id |
 | OP-AFT-020 | RequestCaseCorrection | `POST /cases/{case_id}/corrections` | command | Operations, administrator | `after_sales.request_case_correction` | Operation-Id |
 | OP-AFT-021 | DecideCaseCorrection | `POST /case-corrections/{correction_id}/decision` | command | An administrator other than the requester | `after_sales.decide_case_correction` | Operation-Id, If-Match |
+| OP-AFT-022 | RecordReturnDropOff | `POST /cases/{case_id}/drop-off` | command | Order owner | `after_sales.record_return_drop_off` | Operation-Id, If-Match |
+| OP-AFT-023 | SetReturnWarehouse | `POST /cases/{case_id}/warehouse` | command | Operations, administrator | `after_sales.set_return_warehouse` | Operation-Id, If-Match |
+| OP-AFT-024 | ListReturnPickups | `GET /courier/return-pickups` | query | Courier (demonstration) | `after_sales.list_return_pickups` | none |
+| OP-AFT-025 | RecordReturnCollection | `POST /courier/return-pickups/{case_id}/collection` | command | Courier (demonstration) | `after_sales.record_return_collection` | Operation-Id, If-Match |
+| OP-AFT-026 | ListReturnWarehouses | `GET /warehouses` | query | Operations, administrator | `after_sales.list_return_warehouses` | none |
+| OP-AFT-027 | AddReturnWarehouse | `POST /warehouses` | command | Administrator | `after_sales.add_return_warehouse` | Operation-Id |
+| OP-AFT-028 | ChangeReturnWarehouse | `PUT /warehouses/{warehouse_id}` | command | Administrator | `after_sales.change_return_warehouse` | Operation-Id, If-Match |
+| OP-AFT-029 | RemoveReturnWarehouse | `DELETE /warehouses/{warehouse_id}` | command | Administrator | `after_sales.remove_return_warehouse` | Operation-Id, If-Match |
+| OP-AFT-030 | SendFaultReplacement | `POST /cases/{case_id}/replacement` | command | Operations, administrator | `after_sales.send_fault_replacement` | Operation-Id, If-Match |
 
 Internal operations, not exposed: OP-AFT-017 ReconcileCase.
 
@@ -257,4 +281,4 @@ Internal operations, not exposed: OP-NTF-007 ReconcileDelivery.
 
 ## Static review disposition
 
-The [contract findings](../delivery/contract-review-findings.md) cover all ten documents. The owner's answers to the open questions (DEC-179 to DEC-195) changed some fields, error references, security entries and one operation (OP-PAY-019); see the [changelog](../project/documentation-changelog.md). Counts are 167 contract operations and 8 internal operations.
+The [contract findings](../delivery/contract-review-findings.md) cover all ten documents. The owner's answers to the open questions (DEC-179 to DEC-195) changed some fields, error references, security entries and one operation (OP-PAY-019); see the [changelog](../project/documentation-changelog.md). Counts are 191 contract operations and 8 internal operations.

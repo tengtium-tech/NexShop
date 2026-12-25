@@ -240,6 +240,22 @@ Version 0.1 | October 2026 | Status: In progress; this register captures product
 | PQA-234 | Is the independent review required, and is the coding gate signed off? | The owner waived the independent review and signed off the gate. Hosting stays free with no card and is proven at M1, the first build step. |
 | PQA-235 | How is a return or exchange of several products at once handled when the contract has one replacement per exchange? | One ordinary request per product line, checked together by the screen; no batch operation. |
 | PQA-236 | Which fields of an existing promotion code may an administrator change? | Only the minimum eligible spend, the dates and the global limit; other rule changes are a new code. |
+| PQA-237 | Should normal accounts support external sign-in? | Yes, for both groups: customers may use it as well as email and password, and staff may use a separate provider for their password and second factor. NexShop still decides every role. |
+| PQA-238 | May the backend services use a host that could charge beyond its free allowance? | Yes, for the backend services only, with usage limits, an alert and an automatic shutdown. The expected cost stays zero. |
+| PQA-239 | Should operations staff have a dashboard, and what should it let them change? | Yes: the same store overview as administrators, as their home page. Only the period can be changed; the low-stock threshold field was dropped as confusing. |
+| PQA-240 | Should a demo parcel reach delivered by itself after handover? | No. The shipper's courier first accepts the parcel and later marks it delivered, whichever delivery company carries it, so the demonstration shows the complete flow. |
+| PQA-241 | Is the order timeline missing anything for the customer? | Yes. Show out for delivery as its own step, and show an estimated delivery date on the order page and in the purchases list. |
+| PQA-242 | How do returned items get back to the warehouse, and who decides? | Offer both: the buyer sends them, or a courier picks them up. Operations choose when they authorize the return. If a courier picks them up, it is the delivery company that delivered the order to the buyer. |
+| PQA-243 | Which address does the buyer send a return to, and who keeps it? | The shop has more than one warehouse. The administrator adds the warehouses, and operations choose the address when they authorize the return. |
+| PQA-244 | What does the buyer get for a confirmed faulty item, and who decides? | A replacement if the product still has inventory, because a refund costs the shop. Operations can authorize a refund when there is no inventory. The replacement goes through the normal delivery and is shown to the buyer. |
+| PQA-245 | Who chooses the payment provider the buyer pays with? | The administrator sets which payment provider is used at checkout. |
+| PQA-246 | How can we show that requests really go to and come back from the delivery companies and payment providers? | Show the evidence in the administrator role and also in the buyer role, so the flow can be shown. |
+| PQA-247 | Should the fulfillment page of the operations and administrator roles show which payment provider was used? | Yes. Add a "Paid with" column and a filter. |
+| PQA-248 | Should the customer section be a new staff role, or part of the administrator and operations roles? | Part of the administrator and operations roles. |
+| PQA-249 | May administrators see the whole email address of a customer? | Yes. Administrators see it whole; operations staff see it masked. |
+| PQA-250 | Does the customer list also show people who signed up but never ordered? | Yes. List them too, with no orders and nothing spent. |
+| PQA-251 | Which customer groups should staff see, and when is a customer inactive? | First-time, Repeat and Inactive, with a filter. Inactive after 90 days without an order. |
+| PQA-252 | Should the dashboard count parcels by delivery company? | Yes, next to how customers pay. Administrators need a page named Dashboard too. |
 
 ## Baseline and outstanding detail
 

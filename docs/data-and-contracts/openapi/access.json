@@ -141,7 +141,7 @@
     "/customer-sessions": {
       "post": {
         "operationId": "SignInCustomer",
-        "summary": "Email and password. Grants no staff access. A retry with the same Operation-Id returns the recorded outcome and never a session credential.",
+        "summary": "Email and password, or external sign-in evidence. Grants no staff access. A retry with the same Operation-Id returns the recorded outcome and never a session credential.",
         "tags": [
           "command"
         ],
@@ -157,7 +157,7 @@
           "BR-063",
           "BR-074"
         ],
-        "x-source": "FR-ACC-014",
+        "x-source": "FR-ACC-014, FR-ACC-055",
         "security": [],
         "responses": {
           "201": {
@@ -219,6 +219,19 @@
               "ERR-CMN-005"
             ]
           },
+          "422": {
+            "description": "Rejected by a business rule",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-015"
+            ]
+          },
           "429": {
             "description": "Rate limited",
             "content": {
@@ -256,7 +269,14 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CustomerSignInRequest"
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/CustomerSignInRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CustomerExternalSignInRequest"
+                  }
+                ]
               }
             }
           }
@@ -888,7 +908,7 @@
     "/staff-activations": {
       "post": {
         "operationId": "ActivateStaff",
-        "summary": "Set a password and enroll an authenticator, then receive ten single-use recovery codes once. A retry with the same Operation-Id returns a redacted recorded outcome without the codes.",
+        "summary": "Set a password and enroll an authenticator, then receive ten single-use recovery codes once. External staff sign-in may replace both, with no codes. A retry with the same Operation-Id returns a redacted recorded outcome without the codes.",
         "tags": [
           "command"
         ],
@@ -904,7 +924,7 @@
           "BR-063",
           "BR-080"
         ],
-        "x-source": "FR-ACC-020, FR-ACC-022",
+        "x-source": "FR-ACC-020, FR-ACC-022, FR-ACC-056",
         "security": [],
         "responses": {
           "201": {
@@ -938,6 +958,32 @@
             },
             "x-error-codes": [
               "ERR-CMN-004"
+            ]
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-005"
+            ]
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../schemas/common.json#/$defs/Problem"
+                }
+              }
+            },
+            "x-error-codes": [
+              "ERR-ACC-007"
             ]
           },
           "409": {
@@ -991,7 +1037,14 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ActivationRequest"
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/ActivationRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ExternalActivationRequest"
+                  }
+                ]
               }
             }
           }
@@ -1001,7 +1054,7 @@
     "/staff-sessions": {
       "post": {
         "operationId": "SignInStaff",
-        "summary": "Password plus authenticator. No staff work is available before both succeed. A retry with the same Operation-Id returns the recorded outcome and never a session credential.",
+        "summary": "Password plus authenticator, or external evidence of both. No staff work is available before both succeed. A retry with the same Operation-Id returns the recorded outcome and never a session credential.",
         "tags": [
           "command"
         ],
@@ -1017,7 +1070,7 @@
           "BR-063",
           "BR-074"
         ],
-        "x-source": "FR-ACC-018",
+        "x-source": "FR-ACC-018, FR-ACC-056",
         "security": [],
         "responses": {
           "201": {
@@ -1129,7 +1182,14 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/StaffSignInRequest"
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/StaffSignInRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/StaffExternalSignInRequest"
+                  }
+                ]
               }
             }
           }
@@ -3283,6 +3343,30 @@
           "password"
         ]
       },
+      "CustomerExternalSignInRequest": {
+        "type": "object",
+        "description": "External customer sign-in. Creates a customer account on first use.",
+        "additionalProperties": false,
+        "properties": {
+          "external_proof": {
+            "type": "string",
+            "description": "Single-use evidence of a completed external sign-in. The protocol belongs to the implementation branch. Confidential: never logged or published.",
+            "maxLength": 8192,
+            "writeOnly": true,
+            "x-confidential": true
+          },
+          "existing_account_password": {
+            "type": "string",
+            "description": "Password of the existing account with the same email. Sent only to connect that account. Never stored in clear and never logged.",
+            "minLength": 8,
+            "maxLength": 128,
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "external_proof"
+        ]
+      },
       "StaffSignInRequest": {
         "type": "object",
         "description": "Password plus authenticator code. Both are required before any staff work is available.",
@@ -3311,6 +3395,23 @@
           "email",
           "password",
           "authenticator_code"
+        ]
+      },
+      "StaffExternalSignInRequest": {
+        "type": "object",
+        "description": "External staff sign-in. The evidence must show that both factors were completed.",
+        "additionalProperties": false,
+        "properties": {
+          "external_proof": {
+            "type": "string",
+            "description": "Single-use evidence of a completed external sign-in. The protocol belongs to the implementation branch. Confidential: never logged or published.",
+            "maxLength": 8192,
+            "writeOnly": true,
+            "x-confidential": true
+          }
+        },
+        "required": [
+          "external_proof"
         ]
       },
       "Session": {
@@ -3932,9 +4033,32 @@
           "authenticator_code"
         ]
       },
+      "ExternalActivationRequest": {
+        "type": "object",
+        "description": "Accept an invitation with external staff sign-in instead of a password and authenticator.",
+        "additionalProperties": false,
+        "properties": {
+          "invitation_code": {
+            "type": "string",
+            "description": "Code from the invitation. Confidential: shown once, never logged or published.",
+            "x-confidential": true
+          },
+          "external_proof": {
+            "type": "string",
+            "description": "Single-use evidence of a completed external sign-in. The protocol belongs to the implementation branch. Confidential: never logged or published.",
+            "maxLength": 8192,
+            "writeOnly": true,
+            "x-confidential": true
+          }
+        },
+        "required": [
+          "invitation_code",
+          "external_proof"
+        ]
+      },
       "ActivationResult": {
         "type": "object",
-        "description": "Staff access is active. Recovery codes are shown once.",
+        "description": "Staff access is active. Recovery codes are shown once, and only when NexShop holds the factors.",
         "additionalProperties": false,
         "properties": {
           "staff_id": {
@@ -3957,7 +4081,7 @@
             },
             "minItems": 10,
             "maxItems": 10,
-            "description": "Ten single-use recovery codes. Confidential: shown once, never logged or published.",
+            "description": "Ten single-use recovery codes. Always present for password and authenticator activation; absent for external staff sign-in. Confidential: shown once, never logged or published.",
             "x-confidential": true
           },
           "outcome": {
@@ -3968,7 +4092,6 @@
         "required": [
           "staff_id",
           "role",
-          "recovery_codes",
           "outcome"
         ]
       },

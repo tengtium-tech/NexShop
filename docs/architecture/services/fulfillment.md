@@ -7,8 +7,8 @@ Version 0.1 | October 2026 | Status: Drafted; operations and events are Proposed
 | Context | BC-010 Fulfillment and delivery |
 | Code | FUL |
 | Workflows | BW-007, BW-011, BW-008 (guard); WF-SHP-001 to WF-SHP-004 |
-| Operations | 20 (OP-FUL-001 to OP-FUL-020) |
-| Events published | 5 (EVT-FUL-001 to EVT-FUL-005) |
+| Operations | 28 (OP-FUL-001 to OP-FUL-028) |
+| Events published | 6 (EVT-FUL-001 to EVT-FUL-006) |
 | Domain record | [Shipping and fulfillment](../../domains/shipping-and-fulfillment.md) |
 
 ## 1. Purpose and boundary
@@ -37,6 +37,7 @@ It does not own accepted purchase terms (Ordering), stock (Inventory), refunds (
 | Parcel and shipment | One original parcel, test shipment facts and handover evidence. Replacement parcels are separate | LC-007 |
 | Tracking evidence | Events with provenance and association, with correction handling | LC-007 |
 | Investigation | Report, evidence, audited finding (loss, non-receipt, missing units) and late-arrival review | LC-007 |
+| Provider message | Listed safe fields of a message exchanged with a delivery company; evidence only (DEC-233) | None |
 
 ## 4. Operations
 
@@ -49,7 +50,7 @@ It does not own accepted purchase terms (Ordering), stock (Inventory), refunds (
 | OP-FUL-005 | StartPacking | Command | Operations, administrator | Serializes against active change guards. Reconciles remaining quantities with Ordering before recording. Packing cannot pass an incompatible guard. Addressed by the fulfillment order identifier (DEC-201) | FR-SHP-006; PERM-023 |
 | OP-FUL-006 | CreateTestShipment | Command | Operations, administrator | Prepares one parcel for all remaining items, as a test or simulated shipment. A lost response is reconciled as the same operation. Label creation is not dispatch. Addressed by the fulfillment order identifier (DEC-201). The shipment carries its fulfillment order identifier (BR-082) | FR-SHP-004, FR-SHP-009 |
 | OP-FUL-007 | RecordHandover | Command | Operations, administrator | Records carrier handover, which is dispatch. Guarded against conflicting change. Supplies deadlines for later windows | FR-SHP-010; BR-026 |
-| OP-FUL-008 | ReceiveTrackingUpdate | Integration | Integration adapter for the test provider or simulator | Accepts only the adapter's authenticated handoff (DEC-187), then tracking with provenance, association and stale or correction handling. An earlier fact never overwrites newer evidence | FR-SHP-005 |
+| OP-FUL-008 | ReceiveTrackingUpdate | Integration | Integration adapter for the test provider or simulator | Accepts only the adapter's authenticated handoff (DEC-187), then tracking with provenance, association and stale or correction handling. An earlier fact never overwrites newer evidence. In the demonstration, an update is kept for reference and never delivers a parcel (DEC-227) | FR-SHP-005 |
 | OP-FUL-009 | RequestCancellationGuard | Command | Service (Ordering) | Returns granted, needs permitted staff review, too late, or unresolved, by the current phase. Packing and handover cannot pass an incompatible active guard | FR-CAN-004 |
 | OP-FUL-010 | ResolveCancellationGuard | Command | Service (Ordering) | Resolves the guard only from Ordering's recorded commit or abort, then updates remaining quantities. A timeout is never a guessed abort. A persistent unknown guard blocks conflicting packing | FR-CAN-004 |
 | OP-FUL-011 | GetDeliveryEvidence | Query | Service (After-sales, Ordering) | Recorded handover and delivery instants used for deadlines | FR-RET-001, FR-SHP-014 |
@@ -62,6 +63,14 @@ It does not own accepted purchase terms (Ordering), stock (Inventory), refunds (
 | OP-FUL-018 | RetireVisitFulfillment | Command | Service (Demonstration) | Retires the visit's scoped records | BR-011 |
 | OP-FUL-019 | RequestEvidenceCorrection | Command | Operations, administrator | Requests correction of a recorded handover, delivery or tracking fact using independent evidence. The original fact and history are kept, and no reporting or return deadline is extended | DEC-171; PERM-027 |
 | OP-FUL-020 | DecideEvidenceCorrection | Command | An administrator other than the requester | Approves or rejects the correction with a recorded reason. Approval changes the evidenced milestone used for later eligibility checks and never rewrites the original record | DEC-171; PERM-027 |
+| OP-FUL-021 | ListCourierParcels | Query | Courier (demonstration) | Parcels handed to the courier's own delivery company, with the deliveries of the last day. Another company's parcel is never listed | FR-SHP-020; PERM-050 |
+| OP-FUL-022 | AcceptCourierParcel | Command | Courier (demonstration) | Accepts the parcel, once per handover. Every other courier step is refused until then | FR-SHP-020; PERM-051 |
+| OP-FUL-023 | RecordOutForDelivery | Command | Courier (demonstration) | Records that the accepted parcel left for the customer | FR-SHP-020; PERM-051 |
+| OP-FUL-024 | RecordFailedAttempt | Command | Courier (demonstration) | Records the reason and whether the parcel stays with the courier for another try or returns to the warehouse, where staff hand it over again | FR-SHP-020; PERM-051 |
+| OP-FUL-025 | RecordCourierDelivery | Command | Courier (demonstration) | Records the delivery, which is the delivery evidence for later deadlines. It is the only way a demonstration parcel is delivered | FR-SHP-020; PERM-052 |
+| OP-FUL-026 | ListDeliveryCompanyMessages | Query | Administrator | Newest messages with delivery companies, listed safe fields only | FR-CHK-041; PERM-056 |
+| OP-FUL-027 | ListOrderDeliveryMessages | Query | Order owner | Messages about the owner's order. Another customer's order answers as not found | FR-CHK-041; PERM-056 |
+| OP-FUL-028 | CountParcelsByDeliveryCompany | Query | Operations, administrator | Parcels each delivery company received in the chosen period, and how many of those are delivered. Replacement parcels count; parcels not handed over do not (DEC-239) | FR-ACC-054; PERM-047 |
 
 Operations used from other services: [OP-ORD-014](ordering-and-promotions.md) for remaining eligible quantities; [OP-ACC-017](access.md); [OP-DEM-004](demonstration.md).
 
@@ -76,12 +85,13 @@ Published:
 | EVT-FUL-003 | DeliveryRecorded | Delivery evidence is recorded; the payload names the parcel kind | Ordering, After-sales, Notifications |
 | EVT-FUL-004 | InvestigationFindingRecorded | A staff finding of loss, non-receipt or missing units is recorded | After-sales |
 | EVT-FUL-005 | LateArrivalRecorded | Late arrival after a started remedy is recorded | After-sales |
+| EVT-FUL-006 | CourierProgressRecorded | A courier accepted a parcel, went out for delivery or recorded a failed attempt; the payload names the parcel kind | Ordering (the courier step on the order) |
 
 Consumed: EVT-ORD-002 PurchaseReady (creates the fulfillment order), EVT-ORD-005 CancellationCommitted (updates remaining quantities), EVT-AFT-002 ReplacementDispatchEligible, EVT-DEM-002 VisitRetired.
 
 ## 6. Permissions and scope
 
-Operations or administrator: OP-FUL-003, 005, 006, 007, 013, 014, 019. A different administrator decides 020. Order owner: 012, 015. Public or customer: 001, which Ordering may also call for a visitor (DEC-195). Services: 002, 003 (to find an order's fulfillment orders), 004, 009 to 011, 016. Integration: 008. Loss or non-receipt confirmation is by operations or an administrator after evidence review, and it does not bypass distinct-administrator refund approval (DEC-108). Under DEC-175, operations or an administrator decides post-packing cancellation (PERM-024).
+Operations or administrator: OP-FUL-003, 005, 006, 007, 013, 014, 019, 028. A different administrator decides 020. Order owner: 012, 015, 027. Administrator: 026 (DEC-233). Public or customer: 001, which Ordering may also call for a visitor (DEC-195). Services: 002, 003 (to find an order's fulfillment orders), 004, 009 to 011, 016. Integration: 008. Courier, in the demonstration and only for their own delivery company's parcels: 021 to 025 (DEC-227). Loss or non-receipt confirmation is by operations or an administrator after evidence review, and it does not bypass distinct-administrator refund approval (DEC-108). Under DEC-175, operations or an administrator decides post-packing cancellation (PERM-024).
 
 ## 7. Rules enforced here
 

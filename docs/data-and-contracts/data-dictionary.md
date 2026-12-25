@@ -2,7 +2,7 @@
 
 Version 0.1 | October 2026 | Status: Proposed; generated from the OpenAPI component schemas. The UBL column is a provisional semantic reference to UBL 2.4 (DEC-144) and claims no document conformance.
 
-Counts: 226 schemas, 856 fields
+Counts: 258 schemas, 989 fields
 
 Shared definitions (money, quantity, identifiers, address, problem details) are in [common.json](schemas/common.json). Money is whole US cents, times are UTC and identifiers are opaque. Events are in the [event catalog](event-catalog.md).
 
@@ -40,6 +40,15 @@ Email and password sign-in.
 | email | string | yes | Email address. |  |
 | password | string | yes | Password. Never stored in clear and never logged. |  |
 
+### CustomerExternalSignInRequest
+
+External customer sign-in. Creates a customer account on first use.
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| external_proof | string | yes | Single-use evidence of a completed external sign-in. The protocol belongs to the implementation branch. Confidential: never logged or published. | confidential, never logged |
+| existing_account_password | string | no | Password of the existing account with the same email. Sent only to connect that account. Never stored in clear and never logged. |  |
+
 ### StaffSignInRequest
 
 Password plus authenticator code. Both are required before any staff work is available.
@@ -49,6 +58,14 @@ Password plus authenticator code. Both are required before any staff work is ava
 | email | string | yes | Email address. |  |
 | password | string | yes | Password. Never stored in clear and never logged. |  |
 | authenticator_code | string | yes | Six-digit authenticator code. Its acceptance window belongs to the branch security profile (DEC-190); the email-proof lifetime does not define it. |  |
+
+### StaffExternalSignInRequest
+
+External staff sign-in. The evidence must show that both factors were completed.
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| external_proof | string | yes | Single-use evidence of a completed external sign-in. The protocol belongs to the implementation branch. Confidential: never logged or published. | confidential, never logged |
 
 ### Session
 
@@ -223,15 +240,24 @@ Accept an invitation: set a password and prove the authenticator.
 | password | string | yes | Password. Never stored in clear and never logged. |  |
 | authenticator_code | string | yes | Six-digit authenticator code. Its acceptance window belongs to the branch security profile (DEC-190); the email-proof lifetime does not define it. |  |
 
+### ExternalActivationRequest
+
+Accept an invitation with external staff sign-in instead of a password and authenticator.
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| invitation_code | string | yes | Code from the invitation. Confidential: shown once, never logged or published. | confidential, never logged |
+| external_proof | string | yes | Single-use evidence of a completed external sign-in. The protocol belongs to the implementation branch. Confidential: never logged or published. | confidential, never logged |
+
 ### ActivationResult
 
-Staff access is active. Recovery codes are shown once.
+Staff access is active. Recovery codes are shown once, and only when NexShop holds the factors.
 
 | Field | Type | Required | Description | UBL reference |
 | --- | --- | --- | --- | --- |
 | staff_id | Identifier | yes | Staff identifier. |  |
 | role | one of operations, administrator | yes | Role. |  |
-| recovery_codes | list of string | yes | Ten single-use recovery codes. Confidential: shown once, never logged or published. | confidential, never logged |
+| recovery_codes | list of string | no | Ten single-use recovery codes. Always present for password and authenticator activation; absent for external staff sign-in. Confidential: shown once, never logged or published. | confidential, never logged |
 | outcome | Outcome | yes | Outcome class. |  |
 
 ### RecoveryCodeUse
@@ -1103,6 +1129,8 @@ Selected delivery choice.
 | rate_cents | NonNegativeCents | yes | Customer-paid delivery charge before tax. |  |
 | source | one of test, simulated | yes | Whether the quote came from the test provider or the labeled simulator. |  |
 | valid_until | Timestamp | yes | End of the choice's validity at review: ten minutes after issue or the source's earlier expiry (BR-071). An accepted order is never repriced. |  |
+| business_days_min | integer | yes | Fewest business days quoted from handover to delivery (DEC-228). |  |
+| business_days_max | integer | yes | Most business days quoted from handover to delivery (DEC-228). |  |
 
 ### CheckoutReviewRequest
 
@@ -1264,7 +1292,9 @@ Accepted purchase and its authoritative progress.
 | delivery | DeliveryChoice | yes | Accepted delivery choice. |  |
 | progress | Progress | yes | Authoritative progress. |  |
 | timeline | list of OrderTimelineStep | yes | The customer-facing timeline, composed from the owners' recorded facts (DEC-203). |  |
+| courier_step | CourierStep or null | yes | The courier's latest step for the original parcel, null before a courier accepts it (DEC-227). |  |
 | association_version | integer | yes | Authorization version. It changes when the order is linked to an account. |  |
+| estimated_delivery | EstimatedDelivery or null | yes | Estimated delivery, null when the order is unpaid, delivered, cancelled or closed (DEC-228). |  |
 
 ### OrderSummary
 
@@ -1277,7 +1307,8 @@ Order in a list.
 | status | one of awaiting_payment, accepted, closed_after_decline, admission_expired, fulfillment_blocked, cancelled | yes | Order status. |  |
 | placed_at | Timestamp | yes | When accepted. |  |
 | total_cents | NonNegativeCents | yes | Accepted total. |  |
-| current_step | one of order_accepted, payment_confirmed, packing, handed_over, delivered, received, cancelled, closed | yes | The step the order is at now. |  |
+| current_step | one of order_accepted, payment_confirmed, packing, handed_over, out_for_delivery, delivered, received, cancelled, closed | yes | The step the order is at now. |  |
+| estimated_delivery | EstimatedDelivery or null | yes | Estimated delivery, null when the order is unpaid, delivered, cancelled or closed (DEC-228). |  |
 
 ### OrderPage
 
@@ -1563,6 +1594,52 @@ A page of orders found by staff.
 | items | list of OrderSearchResult | yes | Matching orders, newest first. |  |
 | next_cursor | string | yes | Cursor for the next page, empty at the end. |  |
 
+### CustomerSummary
+
+One customer with totals, also before a first order (DEC-235, DEC-237).
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| customer_id | Identifier | yes | Customer identifier. |  |
+| name | string | yes | Name on the newest order, or the sign-up name before a first order. |  |
+| email | string | yes | Email on the newest order, or the sign-up email before a first order. Whole for an administrator, masked for operations (DEC-236). |  |
+| paid_orders | integer | yes | Number of paid orders. |  |
+| spent_cents | NonNegativeCents | yes | Sum of the totals of paid orders, before refunds. |  |
+| refunded_cents | NonNegativeCents | yes | Sum refunded on those orders. |  |
+| last_order_at | Timestamp or null | yes | When the newest order was placed, null before a first order. |  |
+
+### CustomerPage
+
+A page of customers.
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| items | list of CustomerSummary | yes | Customers, newest order first, then people without an order. |  |
+| next_cursor | string | yes | Cursor for the next page, empty at the end. |  |
+
+### CustomerOrder
+
+One order on the page of a customer.
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| order_id | Identifier | yes | Order identifier. |  |
+| order_reference | OrderReference | yes | Customer-facing reference. |  |
+| status | one of awaiting_payment, accepted, closed_after_decline, admission_expired, fulfillment_blocked, cancelled | yes | Order status. |  |
+| placed_at | Timestamp | yes | When placed. |  |
+| total_cents | NonNegativeCents | yes | Order total. |  |
+| refunded_cents | NonNegativeCents | yes | Refunded on this order. |  |
+
+### CustomerDetails
+
+One customer with totals and orders. Cases and delivery problems are read from their own services (DEC-235).
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| summary | CustomerSummary | yes | The customer and the totals. |  |
+| first_order_at | Timestamp or null | yes | When the first order was placed, null before a first order. |  |
+| orders | list of CustomerOrder | yes | Every order, newest first. |  |
+
 ### OrderActivitySummary
 
 Counts of the orders accepted in the window, with their current state at the time shown (DEC-211). The window is today (the current UTC calendar day) or the last seven UTC days, counted from when each order was accepted.
@@ -1583,9 +1660,28 @@ One step of the customer-facing order timeline. A step is shown as done only whe
 
 | Field | Type | Required | Description | UBL reference |
 | --- | --- | --- | --- | --- |
-| step | one of order_accepted, payment_confirmed, packing, handed_over, delivered, received, cancelled, closed | yes | The step. |  |
-| state | one of done, current, held, pending, not_applicable | yes | Where the order is with this step. Payment confirmed is not applicable for a zero total, and later steps are not applicable once an order is cancelled or closed. Held means the step is current but paused, for example during a protected cancellation or a blocked fulfillment. |  |
+| step | one of order_accepted, payment_confirmed, packing, handed_over, out_for_delivery, delivered, received, cancelled, closed | yes | The step. |  |
+| state | one of done, current, held, pending, not_applicable | yes | Where the order is with this step. Payment confirmed is not applicable for a zero total, and later steps are not applicable once an order is cancelled or closed. Held means the step is current but paused, for example during a protected cancellation or a blocked fulfillment. Out for delivery is not applicable when the parcel was delivered without that record (DEC-228). |  |
 | recorded_at | Timestamp or null | yes | When the owner recorded the step, null until then. |  |
+
+### CourierStep
+
+The courier's latest recorded step for the original parcel, in the demonstration (DEC-227). Delivery is a timeline step, not a courier step.
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| step | one of accepted, out_for_delivery, attempt_failed, returned | yes | The step. |  |
+| reason | string or null | yes | Why an attempt failed, null otherwise. |  |
+| recorded_at | Timestamp | yes | When the courier recorded the step. |  |
+
+### EstimatedDelivery
+
+Estimated delivery range in business days, never a guarantee (DEC-228).
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| earliest | string | yes | Earliest expected day. |  |
+| latest | string | yes | Latest expected day. |  |
 
 ### ReceiptConfirmation
 
@@ -1794,6 +1890,102 @@ Result of a visit-scope operation.
 | records | integer | yes | Records created or retired. |  |
 | outcome | Outcome | yes | Outcome class. |  |
 
+### PaymentProviderChoice
+
+The payment provider for new payments, what can be chosen, and the history (DEC-232).
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| active | string | yes | Provider that takes new payments. |  |
+| providers | list of PaymentProviderOption | yes | Providers that are connected. |  |
+| changes | list of PaymentProviderChange | yes | Newest changes first. |  |
+
+### PaymentProviderOption
+
+A connected payment provider.
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| name | string | yes | Name of the payment provider. |  |
+| ready | boolean | yes | Whether it is set up and can be chosen. |  |
+
+### PaymentProviderChange
+
+One change of the payment provider for new payments.
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| provider | string | yes | Provider chosen. |  |
+| previous_provider | string | yes | Provider used before. |  |
+| reason | string | yes | Reason the administrator gave. |  |
+| changed_by | string | yes | Display name of the administrator. |  |
+| changed_at | Timestamp | yes | When it was changed. |  |
+
+### PaymentProviderChangeRequest
+
+Choose the payment provider for new payments (DEC-232).
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| provider | string | yes | Provider to use, one that is set up. |  |
+| reason | string | yes | Why it is changed. |  |
+
+### ProviderMessage
+
+One message exchanged with a payment provider or delivery company, limited to listed safe fields (DEC-233).
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| message_id | Identifier | yes | Message identifier. |  |
+| order_reference | string or null | yes | Order the message is about, null when it names no single order. |  |
+| provider | string | yes | Company the message was exchanged with. |  |
+| direction | one of sent, received | yes | Whether the message was sent to the company or received from it. |  |
+| purpose | string | yes | What the message is for, in plain words. |  |
+| method | string | yes | Request method. |  |
+| address | string | yes | Address of the call without its query. A buyer sees only the company's host for payment messages (DEC-197). |  |
+| result_code | integer or null | yes | Status code of the answer, null when no answer came. |  |
+| request | string or null | yes | Listed fields of the request, laid out for reading. Null when none may be shown. |  |
+| answer | string or null | yes | Listed fields of the answer, laid out for reading. Null when none may be shown. |  |
+| company_request_number | string or null | yes | The company's own number for the call. Null when it sent none, and always in a buyer's view of payment messages (DEC-197). |  |
+| duration_ms | integer | yes | Time until the answer, in milliseconds. |  |
+| occurred_at | Timestamp | yes | When the message was first exchanged. |  |
+| times | integer | yes | How often the same question had the same answer. |  |
+| last_occurred_at | Timestamp | yes | When it was last exchanged. |  |
+
+### ProviderMessagePage
+
+A page of provider messages.
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| items | list of ProviderMessage | yes | Messages. |  |
+| next_cursor | string | yes | Cursor for the next page, empty at the end. |  |
+
+### OrderPaymentProvidersRequest
+
+The paid items to look up (DEC-234).
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| payment_for | list of Identifier | yes | Identifiers of orders, or of exchanges with their own payment. |  |
+
+### OrderPaymentProvider
+
+The payment provider of one paid order or exchange (DEC-234).
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| payment_for | Identifier | yes | Identifier of the order or exchange that was paid. |  |
+| provider | string | yes | Name of the payment provider. |  |
+
+### OrderPaymentProviders
+
+Payment providers by order (DEC-234).
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| items | list of OrderPaymentProvider | yes | One entry for each paid order or exchange. The others are left out. |  |
+
 ## SVC-008 Shipping and fulfillment
 
 ### QuoteRequest
@@ -1816,6 +2008,8 @@ One delivery choice.
 | rate_cents | NonNegativeCents | yes | Customer-paid delivery charge before tax. | cac:AllowanceCharge/cbc:Amount |
 | source | one of test, simulated | yes | Where the quote or shipment came from. A simulator is always labeled and never claims real postage. |  |
 | valid_until | Timestamp | yes | End of validity: ten minutes after issue, or the source's own earlier expiry (BR-071). |  |
+| business_days_min | integer | yes | Fewest business days quoted from handover to delivery (DEC-228). |  |
+| business_days_max | integer | yes | Most business days quoted from handover to delivery (DEC-228). |  |
 
 ### DeliveryQuotes
 
@@ -2075,6 +2269,92 @@ Result of a visit-scope operation.
 | records | integer | yes | Records created or retired. |  |
 | outcome | Outcome | yes | Outcome class. |  |
 
+### CourierParcel
+
+A parcel handed to the courier's delivery company (DEC-227).
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| shipment_id | Identifier | yes | Shipment identifier. |  |
+| order_reference | OrderReference | yes | Customer-facing order reference. |  |
+| delivery_address | Address | yes | Recipient and accepted delivery address. |  |
+| service | string | yes | Delivery service the customer chose. |  |
+| tracking_label | string | yes | Test or simulated tracking label. |  |
+| units | list of UnitSelection | yes | Units in the parcel. |  |
+| step | one of awaiting_acceptance, accepted, out_for_delivery, attempt_failed, returned, delivered | yes | Where the parcel is with the courier. Awaiting acceptance means handed over and not yet accepted. |  |
+| failed_reason | string or null | yes | Reason of the latest failed attempt, null when there is none. |  |
+| handed_over_at | Timestamp or null | yes | Latest carrier handover, null after a return to the warehouse. |  |
+| delivered_at | Timestamp or null | yes | Recorded delivery. |  |
+| revision | Revision | yes | Shipment revision. |  |
+
+### CourierParcels
+
+A page of the courier's parcels, open ones first.
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| delivery_company | string | yes | Delivery company the courier works for. |  |
+| items | list of CourierParcel | yes | Parcels. |  |
+| next_cursor | string | yes | Cursor for the next page, empty at the end. |  |
+
+### DeliveryCompanyCount
+
+Parcels one delivery company received in the period (DEC-239).
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| delivery_company | string | yes | Name of the delivery company. |  |
+| parcels | integer | yes | Parcels handed over in the period. |  |
+| delivered | integer | yes | How many of those are delivered. |  |
+
+### DeliveryCompanyCounts
+
+Parcels by delivery company, most first.
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| items | list of DeliveryCompanyCount | yes | One entry for each company with parcels in the period. |  |
+
+### FailedAttemptRequest
+
+A delivery attempt that failed.
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| reason | string | yes | Why the parcel could not be delivered. The customer sees it. |  |
+| return_to_warehouse | boolean | yes | True returns the parcel to the warehouse for a new handover. False keeps it with the courier for another try. |  |
+
+### ProviderMessage
+
+One message exchanged with a payment provider or delivery company, limited to listed safe fields (DEC-233).
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| message_id | Identifier | yes | Message identifier. |  |
+| order_reference | string or null | yes | Order the message is about, null when it names no single order. |  |
+| provider | string | yes | Company the message was exchanged with. |  |
+| direction | one of sent, received | yes | Whether the message was sent to the company or received from it. |  |
+| purpose | string | yes | What the message is for, in plain words. |  |
+| method | string | yes | Request method. |  |
+| address | string | yes | Address of the call without its query. A buyer sees only the company's host for payment messages (DEC-197). |  |
+| result_code | integer or null | yes | Status code of the answer, null when no answer came. |  |
+| request | string or null | yes | Listed fields of the request, laid out for reading. Null when none may be shown. |  |
+| answer | string or null | yes | Listed fields of the answer, laid out for reading. Null when none may be shown. |  |
+| company_request_number | string or null | yes | The company's own number for the call. Null when it sent none, and always in a buyer's view of payment messages (DEC-197). |  |
+| duration_ms | integer | yes | Time until the answer, in milliseconds. |  |
+| occurred_at | Timestamp | yes | When the message was first exchanged. |  |
+| times | integer | yes | How often the same question had the same answer. |  |
+| last_occurred_at | Timestamp | yes | When it was last exchanged. |  |
+
+### ProviderMessagePage
+
+A page of provider messages.
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| items | list of ProviderMessage | yes | Messages. |  |
+| next_cursor | string | yes | Cursor for the next page, empty at the end. |  |
+
 ## SVC-009 After-sales
 
 ### EligibleUnits
@@ -2131,6 +2411,11 @@ A return, exchange or delivery-remedy case. Request, authorization, handover, re
 | units | list of UnitSelection | yes | Units claimed. |  |
 | claim_id | Identifier | yes | Unit claim held in Ordering. |  |
 | handover_deadline_at | Timestamp or null | yes | Authorization plus 14 days, null before authorization. |  |
+| return_method | one of drop_off, pickup or null | yes | How the items come back, null before authorization, after a rejection and for a delivery remedy (DEC-229). |  |
+| pickup_company | string or null | yes | Delivery company that picks the items up, null for a drop-off. It is the company that delivered the order. |  |
+| return_address | string or null | yes | Name and address of the chosen warehouse, copied when it was chosen. Null for a pickup and until staff choose one (DEC-230). |  |
+| drop_off_receipt | string or null | yes | Drop-off receipt number the buyer gave, null until then. It proves nothing until staff record the handover. |  |
+| fault_remedy | one of replacement, refund or null | yes | What a fault report earns, null for other cases and before authorization. A planned replacement becomes a refund if the stock runs out before the inspection passes (DEC-231). |  |
 | quote | ExchangeQuote or null | yes | Current quote, null when none. |  |
 | timeline | list of CaseTimelineStep | yes | The customer-facing case timeline, composed from the facts recorded for the case (DEC-215). |  |
 | inspection_result | one of passed, not_accepted or null | yes | Inspection result once recorded, null before. |  |
@@ -2164,6 +2449,9 @@ Authorize or reject a request. No discretionary exceptions exist (DEC-166).
 | --- | --- | --- | --- | --- |
 | decision | one of authorize, reject | yes | Decision. |  |
 | reason_code | string | yes | Recorded reason. |  |
+| return_method | one of drop_off, pickup | no | How the items come back when authorizing: buyer drop-off, the default, or courier pickup, which is available in the demonstration only (DEC-229). Ignored for a rejection. |  |
+| warehouse_id | Identifier | no | Warehouse the buyer sends the items to. Required when authorizing a drop-off, ignored otherwise (DEC-230). |  |
+| fault_remedy | one of replacement, refund | no | What a confirmed fault earns when authorizing. Required for a fault report and must match the stock: replacement while the units are in stock, refund only when they are not. Ignored otherwise (DEC-231). |  |
 
 ### HandoverRecordRequest
 
@@ -2326,6 +2614,75 @@ Result of a visit-scope operation.
 | state | one of initialized, already_initialized, retired, already_retired | yes | State of this service's records for the visit. |  |
 | records | integer | yes | Records created or retired. |  |
 | outcome | Outcome | yes | Outcome class. |  |
+
+### ReturnDropOffRequest
+
+The buyer's statement that the items were dropped off (DEC-229).
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| receipt_number | string | yes | Number on the drop-off receipt. |  |
+
+### ReturnPickup
+
+A return the courier's delivery company picks up (DEC-229).
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| case_id | Identifier | yes | Case identifier. |  |
+| order_reference | OrderReference | yes | Customer-facing order reference. |  |
+| pickup_address | Address | yes | Buyer and address, taken from the order's accepted delivery address. |  |
+| units | list of UnitSelection | yes | Units to collect. |  |
+| collect_by | Timestamp | yes | Handover deadline of the case. |  |
+| collected_at | Timestamp or null | yes | Recorded collection, null until then. |  |
+| revision | Revision | yes | Case revision. |  |
+
+### ReturnPickupPage
+
+A page of the courier's return pickups. A pickup leaves the list when the warehouse receipt is recorded.
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| delivery_company | string | yes | Delivery company the courier works for. |  |
+| items | list of ReturnPickup | yes | Pickups. |  |
+| next_cursor | string | yes | Cursor for the next page, empty at the end. |  |
+
+### ReturnWarehouseRequest
+
+The warehouse a drop-off goes to (DEC-230).
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| warehouse_id | Identifier | yes | Chosen warehouse. |  |
+
+### WarehouseRequest
+
+Name and address of a return warehouse (DEC-230).
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| name | string | yes | Unique name. |  |
+| address | string | yes | Full address as the buyer sees it. Line breaks are kept. |  |
+
+### Warehouse
+
+A place buyers send returns to. It holds no stock figures (DEC-230).
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| warehouse_id | Identifier | yes | Warehouse identifier. |  |
+| name | string | yes | Unique name. |  |
+| address | string | yes | Full address as the buyer sees it. Line breaks are kept. |  |
+| revision | Revision | yes | Warehouse revision. |  |
+
+### WarehousePage
+
+A page of return warehouses, by name.
+
+| Field | Type | Required | Description | UBL reference |
+| --- | --- | --- | --- | --- |
+| items | list of Warehouse | yes | Warehouses. |  |
+| next_cursor | string | yes | Cursor for the next page, empty at the end. |  |
 
 ## SVC-010 Notifications
 

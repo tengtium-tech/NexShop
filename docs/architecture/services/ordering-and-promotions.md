@@ -7,7 +7,7 @@ Version 0.1 | October 2026 | Status: Drafted; operations and events are Proposed
 | Contexts | BC-007 Ordering, BC-008 Promotions |
 | Code | ORD |
 | Workflows | BW-006, BW-008, BW-002 (linking), BW-003 (promotions); WF-CHK-001 to WF-CHK-004, WF-CAN-001, WF-CAN-002, WF-ACC-005 |
-| Operations | 28 (OP-ORD-001 to OP-ORD-028) |
+| Operations | 30 (OP-ORD-001 to OP-ORD-030) |
 | Events published | 6 (EVT-ORD-001 to EVT-ORD-006) |
 | Domain records | [Checkout and payments](../../domains/checkout-and-payments.md), [Cancellation and refunds](../../domains/cancellation-and-refunds.md) |
 
@@ -45,8 +45,8 @@ It coordinates rather than owns money, stock or shipping evidence. Inventory own
 | OP-ORD-001 | PrepareCheckoutReview | Query | Guest or verified customer | Resolves basket and merge state, scope, current prices, delivery quote, promotion and the accepted-total preview. A change from what was reviewed requires renewed review. Enforces the contiguous-US and DC destination. Account checkout needs verified email The selected delivery choice must still be valid: ten minutes from issue or the source's earlier expiry (DEC-184) | FR-CHK-001 to FR-CHK-003, FR-CHK-015, FR-CHK-019 |
 | OP-ORD-002 | EvaluatePromotionCode | Query | Guest or customer | Checks one code against dates, products, minimum eligible spend and remaining capacity. At most one code per order, no delivery discount | FR-CHK-017, FR-CHK-020, FR-CHK-021, FR-CHK-026 |
 | OP-ORD-003 | ConfirmPurchase | Command | Guest or verified customer | Records one recoverable operation, then admits stock through [OP-INV-002](inventory.md) and any limited promotion use under the same deadline, before payment. A positive total goes to [OP-PAY-001](payments.md); a server-derived zero total skips payment. Commits stock and consumes promotion use once, and records readiness only when every required result is known. A definitive shortage rejects the whole attempt with no charge. Repeats return the same outcome | FR-CHK-004 to FR-CHK-009, FR-CHK-029; PERM-011 |
-| OP-ORD-004 | GetOrder | Query | Order owner, guest with grant, staff | Accepted terms and authoritative progress, combined from owners' facts. Staff see only scoped operational facts. Includes the customer-facing order timeline composed from recorded facts (DEC-203). Only events of the original parcel move the shipping steps; an order closed after a decline or an expired payment window ends on a closed step (DEC-217) | FR-ACC-007; PERM-012, PERM-014 |
-| OP-ORD-005 | ListOrders | Query | Customer | Own account history. Each order carries its current timeline step (DEC-203) | PERM-014 |
+| OP-ORD-004 | GetOrder | Query | Order owner, guest with grant, staff | Accepted terms and authoritative progress, combined from owners' facts. Staff see only scoped operational facts. Includes the customer-facing order timeline composed from recorded facts (DEC-203). Only events of the original parcel move the shipping steps; an order closed after a decline or an expired payment window ends on a closed step (DEC-217). Includes the estimated delivery range while the order is on its way (DEC-228) | FR-ACC-007; PERM-012, PERM-014 |
+| OP-ORD-005 | ListOrders | Query | Customer | Own account history. Each order carries its current timeline step (DEC-203) and estimated delivery range (DEC-228) | PERM-014 |
 | OP-ORD-006 | ReconcilePurchase | Internal | Internal | Resumes incomplete admission, payment, expiry and late recovery from the recorded next step and owners' actual results. Only one current resolution may advance a purchase | FR-CHK-010, FR-CHK-011, FR-CHK-028 |
 | OP-ORD-007 | LookupGuestOrderAssociation | Query | Service (Access) | Confidential lookup of the stored recipient for a guest order. Returns a safe denial that discloses nothing about other purchases | FR-ACC-008 |
 | OP-ORD-008 | ListLinkableGuestOrders | Query | Verified customer | Same-verified-email unlinked orders, offered for explicit selection | FR-ACC-009; PERM-009 |
@@ -68,8 +68,10 @@ It coordinates rather than owns money, stock or shipping evidence. Inventory own
 | OP-ORD-024 | InitiateStaffCancellation | Command | Operations or administrator (DEC-175) | Cancels the affected units of a paid purchase that cannot be fulfilled, for example after a stock discrepancy. Uses the same unit claim, Fulfillment guard and release steps as customer cancellation, then establishes ordinary refund eligibility. Adds no automatic compensation reason | FR-CAN-008; BR-066; PERM-024 |
 | OP-ORD-025 | GetOrderReceipt | Query | Order owner, guest with grant | Available once the purchase has reached readiness (payment verified or no payment required). The accepted terms and component amounts, with committed cancellations and completed refunds listed apart. Labeled a test purchase and not a tax invoice (DEC-209) | FR-CHK-035; PERM-045 |
 | OP-ORD-026 | SearchOrders | Query | Operations, administrator | Finds an order by exactly one of its reference or the exact customer email, within the staff member's scope. Neither or both is refused. The email is masked in results (DEC-210) | FR-CHK-036; PERM-046 |
-| OP-ORD-027 | GetOrderActivitySummary | Query | Administrator | Counts of the orders accepted today (UTC) or in the last seven UTC days, with their current state, and the sum of their accepted totals, for the store overview (DEC-211) | FR-ACC-054; PERM-047 |
+| OP-ORD-027 | GetOrderActivitySummary | Query | Operations, administrator | Counts of the orders accepted in the chosen period (DEC-226), with their current state, and the sum of their accepted totals, for the store overview (DEC-211) | FR-ACC-054; PERM-047 |
 | OP-ORD-028 | ConfirmReceipt | Command | Order owner, guest with grant | Confirms that the order arrived, only after the carrier's delivery is recorded (consumed from Fulfillment). A status step only: it never changes a deadline, eligibility or evidence. A repeat is harmless. Only the original parcel's delivery makes it available | FR-CHK-038; PERM-049 |
+| OP-ORD-029 | ListCustomers | Query | Operations, administrator | Customers with paid totals, newest order first, then people who signed up but never ordered (DEC-237); Access supplies those on a service call. A search takes part of a name or one complete email. The email is masked for operations and whole for administrators (DEC-236) | FR-CHK-043; PERM-057 |
+| OP-ORD-030 | GetCustomer | Query | Operations, administrator | One customer with paid totals and every order, or none yet. Cases and delivery problems come from their own services (DEC-235) | FR-CHK-043; PERM-057 |
 
 Operations used from other services: [OP-BSK-007](basket.md) and OP-BSK-008; [OP-CAT-003](catalog-and-discovery.md); [OP-INV-002](inventory.md) to OP-INV-005; [OP-PAY-001](payments.md), OP-PAY-014 and OP-PAY-015; [OP-FUL-001](fulfillment.md), OP-FUL-002, OP-FUL-009 and OP-FUL-010; [OP-ACC-006](access.md) and OP-ACC-017; [OP-DEM-004](demonstration.md).
 
@@ -86,7 +88,7 @@ Published:
 | EVT-ORD-005 | CancellationCommitted | A cancellation is committed with its new remaining revision. Includes cancellation after failed late recovery | Fulfillment, Inventory, Payments, Notifications |
 | EVT-ORD-006 | OrderLinkedToAccount | A guest order is linked | Access, Notifications |
 
-Consumed: EVT-PAY-001 PaymentVerified, EVT-PAY-002 PaymentDeclined, EVT-INV-001 to EVT-INV-003, EVT-FUL-001 PackingStarted, EVT-FUL-002 ParcelHandedOver, EVT-FUL-003 DeliveryRecorded, EVT-PAY-004 RefundCompleted, EVT-PAY-005 RefundFailed (progress shown on the order), EVT-ACC-001 CustomerEmailVerified, EVT-ACC-003 GuestOrderGrantsRevoked, EVT-AFT-003 CaseResolved, EVT-CAT-002, EVT-DEM-002 VisitRetired.
+Consumed: EVT-PAY-001 PaymentVerified, EVT-PAY-002 PaymentDeclined, EVT-INV-001 to EVT-INV-003, EVT-FUL-001 PackingStarted, EVT-FUL-002 ParcelHandedOver, EVT-FUL-003 DeliveryRecorded, EVT-FUL-006 CourierProgressRecorded (the courier step shown on the order, DEC-227), EVT-PAY-004 RefundCompleted, EVT-PAY-005 RefundFailed (progress shown on the order), EVT-ACC-001 CustomerEmailVerified, EVT-ACC-003 GuestOrderGrantsRevoked, EVT-AFT-003 CaseResolved, EVT-CAT-002, EVT-DEM-002 VisitRetired.
 
 ## 6. Permissions and scope
 
@@ -95,6 +97,8 @@ Guest checkout or verified customer: OP-ORD-001 to 003 (002 also for an ordinary
 Added under DEC-196 (details Proposed): OP-ORD-025 order owner or guest with proof; OP-ORD-026 operations and administrator; OP-ORD-027 administrator.
 
 Added under DEC-203 to DEC-205: OP-ORD-028 order owner or guest with proof, only after delivery is recorded.
+
+Added under DEC-235 and DEC-236: OP-ORD-029 and OP-ORD-030 operations and administrator, with the email masked for operations.
 
 ## 7. Rules enforced here
 
