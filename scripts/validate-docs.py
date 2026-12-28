@@ -7,7 +7,7 @@ Uses only the Python standard library. Run from anywhere:
 
 Exit status is 1 when any structural check fails. Completeness gaps against
 the documentation standard are reported separately and do not fail the run.
-The identifier register is read from docs/project/documentation-standard.md,
+The identifier register is read from docs/01-project/documentation-standard.md,
 so the register and the checks cannot drift apart.
 """
 import argparse
@@ -19,9 +19,9 @@ from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, 'docs')
-STANDARD = os.path.join(DOCS, 'project', 'documentation-standard.md')
-REPORT = os.path.join(DOCS, 'delivery', 'validation-report.md')
-DASHBOARD = os.path.join(DOCS, 'delivery', 'readiness-dashboard.md')
+STANDARD = os.path.join(DOCS, '01-project', 'documentation-standard.md')
+REPORT = os.path.join(DOCS, '13-delivery', 'validation-report.md')
+DASHBOARD = os.path.join(DOCS, '13-delivery', 'readiness-dashboard.md')
 
 # Technology and provider names that must not appear in the shared baseline.
 # Comparison and reference documents are exempt because they discuss other
@@ -33,10 +33,10 @@ NEUTRALITY_TERMS = [
     'SendGrid', 'Mailgun', 'Docker', 'Kubernetes', 'Terraform',
 ]
 NEUTRALITY_EXEMPT = {
-    'architecture/cloud-views.md',
-    'delivery/documentation-audit-and-completion-plan.md',
-    'delivery/validation-report.md',
-    'project/documentation-standard.md',
+    '06-architecture/cloud-views.md',
+    '13-delivery/documentation-audit-and-completion-plan.md',
+    '13-delivery/validation-report.md',
+    '01-project/documentation-standard.md',
 }
 # Families that are fixed catalogs: a range from 001 is expected to end at the last entry.
 CATALOG_FAMILIES = {'BR', 'BW', 'AS', 'LC', 'CAP'}
@@ -378,7 +378,7 @@ def main():
 
     # V08 domain workflows in the verification matrix -----------------------------
     c = new_check('V08', 'Every domain workflow appears in the workflow verification matrix')
-    matrix = os.path.normpath(os.path.join(DOCS, 'traceability', 'workflow-verification-matrix.md'))
+    matrix = os.path.normpath(os.path.join(DOCS, '12-traceability', 'workflow-verification-matrix.md'))
     mtext = text_files.get(matrix, '')
     wf_ids = sorted(refs['WF'])
     for w in wf_ids:
@@ -388,11 +388,11 @@ def main():
 
     # V09 workflow package -----------------------------------------------------------
     c = new_check('V09', 'Each business workflow has a specification, 16 sections, diagram pair and catalog entry')
-    catalog = text_files.get(os.path.normpath(os.path.join(DOCS, 'workflows', 'workflow-catalog.md')), '')
+    catalog = text_files.get(os.path.normpath(os.path.join(DOCS, '04-workflows', 'workflow-catalog.md')), '')
     bws = sorted(defs['BW'])
     for bw in bws:
         n = bw.split('-')[1]
-        spec = os.path.normpath(os.path.join(DOCS, 'workflows', 'journeys', f'bw-{n}.md'))
+        spec = os.path.normpath(os.path.join(DOCS, '04-workflows', 'journeys', f'bw-{n}.md'))
         if spec not in text_files:
             c.problems.append(f'{bw}: journey specification missing')
         else:
@@ -403,7 +403,7 @@ def main():
             if len(cases) < 2:
                 c.problems.append(f'{bw}: fewer than two planned verification cases')
         for ext in ('mmd', 'svg'):
-            if not os.path.exists(os.path.join(DOCS, 'workflows', 'diagrams', f'bw-{n}.{ext}')):
+            if not os.path.exists(os.path.join(DOCS, '04-workflows', 'diagrams', f'bw-{n}.{ext}')):
                 c.problems.append(f'{bw}: diagram .{ext} missing')
         if f'## {bw}' not in catalog:
             c.problems.append(f'{bw}: no section in the workflow catalog')
@@ -525,7 +525,7 @@ def main():
 
     # V19 service specifications -----------------------------------------------------------------------------
     c = new_check('V19', 'Service operation and event counts agree with the services index and are contiguous')
-    idx = text_files.get(os.path.normpath(os.path.join(DOCS, 'architecture', 'services', 'README.md')), '')
+    idx = text_files.get(os.path.normpath(os.path.join(DOCS, '06-architecture', 'services', 'README.md')), '')
     per = defaultdict(lambda: defaultdict(set))
     for prefix in ('OP', 'EVT'):
         for ident in defs.get(prefix, {}):
@@ -563,7 +563,7 @@ def main():
 
     for bw in bws:
         n = bw.split('-')[1]
-        spec = os.path.normpath(os.path.join(DOCS, 'workflows', 'journeys', f'bw-{n}.md'))
+        spec = os.path.normpath(os.path.join(DOCS, '04-workflows', 'journeys', f'bw-{n}.md'))
         st = text_files.get(spec, '')
         hm = re.search(r'^\| Rules \| (.*?) \|\s*$', st, re.M)
         sm = re.search(r'^Rules: (.*?)\. Full definitions', st, re.M)
@@ -812,8 +812,8 @@ def main():
         query_count = len(queries['queries'])
 
     c = new_check('V25', 'Counts stated in the sample-data and search-evaluation documents match the data files')
-    sd = text_files.get(os.path.normpath(os.path.join(DOCS, 'business', 'demonstration-sample-data.md')), '')
-    ev = text_files.get(os.path.normpath(os.path.join(DOCS, 'testing', 'search-evaluation-set.md')), '')
+    sd = text_files.get(os.path.normpath(os.path.join(DOCS, '02-business', 'demonstration-sample-data.md')), '')
+    ev = text_files.get(os.path.normpath(os.path.join(DOCS, '10-testing', 'search-evaluation-set.md')), '')
     m = re.search(r'Counts: (\d+) products, (\d+) variants, (\d+) sample orders, (\d+) cases', sd)
     if not m:
         c.problems.append('business/demonstration-sample-data.md has no "Counts:" line')
@@ -832,7 +832,7 @@ def main():
     # Contracts for the ten services ------------------------------------------------------------------------
     CONTRACTS = {'ACC': 'access', 'DEM': 'demonstration', 'CAT': 'catalog-and-discovery', 'INV': 'inventory', 'BSK': 'basket',
                  'ORD': 'ordering-and-promotions', 'PAY': 'payments', 'FUL': 'fulfillment', 'AFT': 'after-sales', 'NTF': 'notifications'}
-    cdir = os.path.join(DOCS, 'data-and-contracts')
+    cdir = os.path.join(DOCS, '07-data-and-contracts')
     err_defs = set(defs.get('ERR', {}))
     common_doc = jdata.get('common.json')
     envelope = jdata.get('event-envelope.json')
@@ -885,7 +885,7 @@ def main():
     api_cat = text_files.get(os.path.normpath(os.path.join(cdir, 'api-catalog.md')), '')
     total_api = total_internal = 0
     for code, cslug in CONTRACTS.items():
-        spec = text_files.get(os.path.normpath(os.path.join(DOCS, 'architecture', 'services', cslug + '.md')), '')
+        spec = text_files.get(os.path.normpath(os.path.join(DOCS, '06-architecture', 'services', cslug + '.md')), '')
         rows = re.findall(rf'^\| (OP-{code}-\d{{3}}) \| (\w+) \| (Command|Query|Internal|Integration) \|', spec, re.M)
         spec_public = {i: n for i, n, k in rows if k != 'Internal'}
         spec_internal = {i: n for i, n, k in rows if k == 'Internal'}
@@ -933,7 +933,7 @@ def main():
     c = new_check('V29', 'Every event of every service has a schema and an example that validates against the envelope and its payload')
     n_events = 0
     for code, cslug in CONTRACTS.items():
-        spec = text_files.get(os.path.normpath(os.path.join(DOCS, 'architecture', 'services', cslug + '.md')), '')
+        spec = text_files.get(os.path.normpath(os.path.join(DOCS, '06-architecture', 'services', cslug + '.md')), '')
         rows = dict(re.findall(rf'^\| (EVT-{code}-\d{{3}}) \| (\w+) \|', spec, re.M))
         doc = jdata.get('events-' + cslug + '.json')
         if not doc:
@@ -1042,7 +1042,7 @@ def main():
     c.detail = f'{n_tables} tables checked'
 
     c = new_check('V33', 'The owner-decision queue, the contract review findings and the quality profiles have the required shape')
-    odn_text = text_files.get(os.path.normpath(os.path.join(DOCS, 'delivery', 'owner-decisions-needed.md')), '')
+    odn_text = text_files.get(os.path.normpath(os.path.join(DOCS, '13-delivery', 'owner-decisions-needed.md')), '')
     odn_rows = re.findall(r'^\| (ODN-\d{3}) \|(.*)$', odn_text, re.M)
     for oid, rest in odn_rows:
         cells = [x.strip() for x in rest.rstrip().rstrip('|').split('|')]
@@ -1055,7 +1055,7 @@ def main():
             c.problems.append(f'{oid}: recommendation must start with Proposed or Answered')
         if not cells[0] or not cells[3] or not cells[4]:
             c.problems.append(f'{oid}: question, affected documents and blocked work must not be empty')
-    crf_text = text_files.get(os.path.normpath(os.path.join(DOCS, 'delivery', 'contract-review-findings.md')), '')
+    crf_text = text_files.get(os.path.normpath(os.path.join(DOCS, '13-delivery', 'contract-review-findings.md')), '')
     crf_rows = re.findall(r'^\| (CRF-\d{3}) \|(.*)$', crf_text, re.M)
     for fid, rest in crf_rows:
         cells = [x.strip() for x in rest.rstrip().rstrip('|').split('|')]
@@ -1078,7 +1078,7 @@ def main():
     c.detail = f'{len(odn_rows)} owner decisions, {len(crf_rows)} review findings, {sum(len(v) for v in nfr.values())} quality profiles'
 
     c = new_check('V34', 'The operation coverage matrix lists every public operation once and its counts, classes and gaps agree')
-    mx = text_files.get(os.path.normpath(os.path.join(DOCS, 'traceability', 'operation-coverage-matrix.md')), '')
+    mx = text_files.get(os.path.normpath(os.path.join(DOCS, '12-traceability', 'operation-coverage-matrix.md')), '')
     api_ops = {}
     for doc in openapi.values():
         for item in (doc or {}).get('paths', {}).values():
@@ -1127,8 +1127,8 @@ def main():
     c.detail = f'{len(seen)} matrix rows, {len(gap_rows)} gaps'
 
     c = new_check('V35', 'Counts of operations, errors, events, interactions, permissions and screens stated in current documents match the records')
-    historical = {'project/documentation-changelog.md', 'delivery/contract-review-findings.md', 'delivery/owner-decisions-needed.md',
-                  'delivery/decision-application-plans.md', 'delivery/documentation-audit-and-completion-plan.md', 'delivery/validation-report.md'}
+    historical = {'01-project/documentation-changelog.md', '13-delivery/contract-review-findings.md', '13-delivery/owner-decisions-needed.md',
+                  '13-delivery/decision-application-plans.md', '13-delivery/documentation-audit-and-completion-plan.md', '13-delivery/validation-report.md'}
     stated = [(re.compile(r'\b(\d{1,3}) (?:public|contract) operations\b'), total_api, 'public operations'),
               (re.compile(r'\b(\d{1,3}) internal operations\b'), total_internal, 'internal operations'),
               (re.compile(r'\b(\d{1,3}) (?:error codes|shared and service error codes|errors)\b'), len(cat_status), 'errors'),
@@ -1173,7 +1173,7 @@ def main():
 
     # Gaps ---------------------------------------------------------------------------------------------------
     g = Gap('G01', 'Business rules not cited by any acceptance scenario')
-    acc = text_files.get(os.path.normpath(os.path.join(DOCS, 'testing', 'acceptance-scenarios.md')), '')
+    acc = text_files.get(os.path.normpath(os.path.join(DOCS, '10-testing', 'acceptance-scenarios.md')), '')
     cited = set(re.findall(r'BR-\d{3}', acc))
     for rid in sorted(defs['BR']):
         if rid not in cited:
@@ -1190,7 +1190,7 @@ def main():
     g = Gap('G03', 'Business workflows with fewer than three planned verification cases')
     for bw in bws:
         n = bw.split('-')[1]
-        spec = os.path.normpath(os.path.join(DOCS, 'workflows', 'journeys', f'bw-{n}.md'))
+        spec = os.path.normpath(os.path.join(DOCS, '04-workflows', 'journeys', f'bw-{n}.md'))
         cases = set(re.findall(rf'VC-BW-{n}-\d{{2}}', text_files.get(spec, '')))
         if 0 < len(cases) < 3:
             g.items.append(f'{bw} ({len(cases)})')
@@ -1198,11 +1198,11 @@ def main():
 
     g = Gap('G04', 'Layers named in the standard with no document yet')
     for label, path in [
-        ('Machine-readable contracts', 'data-and-contracts/openapi'),
-        ('Data dictionary', 'data-and-contracts/data-dictionary.md'),
-        ('Quality requirements', 'operations/quality-requirements.md'),
-        ('Threat model', 'security/threat-model.md'),
-        ('Test strategy', 'testing/test-strategy.md'),
+        ('Machine-readable contracts', '07-data-and-contracts/openapi'),
+        ('Data dictionary', '07-data-and-contracts/data-dictionary.md'),
+        ('Quality requirements', '11-operations/quality-requirements.md'),
+        ('Threat model', '09-security/threat-model.md'),
+        ('Test strategy', '10-testing/test-strategy.md'),
     ]:
         if not os.path.exists(os.path.join(DOCS, path)):
             g.items.append(f'{label} ({path})')
@@ -1252,7 +1252,7 @@ def write_report(checks, gaps, counts, status):
         f'Version 0.1 | {month} | Status: generated by `scripts/validate-docs.py`; overall result **{status}**.', '',
         'This report is rewritten each time the script runs with `--write-report`. Do not edit it by hand. '
         'It checks the structure of the documents. It does not show that any rule is right, any design is '
-        'reviewed, or any software works. See the [documentation standard](../project/documentation-standard.md).', '',
+        'reviewed, or any software works. See the [documentation standard](../01-project/documentation-standard.md).', '',
         '## Structural checks', '',
         '| ID | Check | Result | Detail |', '| --- | --- | --- | --- |',
     ]
