@@ -105,7 +105,7 @@ When a request passes the authoritative normal packing cutoff/required staff-dec
 
 Reconcile the existing payment operation without initiating another charge. Then finalize eligible cancellation and the required financial route from known facts: unpaid value does not create a monetary refund, verified paid ordinary cancellation follows preparation/different-administrator approval, and unknown/conflicting value remains unresolved rather than guessed. Keep protected request, final cancellation, allocation cleanup and refund completion as separate progress meanings.
 
-The protected request cannot race with packing or dispatch; the [Fulfillment change guard](../architecture/fulfillment-and-cancellation-collaboration.md#cancellation-versus-packing-protocol) preserves this boundary. Refresh/retry does not create another request or extend payment-stock deadlines. Owner-confirmed expiry/cleanup still follows current allocation state.
+The protected request cannot race with packing or dispatch; the [Fulfillment change guard](../architecture/fulfillment-and-cancellation-collaboration.md#cancellation) preserves this boundary. Refresh/retry does not create another request or extend payment-stock deadlines. Owner-confirmed expiry/cleanup still follows current allocation state.
 
 A later verified payment must honor the protected cancellation intent rather than automatically reacquire goods and fulfill through late-payment recovery. An ordinary cancellation does not become a technical-compensation exception merely because evidence arrived late. Confirm eligible paid value and route the established ordinary refund workflow; prior/pending refunds still limit the amount.
 

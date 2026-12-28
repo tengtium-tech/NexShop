@@ -35,19 +35,19 @@ The authoritative behavior remains in each linked BW specification. Architecture
 
 | Business journey | Primary architecture coverage | Participating owner responsibilities |
 | --- | --- | --- |
-| [BW-001](../workflows/journeys/bw-001.md) | [Access/demo](access-and-demonstration-collaboration.md#visit-startup-persona-scope-and-retirement) | Demonstration, Access and every initialized sample-data owner. |
-| [BW-002](../workflows/journeys/bw-002.md) | [Proof/linking](access-and-demonstration-collaboration.md#normal-accounts-guest-proof-and-linking) | Access proof and Ordering current ownership/revocation. |
-| [BW-003](../workflows/journeys/bw-003.md) | [Staff](access-and-demonstration-collaboration.md#normal-staff-and-recovery-boundaries) and [management](catalog-basket-and-management-collaboration.md#management-action-protocol) | Access, Catalog, Inventory, Ordering/promotions and Payments according to action authority. |
-| [BW-004](../workflows/journeys/bw-004.md) | [Search/catalog](catalog-basket-and-management-collaboration.md#search-and-catalog-reads) | Catalog/discovery and sourced Inventory availability. |
-| [BW-005](../workflows/journeys/bw-005.md) | [Basket merge](catalog-basket-and-management-collaboration.md#basket-edits-and-sign-in-merge) | Basket, Access and current catalog/availability facts. |
+| [BW-001](../workflows/journeys/bw-001.md) | [Access/demo](access-and-demonstration-collaboration.md#sample-data) | Demonstration, Access and every initialized sample-data owner. |
+| [BW-002](../workflows/journeys/bw-002.md) | [Proof/linking](access-and-demonstration-collaboration.md#customer-sign-in) | Access proof and Ordering current ownership/revocation. |
+| [BW-003](../workflows/journeys/bw-003.md) | [Staff](access-and-demonstration-collaboration.md#staff-and-couriers) and [management](catalog-basket-and-management-collaboration.md#stock-management) | Access, Catalog, Inventory, Ordering/promotions and Payments according to action authority. |
+| [BW-004](../workflows/journeys/bw-004.md) | [Search/catalog](catalog-basket-and-management-collaboration.md#products-and-search) | Catalog/discovery and sourced Inventory availability. |
+| [BW-005](../workflows/journeys/bw-005.md) | [Basket merge](catalog-basket-and-management-collaboration.md#basket) | Basket, Access and current catalog/availability facts. |
 | [BW-006](../workflows/journeys/bw-006.md) | [Checkout/payment](checkout-and-payment-collaboration.md) | Ordering/promotions, Inventory, Payments and the accepted quote/basket/identity owners. |
-| [BW-007](../workflows/journeys/bw-007.md) | [Packing/dispatch](fulfillment-and-cancellation-collaboration.md#packing-and-dispatch-sequence) | Fulfillment, Ordering, Inventory and test integration. |
-| [BW-008](../workflows/journeys/bw-008.md) | [Cancellation guard](fulfillment-and-cancellation-collaboration.md#cancellation-versus-packing-protocol) | Ordering claims, Fulfillment phase guard, Inventory cleanup and Payments ordinary refund. |
-| [BW-009](../workflows/journeys/bw-009.md) | [Return/inspection](returns-exchanges-and-delivery-collaboration.md#return-authorization-receipt-and-separate-resale) | After-sales, Ordering, Fulfillment, separate Inventory resale adjustment and Payments. |
-| [BW-010](../workflows/journeys/bw-010.md) | [Exchange](returns-exchanges-and-delivery-collaboration.md#exchange-admission-settlement-and-dispatch) | After-sales, Ordering, Catalog, Inventory, Payments and Fulfillment. |
-| [BW-011](../workflows/journeys/bw-011.md) | [Delivery finding/remedy](returns-exchanges-and-delivery-collaboration.md#delivery-finding-and-store-funded-remedy) | Fulfillment finding, After-sales remedy, Ordering entitlement, Inventory and Payments. |
-| [BW-012](../workflows/journeys/bw-012.md) | [Ordinary refund](refund-and-notification-collaboration.md#ordinary-refund-authority-and-execution) | Eligibility owner and Payments proposal/approval/capacity/execution. |
-| [BW-013](../workflows/journeys/bw-013.md) | [Milestones](refund-and-notification-collaboration.md#customer-milestone-delivery) | Business fact owner, Notifications and authorized recipient/preference sources. |
+| [BW-007](../workflows/journeys/bw-007.md) | [Packing/dispatch](fulfillment-and-cancellation-collaboration.md#parcel-steps) | Fulfillment, Ordering, Inventory and test integration. |
+| [BW-008](../workflows/journeys/bw-008.md) | [Cancellation guard](fulfillment-and-cancellation-collaboration.md#cancellation) | Ordering claims, Fulfillment phase guard, Inventory cleanup and Payments ordinary refund. |
+| [BW-009](../workflows/journeys/bw-009.md) | [Return/inspection](returns-exchanges-and-delivery-collaboration.md#sending-an-item-back) | After-sales, Ordering, Fulfillment, separate Inventory resale adjustment and Payments. |
+| [BW-010](../workflows/journeys/bw-010.md) | [Exchange](returns-exchanges-and-delivery-collaboration.md#exchanges) | After-sales, Ordering, Catalog, Inventory, Payments and Fulfillment. |
+| [BW-011](../workflows/journeys/bw-011.md) | [Delivery finding/remedy](returns-exchanges-and-delivery-collaboration.md#delivery-problems) | Fulfillment finding, After-sales remedy, Ordering entitlement, Inventory and Payments. |
+| [BW-012](../workflows/journeys/bw-012.md) | [Ordinary refund](refund-and-notification-collaboration.md#refund-approval) | Eligibility owner and Payments proposal/approval/capacity/execution. |
+| [BW-013](../workflows/journeys/bw-013.md) | [Milestones](refund-and-notification-collaboration.md#emails-to-customers) | Business fact owner, Notifications and authorized recipient/preference sources. |
 
 All ten SVC owners and twelve BC contexts retain the adopted responsibilities. The diagrams are logical views, not a selection of additional business services for every intermediary, worker, recipient authority or read model.
 

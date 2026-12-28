@@ -1,55 +1,64 @@
-# Catalog, basket and management collaboration
+# Products, stock and the basket
 
-Version 0.1 | October 2026 | Status: shared collaboration draft for BW-003/004/005; management policies, dictionary and executable verification pending.
+Version 1.0 | December 2026 | Status: first version, as built.
 
-## Search and catalog reads
+*Chapter 5 of [the story](README.md#read-it-as-a-story): the customer finds a product and fills a basket.*
 
-[BW-004](../workflows/journeys/bw-004.md) and [search requirements](../domains/search-and-discovery.md) remain authoritative. SVC-003 owns both catalog and discovery but maintains distinct transactional catalog facts and derived search behavior. Inventory alone owns stock allocation; an availability display is an explicitly sourced read view.
+The customer types "wireless keyboards under $75", picks one and puts it in the basket. It feels like one thing, but two places do the work. Searching and the basket happen **in the customer's browser**. The products and the stock belong to **Ordering**.
 
-For a query, preserve selected filters, interpret supported constraints, surface conflicts with explicit selection taking precedence, and ask for clarification when unresolved. Enforce hard filters for every matching sellable variant. Use its current catalog unit price before tax/delivery/promotions for budget filtering and sorting. Group one qualifying variant per product card and select that variant when opened. Explain matches only from catalog facts and satisfied filters.
+![In the customer's browser, search gets the product list from Ordering, and the basket sends the chosen products to checkout. In Ordering, checkout asks the stock count if enough is left. An administrator enters new counts on the staff site. Fulfillment reports when a parcel left, which lowers the count.](images/basket.png)
 
-Semantic unavailability selects a labeled keyword fallback with the same hard filters. No matches is a valid result with editable constraints; do not loosen them silently. Projection refresh must be revision-aware, retain variant identity and expose truthful availability/price facts. Checkout revalidates current facts; search does not freeze prices or create holds. Vocabulary, tie/representative-variant rules, pagination and evaluation thresholds remain OPEN-003/008, not unstated ranking defaults.
+## Products and search
 
-## Basket edits and sign-in merge
+The product list is a file that ships with Ordering. It holds names, options, prices and the first stock count. Changing a product or a price means releasing a new file; the staff site cannot do it.
 
-```mermaid
-sequenceDiagram
-    actor Shopper
-    participant A as Access
-    participant B as Basket
-    participant C as Catalog / Inventory read facts
-    Shopper->>A: Sign in
-    A-->>Shopper: Verified identity context for permitted account actions
-    Shopper->>B: Resume the same guest-to-account merge operation
-    B->>B: Resolve guest source and latest account revision
-    B->>B: Add same-variant quantities and conditionally save once
-    alt Account revision changed before save
-        B->>B: Reload latest account state and recalculate same merge
-    else Save outcome recorded
-        B->>B: Retire guest source only after successful saving
-    end
-    B->>C: Obtain current product and availability facts for review
-    C-->>B: Current facts or truthful unavailable state
-    B-->>Shopper: Combined basket with correction or pending-merge feedback
-```
+The browser receives the whole list with live stock, and searches it there. A visitor can type a plain sentence such as "wireless keyboards under $75". The store turns it into filters for category, price, color and features, and matches the words that are left. The visitor can remove each filter, add others and sort the results.
 
-[BW-005](../workflows/journeys/bw-005.md) fixes quantity addition, latest-account recalculation, exactly-once merge effect and recoverable guest retirement. The conditional-save identity binds the specific guest source/version to the target account. A successful merge receipt is recorded with the saved account change. Competing operations cannot consume that guest source twice; a retry after lost acknowledgement resolves the existing receipt before reapplying quantities.
+## Basket
 
-Guest-source edits must participate in the same source/version guard: a changed source is reconciled before finalizing, rather than silently discarding changes or applying an old source twice. Bounded contention/retry exhaustion shows unresolved merge, preserves sources and blocks checkout while permitting signed-in browsing. The exact user resolution for persistently changing sources remains technical/UI contract work under OPEN-013; no automatic replacement/discard policy is added.
+The basket holds only product codes and quantities. It is saved in the browser, which means:
 
-Requested quantity may exceed current availability; preserve it and flag the shortage. Keep a discontinued/unavailable variant as an explained line until removed. Review current prices and availability before checkout; no stock/promotion hold is created. A failed facts lookup cannot invent a valid purchasable line.
+- It is still there after signing in on the same browser.
+- It does not follow the customer to another device.
+- Products that are no longer sold are removed from it.
+- It holds no price and no stock promise. Ordering works out both again at checkout.
 
-## Management action protocol
+## Stock
 
-One staff workspace presents authorized sections but is not an administrative super-service. The relevant owner authenticates normal staff factors or authorized synthetic scope, checks the action permission/current revision, conditionally applies the permitted mutation and records audit plus any projection update intent.
+The basket reserves nothing. The keyboard is held only when the customer presses the order button.
 
-| Accepted capability | Owner and handoff | Unfinished policy boundary |
-| --- | --- | --- |
-| Maintain products/variants and current prices | Catalog changes its facts; Discovery refreshes its model; accepted purchases remain unchanged. | DEC-156 now defines draft/active/archive, reversible restoration and no permanent deletion. Exact fields/forms/assets/history presentation remain GAP-EXP-001/006. |
-| Manage stock and resale adjustments | Inventory records authorized conditional adjustments; existing holds/commitments remain protected. After-sales supplies separate resale evidence. | DEC-157 restricts ordinary receipts/corrections to administrators with reason/audit; commitment-conflicting discrepancies and form detail remain GAP-EXP-001/003. |
-| Manage promotions | Ordering/promotions enforces administrator-only mutation and preserves usage/accepted allocations. Existing holds and consumed uses participate in concurrent rule changes. | DEC-164 fixes edit/active-hold/late-recovery policy; exact time boundaries and concurrent operation contracts remain OPEN-014. |
-| Manage staff invitations/access | Access owns role/invitation/enrollment lifecycle and audit. Demo personas cannot send real invitations. | DEC-158 selects controlled other-staff role/suspension/restoration; bootstrap, owner recovery and exact security rules remain GAP-EXP-002. |
+There is one stock count for each product option. Ordering works out what can be sold each time:
 
-Apply the confirmed administration policies under DEC-156 through DEC-158; missing details do not authorize permanent deletion or additional privileged overrides. Record an unsupported/unsettled action as requiring specification rather than routing around the owner through a shared data store. Audit/projection publication may retry without repeating the original mutation.
+**Can be sold = units on the shelf - units that open orders and replacements still need**
 
-Verify against BW-003/004/005 and their existing TV/VC requirements: conditional writes, guest/account isolation, stale projection versus current admission, filtered fallback, duplicate merge and administrator-only actions. See [model boundaries](domain-model-and-consistency-boundaries.md), [reliability](messaging-reliability-and-recovery.md) and [security](security-and-trust-boundaries.md). This is architecture coverage of the accepted capabilities; it does not close the missing business task/screen rules or execute application tests.
+| Moment | What changes |
+| --- | --- |
+| Checkout starts | The units are held for the order |
+| Payment is declined, or not made within 15 minutes | The units are free again |
+| Units are cancelled before handover | The units are free again |
+| Parcel is handed to the shipper | The units leave the shelf count |
+| Returned item arrives | Nothing by itself. An administrator adds it if it can be sold again |
+
+Two customers cannot buy the same last unit. Ordering checks the stock and saves the order as one step, one checkout at a time.
+
+## Stock management
+
+Only an administrator changes the count:
+
+- **A delivery arrived.** The administrator enters how many units came in.
+- **Someone counted the shelf.** The administrator enters the real number and must give a reason.
+
+Each change is kept with the person, the time, the difference and the new count. If two people change the same count at once, the second one is asked to refresh.
+
+### When a count finds too few units
+
+A count can show fewer units than paid orders need. Units already promised as replacements are set aside first. Then the orders that were paid first keep theirs. Each later order loses the missing units in the way its customer chose in the order settings:
+
+- Send the items that are available and cancel the rest. This is the usual setting.
+- Cancel the whole order.
+
+The customer gets an email, and the refund goes through the normal [refund approval](refund-and-notification-collaboration.md#refund-approval).
+
+Administrators also keep the list of warehouse addresses for returned items. The stock count is not split by warehouse.
+
+**Next, chapter 6:** [the customer orders and pays](checkout-and-payment-collaboration.md).

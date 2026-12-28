@@ -1,48 +1,107 @@
-# Shared architecture
+# Architecture
 
-Version 0.1 | October 2026 | Status: complete first shared architecture draft across all scoped views and thirteen journeys; ownership baseline adopted, new engineering designs awaiting review and execution evidence.
+Version 1.0 | December 2026 | Status: first version, as built.
 
-The package defines technology-neutral system boundaries, service-owned models, collaboration/recovery, trust and operational qualities. DDD, independently deployable microservices and explicit ownership are shared. Clean Architecture, vertical slices, minimal organization and modular internals remain branch/component choices under DEC-152.
+NexShop is an online store for tech accessories. It is made of two websites, one gateway, five services and a message broker. This folder explains what the parts are, what each one owns and how they work together. It follows the [business rules](../business/business-rules.md), which say how the shop must work.
 
-## Start here
+The architecture does not depend on where the store runs. The same code runs on one computer, on any of the large cloud platforms, or on a mix of them. The [cloud views](cloud-views.md) show how it looks on each cloud and on a mix.
 
-Read the [coverage and completion review](architecture-review-and-completion.md) for the all-journey map, design status, verification checklist and remaining dependencies. Architecture writing is complete as a first draft; whole-project specifications, review, prototype inputs, coding and hosting proof are distinct gates.
+## Read it as a story
 
-## Structure and model views
+The pages follow one customer, from the first visit to the money coming back. Read this page first, then the chapters in order.
 
-| Document | Purpose and status |
+| Chapter | The story | Page |
+| --- | --- | --- |
+| | **Meet the store** | |
+| 1 | Who comes to the store, and which outside companies help it | [System context](system-context.md) |
+| 2 | What runs behind the websites, and who asks whom | [Components](system-components-and-deployment-view.md) |
+| 3 | Who is responsible for what | [Service boundaries](bounded-contexts-and-service-boundaries.md) |
+| | **Follow an order** | |
+| 4 | A customer signs in, and so does the team | [Sign-in and sample accounts](access-and-demonstration-collaboration.md) |
+| 5 | The customer finds a product and fills a basket | [Products, stock and basket](catalog-basket-and-management-collaboration.md) |
+| 6 | The customer orders and pays | [Checkout and payment](checkout-and-payment-collaboration.md) |
+| 7 | The parcel is packed and travels, or the customer cancels | [Packing, delivery and cancellation](fulfillment-and-cancellation-collaboration.md) |
+| 8 | Something is wrong, or the customer wants something else | [Returns, exchanges and delivery problems](returns-exchanges-and-delivery-collaboration.md) |
+| 9 | The money goes back, and the customer gets an email | [Refunds and notifications](refund-and-notification-collaboration.md) |
+| | **Behind the scenes** | |
+| 10 | A message gets lost or arrives twice, and nothing breaks | [Messaging and recovery](messaging-reliability-and-recovery.md) |
+| 11 | How the store keeps strangers out | [Security](security-and-trust-boundaries.md) |
+| 12 | How the team notices a problem | [Operations and quality](operations-observability-and-quality.md) |
+| 13 | Where the store can run, and where it runs now | [Cloud views](cloud-views.md) |
+
+Short on time? Read chapters 1, 2, 6 and 13.
+
+## The parts
+
+![Customers use the customer store; staff and couriers use the staff site. Both websites send requests to the gateway, which passes them to five services: Access, Ordering, Payments, Fulfillment and Notifications. Each service has its own database, and the services also ask each other directly. A message broker carries events: Ordering and Fulfillment send and receive them, Payments sends them, and Notifications receives them. Outside NexShop, Access uses a sign-in service, Payments uses payment gateways, Fulfillment uses shippers, and Notifications uses an email service and a text message service. Results come back from the payment gateways and the shippers. All five services share a secret store, logs and a scheduler.](images/parts.png)
+
+Solid lines are direct requests and dashed lines are events. The gray boxes under "Outside NexShop" are other companies. The payment gateways and shippers also call NexShop back with results, such as "payment succeeded" or "parcel delivered". The [system context](system-context.md) explains what each one does, and the [cloud views](cloud-views.md) name them.
+
+| Part | What it does | What it owns |
+| --- | --- | --- |
+| Customer store | Browsing, search, basket, checkout, order tracking, cancellations, returns and exchanges | The basket, kept in the customer's browser |
+| Staff site | Work screens for operations staff, administrators and couriers | Nothing; it shows what the services return |
+| Gateway | Passes each request from the websites to the right service, wakes sleeping services, and can limit how many requests one visitor makes. In some places the website's host passes the requests on instead | Nothing |
+| Access | Customer accounts, staff accounts and sign-in sessions | Accounts, sessions, saved addresses, and which shipper a courier works for. Customer passwords stay with an outside sign-in service |
+| Ordering | Products, stock, orders, cancellations, returns, exchanges and replacements | Products, orders, stock, warehouses, return cases and what the customer gets back |
+| Payments | Test payments, refunds, refund approval and payment disputes | Payments, refunds, refund proposals, disputes and the chosen payment gateway |
+| Fulfillment | Packing, handover, courier steps, delivery tracking and delivery problems | Parcels, tracking, courier progress, delivery investigations and the usual shipper |
+| Notifications | Order emails and alerts to the team | Emails, alerts and each customer's email choice |
+| Message broker | Carries events from one service to the others, and keeps them until the receiver is ready | Nothing; the events are copies of facts that a service owns |
+| Secret store | Keeps settings, keys and passwords outside the code. The gateway and the services read them when they start | The secret settings |
+| Logs | Collect what happened and what went wrong in the gateway and the services | The log records |
+| Scheduler | Wakes the five services once an hour to finish waiting work. It is needed only where services sleep when nobody uses them | Nothing |
+
+## How the parts work together
+
+**Each service owns its data.** There are five services and five databases. No service reads another service's database.
+
+**A question is a direct request.** When a service needs an answer now, it asks the owner. For example, Ordering asks Payments to start a payment, and every service asks Access who is signed in.
+
+**A fact is an event.** When something has happened, the service that owns it announces it, and the others react in their own time.
+
+| Announced by | Events | Received by |
+| --- | --- | --- |
+| Ordering | Order placed, order ready to pack, order closed unpaid, items cancelled, replacement ready | Fulfillment, Notifications |
+| Payments | Payment verified, payment declined, refund completed, refund failed | Ordering, Notifications |
+| Fulfillment | Packing started, parcel handed over, courier step recorded, delivery recorded | Ordering, Notifications |
+
+A receiver uses only the events it needs. Fulfillment, for example, acts on "order ready to pack" and "replacement ready".
+
+## Rules the design keeps
+
+| Rule | How it works |
 | --- | --- |
-| [System context](system-context.md) | People, external systems and the logical NexShop boundary; outside view draft. |
-| [Architecture principles](architecture-principles-and-design-approach.md) | Shared DDD/microservices and branch-owned internal architecture choices. |
-| [Bounded contexts and service boundaries](bounded-contexts-and-service-boundaries.md) | Adopted twelve-context/ten-service grouping, authoritative ownership and coordination under DEC-153 through DEC-155. |
-| [Components and deployment view](system-components-and-deployment-view.md) | Logical frontend/service/process/storage/integration boundaries; no approved provider/resource footprint. |
-| [Domain model and consistency boundaries](domain-model-and-consistency-boundaries.md) | Conceptual record families, local invariants, purchase-unit/financial guards and conditional updates. |
-| [Service specifications](services/README.md) | One specification for each of the ten services: boundary, owned records, operations, events, permissions, enforced rules, recovery and open items. Operations and events are Proposed. |
+| No event is lost | An event is saved together with the change it reports, and sent afterwards. If sending fails, it is sent again |
+| A repeated event has no second effect | Each service records the events it has handled and ignores a repeat |
+| A failed event does not disappear | After several failed tries it is set aside, where staff tools and alerts can see it |
+| Two changes at once cannot overwrite each other | Orders, stock, payments and parcels carry a version; a change based on an old version is refused |
+| Pressing a button twice orders once | The website sends the same operation number again, and the service returns the first result |
+| A missed payment result is found | Payments asks the payment gateway about payments and refunds that are still waiting |
+| One person cannot refund alone | One staff member prepares a refund and a different administrator approves it |
+| Services do not trust a stranger | Online, a service answers only a caller with the gateway key or the service key, or a message with valid proof of its sender |
 
-## Journey collaboration and recovery
+## Inside the services
 
-| Document | Journey coverage |
-| --- | --- |
-| [Access and demonstration](access-and-demonstration-collaboration.md) | BW-001/002 and staff access in BW-003: proofs, linking/revocation, factors, startup and visit retirement. |
-| [Catalog, basket and management](catalog-basket-and-management-collaboration.md) | BW-003/004/005: owner-scoped management, strict-filter search/fallback and recoverable basket merge. |
-| [Checkout and payment](checkout-and-payment-collaboration.md) | BW-006: admission, zero/positive settlement, decline/uncertainty, expiry and narrow late compensation. |
-| [Fulfillment and cancellation](fulfillment-and-cancellation-collaboration.md) | BW-007/008: packing/handover, durable cancellation guard, quantity updates, cleanup and financial handoff. |
-| [Returns, exchanges and delivery remedies](returns-exchanges-and-delivery-collaboration.md) | BW-009/010/011: inspection, separate resale, replacement settlement/expiry, investigation and remedy lineage. |
-| [Refunds and notifications](refund-and-notification-collaboration.md) | BW-012/013: distinct-identity proposal approval, financial capacity, verified execution and recipient-scoped milestones. |
+The style follows the size of the service. Ordering has the most rules, so it is split into layers: business rules, use cases, database and web. The other four are small and are organized by feature.
 
-## Cross-cutting views
+## What can be replaced
 
-| Document | Purpose |
-| --- | --- |
-| [Messaging, reliability and recovery](messaging-reliability-and-recovery.md) | Immediate decisions versus recorded facts, durable intent, duplicate/revision guards, conditional effects and controlled replay. |
-| [Security and trust boundaries](security-and-trust-boundaries.md) | Browser/service/provider trust, action/resource/visit authority, proof secrets, private storage and operational controls. |
-| [Operations, observability and quality](operations-observability-and-quality.md) | Readiness/degradation, cost/capacity targets, diagnostics, restore, deliberate releases and deferred branch proof. |
-| [Coverage and completion review](architecture-review-and-completion.md) | All architectural views, all thirteen journeys, explicit policy/contract/evidence dependencies and review checklist. |
+These parts sit behind one setting each, so the store can run in different places without a code change:
 
-All new engineering views are design drafts, not implicit acceptance of business exceptions or selected technologies. Logical arrows are not network/provisioning evidence. Internal modules/workers/read views do not add business services automatically.
+- the database product
+- the message broker that carries events
+- the payment gateway
+- the shipper
+- where settings and secrets are kept
+- whether background work runs all the time or only while a service is awake
 
-## After this architecture draft
+## Not in the first version
 
-Review these canonical designs, then complete the shared dictionary/UBL mappings, concrete API/event/error/version/security contracts and the existing business/screen gaps. Put internal component patterns, resources, runbooks and measured evidence on implementation branches. No new architecture overview is required merely to continue; update the affected view from review/prototype findings.
+These are the main ones. The [business rules](../business/business-rules.md) mark every rule that is not included.
 
-Source behavior remains in the [business-area catalog](../domains/domain-catalog.md), [journeys](../workflows/journeys/README.md), [permission matrix](../security/role-permission-matrix.md) and [decision register](../project/decisions-and-open-questions.md). Follow the [documentation standard](../project/documentation-structure.md). Strict $0/no-card hosting proof remains deferred and unverified.
+- Checkout without an account; customers sign in to order
+- Promotions and discount codes
+- A private copy of the sample data for each visitor; everyone shares it, and an administrator can reset it
+- Pages to change products, prices or staff accounts
+- A staff action to send a set-aside event again

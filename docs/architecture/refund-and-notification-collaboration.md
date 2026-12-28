@@ -1,80 +1,65 @@
-# Refund and notification collaboration
+# Refunds and notifications
 
-Version 0.1 | October 2026 | Status: shared collaboration/recovery draft for BW-012/013; amount/recipient policy details and provider verification remain pending.
+Version 1.0 | December 2026 | Status: first version, as built.
 
-## Ordinary refund authority and execution
+*Chapter 9 of [the story](README.md#read-it-as-a-story): the money goes back, and the customer gets an email.*
 
-[BW-012](../workflows/journeys/bw-012.md), [cancellation/refund requirements](../domains/cancellation-and-refunds.md) and the [permission matrix](../security/role-permission-matrix.md) are authoritative. Ordering or After-sales supplies the recorded eligible reason, affected purchase/case components and prior remedy lineage. Payments owns proposal revision, preparer/approver, remaining financial capacity, execution intent and actual financial outcome.
+The customer sent the keyboard back, and it passed inspection. Now the store owes them money. This is the step where a mistake costs the most, so no single person can do it alone.
 
-```mermaid
-sequenceDiagram
-    actor Preparer
-    actor OtherAdmin as Different administrator
-    participant E as Eligibility owner
-    participant P as Payments
-    participant T as Payment test environment
-    participant N as Notifications
-    Preparer->>E: Establish eligible purchase or case reason and components
-    E-->>P: Authoritative terms and current eligibility reference
-    Preparer->>P: Prepare ordinary refund proposal
-    P->>P: Bind current proposal revision and financial capacity
-    OtherAdmin->>P: Approve this exact proposal revision
-    P->>P: Recheck role, different identity, eligibility and remaining value
-    P->>P: Record authorized execution and outgoing intent
-    P->>T: Resolve or submit same bound original-method test refund
-    T-->>P: Verified outcome or unresolved evidence
-    P->>P: Record actual result and retain unresolved work
-    P-->>E: Actual refund progress for authoritative purchase or case
-    P-->>N: Recorded completion or failure milestone when known
-```
+**Ordering** knows what is owed. **Payments** owns the refund. **Notifications** owns the emails and alerts.
 
-Operations or an administrator can prepare; only a different administrator can authorize an ordinary proposal. Demo role switching cannot erase the original preparer identity. Approval binds the current material terms/revision; a changed amount/reason requires approval of the current proposal. Recheck live action/resource/visit scope and eligible value at execution admission. Policy for revocation after already admitted execution remains an explicit staff/security contract input, not a new cancellation authority.
+## Refund approval
 
-Payments serializes refundable-capacity claims across approved, executing, unresolved and completed operations. Known completed value and unresolved potential effects prevent another request from spending the same refundable amount. A definitively failed/never-executed claim can release capacity only from verified evidence; a timeout cannot prove release. Unit/component rounding follows DEC-159/160/162/163; pending-adjustment execution lineage remains OPEN-004/005/006/014.
+![1: a staff member prepares the refund in Payments. 2: Payments asks Ordering how much is owed. 3: a different administrator approves. 4: Payments sends the refund to the payment gateway, and the money goes back to the customer. 5: Payments sends a refunded event to the message broker. 6: the broker brings it to Ordering and Notifications. 7: Notifications writes an email, and the email service sends it to the customer.](images/refund.png)
 
-Return funds through the original test payment only, without store credit or a fabricated zero-value provider transaction. Keep requested, authorized, submitted, unresolved, failed and completed meanings distinct. Retry/replay resolves the same logical refund, never a second operation merely because the response was lost. A completed refund does not itself cancel quantities, restock, dispatch or close another owner's case.
+Payments asks Ordering twice: once when the refund is prepared, and again when it is approved. If the item was replaced in the meantime, nothing is owed any more and the approval is refused.
 
-## Qualified system compensation
+| What is owed for | Amount |
+| --- | --- |
+| Cancelled units | Items and tax, plus delivery when nothing is left to send |
+| Return, or a fault without a replacement | Items and tax |
+| Exchange for a cheaper option | The difference |
+| Confirmed delivery problem | Items and tax, plus delivery when the whole parcel is missing |
 
-The already accepted exceptions are checkout late success with failed exact stock/original promotion recovery, and eligible late exchange extra payment whose exact replacement cannot be recovered. [Checkout collaboration](checkout-and-payment-collaboration.md) and [exchange collaboration](returns-exchanges-and-delivery-collaboration.md) define their different financial scopes.
+- The amount always comes from Ordering. Nobody types it in.
+- Only an administrator can approve, and never a refund they prepared themselves. The service checks this, not only the screen.
+- A refusal needs a reason, and it is final in this version.
+- Everything refunded for a payment can never be more than what was paid.
 
-Payments independently validates verified captured funds, reason/owner evidence, blocked conflicting fulfillment, prior resolution and remaining unrefunded value. Staff input saying “technical failure” is insufficient. Original exchange-item credit is not part of automatic extra-payment compensation. Ambiguous or new failure categories require review and an explicit policy; ordinary customer cancellations/returns do not inherit this exception. Consumed paid promotion use remains consumed after compensation.
+## When the answer is not clear
 
-## Customer milestone delivery
+Payments sets the amount aside before it calls the payment gateway. If no clear answer comes back, the refund stays waiting, and Payments sends it again under the same number. It never makes a second refund. Where the services sleep when idle, this happens the next time Payments wakes.
 
-```mermaid
-sequenceDiagram
-    participant O as Authoritative business owner
-    participant D as Owner publication worker
-    participant N as Notifications
-    participant R as Recipient and preference authority
-    participant C as Normal email or private sample inbox
-    O->>O: Record business outcome and publication intent locally
-    D-->>N: Deliver recorded milestone with scope and revision
-    N->>N: Validate provenance and deduplicate notification intent
-    N->>R: Resolve permitted recipient, ownership and applicable preference
-    R-->>N: Authorized current delivery context or unresolved result
-    N->>N: Record channel decision without changing commerce outcome
-    N->>C: Deliver permitted factual update
-    C-->>N: Actual channel outcome or uncertainty
-    N->>N: Record delivery progress and reconcile retries
-```
+A failed refund gives the amount back, so the total stays right. If the payment gateway first reports a refund as completed and later as failed, the order's refunded total is corrected too.
 
-Sources are [BW-013](../workflows/journeys/bw-013.md) and [notification requirements](../domains/customer-notifications.md). The recipient authority may be Notifications' preference records plus authorized Access/Ordering/case associations; it is a logical role in this diagram, not an extra service. Normal verification/recovery delivery is a confidential purpose-bound Access request, separate from public commerce facts.
+## Disputes
 
-| Milestone family | Authoritative source | Meaning the message may claim |
-| --- | --- | --- |
-| Purchase acceptance / cancellation | Ordering | The recorded accepted terms or committed cancellation; no inferred refund completion. |
-| Verified payment / refund outcome | Payments | Actual verified financial result; approval/request is not completed money movement. |
-| Dispatch / delivery | Fulfillment | Recorded handover or delivery evidence; a label is not dispatch. |
-| Return / exchange decision | After-sales | Recorded authorization, inspection or resolution decision, distinguishing separate stock/financial/shipment progress. |
+A customer can ask their bank to take a payment back. When the payment gateway reports this, Payments records it and shows it to administrators with the order. The answer to the bank is given on the site of the payment gateway. In this version, one of the payment gateways reports disputes to NexShop.
 
-Commerce emails start enabled and can be muted; authoritative order/case progress and in-app updates remain available. Requested proof/recovery messages follow their separate purpose and cannot be silenced by a commerce preference. Demo messages go only to the authorized private synthetic inbox; they do not verify normal email delivery. Two customers in one visit retain separate recipient visibility.
+## Emails to customers
 
-Notification content must use known recorded facts/revisions and safe links that recheck normal account/guest access. Delayed events cannot imply that an older status is the current final outcome; retain historical event meaning and obtain current owner progress when needed. Missing recipient/permission facts leave delivery pending or denied, not broadcast to a guessed address.
+Notifications listens to the events of the other services and writes one email for each of these moments:
 
-DEC-167 fixes account-wide customer and per-order verified-guest preferences. DEC-168 requires a pre-send/retry eligibility check, suppression of unsent muted updates and future-only resumption without backlog or catch-up; handed-off messages cannot be recalled. Apply the same policy to the private synthetic-email channel while preserving in-app progress and requested proof/recovery. See [preference scope and sending boundary](../domains/customer-notifications.md#preference-scope-and-sending-boundary). Exact event/template mapping, contact changes, concurrent preference/handoff contracts, retries and retention remain OPEN-015. Email provider response/acceptance is not proof of inbox delivery; an uncertain send may produce duplicate informational email during reconciliation unless provider capabilities prevent it. This cannot duplicate commerce effects.
+- Order recorded
+- Payment verified
+- Order closed, because the payment was declined or not made in time
+- Units cancelled
+- Parcel handed over, also for a replacement
+- Delivery recorded, also for a replacement
+- Refund completed
 
-## Recovery and verification
+Notifications asks Ordering for the name, address and items when it writes the email, because events carry no personal data.
 
-Verify BW-012/013's existing VC/TV scenarios with concurrent refund proposals, self-approval attempts, changed proposal revisions, lost external acknowledgements, partial prior refunds, consumed-use preservation, recipient changes, muted commerce versus requested recovery and sample-inbox isolation. Channel failure never rolls back the business ledger. Manual replay requires controlled operational authority, same operation identity and fresh scope/state checks under [reliability](messaging-reliability-and-recovery.md). These are planned application checks, not executed results.
+- The email is saved first and sent after that. If the email service is down, the email waits. It is tried up to five times, with a longer pause each time. Where the service sleeps when idle, it tries again when it wakes.
+- Once an email is sent, its text is deleted. The customer has it.
+- The same event a second time does not write a second email.
+- A customer can switch order emails off. The order page still shows everything. Emails that were skipped are not sent later.
+- Emails to sample addresses never leave the store.
+
+A problem with an email never stops an order, a parcel or a refund.
+
+## Alerts to staff
+
+When alerts are switched on, Notifications asks every service for its problems every five minutes. It sends an email, and a text message if one is set up, when a problem starts and again when it is solved. Examples are a service that does not answer, a message that could not be handled, and a new dispute. Without an address for alerts, they stay off. The five-minute check needs a place where Notifications stays on. Where it sleeps when idle, alerts can come late or not at all.
+
+**Next, chapter 10:** [a message gets lost or arrives twice, and nothing breaks](messaging-reliability-and-recovery.md).

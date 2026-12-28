@@ -1,70 +1,113 @@
-# System components and deployment view
+# Components
 
-Version 0.1 | October 2026 | Status: shared architecture design draft; logical responsibilities specified, provider/resource allocation and deployment proof pending.
+Version 1.0 | December 2026 | Status: first version, as built.
 
-## Scope
+*Chapter 2 of [the story](README.md#read-it-as-a-story): what runs behind the websites, and who asks whom.*
 
-This view completes the inside view beside the [system context](system-context.md) and [adopted service boundaries](bounded-contexts-and-service-boundaries.md). Ten independently deployable service responsibilities remain the baseline under DEC-153 through DEC-155. A service, internal component, process, database host and provider resource are different concepts. This view specifies responsibilities without selecting languages, frameworks, internal architecture patterns or vendors.
+In [chapter 1](system-context.md), a customer bought a keyboard. This is what happened behind the website:
 
-## Logical component view
+1. The customer presses the order button. The website sends the order through the **gateway** to **Ordering**.
+2. Ordering asks **Access** who the customer is, asks **Fulfillment** for the delivery price, checks the stock and saves the order. Then it asks **Payments** to start the payment.
+3. The customer pays. The payment gateway tells Payments, and Payments announces it as an event.
+4. Two services hear that event. **Notifications** emails the customer that the payment arrived. Ordering marks the order as paid and announces that it is ready.
+5. Fulfillment hears that the order is ready and creates the packing work.
 
-```mermaid
-flowchart TB
-    Store["Customer storefront"] --> Access["SVC-001 Access"]
-    Staff["Shared staff workspace"] --> Access
-    Store --> Demo["SVC-002 Demonstration"]
-    Store --> Catalog["SVC-003 Catalog / discovery"]
-    Store --> Basket["SVC-005 Basket"]
-    Store --> Order["SVC-006 Ordering / promotions"]
-    Staff --> Fulfill["SVC-008 Fulfillment"]
-    Staff --> Cases["SVC-009 After-sales"]
-    Staff --> Money["SVC-007 Payments"]
-    Order --> Stock["SVC-004 Inventory"]
-    Order --> Money
-    Cases --> Order
-    Cases --> Stock
-    Cases --> Money
-    Cases --> Fulfill
-    Order --> Fulfill
-    Money --> Pay["External payment test environment"]
-    Fulfill --> Ship["External shipping test environment / labeled simulator"]
-    Order --> Notices["SVC-010 Notifications"]
-    Notices --> Mail["Normal email / private synthetic inbox"]
-```
+In steps 1 and 2, somebody waits for each answer. From step 3 on, the services tell each other with events and nobody waits, so a slow email never holds up an order.
 
-The diagram highlights primary paths rather than every authorized management/read interaction. Staff catalog, stock, promotion and access actions reach their respective owners. All entry paths require server-side identity/action/resource checks. Arrows are logical relationships, not a mandatory gateway, a selected transport or a source-dependency diagram.
+## The parts that run
 
-## Components within each service responsibility
+Eight parts are our own. The rest are products they run on.
 
-| Service | Required logical components | Private state / recovery responsibility |
+| Part | How many | Keeps data |
 | --- | --- | --- |
-| SVC-001 Access | Account/staff proof, role grants, guest proof, recovery and scope validation. | Credential/proof lifecycle and security audit; confidential delivery requests separated from commerce facts. |
-| SVC-002 Demonstration | Visit admission, persona membership, bootstrap coordinator, reset/retirement and guide state. | Owner-specific initialization/retirement progress; cannot seed another service by private storage access. |
-| SVC-003 Catalog / discovery | Catalog authority, administrator actions, query interpretation, read projection and search fallback. | Catalog revisions and rebuildable search views; price history on accepted purchases remains with Ordering. |
-| SVC-004 Inventory | Availability admission, allocation state, conditional release/commit and authorized stock adjustments. | Stock/hold/adjustment ledger, deadlines and duplicate protection shared by purchase/replacement consumers. |
-| SVC-005 Basket | Guest/account content, conditional edits, merge coordinator and review projection. | Merge identity/outcome and source revisions; recover uncertain saving before retiring the guest basket. |
-| SVC-006 Ordering / promotions | Purchase admission, accepted terms, quantity-claim authority, cancellation coordination and promotion rules/usage. | Purchase/resolution history, guarded claims, code capacity and reliable handoffs. Distinct context models share this deployment responsibility. |
-| SVC-007 Payments | Payment evidence, proposal/approval, refundable-capacity guard, test execution and reconciliation. | Bound financial operations and external outcomes; ordinary versus qualified compensation authority stays distinct. |
-| SVC-008 Fulfillment | Quote adapter/simulator, packing/cancellation serialization, parcels, handover/tracking and investigations. | Physical progress, conditional change guards and evidence history; label creation cannot mark dispatch. |
-| SVC-009 After-sales | Request eligibility, inspection, exchange quote, remedy coordinator and saleability decision. | Case/claim lineage, inspection/quote history and separate stock/money/dispatch progress. |
-| SVC-010 Notifications | Recipient/preference resolution, milestone delivery, private sample inbox and channel reconciliation. | Scoped notification intent, duplicate handling and actual delivery attempts; no commerce authority. |
+| Websites: customer store and staff site | 2 | No. The basket stays in the customer's browser |
+| Gateway | 1 | No |
+| Services: Access, Ordering, Payments, Fulfillment, Notifications | 5 | Yes, each in its own database |
 
-Logical components may use branch-selected patterns. Background processing remains owned by the service whose records it changes; a separate worker process does not gain cross-service data permissions. Read models, reliable-publication records and scheduled reconciliation are components rather than additional approved business services.
+The products it runs on are the databases, the message broker, the secret store, the logs and, where services sleep, a scheduler.
 
-## Deployment and route constraints
+All the code is in one repository. Each service is still its own program with its own address, settings and database. An online release takes one version of the code, checks that its tests passed, and puts out all the parts together.
 
-- Independently version/build/release each service while preserving compatible contracts. A monorepo does not create a shared runtime or shared domain-code dependency.
-- Keep the storefront separate from the staff experience logically; a shared frontend artifact or separate artifacts is a branch deployment choice. Normal staff sign-in remains dedicated, with one role-based staff workspace.
-- Publish only required external routes. Browser-to-service routing or a thin edge intermediary is a branch choice; neither may become an alternative authorization or business-policy authority. Internal credentials never reach the browser.
-- Demonstration branch choice, December 2026: a thin gateway sits between the two web experiences and the services. The experiences forward service calls to it; it routes each call to its owner, admits only calls carrying the experiences' entry credential, limits each visitor per minute and records correlated traces. Services still refuse calls that bypass it and still make every identity and authorization decision themselves. On free hosting the gateway and services keep public addresses that refuse strangers, apps sleep when idle, and floods are only stopped inside the gateway; private networking and an edge filter need paid hosting.
-- Private service storage may share infrastructure only with separate owner credentials and enforced access isolation. Each owner migrates/exports/restores its own records. No shared application credential or foreign private-table query is permitted.
-- Payment/shipping callbacks enter only their relevant integration owner, validate origin/evidence, then cause owner-controlled state transitions. Synthetic shipping/inbox behavior remains clearly labeled.
-- Durable operation/publication/reconciliation records survive process sleep/restart. A timer need not be a continuously running worker, but delayed scheduling cannot make an expired hold valid or an expired visit accessible.
+## How a request gets in
 
-## Failure boundaries and resource feasibility
+1. A visitor opens a website. Free hosting puts idle services to sleep, so the website first asks the gateway to wake them all at once.
+2. The website sends each request to the gateway, which checks the gateway key and passes the request on. Where the website's own host can do this, it sends the request straight to the service with the same key.
+3. The service checks the key, asks Access who is signed in, and then checks what that person may do.
+4. Payment gateways and shippers call back through the same way in. Their message counts only when its proof is valid.
 
-Catalog/keyword browsing can remain usable when semantic interpretation is unavailable; payment uncertainty must instead block new financial effects. A reachable frontend shows project/source links and factual backend status when commerce cannot run. Demo startup uses the confirmed busy/retry behavior and does not queue new visitors invisibly.
+The gateway makes no business choices. The services decide who may do what.
 
-The branch must map these logical responsibilities to actual resources, secure connectivity, storage limits, worker wake behavior and measured quotas before deployment approval. Ten services do not imply ten approved provider instances or a demonstrated free-hour budget. Idle sleep is allowed, the startup target is 60 seconds, and three simultaneous isolated visitors is a verification target rather than a hard cap. Strict $0/no-card constraints and the deferred proof remain unchanged.
+## Which service asks which
 
-See [operational qualities](operations-observability-and-quality.md), [reliability](messaging-reliability-and-recovery.md) and the [architecture completion review](architecture-review-and-completion.md). This document specifies a logical deployment view, not running infrastructure.
+![Notifications asks Payments and Fulfillment if they have problems, and asks Ordering for order details. Ordering asks Payments to start a payment, and Payments asks Ordering what is owed back. Ordering asks Fulfillment for delivery prices, and Fulfillment asks Ordering for the address and items. Payments, Ordering, Fulfillment and Notifications all ask Access who is signed in.](images/asks.png)
+
+These are direct requests: the service that asks waits for the answer. The picture shows the main question on each line. The table has all of them.
+
+| Who asks | Who answers | What for |
+| --- | --- | --- |
+| Ordering, Payments, Fulfillment, Notifications | Access | Who is signed in, and what is their role? |
+| Ordering | Access | Names of customers, for the staff customer list |
+| Ordering | Payments | Start a payment, finish checking late payments, which payment gateway was used, is a refund already prepared? |
+| Ordering | Fulfillment | Delivery prices, can these items still be cancelled, which shipper was used, what did an investigation find? |
+| Payments | Ordering | What does the shop owe the customer, and which order does a payment or dispute belong to? |
+| Fulfillment | Ordering | The address and items of an order or a replacement |
+| Notifications | Ordering | Order details for an email |
+| Notifications | All four others | Do you have a problem? This runs only when alerts are switched on. Also: reset your sample data |
+| Access | Notifications | Send a sign-in code. Used only on a developer's computer, because online customers use the outside sign-in service |
+
+Every one of these requests carries the service key. Browsers never see that key, and a request without it is refused.
+
+Facts that others only need to hear about travel as events instead. The [architecture index](README.md#how-the-parts-work-together) lists them.
+
+## Work that nobody waits for
+
+| Work | Service | What it does |
+| --- | --- | --- |
+| Send saved events | Ordering, Payments, Fulfillment | Sends each saved event to the broker, and tries again if that fails |
+| Check waiting payments | Payments | Asks the payment gateway about results that never arrived, closes unpaid payments and sends refunds again |
+| Send emails | Notifications | Sends waiting emails, and tries each one up to five times |
+| Watch for problems | Notifications | Every five minutes, asks each service for problems and tells the team. Off until someone sets where alerts go. Runs on time only where Notifications stays on |
+
+One setting decides when the first three run. They run all the time where a service stays on. Where a service sleeps, they run after a request that changes something and when the hourly scheduler wakes the service. Checking payments takes longer, so there it waits for the scheduler or for Ordering to ask.
+
+## When a part stops
+
+| What stops | What happens |
+| --- | --- |
+| A service that is asked directly | The visitor sees "Part of the store is not available right now" and can try again |
+| A service that receives events | Its events wait in the broker and are handled when it is back |
+| The message broker | Events stay saved in the sender's database and are sent later |
+| Access or Ordering | A new visitor sees "The demo store is waking up", and the page opens by itself when both answer. In a page that is already open, anything that needs a sign-in fails until Access is back |
+| A payment gateway | The payment stays waiting, and Payments asks again |
+| The email service | Emails wait and are tried again. After five failed tries, an email is not sent |
+
+**Next, chapter 3:** [who is responsible for what](bounded-contexts-and-service-boundaries.md). The two lists below are for looking things up.
+
+## What is inside each service
+
+| Service | Main parts |
+| --- | --- |
+| Access | Accounts, saved addresses, sessions, sign-in, staff members |
+| Ordering | Products, stock, purchases, cancellations, returns and exchanges, what the customer gets back, order progress, staff lists |
+| Payments | Payments, messages from payment gateways, the choice of payment gateway, refund proposals, disputes, checks for missed results |
+| Fulfillment | Delivery prices, parcels, courier steps, tracking, cancellations before packing, investigations |
+| Notifications | Order emails, email choices, sending, alerts, sample data reset |
+
+Shared code holds only what every service needs, such as sending events, checking who is signed in, and reading settings. Business rules stay inside their own service.
+
+## Service numbers used in other pages
+
+The business was first planned as ten service areas. Five services were built, because some areas belong together. Other pages still use the numbers of the ten areas.
+
+| Number | Area | Where it is built |
+| --- | --- | --- |
+| SVC-001 | Access | Access |
+| SVC-002 | Demonstration | No own service. Each service holds its sample data, and Notifications runs the reset |
+| SVC-003 | Catalog and discovery | Ordering |
+| SVC-004 | Inventory | Ordering |
+| SVC-005 | Basket | The customer's browser |
+| SVC-006 | Ordering and promotions | Ordering. Promotions are not in the first version |
+| SVC-007 | Payments | Payments |
+| SVC-008 | Fulfillment | Fulfillment |
+| SVC-009 | After-sales | Ordering |
+| SVC-010 | Notifications | Notifications |

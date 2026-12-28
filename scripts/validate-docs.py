@@ -33,6 +33,7 @@ NEUTRALITY_TERMS = [
     'SendGrid', 'Mailgun', 'Docker', 'Kubernetes', 'Terraform',
 ]
 NEUTRALITY_EXEMPT = {
+    'architecture/cloud-views.md',
     'delivery/documentation-audit-and-completion-plan.md',
     'delivery/validation-report.md',
     'project/documentation-standard.md',

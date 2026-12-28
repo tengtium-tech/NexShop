@@ -11,7 +11,7 @@ Purpose, scope, actors, budget, decisions and delivery constraints establish the
 | [Portfolio overview](portfolio-overview.md) | One-page summary of what exists, what is Proposed or open and what is not built |
 | [Discovery brief](concept-and-project-discovery.md) | Retailer scope, audience, complete recruiter demonstration and $0 constraint |
 | [Questions and answers](questions-and-answers.md) | Recorded decisions and their context |
-| [Decision register](decisions-and-open-questions.md) | Confirmed choices, open topics and verification gates |
+| [Business requirements](decisions-and-open-questions.md) | What the business asked for, and what became of each request |
 | [Documentation standard](documentation-standard.md) | Writing principles, status vocabulary, identifier register, workflow template and validation |
 | [Assumptions and risks](assumptions-and-risks.md) | Constraints, assumptions (ASM) and proposed risks (RSK) with mitigations |
 | [Documentation changelog](documentation-changelog.md) | Documentation baselines and unreleased changes |

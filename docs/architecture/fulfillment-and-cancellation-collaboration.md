@@ -1,82 +1,42 @@
-# Fulfillment and cancellation collaboration
+# Packing, delivery and cancellation
 
-Version 0.1 | October 2026 | Status: shared protocol design draft for BW-007/008; detailed contracts and unresolved policy inputs remain pending.
+Version 1.0 | December 2026 | Status: first version, as built.
 
-## Owners and business boundary
+*Chapter 7 of [the story](README.md#read-it-as-a-story): the parcel is packed and travels, or the customer cancels.*
 
-[BW-007](../workflows/journeys/bw-007.md), [BW-008](../workflows/journeys/bw-008.md), [shipping](../domains/shipping-and-fulfillment.md) and [cancellation/refund requirements](../domains/cancellation-and-refunds.md) are authoritative. Ordering owns accepted terms and purchase-unit claims; Fulfillment owns packing/handover and serializes the cancellation boundary. Inventory owns allocation release and Payments owns financial progress.
+The keyboard is paid. Now it has to leave the shelf, get into a box and reach the customer's door. **Fulfillment** owns that trip. **Ordering** still owns the order, so when a customer wants to cancel, both services must agree on one question: where is the parcel right now?
 
-Self-service cancellation is permitted before packing. Between packing and recorded handover, a staff decision is required. After handover use the applicable return process; no cancellation override is created. Selected quantities and whole orders are supported. The accepted address cannot be edited; cancellation/new purchase uses the existing rules.
+## Parcel steps
 
-## Packing and dispatch sequence
+![The trip of a parcel. In the warehouse: waiting, packing, labeled, handed over. At handover the shipper gives a tracking number. With the courier: accepted, out for delivery, delivered. After a failed attempt the courier tries again, or brings the parcel back to the warehouse, where it is labeled and can be handed over again. The customer can confirm that it arrived.](images/parcel.png)
 
-```mermaid
-sequenceDiagram
-    actor Operations
-    participant O as Ordering
-    participant F as Fulfillment
-    participant I as Inventory
-    participant S as Test shipping or labeled simulator
-    O-->>F: Eligible purchase with accepted terms and committed resources
-    Operations->>F: Start packing current remaining purchase
-    F->>F: Serialize against active change guards and current phase
-    F->>O: Reconcile authoritative remaining quantities and eligibility
-    O-->>F: Current accepted remaining purchase or pending change
-    F->>F: Record packing only with coherent quantity revision
-    F->>S: Prepare one original-order parcel and test shipping facts
-    S-->>F: Supported test or simulated result
-    Note over F,S: A label alone does not mean dispatch
-    Operations->>F: Record authorized carrier handover
-    F->>F: Guard current parcel, quantities and absence of conflicting change
-    F-->>O: Recorded handover and later verified tracking progress
-    F-->>I: Owner-controlled allocation progression evidence
-```
+1. Ordering announces a paid order. Fulfillment asks Ordering for the name and address, because events carry no personal data.
+2. Staff pack the parcel and make the label.
+3. At handover, staff choose a shipper or keep the administrator's usual one. Fulfillment registers the test parcel there and gets a tracking number.
+4. The courier of that shipper accepts the parcel, takes it out and records the delivery.
 
-The original parcel contains all remaining original-order items; replacement/return parcels are separate cases. Handover/recorded delivery evidence supplies deadlines; callbacks need provenance, association and stale/correction handling. A lost test-label response is reconciled as the same shipping operation, not assumed handover. Provider limitations retain the clearly labeled simulator fallback, not live postage.
+Steps happen in order. If two people record the same step at once, the second one is asked to refresh. Fulfillment announces packing, handover, the courier's steps and delivery, so the order page always shows where the parcel is.
 
-Inventory's exact physical consumption transition remains an explicit fulfillment/inventory contract input; the architecture requires one conditional allocation progression per actual eligible handoff and no duplicate stock effect. A tracking event alone cannot restock goods, approve refunds or override an investigation.
+## Tracking
 
-## Cancellation versus packing protocol
+- The customer sees the shipper, the tracking number and the steps on the order page. The tracking page asks the shipper when it opens, and keeps the answer for one minute.
+- Shippers can also send updates. They are used only when their signature or secret token is valid.
+- An update from a shipper changes the tracking status only. The courier's own record is what makes an order delivered.
+- After delivery, the customer can confirm that the order arrived.
 
-A read of “not packing” followed by an unrelated write is insufficient. The design uses a durable Fulfillment change guard, serialized locally against packing/handover decisions, plus Ordering's eligible-unit claim. This is a recorded workflow state, not an open distributed database transaction or a lock that silently expires.
+## Cancellation
 
-```mermaid
-sequenceDiagram
-    actor Requester
-    participant O as Ordering
-    participant F as Fulfillment
-    participant I as Inventory
-    participant P as Payments
-    Requester->>O: Cancel permitted selected quantities
-    O->>O: Authenticate and conditionally claim eligible purchase units
-    O->>F: Request phase-appropriate change guard for same operation
-    F->>F: Serialize with packing and handover
-    F-->>O: Granted, needs permitted staff review, too late or unresolved
-    alt Guard granted with required decision evidence
-        O->>O: Commit cancellation and remaining terms against same claim
-        O-->>F: Durable committed change and new remaining revision
-        F->>F: Apply revision and resolve guard before incompatible packing
-        O->>I: Release only eligible unshipped cancelled allocations
-        I-->>O: Actual release or pending cleanup
-        O->>P: Establish ordinary refund eligibility for verified paid value
-        P-->>O: Proposal and actual financial progress remain separate
-        O-->>Requester: Confirmed cancellation with separate refund progress
-    else Guard denied or decision unresolved
-        O->>O: Reconcile or release provisional claim from recorded outcome
-        O-->>Requester: Actual pending, review-required or denied result
-    end
-```
+A customer can cancel a whole order, one item or some units, as long as the order is paid and has not left the warehouse.
 
-1. Ordering reserves the eligible units conditionally, preserving the same cancellation identity and current purchase lineage.
-2. Fulfillment grants the guard only at the current valid phase and with required staff evidence. Packing/handover cannot pass an incompatible active guard; a concurrent phase transition wins or loses through the same local serialization boundary.
-3. Ordering commits the cancellation once, preserving retained prices/terms, and records the result/publication intent durably. Fulfillment consumes that exact decision and updates remaining quantities before resolving the guard.
-4. If Ordering cannot commit, it records an abort/rejection and releases its provisional claim. Fulfillment resolves the guard only from that authoritative recorded outcome. An acknowledgement timeout triggers reconciliation, never a guessed abort or automatic cancellation.
-5. Allocation cleanup and financial work resume idempotently from their own results. Failure after cancellation commit does not silently restore cancelled items or repeat a refund. A persistent unknown guard blocks conflicting packing until recovery establishes the result.
+![A customer asks to cancel. Ordering asks Fulfillment where the parcel is. Not packed yet: cancelled at once, and the refund waits for approval. Being packed: staff decide. If they say yes it is cancelled, if they say no the order continues. Already left: not possible, but the customer can return it after delivery.](images/cancel.png)
 
-The guard protocol does not grant new staff authority. Staff review action/evidence rules still follow the [permission matrix](../security/role-permission-matrix.md) and GAP-EXP-003. DEC-161 now requires protecting a request that passes the authoritative cutoff/staff gate, pausing conflicting fulfillment and reconciling the existing payment without another charge. Finalize eligible cancellation from known facts; verified paid value follows ordinary distinct-administrator refund approval, and unknown value remains unresolved.
+Ordering asks Fulfillment where the parcel is at that moment. Fulfillment uses the same check for packing and for cancelling, so a unit cannot be packed and cancelled at the same time.
 
-## Financial and failure boundaries
+- Ordering sends the units that should stay in the parcel, not the ones to remove. Sending the request again changes nothing.
+- If the parcel is handed over while staff are deciding, the approval is refused.
+- The delivery price is refunded only when nothing is left to send.
+- An unpaid order cannot be cancelled by the customer. It closes by itself after 15 minutes.
 
-For a paid whole pre-dispatch cancellation, preserve the confirmed full-amount refund rule including original delivery/tax. For selected cancelled quantities while items remain, use accepted net unit/component allocations and retain delivery under the confirmed policy; never reprice retained items. DEC-159/160 now define discount/unit distribution and line/delivery tax rounding in the shared money policy. DEC-162/163 now select percentage-target rounding and first-exchange item/tax settlement; remaining execution lineage/contracts stay OPEN-005/014. Ordinary proposals require distinct-administrator approval in [refund collaboration](refund-and-notification-collaboration.md); a cancellation is not a qualifying technical-failure label.
+The money goes back only after the [refund approval](refund-and-notification-collaboration.md#refund-approval).
 
-Denied or uncertain phase changes expose factual progress without silently dropping the request. Owner restarts reconcile active guards and purchase-unit claims before packing resumes. Verify the “packing wins,” “cancellation wins,” lost-acknowledgement, partial cleanup, selected-quantity, stale handover and refund-pending cases against the existing BW-007/008 VC/TV scenarios. No such application test or real shipment is claimed as executed here.
+**Next, chapter 8:** [something is wrong, or the customer wants something else](returns-exchanges-and-delivery-collaboration.md).

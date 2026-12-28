@@ -28,7 +28,7 @@ The [architecture approach](../architecture/architecture-principles-and-design-a
 | [Standards evaluation](../reference/edi-standards-evaluation.md) | Research basis and selected scope |
 | [Current business record notes](../workflows/workflow-catalog.md#shared-business-records-and-later-design) | Concepts that must retain consistent meaning |
 
-The [adopted ownership map](../architecture/bounded-contexts-and-service-boundaries.md#authoritative-data-and-decision-ownership) identifies the source owner for later shared concepts and contracts. Use the assignments adopted under DEC-153 through DEC-155; complete invariant and contract design before finalizing fields, UBL mappings or message schemas.
+The [ownership table](../architecture/bounded-contexts-and-service-boundaries.md#who-owns-which-fact) names the service that owns each fact.
 
 ## Work still needed
 

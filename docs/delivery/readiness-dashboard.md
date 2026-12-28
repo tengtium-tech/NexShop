@@ -39,7 +39,7 @@ Planned test cases are written cases, none executed. Fifty-four workflow cases (
 
 | Layer | Status | Source and what is missing |
 | --- | --- | --- |
-| Business rules and glossary | Drafted | [Rules BR-001 to BR-085](../business/business-rules.md), [glossary](../business/business-glossary.md); remaining policy groups are in the [business review](../business/business-review-and-open-decisions.md) |
+| Business rules and glossary | Drafted | [Rules BR-001 to BR-100](../business/business-rules.md), [glossary](../business/business-glossary.md); remaining policy groups are in the [business review](../business/business-review-and-open-decisions.md) |
 | Role, permission and screen coverage | Partial | [Existing catalog](../experience/screen-and-navigation-catalog.md), [demo-path details](../experience/demo-path-screen-details.md) and [wireframes](../experience/demo-path-wireframes.md) cover the selected scenario tasks. Other families, policy gates and design review remain; no application prototype |
 | Shared architecture views | Drafted | [Architecture index](../architecture/README.md); review of the new engineering designs is unchecked |
 | Data dictionary and UBL 2.4 mapping | Partial | [Dictionary](../data-and-contracts/data-dictionary.md) and [local review](../data-and-contracts/ubl-mapping-review.md); DEC-186 and DEC-219 keep the field-level notes as Proposed hints with no review required before coding. No adopted mapping claim |

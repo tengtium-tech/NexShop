@@ -8,7 +8,7 @@ This report is rewritten each time the script runs with `--write-report`. Do not
 
 | ID | Check | Result | Detail |
 | --- | --- | --- | --- |
-| V01 | Every relative Markdown link and heading anchor resolves | PASS | 2025 relative links checked |
+| V01 | Every relative Markdown link and heading anchor resolves | PASS | 2028 relative links checked |
 | V02 | The identifier register parses and every canonical location exists | PASS | 33 identifier families registered |
 | V03 | Every referenced identifier is defined in its canonical location | PASS | 2001 distinct identifiers checked |
 | V04 | Every identifier prefix in use is registered | PASS | prefixes found compared with the register |
@@ -39,7 +39,7 @@ This report is rewritten each time the script runs with `--write-report`. Do not
 | V29 | Every event of every service has a schema and an example that validates against the envelope and its payload | PASS | 35 events |
 | V30 | Every property in the contracts has a description and the data dictionary counts match the schemas | PASS | 258 component schemas, 989 top-level fields |
 | V31 | Counts in the API, permission and event catalogs match the contracts | PASS | catalog counts compared with the contract files |
-| V32 | Markdown tables are well formed: no blank line between rows and the same number of columns in every row | PASS | 629 tables checked |
+| V32 | Markdown tables are well formed: no blank line between rows and the same number of columns in every row | PASS | 632 tables checked |
 | V33 | The owner-decision queue, the contract review findings and the quality profiles have the required shape | PASS | 34 owner decisions, 73 review findings, 12 quality profiles |
 | V34 | The operation coverage matrix lists every public operation once and its counts, classes and gaps agree | PASS | 191 matrix rows, 0 gaps |
 | V35 | Counts of operations, errors, events, interactions, permissions and screens stated in current documents match the records | PASS | 29 stated counts compared with the contracts |
@@ -62,7 +62,7 @@ Gaps are measured against the documentation standard. They do not fail the run.
 | Markdown documents | 124 |
 | Diagram sources (.mmd) | 24 |
 | Rendered diagrams (.svg) | 24 |
-| Relative links checked | 2025 |
+| Relative links checked | 2028 |
 | Identifier families registered | 33 |
 | DEC identifiers defined | 239 |
 | PQA identifiers defined | 252 |

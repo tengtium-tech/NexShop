@@ -1,74 +1,65 @@
-# Messaging, reliability and recovery
+# Messaging and recovery
 
-Version 0.1 | October 2026 | Status: shared logical interaction/recovery design draft; concrete contracts, transports and execution evidence pending.
+Version 1.0 | December 2026 | Status: first version, as built.
 
-## Shared protocol model
+*Chapter 10 of [the story](README.md#read-it-as-a-story): a message gets lost or arrives twice, and nothing breaks.*
 
-Use owner-controlled requests when a workflow needs an authoritative decision before progressing, and published facts for recorded outcomes that other owners may process later. A request expresses intent; an acknowledged transport delivery is not business completion. The same logical protocol can use different branch-selected transports. This document selects no broker, universal workflow engine or internal code pattern.
+When the customer paid for the keyboard, Payments had to tell Ordering. What if Ordering was restarting at that moment? What if the message broker was down, or brought the same message twice? The customer must never notice. The order is paid once and sent once.
 
-| Interaction family | Decision needed before progressing | Recorded facts / later work |
+![1: Payments saves the payment and the event to send together in its database. 2: Payments sends the event to the message broker until the broker accepts it. 3: the broker delivers it to Ordering, maybe twice. 4: Ordering saves the order and the event number together in its database. 5: after too many failed tries, the broker sets the message aside with the failed messages, where it waits for a person.](images/message.png)
+
+## Asking and telling
+
+| Way | Used when | Example |
 | --- | --- | --- |
-| Identity/proof and demo validity | Current identity/action/resource/visit authority; scoped proof result. | Security audit and confidential delivery progress; secrets are not general commerce events. |
-| Catalog/search/basket | Current catalog facts and conditional basket merge/edit outcome. | Projection refresh and review display; neither reserves stock. |
-| Purchase admission | Exact Inventory allocation and local promotion admission. | Accepted terms, hold expiry, verified settlement and fulfillment readiness. |
-| Cancellation/packing | Quantity claim and Fulfillment change-guard decision. | Committed cancellation, remaining packing terms, allocation cleanup and ordinary refund eligibility. |
-| Return/exchange | Eligible-unit claim, inspection/quote acceptance and conditional replacement admission. | Case progress, saleability adjustment, extra-payment/refund outcomes and replacement eligibility. |
-| Delivery remedy | Authorized recorded finding and non-overlapping remedy admission. | Store-funded replacement/refund progress, late-arrival review. |
-| Ordinary refund | Current proposal revision, different approver and remaining refundable capacity. | Actual submission/result/reconciliation; approval is not completed refund. |
-| Notifications | Authorized recipient/current applicable preference at delivery decision. | Actual channel attempt/result, synthetic inbox record and factual links. |
+| **Ask** another service directly | The answer is needed now | Payments asks Ordering how much is owed |
+| **Tell** the others with an event | Something has happened, and others can act on it later | Payments tells that a payment is verified |
 
-## Durable execution protocol
+An event says what happened. It carries its own number, the order it belongs to and the time. It carries no name, address or email. A service that needs those asks Ordering.
 
-1. **Bind the action.** Validate authenticated caller/service, initiating identity, tenant/visit, resource, purpose, accepted terms/version and current authority. Assign or resolve a stable operation identity. Different terms cannot reuse an identity to obtain a new effect.
-2. **Commit the local decision.** In the owner's local transaction, conditionally apply its invariant, record the operation outcome and record required outgoing work. For publication this is the transactional outbox responsibility: business change and publication intent succeed together. No cross-owner private storage is included.
-3. **Deliver and consume safely.** Publication may repeat. The consumer validates provenance/scope/compatibility, conditionally records deduplication and its own effect/outgoing intent together. This is the inbox responsibility; an external payment/email call requires the extra step below. Duplicate receipt returns/reuses the recorded outcome.
-4. **Protect external effects.** Record an execution intent before calling a provider. Use its verified duplicate-protection capabilities where available; if response is lost, reconcile the existing operation/reference rather than invent a fresh effect. Unsupported or unverifiable provider behavior remains a deployment/integration blocker, not an assumed guarantee.
-5. **Reconcile incomplete work.** Query the authoritative owner's operation outcome and reconcile published/effect evidence. Resume the next recorded step, not the whole customer workflow. Close progress only when each required outcome/cleanup is known.
+## A message is not lost
 
-```mermaid
-sequenceDiagram
-    participant C as Coordinator
-    participant O as Business owner
-    participant D as Owner delivery worker
-    participant R as Receiving owner
-    C->>O: Same authorized operation and expected revision
-    O->>O: Commit decision, duplicate outcome and outgoing intent locally
-    O-->>C: Recorded outcome or recoverable uncertainty
-    D->>R: Deliver recorded fact or requested next action
-    R->>R: Validate and commit own effect plus receipt locally
-    R-->>D: Recorded handling outcome
-    Note over D,R: Delivery may repeat and receipts may be lost
-    C->>O: Reconcile same operation after uncertainty
-    O-->>C: Actual authoritative result
-```
+- **The change and the event are saved together.** Either both are in the database or neither is. A crash in between cannot leave a paid order that nobody heard about.
+- **Sending is a separate step.** The service sends the saved events in order and marks each one as sent. If the broker is down, the events wait in the database and are sent later.
+- **The broker keeps the message** until the receiving service has saved its own work.
 
-The protocol targets a single business effect through durable identity/conditional processing, not exactly-once network delivery. A worker, callback, scheduler and user retry must all resolve the same logical operation. No worker may bypass the owner's business handler by updating another service's tables.
+Where services sleep when idle, waiting events are sent after the next change, or when the service is woken every hour.
 
-## Ordering, deadlines and resolution guards
+## A message is not handled twice
 
-Record causal association and the relevant source/aggregate revision so a consumer can distinguish duplicate, newer, stale or missing-predecessor facts. Do not assume global message ordering or synchronized delivery. An earlier delivery/tracking fact cannot overwrite newer evidence simply because it arrived later; unresolved corrections require owner review under the relevant policy.
+The same event can arrive twice, for example when a service stops just after sending it and before marking it as sent. That is allowed. The receiving service saves the number of every event it handled, together with the change it made. When the same number comes again, it changes nothing.
 
-Fixed reservation/visit deadlines are evaluated by the owner against current lifecycle state. Delayed cleanup does not extend validity, and stale expiry cannot release committed stock/consumed promotion use. A coordinator's timeout records uncertainty rather than fabricating decline, compensation eligibility or approval.
+The same idea protects the customer's own clicks. A checkout, a cancellation or a return request carries its own number, so sending it again gives back the first result. A refund uses one number at the payment gateway, so trying again never refunds twice.
 
-Only one current coordinator resolution/generation may advance a purchase or remedy. Competing recovery work conditionally acquires the next recorded step; obsolete generations cannot both fulfill and compensate. A persistent cancellation/packing guard is reconciled from committed/aborted owner decisions, not cleared merely by elapsed time. See [cancellation](fulfillment-and-cancellation-collaboration.md).
+## Messages can arrive in the wrong order
 
-## Retry, failed work and replay
+Several messages are handled at the same time, so a later one can finish first. The services check the facts and not only the order of arrival:
 
-Retry transient delivery/availability failures with bounded concurrency, configurable backoff and no tight loop; exact numerical limits are later configuration/security inputs. Invalid authorization, incompatible contracts, invalid state and changed terms are not blindly retried. Record the reason and route to the appropriate review/reconciliation path.
+- A late "payment declined" never undoes a verified payment.
+- A late message about a parcel never moves a replacement back to an earlier step.
+- An older courier step never replaces a newer one on the order's parcel.
+- A payment with the wrong amount, or for an order that is already closed, is not accepted. It goes to the failed messages, because a person must look at it.
 
-After an operational retry budget is exhausted, retain a failed-work record referencing the same operation and evidence. Exhaustion is not business cancellation and cannot discard unresolved money, stock or cleanup. Recovery control access is a separate operational permission; the staff dashboard receives no generic replay, refund or data-edit override. A permitted replay revalidates state/scope and preserves original operation identity and prior approval evidence. Expired/retired demo visits cannot become accessible again through replay.
+## When a message keeps failing
 
-| Failure | Recovery action | Prohibited shortcut |
-| --- | --- | --- |
-| Process stops after local commit | Resume outgoing intent/recorded next action. | Recreate the customer operation and charge again. |
-| Receipt or provider response lost | Resolve authoritative prior result; reconcile external evidence. | Treat absence of response as absence of effect. |
-| Partial cross-owner completion | Keep next step/cleanup pending and recover the same resolution. | Declare complete, release every allocation blindly or invent compensation reasons. |
-| Duplicate or reordered fact | Validate revision/association and reuse or defer the recorded handling. | Apply quantity/money twice or overwrite a newer terminal decision. |
-| Dependency suspended at free limit | Block unsafe new work, show truthful status and retain recovery intent. | Enable billing, silently weaken isolation or report financial failure from unavailability. |
-| Contract incompatible / poison input | Quarantine with redacted evidence and alert for controlled correction. | Drop the financial obligation or force the payload into the current schema. |
+The broker delivers a failed message again, and the wait between tries gets longer. How many tries there are depends on the broker and its settings. After the last one, the message is set aside with the failed messages, so it does not block the others. A message that cannot be read at all is set aside at once.
 
-## Contract and evidence requirements
+Nothing is deleted at that moment. When [alerts to staff](refund-and-notification-collaboration.md#alerts-to-staff) are on, the team hears about failed messages, and about events that waited more than five minutes to be sent. NexShop can show the failed messages, but this version has no button to send them again.
 
-The shared contract specification must supply concrete identifiers/correlation, semantic versions, operation/record revisions, scope/authentication, outcome/error meanings, timestamps/deadlines, financial/quantity units and compatibility rules. JSON and UBL semantic alignment remain selected; this architecture describes meaning and responsibility rather than supplying payload schemas.
+## When an outside company does not answer
 
-Audit records associate initiator/system actor, policy/approval basis, resource/operation, revision, outcome and recovery linkage without secrets. Logs/traces are diagnostic views, not the financial ledger. Verification must inject duplicate, lost, reordered, stale-generation and restart conditions at every cross-owner handoff. See [operations and quality](operations-observability-and-quality.md) and the [architecture completion review](architecture-review-and-completion.md).
+A payment gateway can take the money while its answer gets lost. Payments does not guess. It keeps the payment as waiting and asks the payment gateway what really happened. No answer is never treated as "not paid".
+
+[Checkout and payment](checkout-and-payment-collaboration.md) and [refunds](refund-and-notification-collaboration.md#when-the-answer-is-not-clear) show this step by step.
+
+## What this means for the customer
+
+| What goes wrong | What the customer sees |
+| --- | --- |
+| A service restarts | The next step comes a little later |
+| The message broker is down | The order is saved, and the next steps wait |
+| The same message comes twice | Nothing |
+| The payment gateway does not answer | The payment shows as waiting until the result is known |
+| The email service is down | The email comes later, and the order goes on |
+
+**Next, chapter 11:** [how the store keeps strangers out](security-and-trust-boundaries.md).

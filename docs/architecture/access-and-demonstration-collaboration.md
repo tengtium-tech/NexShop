@@ -1,81 +1,70 @@
-# Access and demonstration collaboration
+# Signing in and sample accounts
 
-Version 0.1 | October 2026 | Status: shared logical collaboration draft for BW-001/002 and staff access in BW-003; security policy parameters and implementation evidence pending.
+Version 1.0 | December 2026 | Status: first version, as built.
 
-## Scope and authority
+*Chapter 4 of [the story](README.md#read-it-as-a-story): a customer signs in, and so does the team.*
 
-The sources are [demonstration](../workflows/journeys/bw-001.md), [identity and ownership](../workflows/journeys/bw-002.md), [staff access](../workflows/journeys/bw-003.md), [Access requirements](../domains/access-and-identity.md) and the [permission matrix](../security/role-permission-matrix.md). Access owns identity/proof; Ordering owns order association; Demonstration owns visit validity; every service owns its authorization decisions. An unverified account, invitation or recovery situation is an access state, not a new business role.
+The customer from [chapter 1](system-context.md) wants the keyboard. Looking around needs no account, but an order needs to belong to somebody. So the customer signs in first.
 
-## Normal accounts, guest proof and linking
+On the other side, somebody has to pack that keyboard. The team signs in too, through a different door.
 
-Access creates/validates purpose-bound email proofs for registration verification, password recovery or guest order access. For a guest order, Ordering supplies its stored recipient association through an owner-controlled confidential lookup; caller-supplied email or order number alone grants no access. Responses must avoid disclosing another customer's purchases. Exact code lifetime, attempt limits, session invalidation and exceptional matching cases remain OPEN-011/012.
+![Two ways in. A customer uses the customer store: the store signs the customer in with the outside sign-in service, sends the proof to Access, and Access checks the proof. The team uses the staff site, which sends a sample account and the shared password to Access. Ordering, Payments, Fulfillment and Notifications all ask Access who somebody is.](images/signin.png)
 
-```mermaid
-sequenceDiagram
-    actor Customer
-    participant A as Access
-    participant O as Ordering
-    participant N as Confidential message delivery
-    Customer->>A: Request proof for the intended purpose
-    A->>O: Resolve authorized stored order association when needed
-    O-->>A: Scoped association or safe denial
-    A->>A: Record purpose-bound proof and protected delivery intent
-    A-->>N: Deliver to the authorized normal recipient
-    Customer->>A: Submit proof for this purpose
-    A->>A: Verify and consume eligible proof once
-    A-->>Customer: Restricted proof result
-    Customer->>O: Explicitly link selected eligible guest orders
-    O->>O: Verify account email and conditional order eligibility
-    O->>O: Commit owning account and revoke guest authorization version
-    O-->>A: Make association/revocation available for reconciliation
-    O-->>Customer: Account-only access to linked orders
-```
+Both doors lead to **Access**. It is the only service that keeps accounts, sessions, saved addresses and staff roles.
 
-The linking steps apply only after verified-account matching and explicit customer selection; a guest-access proof by itself does not link an account. Ordering changes the authoritative association and authorization version together. Every guest-order access validates the current order association/version rather than trusting a stale proof cache. Delayed revocation delivery cannot leave linked orders accessible as guest orders. Lost link acknowledgement resumes the same conditional operation; linking to another owner is denied, not overwritten.
+## Customer sign-in
 
-Normal email/password sign-in may allow unverified browsing; account checkout and guest-order linking require verified email. Basket continuity is handled by its owner in [shopping collaboration](catalog-basket-and-management-collaboration.md). Password recovery verifies its own proof and changes only permitted credential state; it never silently removes staff factors.
+1. The customer signs in with the outside sign-in service and gets a proof that is valid for a short time.
+2. The store sends that proof to Access once.
+3. Access checks the proof and starts a NexShop session.
 
-## Normal staff and recovery boundaries
+NexShop never receives or stores the password. Access accepts the proof only when all of these are true:
 
-An administrator's scoped invitation records the selected role. Access activates staff privileges only after password setup and authenticator enrollment, or external staff sign-in that proves both factors (DEC-224). Dedicated normal staff sign-in validates password plus authenticator before the shared role-based workspace is available. Single-use recovery codes are consumed conditionally, with audit and protection against replay.
+- The sign-in service signed it, and it has not expired.
+- It was made for a page of the NexShop store, not for another website.
+- It contains an email address that the customer has verified.
 
-Another administrator may authorize controlled factor recovery after the accepted identity checks; a staff member cannot authorize their own emergency bypass. Last-administrator lockout requires the separate owner procedure still missing under GAP-EXP-002. The architecture offers no default owner credential, public endpoint or dashboard override for it. DEC-158 now selects administrator management of other staff roles/suspension/restoration, with no self-change or removal of the last active administrator. Initial bootstrap, exact security/session policy and owner recovery remain separate inputs.
+The first sign-in creates the NexShop account and adds a made-up delivery address, so nobody has to type their own. A customer can keep up to five addresses. An order keeps its own copy of the address, so a later change does not touch it.
 
-## Visit startup, persona scope and retirement
+Visitors can browse and fill a basket without an account. They must sign in to order.
 
-```mermaid
-sequenceDiagram
-    actor Visitor
-    participant D as Demonstration
-    participant A as Access
-    participant S as Each sample-data owner
-    Visitor->>D: Start or resume own visit
-    D->>D: Admit valid visit or return busy or expired status
-    D->>A: Resolve visit-bound synthetic persona membership
-    D->>S: Initialize or reconcile this visit's sample records
-    S-->>D: Owner-recorded initialization outcome
-    D-->>Visitor: Ready only after required participants are ready
-    Visitor->>D: Confirm Start fresh for own visit
-    D->>D: Revoke old visit access and record retirement
-    D-->>S: Retire scoped access and reconcile active sample work
-    D-->>A: Retire old visit-persona linkage
-    D-->>Visitor: Start a fresh isolated visit through normal admission
-```
+## Sessions
 
-Initialization uses stable visit/owner operation identities and owner-controlled contracts. It cannot write another service's private storage, copy normal accounts/proofs, invite real staff or create global settings. Partial startup is not ready; a retry reconciles existing work rather than duplicating sample orders. The target remains usable within 60 seconds, with factual progress/retry if exceeded and busy/retry without a waiting queue during detected overload.
+| Person | Ends without activity | Ends in any case |
+| --- | --- | --- |
+| Customer | After 30 minutes | After 24 hours |
+| Staff and couriers | After 15 minutes | After 8 hours |
 
-Two synthetic customers, one operations persona and two administrators retain distinct identities within the visit. Persona switching changes the selected identity only through authorized membership; it does not change a refund proposal's preparer. A guide can navigate but cannot auto-authorize commerce actions.
+The session is a random code in a cookie. Access stores only a one-way fingerprint of it, so a copy of the database cannot be used to sign in. Customers and staff have separate cookies.
 
-Idle expiry after two hours and an absolute one-day maximum revoke visitor access. Every service validates live visit scope before a new action; revocation is authoritative even if a retirement message is delayed. Background reconciliation may safely finish/retire already recorded synthetic work under restricted system authority, without reopening the visit or exposing it to a new visitor. Exact activity definition, in-progress form behavior, cleanup retention and scenario timestamps remain OPEN-002/009; expiry is not an invented physical deletion schedule.
+Every other service asks Access who the person is, each time a request needs a sign-in. Signing out therefore works everywhere at once. If Access does not answer, the request is refused with a "try again" message.
 
-## Failure and verification coverage
+## Staff and couriers
 
-| Condition | Required response |
+Staff and couriers use sample accounts with one shared sample password. The sign-in page of the staff site lists them, so a visitor can try each role.
+
+| Role | Sees |
 | --- | --- |
-| Proof/link response lost | Reconcile the same purpose/association operation; never attach orders from an unverified claim. |
-| Stale guest proof after linking | Ordering denies against current account-only association/version even before cache/invalidation delivery completes. |
-| Factor/invitation incomplete | Deny normal staff authority; keep state recoverable through the accepted enrollment/recovery path. |
-| Partial sample initialization/reset | Keep progress and owner results, deny expired/foreign access and reconcile only the correct visit. |
-| Spoofed persona, expired visit or cross-customer identifier | Deny at the resource owner; a shared demo visit does not merge customer ownership. |
+| Operations | Orders, parcels, returns, delivery problems and refund preparation |
+| Administrator | The same, plus stock, refund approval, settings, history and the sample data |
+| Courier | Only the parcels and return pickups of one shipper |
 
-Verify these handoffs against BW-001/002/003, their existing VC/TV cases and [security boundaries](security-and-trust-boundaries.md). Secret/code handling, rate/attempt limits, owner recovery and retention require the downstream security/workflow specifications before implementation. No real email integration, sample initialization or sign-in test is reported as executed here.
+The accounts are public, so the store protects other people:
+
+- Customer email addresses are partly hidden, even from the sample administrator.
+- Failed sign-ins do not lock a public sample account. Otherwise a stranger could block it for everyone.
+- The person who prepares a refund can never approve it, so the two sample administrators have separate accounts.
+
+Sign-in with a work account is built too. It is switched off, because this store is for visitors.
+
+## Sample data
+
+All visitors share one store and one set of orders. An administrator can put the store back to its saved sample data:
+
+1. The store asks every service whether it has a saved copy. If one is missing or does not answer, nothing changes.
+2. Every service then puts back its own copy.
+3. If one service fails halfway, running the reset again repairs it.
+
+Open alerts stay after a reset, so the same alert is not sent twice.
+
+**Next, chapter 5:** [the customer finds a product and fills a basket](catalog-basket-and-management-collaboration.md).

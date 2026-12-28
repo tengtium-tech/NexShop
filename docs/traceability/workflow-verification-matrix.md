@@ -24,7 +24,7 @@ Each row connects the [individual specification](../workflows/journeys/README.md
 
 AS-001 supplies cross-implementation scope/budget coverage; AS-029 is deferred deployment measurement; AS-030 is later UBL semantic-mapping review. Neither the 60-second/three-visitor target nor data-model alignment has been executed or proven by the workflow documents.
 
-The [BW-006 collaboration verification plan](../architecture/checkout-and-payment-collaboration.md#verification-plan-and-remaining-contracts) refines VC-BW-006-01/02/03 and existing TV-CHK coverage into service-level evidence to obtain later. Its three sequence views supplement the business activity/lifecycle diagrams below; the 39 planned workflow cases and 24 source/render diagram pairs remain unchanged and unexecuted.
+The [checkout and payment page](../architecture/checkout-and-payment-collaboration.md#when-it-does-not-go-well) describes the behavior that VC-BW-006-01/02/03 and the TV-CHK cases check. The 39 planned workflow cases and 24 source/render diagram pairs remain unchanged and unexecuted.
 
 The [architecture all-journey coverage matrix](../architecture/architecture-review-and-completion.md#all-principal-journeys-and-interaction-owners) now maps BW-001 through BW-013 to canonical collaborations and adopted owners. These views add service-level evidence expectations without changing the 39 planned workflow cases, 34 domain WF references or existing 24 activity/lifecycle source/render pairs.
 

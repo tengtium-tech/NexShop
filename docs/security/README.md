@@ -14,7 +14,7 @@ Apply customer ownership, staff-role boundaries and visitor isolation to every b
 | [Role-permission matrix](role-permission-matrix.md) | Fifty-seven action records separating view/request/preparation/authorization/execution, with scoped and unresolved authority |
 | [Identity and permissions](../domains/access-and-identity.md) | Guest proof, verified accounts, normal staff factors and distinct refund identities |
 | [Authorization in workflow specs](../workflows/journeys/README.md) | Action-specific access and data exposure |
-| [Review gates](../project/decisions-and-open-questions.md#open-product-decisions) | Remaining action permissions, proof/session and recovery details |
+| [Business questions](../project/decisions-and-open-questions.md#questions-the-business-had-to-answer) | Questions about roles, sign-in and recovery, and where the answers are |
 
 ## Work still needed
 

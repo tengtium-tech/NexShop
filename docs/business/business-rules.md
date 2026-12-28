@@ -1,136 +1,183 @@
-# Business rules catalog
+# Business rules
 
-Version 0.1 | October 2026 | Status: shared business baseline draft for review; not implementation evidence.
+Version 1.0 | December 2026 | Status: first version, as built.
 
-## Purpose and use
+This page lists the rules the store runs on, in business words. NexShop started as a business idea: a small shop that sells computer accessories in the United States. The rules were agreed first, and the store was built from them.
 
-This catalog consolidates confirmed policies from the domain specifications. It applies to every implementation branch. BR identifiers are stable summary references; existing FR, WF, TV and DEC identifiers retain their meaning. These summaries do not add permissions, change policies or silently choose unresolved rounding, evidence or exception rules.
+The last column compares each rule with the store that was built:
 
-Read with the [workflow catalog](../workflows/workflow-catalog.md), [acceptance scenarios](../testing/acceptance-scenarios.md) and [product overview](product-specification.md). If records disagree, check the confirmed decision and correct all affected summaries rather than introducing a new default.
+| In the store | Meaning |
+| --- | --- |
+| **Built** | The store works this way |
+| **Built, simpler** | The main idea works. The text says what is different |
+| **Not included** | Part of the business idea, but not in the first version |
 
-## Store and shared scope
+The numbers never change, so other pages can point to a rule. See also the [workflows](../workflows/workflow-catalog.md) and the [product overview](product-specification.md).
 
-| Rule | Confirmed policy | Detailed source |
+## The shop
+
+| Rule | Business rule | In the store |
 | --- | --- | --- |
-| BR-001 | Keep the operating budget at $0, with no payment card for hosting or automatic billable overages. Accept free-limit suspension; a proposal is not deployment evidence. | [DEC-001, DEC-119](../project/decisions-and-open-questions.md) |
-| BR-002 | Represent one US tech-accessories retailer in USD using fictional sample products, synthetic data, test payments and test/simulated shipping; no real deliveries or live label purchases. | [Confirmed scope and constraints](product-specification.md) |
-| BR-003 | Prepare 24 products across the six confirmed categories. Each sellable variant retains its own identifier, price and stock; one stock location and no backorders apply. | [FR-CAT-001, FR-CAT-002, FR-CAT-005, FR-INV-001, FR-INV-004](../domains/catalog-and-inventory.md) |
-| BR-004 | Share business rules and expected outcomes across implementation branches. The complete recruiter release includes staff work, search and all confirmed post-purchase journeys; smaller milestones must state their actual scope. | [Purpose and authority; confirmed scope](product-specification.md) |
+| BR-001 | Running the shop costs nothing. When a free limit is reached, the shop pauses instead of creating a bill. | **Built.** It runs on free plans |
+| BR-002 | One shop sells computer accessories in the United States, in US dollars. Products are made up, payments are tests, and no real parcel is sent. | **Built** |
+| BR-003 | The shop sells 24 products in six groups: keyboards, mice, headsets, webcams, USB hubs and chargers. Each option has its own code, price and stock. Items that are out of stock cannot be ordered in advance. | **Built**, with 40 options |
+| BR-004 | The business rules stay the same, whatever technology the shop runs on. | **Built** |
 
-## Identity and demonstration access
+## Customers and accounts
 
-| Rule | Confirmed policy | Detailed source |
+Details: [access and identity](../domains/access-and-identity.md) and [signing in](../architecture/access-and-demonstration-collaboration.md).
+
+| Rule | Business rule | In the store |
 | --- | --- | --- |
-| BR-005 | Allow public browsing/search/basket and both guest and account checkout. Normal customers use email/password or external sign-in (DEC-224), which never grants staff access; require verified email before account checkout or guest-order linking. | [FR-ACC-001, FR-ACC-002, FR-ACC-011, FR-ACC-014, FR-ACC-055](../domains/access-and-identity.md) |
-| BR-006 | Guest access requires a short-lived code sent to the order's stored email. Offer eligible guest-order linking only after account-email verification and explicit customer selection; linked orders become account-only. | [FR-ACC-008, FR-ACC-009, FR-ACC-021](../domains/access-and-identity.md) |
-| BR-007 | Keep normal account registration, email-code verification and password recovery. Normal staff are invited by an administrator and require password plus authenticator enrollment/sign-in, or an external provider that proves both factors (DEC-224); recovery codes and controlled different-administrator recovery preserve staff protection. | [FR-ACC-003, FR-ACC-017, FR-ACC-018, FR-ACC-020, FR-ACC-022, FR-ACC-024, FR-ACC-056](../domains/access-and-identity.md) |
-| BR-008 | Operations perform permitted fulfillment/post-purchase work. Administrators additionally manage catalog, prices, stock, promotions and staff access. Role names do not grant unrestricted overrides; ordinary refund approval requires a different administrator from the preparer. | [Actors and responsibilities; FR-ACC-012](../domains/access-and-identity.md) |
-| BR-009 | Open the demo on a login screen with visible sample credentials and guest/guide/project links. Each visit provides two customer personas, one operations persona and two administrators, plus labeled sample orders/cases and free exploration. | [FR-ACC-047; optional demonstration-role boundary](../domains/access-and-identity.md) |
-| BR-010 | Enforce customer ownership within each visit and isolation between visitors for every role. Demo roles cannot send real invitations, change global settings or enter another visit; role switching does not permit refund self-approval. | [FR-ACC-006, FR-ACC-007, FR-ACC-013](../domains/access-and-identity.md) |
-| BR-011 | Expire demo access at the earlier of two hours idle and one day from creation. A confirmed Start fresh affects only that visitor's visit; safe retirement is distinct from immediate deletion. | [FR-ACC-015; Start fresh](../domains/access-and-identity.md) |
+| BR-005 | Anyone can look around, search and fill a basket. A customer needs a verified email address to order with an account. | **Built, simpler.** Every buyer signs in to order. There is no guest checkout |
+| BR-006 | A guest opens an order with a short code sent by email, and can later add that order to an account. | **Not included**, because there is no guest checkout |
+| BR-007 | Customers can create an account and recover it. Staff are invited, and prove who they are in two ways. | **Built, simpler.** An outside sign-in service handles customer accounts. Visitors use sample staff accounts with a password only. Work accounts with two proofs are built but switched off |
+| BR-008 | Operations staff handle parcels, returns and refund preparation. Administrators also manage stock, settings and refund approval. | **Built.** Couriers are a third role |
+| BR-009 | A visitor can try the staff roles with sample accounts and sample orders. | **Built.** The staff sign-in page lists the accounts |
+| BR-010 | A customer sees only their own orders. Nobody can approve a refund that they prepared. | **Built.** Visitors share one store and one set of orders |
+| BR-011 | The sample store can be put back to its starting point. | **Built, simpler.** An administrator resets the store for everyone. There is no separate copy for each visitor |
 
-## Discovery, basket and purchase
+## Search, basket and checkout
 
-| Rule | Confirmed policy | Detailed source |
+Details: [search and discovery](../domains/search-and-discovery.md), [products, stock and the basket](../architecture/catalog-basket-and-management-collaboration.md) and [checkout and payments](../domains/checkout-and-payments.md).
+
+| Rule | Business rule | In the store |
 | --- | --- | --- |
-| BR-012 | Show interpreted category/price/attribute filters, enforce confirmed constraints in every search mode, retain explicit selections over conflicting inferred values, and clarify unresolved ambiguity. Never silently relax constraints for matches. | [FR-SRC-002, FR-SRC-003, FR-SRC-005, FR-SRC-006, FR-SRC-011, FR-SRC-012](../domains/search-and-discovery.md) |
-| BR-013 | Label keyword fallback, explain matches using catalog facts, show one qualifying variant per product card, and open that variant. Search budgets and price sorting use its current unit price before tax, delivery or codes; offer relevance and both price directions. | [FR-SRC-004, FR-SRC-009, FR-SRC-010, FR-SRC-013, FR-SRC-014, FR-SRC-015](../domains/search-and-discovery.md) |
-| BR-014 | Basket items reserve no stock. At sign-in add guest/account quantities for the same variant once, save the combined result before retiring the guest source, and show it for review. Preserve newer edits and reconcile uncertain saves before retrying. | [Basket continuity at sign-in; FR-ACC-016, FR-ACC-044, FR-ACC-045](../domains/access-and-identity.md) |
-| BR-015 | Retain and explain shortages or discontinued variants without silently capping, removing or substituting them. Require correction before checkout. If merging cannot finish, retain signed-in browsing/retry but block checkout until resolved. | [FR-ACC-046; basket continuity at sign-in](../domains/access-and-identity.md) |
-| BR-016 | Review authoritative variants, quantities, prices, delivery, discounts and totals before Place order. Changed terms require review; preserve the accepted commercial snapshot for later adjustments. | [FR-CHK-002, FR-CHK-003, FR-CHK-008, FR-CHK-018](../domains/checkout-and-payments.md) |
-| BR-017 | At final confirmation, admit all exact stock and any limited promotion capacity before payment. A definitive shortage rejects the whole attempt without charge or retained partial holds; preserve the basket for revision. | [FR-CHK-004, FR-CHK-005, FR-CHK-006, FR-CHK-023](../domains/checkout-and-payments.md) |
-| BR-018 | Pending-payment stock and promotion holds share a fixed 15-minute checkout deadline. Refresh cannot extend it; release failed/expired unpaid holds without releasing valid committed stock. | [FR-CHK-009, FR-CHK-024, FR-CHK-027](../domains/checkout-and-payments.md) |
-| BR-019 | Verify payment outcomes. A timeout is uncertain, not a decline or success; reconcile before another payment. Definitive decline releases holds and requires fresh review/admission for a new order rather than reopening the declined order. | [FR-CHK-007, FR-CHK-013, FR-CHK-014](../domains/checkout-and-payments.md) |
-| BR-020 | After verified late payment, recover the exact original stock and required promotion capacity at accepted prices. If recovery fails, cancel fulfillment and apply only qualifying audited, duplicate-protected compensation; ambiguous outcomes need review. | [FR-CHK-010, FR-CHK-011, FR-CHK-012, FR-CHK-028](../domains/checkout-and-payments.md) |
-| BR-021 | Accept an authoritatively zero-total order after normal admission, commit its stock and consume applicable promotion use once, without a provider charge or invented transaction. | [FR-CHK-029](../domains/checkout-and-payments.md) |
-| BR-022 | Apply clearly labeled illustrative 8% tax to net items and customer-paid outbound delivery. Preserve accepted components for adjustments; this is not a real US tax calculation. | [FR-CHK-016, FR-CHK-018](../domains/checkout-and-payments.md) |
-| BR-023 | Allow one percentage or fixed-amount item code, no stacking or delivery discount. Cap a fixed discount at eligible subtotal. Support configured dates, eligible products, global use limit and minimum eligible spend before the code discount, excluding tax/delivery. | [FR-CHK-017, FR-CHK-020, FR-CHK-021, FR-CHK-026](../domains/checkout-and-payments.md) |
-| BR-024 | Only administrators manage promotions, with audit history. Successful payment consumes the reserved use once; later cancellation/refund does not restore it. Failed unpaid holds release safely; uncertain outcomes require reconciliation. | [FR-CHK-022, FR-CHK-024, FR-CHK-025](../domains/checkout-and-payments.md) |
+| BR-012 | A customer can search in plain words. The store shows the filters it understood, and never shows items that break them. | **Built.** The customer can remove or add filters |
+| BR-013 | Each product appears once, with an option that fits the search and the reason it matches. Results are sorted by best match or by price. | **Built** |
+| BR-014 | A basket does not hold stock. The basket from before sign-in is kept and joined with the saved one. | **Built, simpler.** The basket stays in the browser and is still there after sign-in. It does not follow the customer to another device |
+| BR-015 | If there is not enough stock, the customer is told and changes the basket. The store never swaps an item for another one. | **Built, simpler.** Products that are no longer sold leave the basket without a message |
+| BR-016 | The customer sees items, delivery, tax and total before ordering. The order keeps the prices it was made with. | **Built** |
+| BR-017 | An order is accepted only when every item is in stock. Otherwise nothing is held and nothing is charged. | **Built** |
+| BR-018 | An unpaid order holds its stock for 15 minutes. Opening the page again gives no extra time. | **Built.** If closing is late, the stock is free after 20 minutes |
+| BR-019 | No answer from the payment company is not a refusal. The store checks again before anyone pays twice. A declined order is closed, and the customer starts a new one. | **Built** |
+| BR-020 | If a payment arrives after the order closed, the customer gets the items when they are still in stock, or the money back. | **Built, simpler.** The payment is recorded, and a person must check it |
+| BR-021 | An order that costs nothing is accepted without a payment. | **Not included.** There are no discount codes, so every order has a price |
+| BR-022 | Tax is a flat 8% of the items and the delivery. It is an example, not a real tax calculation. | **Built** |
+| BR-023 | A customer can use one discount code for each order. | **Not included** |
+| BR-024 | Only administrators manage discount codes. | **Not included** |
 
-## Fulfillment and cancellation
+## Packing, delivery and cancellation
 
-| Rule | Confirmed policy | Detailed source |
+Details: [shipping and fulfillment](../domains/shipping-and-fulfillment.md), [cancellation and refunds](../domains/cancellation-and-refunds.md) and [packing, delivery and cancellation](../architecture/fulfillment-and-cancellation-collaboration.md).
+
+| Rule | Business rule | In the store |
 | --- | --- | --- |
-| BR-025 | Accept synthetic destinations only in the contiguous US and Washington, DC. Show test delivery quotes or labeled simulator fallback. Preserve the accepted original address; changes require eligible cancellation and a separately reviewed new order. | [FR-SHP-001, FR-SHP-002, FR-SHP-008, FR-SHP-018](../domains/shipping-and-fulfillment.md) |
-| BR-026 | Ship all remaining original-order items together in one parcel. Dispatch requires recorded test/simulated carrier handover; label creation alone is not dispatch. Replacement/return shipments are separate journeys. | [FR-SHP-009, FR-SHP-010](../domains/shipping-and-fulfillment.md) |
-| BR-027 | Allow customer self-service cancellation before packing starts; after packing and before dispatch require staff review. After dispatch use the return or delivery-problem route. Recheck the actual milestone at commitment. | [FR-CAN-001, FR-CAN-002, FR-CAN-003, FR-CAN-004](../domains/cancellation-and-refunds.md) |
-| BR-028 | Cancellation supports whole orders, selected items and partial quantities. Preserve remaining purchases and original prices; repeated/competing adjustments cannot cancel units, release stock or refund the same value twice. | [FR-CAN-006, FR-CAN-007](../domains/cancellation-and-refunds.md) |
-| BR-029 | Whole-order pre-dispatch cancellation refunds the full amount paid including original delivery and associated illustrative tax, with no fee. Partial cancellation refunds eligible original net item value and tax, retaining delivery while items remain. Reconcile previous/pending refunds. | [FR-RFD-005, FR-RFD-006](../domains/cancellation-and-refunds.md) |
+| BR-025 | The shop delivers in the 48 connected states and Washington, DC. The address of an order cannot be changed. The customer cancels and orders again. | **Built** |
+| BR-026 | An order travels in one parcel. It counts as sent when the delivery company takes it, not when the label is made. | **Built** |
+| BR-027 | A customer can cancel until packing starts. After that, staff decide. After handover, the customer returns the item instead. | **Built** |
+| BR-028 | A customer can cancel the whole order, one item or some units. The same unit is never cancelled or refunded twice. | **Built** |
+| BR-029 | Cancelling everything refunds everything, including delivery. Cancelling a part refunds those items and their tax. | **Built** |
 
 ## Returns, exchanges and refunds
 
-| Rule | Confirmed policy | Detailed source |
+Details: [returns and exchanges](../domains/returns-and-exchanges.md), [returns, exchanges and delivery problems](../architecture/returns-exchanges-and-delivery-collaboration.md) and [refund approval](../architecture/refund-and-notification-collaboration.md#refund-approval).
+
+| Rule | Business rule | In the store |
 | --- | --- | --- |
-| BR-030 | Accept standard return requests and delivered-item fault reports at or before recorded delivery plus 30 elapsed days. Staff processing later does not make timely submission late; missing parcels use the delivery-problem policy. | [FR-RET-001, FR-RET-002, FR-RET-013](../domains/returns-and-exchanges.md) |
-| BR-031 | Allow reasonable tryout for a standard return if inspection finds the item undamaged with required accessories. Review defects, arrival damage and incorrect items under their separate evidence rules. | [FR-RET-003, FR-RET-013](../domains/returns-and-exchanges.md) |
-| BR-032 | Support whole eligible purchases, selected lines and partial quantities for returns/exchanges; prevent overlapping active/resolved claims on the same units. Enforce owning-account or unlinked-guest proof. | [FR-RET-005, FR-RET-012](../domains/returns-and-exchanges.md) |
-| BR-033 | Operations/admin may authorize requests and record inspection with audit history. Require recorded return-carrier handover within 14 days of authorization; timely handover remains valid through later transit/receipt. Staff choose at authorization between a buyer drop-off and a courier pickup by the delivery company that delivered the order (DEC-229), and choose the warehouse a drop-off goes to (DEC-230). Inspection acceptance and resale eligibility are separate findings. | [FR-RET-006, FR-RET-010, FR-RET-011, FR-RET-014, FR-RET-020, FR-RET-021](../domains/returns-and-exchanges.md) |
-| BR-034 | For change of mind, customer pays return postage and original outbound delivery is retained; accepted items refund original net paid value plus tax. For confirmed faults the store pays return postage; a confirmed faulty item is replaced while in stock and refunded only when it is not (DEC-231); refund original delivery only if all purchased items qualify for the fault refund. | [FR-RET-007, FR-RET-009, FR-RET-015, FR-RET-022](../domains/returns-and-exchanges.md) |
-| BR-035 | Restock only eligible received goods after a separate resale check; operations/admin record condition, saleability, quantity and identity. Receipt or refund approval does not automatically restore saleable stock. | [FR-INV-012](../domains/catalog-and-inventory.md) |
-| BR-036 | Exchange only for the same product's variants. An identical variant has no item-price difference; another variant uses original net paid credit against accepted current replacement price. Customer pays change-of-mind replacement delivery; store pays it for confirmed faults. | [FR-EXC-001, FR-EXC-004, FR-EXC-011](../domains/returns-and-exchanges.md) |
-| BR-037 | Reserve replacement stock only after passed inspection and customer quote acceptance, before extra payment. Extra-payment holds last 15 fixed minutes; with no extra payment but required refund approval, the hold lasts 24 fixed hours. Expiry releases uncommitted stock and preserves the case. | [FR-EXC-003, FR-EXC-007, FR-EXC-010](../domains/returns-and-exchanges.md) |
-| BR-038 | Dispatch replacements only with passed inspection, committed stock, verified extra payment when due and required difference-refund approval. Approved refunds may complete separately; unavailable replacements offer another same-product variant or an eligible refund. | [FR-EXC-005, FR-EXC-006, FR-EXC-008](../domains/returns-and-exchanges.md) |
-| BR-039 | For verified late exchange extra payment, recover the exact accepted replacement only while the case remains eligible. Otherwise compensate only the qualifying extra payment, preserving the case and original-item value separately. | [FR-EXC-009](../domains/returns-and-exchanges.md) |
-| BR-040 | Ordinary refunds may be prepared by operations or an administrator and require a different administrator's approval. Refund only eligible unrefunded value through the original test method; no store credit. Approval, cancellation and provider completion remain distinct; technical compensation applies only to accepted qualifying failures. | [Refund authority boundary; FR-ACC-010, FR-ACC-012](../domains/access-and-identity.md) |
+| BR-030 | A customer can ask for a return or report a fault within 30 days after delivery. | **Built** |
+| BR-031 | A customer may open and try an item. The refund depends on the inspection. | **Built** |
+| BR-032 | A customer can return a whole order, one item or some units. The same unit cannot be in two requests. | **Built** |
+| BR-033 | Staff approve the request, and the customer sends the item within 14 days. Staff then record the inspection. | **Built** |
+| BR-034 | For a change of mind, the refund covers the items and their tax, not the first delivery. For a fault, the shop also refunds the delivery when every item was faulty. | **Built, simpler.** The first delivery is not refunded for a fault. Return postage is not charged |
+| BR-035 | A returned item is sold again only after a check. | **Built, simpler.** An administrator adds it to the stock by hand |
+| BR-036 | An exchange stays within the same product. The same option costs nothing extra. Another option uses today's price. | **Built, simpler.** The customer is not charged for delivery of the new item |
+| BR-037 | The new item is kept for the customer while they pay the difference. | **Not included.** Stock is checked when the price is given, but not held |
+| BR-038 | The new item is sent only after the inspection and any extra payment. | **Built, simpler.** If the option is out of stock, the customer tries again later |
+| BR-039 | If the extra payment arrives too late, the customer still gets the item or the money back. | **Built, simpler.** The new item is sent when the payment arrives. The store does not check the stock again |
+| BR-040 | One person prepares a refund and a different administrator approves it. The money goes back the way it was paid. There is no store credit. | **Built** |
 
-## Delivery problems, communication and release
+## Delivery problems and messages
 
-| Rule | Confirmed policy | Detailed source |
+Details: [shipping and fulfillment](../domains/shipping-and-fulfillment.md), [customer notifications](../domains/customer-notifications.md) and [emails to customers](../architecture/refund-and-notification-collaboration.md#emails-to-customers).
+
+| Rule | Business rule | In the store |
 | --- | --- | --- |
-| BR-041 | Accept non-receipt reports through delivery plus 30 elapsed days, or handover plus 60 elapsed days if no delivery is recorded. Operations/admin investigate and audit confirmed findings; reporting alone confirms neither loss nor refund authority. | [FR-SHP-014, FR-SHP-015, FR-SHP-016](../domains/shipping-and-fulfillment.md) |
-| BR-042 | After confirmed loss/non-receipt offer store-funded same-item replacement when stock permits or an eligible refund. A whole-original-parcel refund includes remaining paid affected items, delivery and tax, with ordinary approval. Late arrival after remedy starts requires staff review and no automatic charge. | [FR-SHP-011, FR-SHP-012, FR-SHP-013, FR-SHP-017](../domains/shipping-and-fulfillment.md) |
-| BR-043 | Keep authoritative progress on authorized order/case pages. Notify recorded key milestones in-app and via permitted email; failed/uncertain sending cannot replay commerce. Demo messages stay in the visit's private inbox. Commerce email starts enabled and can be muted; requested verification/recovery remains separate. | [FR-NTF-001, FR-NTF-002, FR-NTF-003, FR-NTF-005, FR-NTF-007, FR-NTF-008](../domains/customer-notifications.md) |
-| BR-044 | Verify demo usability within 60 seconds and three simultaneous isolated visitors as deployment targets, not proven capacity or a three-visitor cap. During detected overload offer busy/retry without a queue; reachable frontend retains project/status links when backend is unavailable. | [Startup acceptance target; backend-unavailable entry point](../delivery/documentation-and-github-plan.md) |
-| BR-045 | Complete shared business rules, workflows and acceptance outcomes before detailed architecture and data contracts. Implementation variants preserve the same business meanings, ownership, quantities, money and milestone distinctions. | [DEC-142](../project/decisions-and-open-questions.md) |
-| BR-046 | Use UBL 2.4 as the semantic reference for applicable shared commerce fields and meanings; keep that separate from JSON service exchange. Exact mappings/constraints and evidence follow the shared business review. Familiar column names or JSON payloads alone do not establish UBL-document conformance or require an external partner integration. | [DEC-143, DEC-144](../project/decisions-and-open-questions.md) |
+| BR-041 | A customer can report a missing parcel within 30 days after delivery, or 60 days after handover when no delivery is recorded. Staff check it first. | **Built** |
+| BR-042 | After staff confirm the problem, the customer chooses a free replacement or a refund. | **Built** |
+| BR-043 | The order page always shows the true state. Emails tell the customer about important steps. A failed email never changes an order. | **Built** |
+| BR-044 | A visitor should be able to start within 60 seconds. If the services are still starting, the page says so. | **Built, simpler.** The page waits and tries again. The 60 seconds are a goal, not a promise |
+| BR-045 | Business rules and workflows come before technical design. | **Built.** The store was made from these rules |
+| BR-046 | Business words such as order, item, amount and shipment follow a common trade vocabulary, UBL 2.4. | **Built, simpler.** It guided the words only. The store does not exchange UBL documents |
 
-## Administration and calculation completion
+## Products, stock and money
 
-| Rule | Confirmed policy | Detailed source |
+Details: [administration and stock](administration-and-stock-policies.md) and [how money is divided](money-allocation-and-cancellation-policies.md).
+
+| Rule | Business rule | In the store |
 | --- | --- | --- |
-| BR-047 | Products/variants use draft, active and archived states. Archive/restore is reversible; new admission requires the appropriate active catalog context. Preserve historical references and provide no permanent deletion in the first release. | [Administration policies](administration-and-stock-policies.md), DEC-156 |
-| BR-048 | Ordinary stock receipts/corrections are administrator-only with reason/audit; operations retains the narrow inspected-return resale/restocking journey. Protect reservations/commitments and prevent duplicate stock credits. | [Stock authority](administration-and-stock-policies.md#ordinary-stock-receipts-and-corrections), DEC-157 |
-| BR-049 | Administrators manage other staff invitations, roles and suspension/restoration with audit; no self role/suspension changes or removal of the last active administrator. Required factors and demo restrictions remain. | [Staff management](administration-and-stock-policies.md#staff-invitation-role-change-and-suspension), DEC-158 |
-| BR-050 | Distribute accepted item discount proportionally to eligible pre-discount values, allocate leftover cents by largest fractional remainder/deterministic order and preserve accepted per-unit shares. | [Discount allocation](money-allocation-and-cancellation-policies.md#promotion-discount-distribution), DEC-159 |
-| BR-051 | Round illustrative tax separately for each net item line and customer-paid delivery, nearest cent/half-up; preserve accepted component totals and unit allocations for later adjustments. | [Tax allocation](money-allocation-and-cancellation-policies.md#illustrative-tax-rounding-and-unit-allocation), DEC-160 |
-| BR-052 | Protect an eligible cancellation request and pause conflicting fulfillment while payment is reconciled. No new charge; verified paid ordinary cancellation uses distinct-administrator refund approval, without late-recovery fulfillment or technical-compensation bypass. | [Unresolved-payment cancellation](money-allocation-and-cancellation-policies.md#eligible-cancellation-while-payment-is-unresolved), DEC-161 |
-| BR-053 | Round the percentage item-discount target to nearest cent with exact half cents up, cap at eligible subtotal and then apply preserved proportional unit allocation. | [Discount target](money-allocation-and-cancellation-policies.md#promotion-discount-distribution), DEC-162 |
-| BR-054 | Exchange credit includes original eligible net item value and recorded tax. Identical variants retain those values; another same-product variant uses current accepted price/new illustrative tax. Keep original delivery outside the item credit, apply replacement-delivery responsibility and accept no new or repeated promotion. | [Exchange settlement](money-allocation-and-cancellation-policies.md#exchange-quote-and-settlement), DEC-163 |
-| BR-055 | Promotion edits/disabling affect new admission. Valid holds and eligible late recovery retain admitted eligibility, subject to original deadlines/current capacity and terminal-state guards. Never reduce a limit below consumed plus active-held uses or bypass failed late-capacity compensation. | [Admitted promotion terms](money-allocation-and-cancellation-policies.md#promotion-changes-and-admitted-terms), DEC-164 |
-| BR-056 | Collect structured reason, affected items/quantities and description for returns/received-item faults; staff records inspection findings. No first-release file uploads or mandatory photos; a claim is not fault confirmation. | [Return evidence](return-evidence-and-eligibility-policy.md#customer-details-and-staff-findings), DEC-165 |
-| BR-057 | Neither staff role may grant discretionary exceptions to confirmed return request/report or authorized-handover deadlines and change-of-mind conditions. Separate fault review and ordinary distinct-administrator refund approval remain applicable; no factual-edit bypass. | [Eligibility boundary](return-evidence-and-eligibility-policy.md#no-discretionary-policy-exceptions), DEC-166 |
-| BR-058 | Customers control commerce email account-wide; verified guests control only their proved order. Ownership and visit/persona scope apply; no staff override. Requested verification/recovery and in-app progress remain separate. | [Preference scope](../domains/customer-notifications.md#preference-scope-and-sending-boundary), DEC-167 |
-| BR-059 | Check preference before sending/retrying; suppress unsent commerce updates while muted and resume future milestones only after re-enabling. No backlog or catch-up summary; handed-off messages cannot be recalled. Apply the same policy to private synthetic email. | [Send boundary](../domains/customer-notifications.md#preference-scope-and-sending-boundary), DEC-168 |
-| BR-060 | Hold failed-resale returned goods as non-saleable, preserving quantity, condition and reason and excluding them from purchase availability. Financial resolution is separate; disposal/repair are outside the first release. | [Non-saleable goods](return-evidence-and-eligibility-policy.md#goods-that-fail-the-resale-check), DEC-169 |
-| BR-061 | Staff-confirmed partial missing-content cases offer store-funded exact missing-unit replacement when available or an ordinary approved original-net-item/tax refund. Retain original delivery/tax for the partial refund; guard original units and value against overlapping remedies. | [Missing units](../domains/shipping-and-fulfillment.md#confirmed-missing-units-in-a-delivered-parcel), DEC-170 |
-| BR-062 | Material corrections to return or delivery evidence need a different administrator and independent evidence, preserve the original fact and history, and never extend a deadline or waive a condition. A replacement parcel's windows run from its own milestones and its remedy links to the original unresolved entitlement. Late original arrival needs staff review with no automatic charge. | [Return and delivery evidence](remaining-business-policy-decision-batch.md#return-and-delivery-evidence), DEC-171 |
-| BR-063 | Normal accounts and staff use the confirmed proof, resend, session, invitation, recovery-code and throttling limits. A password reset ends the account's sessions. Last-administrator recovery is an owner procedure outside the application with no refund, stock or customer-data override. | [Access and recovery limits](remaining-business-policy-decision-batch.md#access-and-recovery-limits), DEC-172 |
-| BR-064 | An accepted order's notification recipient stays fixed and the first release has no account-email change. Messages and delivery records are kept for the confirmed periods. Retention never authorizes a resend or commerce action and never deletes financial, approval, ownership or reconciliation records. | [Notification routing and retention](remaining-business-policy-decision-batch.md#notification-routing-templates-and-retention), DEC-173 |
-| BR-065 | Every demonstration visit uses one stable scenario pack with four products per category. Intentional authorized actions count as activity and background polling does not. Reset or retirement revokes interactive access immediately; retired synthetic content is purged within twenty-four hours where safe. | [Demonstration content and policy](remaining-business-policy-decision-batch.md#demonstration-content-and-policy), DEC-174 |
-| BR-066 | Operations or an administrator may authorize eligible post-packing cancellation and may cancel an unfulfillable paid purchase, followed by an ordinary refund. Stock discrepancies pause unsafe work without overwriting commitments. Staff suspension ends staff sessions. A refund whose approver loses authority before handoff needs fresh approval from a different administrator. | [Remaining stock and staff exceptions](remaining-business-policy-decision-batch.md#remaining-stock-and-staff-exceptions), DEC-175 |
-| BR-067 | Each purchased unit has a funding record. Exchange credits, difference refunds and unit refunds split pro rata across the funding payments, each portion returning only to its own payment. A replacement unit may be returned or exchanged again with no cap, with windows from its own delivery. A delivery component is retained or refunded once. | [Unit funding and refund sources](money-allocation-and-cancellation-policies.md#unit-funding-and-refund-sources), DEC-177 |
-| BR-068 | Search filters on category, price, in-stock and per-category attributes. Negation only for yes/no attributes; subjective words only rank; the featured variant is the lowest-priced qualifying one; twelve cards per page in a stable order; empty only when hard filters match nothing. | [Confirmed search defaults](../domains/search-and-discovery.md#confirmed-search-defaults-dec-178), DEC-178 |
-| BR-069 | Content and log retention clocks start at creation and delivery-metadata clocks at the recorded terminal attempt. Minimal redacted financial, approval, ownership, idempotency and reconciliation history is kept ninety days after safe resolution, and longer while a replay horizon or unresolved reference remains. | [Canonical text](contract-and-lifecycle-decisions.md#retention-clocks-and-protected-history), DEC-181 |
-| BR-070 | An exchange quote is valid for fifteen minutes from issue. A new quote is needed afterwards, and refreshing never extends a stock hold. | [Canonical text](contract-and-lifecycle-decisions.md#exchange-quote-validity), DEC-183 |
-| BR-071 | A delivery choice is valid for ten minutes from issue or until its source's earlier expiry. A stale or changed choice needs renewed review, and an accepted order is never repriced. | [Canonical text](contract-and-lifecycle-decisions.md#delivery-choice-validity), DEC-184 |
-| BR-072 | The basket is cleared at purchase readiness, only from the revision the order was prepared from, removing only the accepted contribution. A basket edited meanwhile is left intact. | [Canonical text](contract-and-lifecycle-decisions.md#basket-clearing-after-a-purchase), DEC-185 |
-| BR-073 | Provider callback evidence reaches a service only through an integration adapter that verified the original signature and hands over the result under its own authenticated identity. A claim of verification proves nothing. | [Canonical text](contract-and-lifecycle-decisions.md#callback-trust-and-errors), DEC-187 |
-| BR-074 | Sign-in, proof and recovery commands carry an operation identity. A retry returns the recorded outcome and never a consumed proof, a second code or a session credential. | [Canonical text](contract-and-lifecycle-decisions.md#lost-responses-for-secret-bearing-commands), DEC-189 |
-| BR-075 | The baseline catalog may be read before a visit starts. Once a visit exists, every catalog and search read and change resolves only that visit's data. | [Canonical text](contract-and-lifecycle-decisions.md#catalog-reads-before-and-during-a-visit), DEC-191 |
-| BR-076 | Editing a basket line sets the requested total of that variant. Adding from a product page adds. The sign-in merge stays additive. | [Canonical text](contract-and-lifecycle-decisions.md#basket-quantity-edits), DEC-192 |
-| BR-077 | A customer sees a separate refund outcome view of their own order or case. Preparer, approver and per-payment funding detail stay staff-only. | [Canonical text](contract-and-lifecycle-decisions.md#customer-refund-outcome-view), DEC-193 |
-| BR-078 | A recorded carrier handover moves committed units to shipped once. On-hand plus shipped equals the opening quantity plus receipts, corrections, resale credits and return receipts (DEC-202), and expiry never releases shipped stock. | [Canonical text](contract-and-lifecycle-decisions.md#stock-change-at-carrier-handover), DEC-194 |
-| BR-079 | No customer response shows payment identifiers or per-payment funding lines, including exchange quotes and case results. Customers see credits, prices and settlement amounts only. | [Canonical text](contract-and-lifecycle-decisions.md#customer-funding-detail), DEC-197 |
-| BR-080 | A retry after a lost staff activation response returns a redacted recorded outcome without recovery codes. A staff member who lost them asks a different administrator for factor recovery. | [Canonical text](contract-and-lifecycle-decisions.md#lost-staff-activation-response), DEC-198 |
-| BR-081 | Physically returned units that fail the resale check are recorded as their own return-receipt ledger entry and stay on hand as non-saleable. They are never an ordinary receipt or a resale credit. | [Canonical text](contract-and-lifecycle-decisions.md#returned-non-saleable-units), DEC-202 |
-| BR-082 | Every fulfillment order, original or replacement, has its own fulfillment identifier carried through acceptance, queue, packing and shipment creation. All dispatch gates stay. | [Canonical text](contract-and-lifecycle-decisions.md#fulfillment-order-identity), DEC-201 |
-| BR-083 | A customer may confirm receipt only after the carrier's delivery is recorded. The confirmation is a status step and never changes a deadline, eligibility or evidence. | [Canonical text](contract-and-lifecycle-decisions.md#order-timeline-and-receipt-confirmation), DEC-204 |
-| BR-084 | A receipt is available once the purchase has reached readiness. It lists only committed cancellations and completed financial adjustments. | [Canonical text](contract-and-lifecycle-decisions.md#order-receipt-availability), DEC-209 |
-| BR-085 | Staff look up an order by exactly one of an order reference or an exact customer email. There is no unfiltered or status-only list and no customer directory. | [Canonical text](contract-and-lifecycle-decisions.md#staff-order-lookup), DEC-210 |
+| BR-047 | A product is prepared, sold and later retired. It is never deleted. | **Not included.** The product list changes with a new release |
+| BR-048 | Only an administrator changes the stock. Every change is kept with the person and the time, and a corrected count needs a reason. | **Built** |
+| BR-049 | Administrators invite staff and change their roles. The last administrator cannot be removed. | **Not included.** The staff list is a setting of the store |
+| BR-050 | A discount is divided fairly over the items. | **Not included.** There are no discount codes |
+| BR-051 | Tax is rounded to the nearest cent for each item line and for delivery. | **Built** |
+| BR-052 | A customer can ask to cancel while the payment is still unclear. | **Not included.** An unpaid order closes by itself after 15 minutes |
+| BR-053 | A percentage discount is rounded to the nearest cent. | **Not included.** There are no discount codes |
+| BR-054 | In an exchange, the old item counts for what the customer paid, including tax. The new option counts at today's price with tax. | **Built** |
+| BR-055 | A change to a discount code affects new orders only. | **Not included.** There are no discount codes |
 
+## Evidence, privacy and limits
 
-## Boundaries for the next design pass
+Details: [return evidence](return-evidence-and-eligibility-policy.md), [staff and message policies](remaining-business-policy-decision-batch.md) and [customer notifications](../domains/customer-notifications.md).
 
-Accepted discount/unit allocation, line/delivery tax rounding, catalog lifecycle and controlled stock/staff authority are now recorded above. DEC-162 through DEC-164 now fix percentage-discount target rounding, exchange credit/tax/no-new-promotion and admitted promotion terms. DEC-165/166 select structured return evidence without uploads and no discretionary deadline/condition exceptions. Remaining evidence validation/corrections, disposition, recovery rules, repeat-adjustment lineage and identity-proof policy remain explicit work in the [decision register](../project/decisions-and-open-questions.md). Do not infer policy overrides from an omitted diagram branch. Group material choices for review when needed; routine implementation mechanisms do not require a new discovery question.
+| Rule | Business rule | In the store |
+| --- | --- | --- |
+| BR-056 | The customer describes the problem in words. Photos are not needed. Staff write down what they found. | **Built** |
+| BR-057 | Staff cannot make exceptions to the return deadlines. | **Built.** The store checks the dates |
+| BR-058 | A customer can switch order emails off. Staff cannot change this. | **Built** |
+| BR-059 | Emails that were skipped are not sent later. | **Built** |
+| BR-060 | A returned item that cannot be sold again is kept apart from the stock. | **Built, simpler.** It is simply not added to the stock |
+| BR-061 | If only some units are missing from a parcel, the customer gets those units or their price and tax. The delivery price is not refunded. | **Built** |
+| BR-062 | A mistake in the return or delivery record is corrected by a second person, and the old record stays. | **Not included.** Records cannot be edited |
+| BR-063 | Sessions end by themselves: customers after 30 minutes without activity or 24 hours, staff after 15 minutes or 8 hours. | **Built.** The sign-in service handles codes and passwords |
+| BR-064 | Order emails go to the address used for the order. Message texts are not kept longer than needed. | **Built.** The text is deleted once the email is sent |
+| BR-065 | Sample data is always the same and is clearly made up. | **Built, simpler.** The administrator puts back one saved copy |
+| BR-066 | If the shop cannot send a paid order, it cancels the missing items and refunds them. | **Built.** This happens when a stock count finds too few units |
+| BR-067 | A refund goes back only to the payment it came from, and never more than was paid. | **Built, simpler.** The extra payment of an exchange stays separate and cannot be refunded in the store |
 
-This catalog records the agreed demonstration-store policies. It does not claim production deployment, executed tests, measured capacity or real payment/shipping activity. Data-format and contract design follows the shared business phase; it must preserve these rules.
+## Finer points
+
+Details: [time limits and record keeping](contract-and-lifecycle-decisions.md).
+
+| Rule | Business rule | In the store |
+| --- | --- | --- |
+| BR-068 | Search uses product group, price, stock and features. The cheapest option that fits is shown first, with 12 products on a page. | **Built, simpler.** A word that is not in the product's text also hides the product |
+| BR-069 | Records about money and approvals are kept longer than messages. | **Built, simpler.** They are kept until the sample data is reset. There is no fixed period |
+| BR-070 | The price of an exchange is valid for 15 minutes. | **Built** |
+| BR-071 | A delivery price is valid for a short time. | **Not included.** Delivery prices are fixed: $5 standard, $14 express |
+| BR-072 | The basket is emptied only after the payment. | **Built, simpler.** The whole basket is emptied, also items added after checkout |
+| BR-073 | A message from a payment or delivery company counts only when the store can prove who sent it. | **Built** |
+| BR-074 | Repeating a sign-in step never gives access twice. | **Built, simpler.** The sign-in service takes care of it |
+| BR-075 | Each visitor sees only the products of their own visit. | **Not included.** Visitors share one store |
+| BR-076 | Changing a number in the basket sets the total. Adding from a product page adds to it. | **Built** |
+| BR-077 | A customer sees the amount and state of a refund, but not which staff member handled it. | **Built** |
+| BR-078 | Units leave the stock count once, when the parcel is handed over. | **Built** |
+| BR-079 | Customers never see internal payment numbers. | **Built, simpler.** The order pages do not show them, but the browser receives one with the order |
+| BR-080 | Backup codes for staff are shown only once. | **Not included.** The store has no backup codes of its own |
+| BR-081 | Returned items that cannot be sold are written down separately. | **Not included.** The inspection note is kept with the return |
+| BR-082 | Every parcel has its own reference, also a replacement. | **Built** |
+| BR-083 | A customer can confirm that the order arrived, but only after the delivery is recorded. This does not change any deadline. | **Built** |
+| BR-084 | A customer can get a receipt for a paid order. | **Not included.** The order page shows the same details |
+| BR-085 | Staff find an order by its exact number or the customer's full email address. | **Built** |
+
+## Rules added while building
+
+These rules came from using the store and seeing what the business still needed.
+
+| Rule | Business rule | In the store |
+| --- | --- | --- |
+| BR-086 | A customer can follow the order step by step: accepted, paid, packing, handed over, out for delivery, delivered and received. | **Built** |
+| BR-087 | The customer sees an estimated delivery: 3 to 5 business days for standard, 1 to 2 for express. It is not a guarantee. | **Built** |
+| BR-088 | Each delivery company has a courier. Only the courier's record makes an order delivered. A failed attempt is tried again, or the parcel goes back to the warehouse. | **Built** |
+| BR-089 | Staff choose how a return comes back: the customer drops it off for a chosen warehouse, or the delivery company that brought the order collects it. Warehouses are return addresses only. | **Built** |
+| BR-090 | A confirmed fault gets a free replacement while the item is in stock, and a refund only when it is not. A refund costs the shop more. | **Built** |
+| BR-091 | An administrator chooses the payment company for new orders and gives a reason. Older payments and their refunds stay where they started. | **Built** |
+| BR-092 | The shop keeps the messages exchanged with payment and delivery companies as evidence. Administrators see all of them, and a customer sees those of their own order. Passwords and card details are never kept. | **Built** |
+| BR-093 | Staff see which payment company each parcel was paid with, and can filter by it. | **Built** |
+| BR-094 | Staff see a list of customers in groups: first-time, repeat, and inactive for more than 90 days. People who signed up but never ordered are listed too. | **Built** |
+| BR-095 | Administrators see a customer's full email address. Operations staff see it partly hidden. | **Built.** Sample staff accounts are public, so they always see it partly hidden |
+| BR-096 | Operations and administrators share one dashboard. It compares a period with the one before it, shows parcels for each delivery company, and warns when five units or fewer are left. | **Built** |
+| BR-097 | A customer can save up to five addresses. Only the customer changes the usual one. | **Built.** A new account starts with a made-up address |
+| BR-098 | One order holds up to 20 different products, with 1 to 10 units of each. | **Built** |
+| BR-099 | If a stock count finds too few units, the oldest paid orders come first. For the others, the customer's own setting decides: send the rest, or cancel the order. | **Built** |
+| BR-100 | When a customer asks their bank to take a payment back, administrators see it with the order. | **Built** for one payment company |

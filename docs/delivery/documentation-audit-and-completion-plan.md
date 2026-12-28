@@ -15,7 +15,7 @@ Run over all 127 tracked files under the repository root.
 | Check | Result |
 | --- | --- |
 | Relative Markdown links and heading anchors in `docs/` | 0 broken |
-| BR-001 to BR-085, BW-001 to BW-013, AS-001 to AS-033, DEC-001 to DEC-225, PQA-001 to PQA-238, OPEN-001 to OPEN-016, VERIFY-001 to VERIFY-010, INT/PERM-001 to 041, SCR-001 to 035, LC-001 to 011, SVC-001 to 010, BC-001 to 012 | Every referenced identifier has a definition |
+| BR-001 to BR-100, BW-001 to BW-013, AS-001 to AS-033, DEC-001 to DEC-225, PQA-001 to PQA-238, OPEN-001 to OPEN-016, VERIFY-001 to VERIFY-010, INT/PERM-001 to 041, SCR-001 to 035, LC-001 to 011, SVC-001 to 010, BC-001 to 012 | Every referenced identifier has a definition |
 | BW and LC diagrams | 24 source/render pairs present |
 | Counts stated in the README and docs index | Match the catalogs |
 

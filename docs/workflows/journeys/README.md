@@ -35,7 +35,7 @@ Detailed endpoints, service messages, technical sequence diagrams, database colu
 - [Workflow package review](../../delivery/workflow-package-review.md): actual documentation checks and remaining gates.
 - [Business rules](../../business/business-rules.md) and [acceptance scenarios](../../testing/acceptance-scenarios.md): shared policy and release-level outcomes.
 
-The [adopted architecture handoff map](../../architecture/bounded-contexts-and-service-boundaries.md#journey-ownership-and-coordination) records the coordinators and authoritative participants for BW-001 through BW-013 adopted under DEC-155. It supplements these business specifications rather than changing their accepted policy or claiming reviewed service contracts.
+The [journey table](../../architecture/bounded-contexts-and-service-boundaries.md#who-leads-each-journey) shows which service leads each journey, BW-001 through BW-013, and which services take part.
 
 For BW-006, the [checkout/payment collaboration draft](../../architecture/checkout-and-payment-collaboration.md) provides logical service sequences and recovery checkpoints. Companion service collaborations are now drafted for every principal journey; detailed contracts and design/execution review remain unfinished.
 
