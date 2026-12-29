@@ -15,7 +15,7 @@ Words in braces are filled in by the store. The examples use order NX-000123.
 | MSG-001 | The order is accepted | We recorded order NX-000123 | We recorded your order for {items}, total {amount}. It is waiting for your test payment. |
 | MSG-002 | The payment is confirmed | Test payment verified for NX-000123 | A test payment of {amount} was verified on {date}. We will tell you when your order ships. |
 | MSG-003 | The payment is declined | Payment declined for NX-000123 | The payment for this order was declined, so this order is closed and nothing was charged. You can start a new checkout from your basket. |
-| MSG-004 | The shipper takes the parcel | Your parcel for NX-000123 was handed to the carrier | Your parcel with {items} was handed over on {date}. This is a simulated shipment, not a real one. |
+| MSG-004 | The shipper takes the parcel | Your parcel for NX-000123 was handed to the carrier | Your parcel with {items} was handed over on {date}. This is a demo store, so no real parcel is sent. |
 | MSG-005 | The parcel is delivered | Delivery recorded for NX-000123 | Delivery was recorded on {date}. You can request a return within 30 days of that date. |
 | MSG-006 | A cancellation is final | Cancellation confirmed for NX-000123 | We cancelled {items}. {what is still on its way} Any refund is shown separately and is not complete yet. |
 | MSG-011 | A refund is complete | Refund completed for NX-000123 | A refund of {amount} to your original test payment is complete. |

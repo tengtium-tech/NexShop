@@ -138,7 +138,7 @@ This page connects every [request](../07-data-and-contracts/requests.md) of the 
 | `GET /refund-prepared/{kind}/{id}` | Tells if a refund was prepared, so that nobody also gets a replacement | Yes, as a part of a replacement |
 | `GET /disputes` | Shows what the payment gateway reported | Yes |
 | `GET /orders/{orderId}/tracking`, `GET /orders/{orderId}/tracking/{parcel}` | Shows the steps of a parcel | Partly: who may see it |
-| `POST /fulfillment-orders/{id}/simulated-delivery` | Delivers a parcel of the stand-in shipper | Yes. It exists only for tests |
+| `POST /fulfillment-orders/{id}/simulated-delivery` | Delivers a parcel of the stand-in shipper | Yes. It exists only while the tests run |
 | `GET /shipper-counts` | Counts the parcels for the dashboard | Yes |
 | `GET /delivery-providers`, `PUT /delivery-providers/default` | Shows and changes the shipper that is chosen first | Yes |
 | `POST /staff-chat/questions` | Staff ask the AI chat | Partly: the answers and what each role may see, with a prepared AI answer |

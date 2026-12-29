@@ -267,6 +267,15 @@ The chat can now also look up the orders of this customer.
 <tr><td valign="top"><img src="images/store/chat-signed-in.webp" width="620" alt="Chat for a signed-in customer, on a computer"></td><td valign="top"><img src="images/store/chat-signed-in-phone.webp" width="190" alt="Chat for a signed-in customer, on a phone"></td></tr>
 </table>
 
+### An answer
+
+The AI answers with the products and prices of the store. The boxes under the answer come from the store itself, and open the product.
+
+<table>
+<tr><th align="left">Computer</th><th align="left">Phone</th></tr>
+<tr><td valign="top"><img src="images/store/chat-answer.webp" width="620" alt="An answer, on a computer"></td><td valign="top"><img src="images/store/chat-answer-phone.webp" width="190" alt="An answer, on a phone"></td></tr>
+</table>
+
 ### The limit of a day
 
 A visitor can ask up to 30 questions a day. After that, the chat says so.

@@ -47,7 +47,7 @@ The business rules are in [shipping and fulfillment](../../03-domains/06-shippin
 | `POST /fulfillment-orders/{id}/packing` | Starts the packing | Staff |
 | `POST /fulfillment-orders/{id}/shipments` | Makes the label | Staff |
 | `POST /fulfillment-orders/{id}/handover` | Gives the parcel to a shipper | Staff |
-| `POST /fulfillment-orders/{id}/simulated-delivery` | Records a delivery without a shipper. Only the automated tests use it, and it refuses a parcel that a real shipper has | Staff |
+| `POST /fulfillment-orders/{id}/simulated-delivery` | Records a delivery without a shipper. It exists only while the automated tests run | Staff |
 | `GET /investigations`, `POST /investigations/{id}/finding` | Lists the delivery problems, and records what staff found | Staff |
 | `GET /shipper-counts` | Counts the parcels of each shipper for the dashboard | Staff |
 | `GET /delivery-providers` | Lists the shippers that are set up | Staff |

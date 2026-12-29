@@ -157,8 +157,8 @@ A customer signs in with the proof of an outside sign-in service. The page [Acce
 | `GET /fulfillment-orders` | Staff | `?q`\*: an order number or a name | List of parcels |
 | `POST /fulfillment-orders/{id}/packing` | Staff | – | The parcel |
 | `POST /fulfillment-orders/{id}/shipments` | Staff | – | The parcel |
-| `POST /fulfillment-orders/{id}/handover` | Staff | `provider`\*, `tracking_number`\* | The parcel, with its tracking number |
-| `POST /fulfillment-orders/{id}/simulated-delivery` | Staff | – | The parcel |
+| `POST /fulfillment-orders/{id}/handover` | Staff | `provider`\* | The parcel, with its tracking number |
+| `POST /fulfillment-orders/{id}/simulated-delivery` (only while the automated tests run) | Staff | – | The parcel |
 | `GET /investigations` | Staff | – | List of the newest 500 reports |
 | `POST /investigations/{id}/finding` | Staff | `confirmed`, `evidence`, `note` (needed for "no") | The report |
 | `GET /shipper-counts` | Staff | `?days`\* | List of `shipper`, `parcels`, `delivered` |

@@ -187,7 +187,7 @@ The shop has four kinds of offers: discounts, flash sales, coupon codes and free
 | ID | Question | Answer |
 | --- | --- | --- |
 | PQA-010 | What does NexShop do, and what does the shipper do? | NexShop owns the order. The shipper makes the label and reports where the parcel is. |
-| PQA-011 | Are parcels real? | No. They use the shippers' test systems, or a simulator that is clearly marked. |
+| PQA-011 | Are parcels real? | No. They use the shippers' own test systems. |
 | PQA-046 | Is there an account with a shipper? | Yes, with test access. Test parcels and tracking work. |
 | PQA-054 | How is the delivery price set? | It is fixed: $5 for standard and $14 for express. Standard can be free with an offer. |
 | PQA-082 | Where does the shop deliver? | In the 48 connected states and Washington, DC. |

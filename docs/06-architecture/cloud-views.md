@@ -31,7 +31,7 @@ These companies stay the same whichever cloud runs the store. Moving the store c
 | --- | --- | --- |
 | Clerk | Customer sign-in, also with Google or Microsoft | Access checks the proof and starts the NexShop session |
 | Stripe, PayPal, HitPay | Test payments and refunds. An administrator chooses the one for new payments | Payments |
-| EasyPost, Shippo, AfterShip, FedEx | Test parcels and tracking. Staff choose one for each parcel | Fulfillment |
+| EasyPost, Shippo, FedEx | Test parcels and tracking. Staff choose one for each parcel | Fulfillment |
 | Brevo, Gmail, Mailjet | Emails to customers and alerts to staff. An administrator chooses one | Notifications |
 | Twilio, Vonage, Semaphore, TextBee | Text messages for staff alerts. An administrator chooses one | Notifications |
 | Groq, Cloudflare Workers AI | Answers in the AI chat. An administrator chooses one | Notifications |

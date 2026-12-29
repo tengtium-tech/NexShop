@@ -6,8 +6,6 @@ These pages are for a signed-in customer who has an order. A customer sees only 
 
 Every picture comes from the running store. Names, email addresses and home addresses in the pictures are made up. The numbers such as SCR-005 are the numbers of the screens in the [screen catalog](screen-and-navigation-catalog.md).
 
-One picture is missing: the form for the payment. The payment gateway draws it, inside the order page or on its own website. Card numbers never reach NexShop.
-
 ## My purchases
 
 SCR-011. The list sorts the orders by what happens next.
@@ -42,6 +40,15 @@ The search looks at the order number and the names of the products.
 ## One order, from paid to received
 
 SCR-009 and SCR-011. The same page follows an order from the payment to the end. A step is done only when its fact is recorded.
+
+### Waiting for payment
+
+The payment gateway draws the card form inside the order page, or opens its own website. Card numbers never reach NexShop. An order that is not paid within 15 minutes is closed.
+
+<table>
+<tr><th align="left">Computer</th><th align="left">Phone</th></tr>
+<tr><td valign="top"><img src="images/store/order-payment-form.webp" width="620" alt="Waiting for payment, on a computer"></td><td valign="top"><img src="images/store/order-payment-form-phone.webp" width="190" alt="Waiting for payment, on a phone"></td></tr>
+</table>
 
 ### Paid
 

@@ -70,11 +70,9 @@ Staff choose the shipper at the handover. An administrator sets the usual one. O
 
 The store first tells the shipper, and gets a tracking number. Then it saves the handover. If the shipper does not answer, the parcel stays ready, and staff try again.
 
-One shipper only follows parcels that another company carries. For this one, staff can type the tracking number of the other company.
-
 ## With the courier
 
-Each shipper has its own courier. A courier signs in and sees only the parcels that were handed to this shipper. A parcel of another shipper looks as if it does not exist.
+Each shipper has its own couriers. A courier signs in and sees only the parcels that were handed to this shipper. A parcel of another shipper looks as if it does not exist.
 
 The courier must accept a parcel first. Then the courier can record:
 
