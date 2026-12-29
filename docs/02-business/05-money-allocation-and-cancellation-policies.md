@@ -58,8 +58,8 @@ The store calculates the refund from the prices of the order. Staff never type a
 | The keyboard is cancelled first, and both mice later | The keyboard first. Then the mice and the delivery, because nothing is left to deliver | $42.12, then $31.32 |
 | The keyboard is returned and passes the inspection | The keyboard and its tax, not the delivery | $42.12 |
 | The keyboard is faulty | A free replacement, or the keyboard and its tax when it is out of stock | $0.00 or $42.12 |
-| The parcel never arrived | A free replacement, or everything with the delivery. The customer chooses | $0.00 or $73.44 |
-| One mouse is missing from the parcel | A free replacement, or one mouse and its tax. The customer chooses | $0.00 or $12.96 |
+| The parcel never arrived | A free replacement while the items are in stock, or everything with the delivery. The customer chooses | $0.00 or $73.44 |
+| One mouse is missing from the parcel | A free replacement while it is in stock, or one mouse and its tax. The customer chooses | $0.00 or $12.96 |
 
 When a line is cancelled in steps, the tax is divided so that the parts add up to exactly the tax that was paid.
 

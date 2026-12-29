@@ -53,4 +53,4 @@ Suppose a developer must build "return an item". They read the folders in this o
 
 Every folder has a `README.md` that introduces its pages. The page names start with a number too, so the list follows the reading order. The [documentation standard](07-documentation-standard.md) says how to write a page.
 
-**Next page:** [documentation standard](07-documentation-standard.md), how the pages are written, numbered and checked.
+**Next page:** [documentation standard](07-documentation-standard.md), how the pages are written and numbered.

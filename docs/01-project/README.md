@@ -34,7 +34,7 @@ The [business requirements](03-decisions-and-open-questions.md) list everything 
 | [Portfolio overview](05-portfolio-overview.md) | The project on one page |
 | **How the documents are kept** | |
 | [Documentation structure](06-documentation-structure.md) | What each folder holds |
-| [Documentation standard](07-documentation-standard.md) | How the pages are written, numbered and checked |
+| [Documentation standard](07-documentation-standard.md) | How the pages are written and numbered |
 | [Documentation changelog](08-documentation-changelog.md) | What each version of the documents holds |
 
 **Next folder:** [Business](../02-business/README.md), the rules the shop runs on.

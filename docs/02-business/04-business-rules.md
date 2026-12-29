@@ -201,7 +201,7 @@ Details: [shipping and fulfillment](../03-domains/06-shipping-and-fulfillment.md
 | Rule | Business rule |
 | --- | --- |
 | BR-041 | A customer can report a missing parcel within 30 days after delivery, or 60 days after handover when no delivery is recorded. Staff check it first. |
-| BR-042 | After staff confirm the problem, the customer chooses a free replacement or a refund. |
+| BR-042 | After staff confirm the problem, the customer chooses a free replacement or a refund. If an item is out of stock, only the refund is possible. |
 | BR-061 | If only some units are missing from a parcel, the customer gets those units or their price and tax. The delivery price is not refunded. |
 
 ## Products and stock
@@ -214,8 +214,8 @@ Details: [products and stock](../03-domains/03-catalog-and-inventory.md).
 | BR-048 | Only an administrator changes the stock. A returned item is the exception, because operations staff can put it back at the inspection. Every change is kept with the person and the time, and a corrected count needs a reason. |
 | BR-078 | Units leave the stock count once, when the parcel is handed over. |
 | BR-119 | The stock history has a line for every change: a start count, new stock, a correction, a returned item and a sent parcel. The lines of an option add up to its count. |
-| BR-066 | If the shop cannot send a paid order, it cancels the missing items and refunds them. This happens when a stock count finds too few units. |
-| BR-099 | If a stock count finds too few units, the oldest paid orders come first. For the others, the customer's own setting decides: send the rest, or cancel the order. |
+| BR-066 | If the shop cannot send a paid order, it cancels the missing items. Their refund needs an approval, like every refund. This happens when a stock count finds too few units. |
+| BR-099 | If a stock count finds too few units, replacements that were already promised come first, and then the orders that were paid first. For the others, the customer's own setting decides: send the rest, or cancel the order. |
 
 ## Messages and records
 

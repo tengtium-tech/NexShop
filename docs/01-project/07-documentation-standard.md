@@ -2,7 +2,7 @@
 
 Version 1.0 | December 2026 | Status: first version.
 
-This page says how a NexShop document is written, numbered and checked. The [documentation structure](06-documentation-structure.md) says which folder it belongs in.
+This page says how a NexShop document is written and numbered. The [documentation structure](06-documentation-structure.md) says which folder it belongs in.
 
 ## How to write a page
 
@@ -74,7 +74,7 @@ In the table, `nnn` is a number with three digits, `nn` is a number with two dig
 | `CRF` | CRF-nnn | Finding from a review of the contracts | [Contract review](../13-delivery/contract-review-findings.md) |
 | `AUD` | AUD-nnn | Finding from a review of the documents | [Audit](../13-delivery/documentation-audit-and-completion-plan.md) |
 
-A new kind of number must be added to this table first. The checking script reads the table, and it reports a number that is not defined.
+A new kind of number must be added to this table first.
 
 ## How to describe a workflow
 
@@ -104,17 +104,5 @@ Every workflow has at least two test cases.
 - **Architecture and domain pages** use a picture file from the `images` folder. Every picture has a description in words, for people who cannot see it.
 - **Workflow pages** use a diagram that is kept as text (`.mmd`), with a picture (`.svg`) made from it.
 - **The text is the reference.** A picture helps to understand the text, and never adds a rule of its own.
-
-## How the documents are checked
-
-The script [`validate-docs.py`](../../scripts/validate-docs.py) checks all documents. Run it before every commit:
-
-```bash
-python -I scripts/validate-docs.py
-```
-
-It looks for broken links, numbers that are not defined, wrong header lines, product names in the wrong place, and counts that do not match. It also calculates the sample orders again, and compares the service descriptions with each other. Add `--write-report` to save the result as the [validation report](../13-delivery/validation-report.md).
-
-The script checks that the documents agree with each other. It cannot check that they agree with the store. A person compares each page with the code.
 
 **Next page:** [documentation changelog](08-documentation-changelog.md), what each version of the documents holds.
