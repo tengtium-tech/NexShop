@@ -43,6 +43,8 @@ The store reads the sentence and turns the words that it knows into filters. The
 | up to or at most $75 | $75.00 or less |
 | over, above or more than $75 | More than $75.00 |
 | at least $75 | $75.00 or more |
+| the same words with ports, DPI or watts, such as "at least 5 ports" | The number of ports, the DPI of a mouse or the watts of a charger |
+| in stock | The option must be in stock |
 | wireless, wired | The connection |
 | backlit, ergonomic, noise cancelling, microphone, autofocus, privacy shutter, HDMI, Ethernet | The product must have it |
 | no, not or without before one of these features, also "without a" | The product must not have it |
@@ -72,7 +74,7 @@ If the sentence names two groups, no group is chosen.
 
 **The price is the price of one unit today**, before tax and delivery. The page says so. During a sale, it is the sale price. So a keyboard for $79.00 with 10% off costs $71.10, and "keyboards under $75" finds it.
 
-**Sold-out options stay in the results**, with a mark. They disappear only when the customer chooses "In stock only".
+**Sold-out options stay in the results**, with a mark. They disappear only when the customer chooses "In stock only" or writes "in stock".
 
 ## One card for each product
 
@@ -229,7 +231,7 @@ The search knows words, not meanings. These are its limits:
 
 - **No spelling help.** "Keybord" finds nothing.
 - **No opinions.** "Cheap" or "comfortable" finds a product only if the word is in its text.
-- **No numbers for features.** "Hub with 7 ports" and "at least 65W" are not understood. "65W" alone is looked up as a word.
+- **No number without a comparison.** "At least 7 ports" is understood, but "hub with 7 ports" is not. "65W" alone is looked up as a word.
 
 These numbers stay in the list, so that nobody looks for something that is not there.
 

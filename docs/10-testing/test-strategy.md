@@ -58,7 +58,7 @@ So these tests do not show that the connection to a real company works. **A pers
 ## What is not tested automatically
 
 - **The pages.** No test opens a browser and clicks. The websites are only built, which finds mistakes in the types. A person looks at the pages, on a computer and on a phone.
-- **The search and the basket.** They work in the browser. The [search examples](search-evaluation-set.md) were run through the code of the store once, not in every test run.
+- **The basket and the results of a search.** They work in the browser. An automatic check reads ten sentences and compares the filters. The 36 [search examples](search-evaluation-set.md) were run through the code of the store by hand.
 - **Speed and many visitors.** The time for the start and the number of visitors at once are not measured by a test.
 - **A full reset of the sample data.** The tests check who may do it. The reset itself is checked by hand, because it would remove the orders of the other tests.
 - **Exact deadlines.** No test waits 30 days. A person checks these rules in the code.

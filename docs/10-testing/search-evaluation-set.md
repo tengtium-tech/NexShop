@@ -4,7 +4,7 @@ Version 1.0 | December 2026 | Status: first version.
 
 This page shows what the search finds for 36 sentences. They were run through the search of the store with the [sample products](../07-data-and-contracts/seed/catalog.json) and no sale running. The page about [search](../03-domains/04-search-and-discovery.md) explains the rules.
 
-**In short:** the search is good with products, colors, prices and features such as wireless or HDMI. It does not understand opinions and numbers of features. When it does not know a word, it looks for the word in the text of the product.
+**In short:** the search is good with products, colors, prices and features such as wireless or HDMI. It understands a number of ports, DPI or watts after words such as "at least". It does not understand opinions. When it does not know a word, it looks for the word in the text of the product.
 
 ## Sentences that work
 
@@ -17,17 +17,21 @@ This page shows what the search finds for 36 sentences. They were run through th
 | Q06 | 60% keyboard | KEY-03 | "60%" is found as a word |
 | Q07 | ergonomic mouse | MSE-02 | |
 | Q08 | wireless mouse under $30 | MSE-01 | |
+| Q09 | gaming mouse with at least 8000 dpi | MSE-03 | "8,000 dpi" works too |
 | Q10 | wired mouse | MSE-03, MSE-04 | |
 | Q11 | mouse not wireless | MSE-03, MSE-04 | The same as "wired" |
 | Q12 | noise cancelling headset | HDS-01 | |
 | Q13 | wireless headset without a microphone | Nothing | Correct. The only headset without a microphone has a wire |
 | Q14 | wireless headset under $60 | HDS-04 | |
 | Q15 | blue headset | HDS-03 | Blue is sold out, and the card says so |
+| Q16 | blue headset in stock | Nothing | Correct. The blue headset is sold out |
 | Q17 | 4K webcam | CAM-02 | |
 | Q18 | 1080p webcam with autofocus and a microphone | CAM-01 | |
 | Q19 | webcam with privacy shutter under $50 | CAM-03, CAM-04 | |
 | Q20 | usb-c hub with hdmi | HUB-02, HUB-03 | |
 | Q21 | hub with ethernet | HUB-03 | |
+| Q22 | hub with at least 5 ports under $60 | HUB-02 | It has 7 ports and costs $59.00 |
+| Q26 | charger under $20 in stock | CHG-02 | "In stock" turns on the filter "In stock only" |
 | Q27 | wireless headset, with the filter "Keyboards" | KEY-01, KEY-03 | The filter that the customer chose is stronger than the sentence |
 | Q29 | white keyboard | KEY-01, KEY-02 | |
 | Q30 | usb-c hub under $20 | Nothing | Correct. There is no hub like this |
@@ -38,13 +42,9 @@ This page shows what the search finds for 36 sentences. They were run through th
 | Number | The customer writes | The store shows | Why |
 | --- | --- | --- | --- |
 | Q04 | quiet keyboard for office work | Nothing | No keyboard has "quiet", "office" and "work" in its text |
-| Q09 | gaming mouse with at least 8000 dpi | Nothing | "At least 8000" is read as a price |
-| Q16 | blue headset in stock | Nothing | "Stock" is looked up as a word. The filter "In stock only" does this |
-| Q22 | hub with at least 5 ports under $60 | HUB-01, HUB-04 | "At least 5" is read as a price. These hubs have 4 and 3 ports. HUB-02 with 7 ports would fit |
-| Q23 | 65W charger | CHG-01 | Only exactly "65W". A stronger charger fits too, but is not shown |
+| Q23 | 65W charger | CHG-01 | Only exactly "65W". "At least 65W" also finds CHG-03 with 100 W |
 | Q24 | GaN charger with cable included | CHG-01 | CHG-03 fits too, but its text does not have all these words |
 | Q25 | cheap charger | Nothing | "Cheap" is an opinion. Sorting by the lowest price helps |
-| Q26 | charger under $20 in stock | Nothing | "Stock" is looked up as a word. CHG-02 would fit |
 | Q28 | mouse with 20 buttons | Nothing | The number of buttons is not a filter |
 | Q32 | keyboard, price low to high | Nothing | The order is chosen in the list, not in the sentence |
 | Q33 | keyboard, price high to low | Nothing | The same |

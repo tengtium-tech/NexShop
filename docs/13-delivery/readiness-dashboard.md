@@ -39,7 +39,7 @@ Not every combination was tried online. For example, the price difference of an 
 | Payment after the order closed | It is recorded, and a person decides what to do |
 | Exchange with a price difference | If the gateway declines the payment, the customer cannot pay again. A person has to help |
 | Products | They change only with a new release. There is no page to edit them |
-| Search | It does not understand opinions or numbers of features. The [search examples](../10-testing/search-evaluation-set.md) show this |
+| Search | It does not understand opinions, or a number without a comparison, such as "hub with 7 ports". The [search examples](../10-testing/search-evaluation-set.md) show this |
 | Accounts | There is no page to delete an account |
 | Failed messages | There is no button to send a failed message between services again |
 | Backups | The store makes none. An administrator can put back the sample data |
