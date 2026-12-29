@@ -8,9 +8,9 @@ Connect decisions, rules, workflow outcomes, diagrams, verification and later se
 
 | Record | Shared coverage |
 | --- | --- |
-| [Role and interaction coverage](../05-experience/role-and-interaction-coverage.md) | INT-001 through INT-057 map roles, responses, workflow sources and gaps |
-| [Role-permission matrix](../09-security/role-permission-matrix.md) | PERM-001 through PERM-057 correspond to the same-numbered interactions |
-| [Screen and navigation catalog](../05-experience/screen-and-navigation-catalog.md) | SCR-001 through SCR-045 trace proposed screen families back to accepted interactions |
+| [Role and interaction coverage](../05-experience/role-and-interaction-coverage.md) | INT-001 through INT-069: what each person can do, with the screen, the rule and the workflow |
+| [Role-permission matrix](../09-security/role-permission-matrix.md) | PERM-001 through PERM-069 correspond to the same-numbered interactions |
+| [Screen and navigation catalog](../05-experience/screen-and-navigation-catalog.md) | SCR-001 through SCR-056: every screen, who opens it, and its pictures |
 | [Decision register](../01-project/03-decisions-and-open-questions.md) | Confirmed decisions and unresolved gates |
 | [Workflow verification matrix](workflow-verification-matrix.md) | Current business traceability and domain-ID crosswalk |
 | [Acceptance catalog](../10-testing/acceptance-scenarios.md) | Cross-implementation and release-level outcomes |

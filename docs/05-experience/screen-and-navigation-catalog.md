@@ -2,154 +2,112 @@
 
 Version 1.0 | December 2026 | Status: first version.
 
-## Confirmed structure and design boundary
+This page lists every screen of NexShop with its number, who can open it, and what it must make clear. A screen can be a page, or an important part of a page. The last column leads to its pictures.
 
-The customer storefront is separate from staff work. Normal operations staff and administrators use a dedicated staff sign-in page with password-plus-authenticator protection or external staff sign-in (DEC-224), then one staff workspace with role-based sections and shared screens for common work (DEC-148/149). Demonstration access remains separately identified and isolated; it is not a shortcut into normal staff authentication.
+There are two websites. The customer website is for shopping. The staff website is for operations staff, administrators and couriers, and shows each of them only their own pages.
 
-The catalog describes screen families, their required business context and next actions. It does not prescribe one URL/component per row, final form schemas, final labels or visual layouts. Screen groupings are proposed except for the confirmed entry/workspace decisions. Refer to the [interaction coverage](role-and-interaction-coverage.md) and [permission matrix](../09-security/role-permission-matrix.md) for authoritative action restrictions and gaps.
+## The customer website
 
-## Navigation outline
+<img src="images/store-pages.webp" width="620" alt="A tree of the customer website. The shop leads to the product, the basket and the checkout. Sign in leads to creating an account and verifying the email address. My purchases leads to an order and parcel tracking. Account leads to profile, addresses, notification settings and order settings. Ask us opens the AI chat on every page.">
 
-```mermaid
-flowchart TD
-    Entry["Customer and clearly labeled demo entry"] --> Guest["Guest storefront"]
-    Entry --> Customer["Normal customer sign-in / registration / recovery"]
-    Entry --> Demo["Isolated sample visit and permitted personas"]
-    Guest --> Shopping["Catalog / variant / basket / checkout"]
-    Customer --> Shopping
-    Shopping --> Order["Authorized order and post-purchase case"]
-    Demo --> Shopping
-    Demo --> DemoStaff["Permitted synthetic staff identity"]
-    StaffEntry["Dedicated normal staff sign-in"] --> Proof["Required staff identity and factor proof"]
-    Proof --> Staff["One staff workspace"]
-    DemoStaff --> Staff
-    Demo --> Courier["Sample courier parcels"]
-    Staff --> Common["Permitted fulfillment and post-purchase work"]
-    Staff --> Admin["Administrator-only management and refund approval"]
-```
-
-The diagram groups destinations, not automatic access grants. Customer purchase access still requires the correct account or guest proof. Administrator sections appear only for an eligible administrator; demo staff remain in their synthetic visit. Exact demo staff-factor presentation remains an open design item and is not settled by an arrow. Normal staff sign-in never uses public sample credentials.
-
-## Common feedback and presentation requirements
-
-Every applicable screen design must distinguish loading, empty results, invalid input, denied access, pending/uncertain work, confirmed success and confirmed failure. Use authoritative state rather than a successful button click as evidence. A timeout must not become a second purchase/refund attempt without reconciliation. Exact messages, field validation and keyboard/focus/accessibility behavior remain design work under GAP-EXP-006.
-
-Use factual sample/test/simulated labels. Keep original purchase terms distinct from current catalog values, cancellation distinct from refund completion, inspection distinct from resale eligibility, and label creation distinct from carrier handover. Controls for unresolved permissions/lifecycles are not approved merely by listing a screen family.
-
-## Customer and guest screens
-
-| Screen | Purpose, permitted actions and business information | Navigation and important feedback | Coverage references |
+| Screen | What it is for | What it must make clear | Pictures |
 | --- | --- | --- | --- |
-| SCR-001: customer/demo entry | Normal customer email/password sign-in, external customer sign-in, clearly labeled sample credentials, Browse as guest, Guided demo and About this project. Separate actual accounts from sample access. | Storefront/account, registration/recovery, permitted sample destination or project status. If the email already has an account, ask for its password once to connect. Show failed proof and initializing/busy/unavailable states truthfully. | INT-006/036; BW-001/002; FR-ACC-047. |
-| SCR-002: registration | Capture the business information required for a normal customer account; explain the unverified-email state and permitted next steps. Exact fields/validation remain GAP-EXP-005/006. | Email verification or permitted browsing; no implied staff enrollment or automatic verified checkout. | INT-005; BW-002. |
-| SCR-003: account-email verification | Request/enter purpose-specific proof for the account email; show the actual verification result without exposing codes. Timing/resend/attempt details remain open. | Return to the intended eligible checkout/linking/account task; show invalid, expired or still-unverified state without inventing limits. | INT-007; FR-ACC-011/023. |
-| SCR-004: customer password recovery | Identify the account recovery request, enter emailed recovery proof and set a new password only after valid proof. It cannot remove a staff factor. | Customer sign-in or explicit recovery result; detailed session changes/messages remain GAP-EXP-005/006. | INT-008; BW-002. |
-| SCR-005: catalog/search | Browse fictional products; enter/review query/filter interpretation, clarification and sorting; display matching variant facts and catalog-backed explanations. | Variant detail; show empty catalog versus no matches, unsupported/ambiguous interpretation and labeled keyword fallback appropriately. | INT-001/002; BW-004. |
-| SCR-006: product/variant detail | Show consistent sample specifications, selected variant identity, current price and availability; select options and request basket addition. | Basket or continued discovery; preserve selected options and explain unavailable stock without substitution. | INT-003; BW-004. |
-| SCR-007: basket and merge review | Show requested variants/quantities, current prices, shortage/unavailable lines and actual save/merge status; permit allowed editing/removal. | Revised basket or checkout after gates; preserve requested shortage quantities and show unresolved merge blocking checkout. No stock hold is implied. | INT-004/010; BW-005. |
-| SCR-008: checkout review | Guest or verified-account path, eligible synthetic address, selected test/simulated delivery, one code, accepted quantities/prices/discount/tax and total; final confirmation. | Payment/order outcome or revision. Show changed prices/quotes, validation or rejected admission; reserve only at final confirmation. Apply DEC-159/160/162 rounding/allocation; exact form fields remain gated. | INT-011; BW-006. |
-| SCR-009: payment/order outcome | Show accepted order reference and actual test-payment/admission result, reservation deadline where applicable and separate uncertainty/recovery status. A zero-total order has no fictional charge. | Authorized order or fresh checkout after definitive decline; pending/unknown cannot imply success/failure or authorize a second charge. | INT-012; BW-006. |
-| SCR-010: guest-order proof | Order reference and proof sent to the stored order email; grant only that unlinked order after valid proof. | Authorized order/case; explain account access for a linked order without exposing another purchase. Detailed challenge copy remains open. | INT-013; BW-002. |
-| SCR-011: order history/detail/tracking | Account history or specifically proved guest order; accepted lines/amounts, remaining eligible quantities, payment/refund, fulfillment and case facts with permitted next actions. The page shows one order timeline (accepted, payment confirmed, packing, handed to the carrier, out for delivery, delivered, received) built from the owners' recorded facts (DEC-203, DEC-228) and an estimated delivery range, also shown in the order list, and the received step comes from the customer's confirmation (DEC-204). A closed section holds the messages exchanged with the payment provider and delivery company for this order (DEC-233), without payment identifiers (DEC-197). | Eligible cancellation/return/exchange/delivery case; distinguish no purchases, denied access, pending finance and tracking correction states. | INT-014, INT-049; BW-007/013. |
-| SCR-012: guest-order linking | Show eligible same-verified-email matches and explicit selection; show confirmed attachment and account-only access afterwards. Exact eligibility detail remains open. | Owning account's orders; do not expose matches before verified proof or attach by default. | INT-009; BW-002. |
-| SCR-036: account settings | Change password with the current password; list, add, set a default and remove up to five saved delivery addresses. | Distinguish wrong current password, rejected new password, address limit reached and success. Accepted orders are not affected. | INT-043, INT-044; BW-002/006. |
-| SCR-037: order receipt | Accepted terms, component amounts, delivery address and later cancellations or refunds listed apart; labeled a test purchase and not a tax invoice. | Guest proof required; another customer's order is not found. | INT-045; BW-006/013. |
-| SCR-013: cancellation request/outcome | Show eligible units and actual packing/dispatch boundary; submit self-service cancellation or later pre-dispatch review request. | Order/staff-reviewed result; pending request, confirmed cancellation and outstanding refund remain different. | INT-015; BW-008. |
-| SCR-014: return/fault request and case | Selected eligible units, standard/fault reason, recorded eligibility context, structured reason/description and no file uploads; authorization/handover, receipt, inspection and case result. DEC-165/166 prohibit file-upload requirements and discretionary deadline/condition exceptions; detailed evidence validation/correction remains open. | Once authorized, either the name and address of the chosen warehouse, the deadline and drop-off receipt number, or the courier pickup and its last day (DEC-229, DEC-230). While no address is set, the buyer is asked to wait. For a fault, what the buyer gets and the replacement's packing, carrier, out for delivery and delivered steps (DEC-231). Subsequent authorized case actions; display inclusive deadline and separate request/decision/financial outcome. | INT-016; BW-009. |
-| SCR-015: exchange quote and case | Same-product replacement choice, applicable post-inspection quote, original net item/recorded tax credit, replacement item/tax, customer delivery/tax, reviewed settlement, stock/payment hold and required approval states. No new promotion under DEC-163; exact form fields/repeat lineage remain open. | Eligible extra-payment or case/order progress; show unavailable replacement, expired hold and approved-but-outstanding refund accurately. | INT-017; BW-010. |
-| SCR-016: delivery-problem case | Authorized parcel/report, actual delivery/handover context, evidence, investigation finding and eligible replacement/refund choice. For partial missing contents, show affected original variants/quantities, store-funded exact replacement or original item/tax refund and retained delivery (DEC-170). | Order/case; report is not confirmed loss, and an approved remedy is not completed dispatch/refund. | INT-018; BW-011. |
-| SCR-017: progress and commerce-email preferences | Authorized milestone/in-app updates and applicable commerce-email mute state. Display account-wide scope for customers or the proved order for guests, effective enabled/muted state and confirmed change. Requested proof/recovery stays separate; re-enable resumes future milestones without catch-up. | Authorized order/case or preference result; show loading, save validation/failure and confirmed preference separately. Sending failure does not hide progress; explain no recall of handed-off messages and no backlog on re-enable. | INT-019; BW-013. |
+| SCR-005 | Shop. Search, filter and sort the products, and see the offers | Why a product matches. When nothing matches, no other product is shown as a match | [Shop](store-shopping-screens.md#the-shop) |
+| SCR-006 | Product. Compare the options and add one to the basket | The price, the old price during a sale, and an option that is sold out | [Shop](store-shopping-screens.md#the-shop) |
+| SCR-007 | Basket. Change or remove items | That the basket holds no stock | [Basket](store-shopping-screens.md#the-basket) |
+| SCR-001 | Sign in, with an email address or an outside account | Why a sign-in was refused | [Signing in](store-shopping-screens.md#signing-in) |
+| SCR-002 | Create an account | That the basket is kept | [Signing in](store-shopping-screens.md#signing-in) |
+| SCR-003 | Verify the email address with a code of six digits | Which address got the code, and that an older code no longer works | [Signing in](store-shopping-screens.md#signing-in) |
+| SCR-004 | Get back into an account after a lost password. It is a part of the sign-in box | That the sign-in service does this, not NexShop | [Signing in](store-shopping-screens.md#signing-in) |
+| SCR-056 | Connect an outside account to a NexShop account with the same email address | Why the password is needed once | [Signing in](store-shopping-screens.md#signing-in) |
+| SCR-008 | Checkout. Address, delivery service, coupon and total | Every part of the total before the order is placed. A changed price needs a new look | [Checkout](store-shopping-screens.md#checkout) |
+| SCR-009 | Payment and its result, on the order page | Only the payment gateway says that an order is paid. A declined payment charges nothing | [One order](store-order-screens.md#one-order-from-paid-to-received) |
+| SCR-011 | My purchases and one order, with all steps, amounts and requests | What is recorded and what is still to come | [My purchases](store-order-screens.md#my-purchases) |
+| SCR-054 | Parcel tracking | That a test parcel shows a sample trip | [Follow the parcel](store-order-screens.md#follow-the-parcel) |
+| SCR-013 | Cancel items, on the order page | If it happens at once or needs a decision of staff. The refund comes later | [Cancel items](store-order-screens.md#cancel-items) |
+| SCR-014 | Ask for a return or report a fault, and follow the case | The last day, where to send the item, and who pays the postage | [Return, exchange or fault](store-order-screens.md#return-exchange-or-fault) |
+| SCR-015 | Ask for an exchange, and accept its price | The credit, the difference, and how long the price holds | [Return, exchange or fault](store-order-screens.md#return-exchange-or-fault) |
+| SCR-016 | Report a delivery problem, and choose a replacement or a refund | That a report is not yet a confirmed problem | [Report a delivery problem](store-order-screens.md#report-a-delivery-problem) |
+| SCR-036 | Account. Profile, addresses and order settings | That a saved address never changes an order | [The account](store-shopping-screens.md#the-account) |
+| SCR-017 | Notification settings | That codes for signing in always arrive | [The account](store-shopping-screens.md#the-account) |
+| SCR-033 | Emails page | Where the emails go | [Emails](store-order-screens.md#emails) |
+| SCR-052 | Ask us, the AI chat for customers | That an AI answers, that it can be wrong, and who can read the chat | [The AI chat](store-shopping-screens.md#the-ai-chat) |
+| SCR-035 | Waking up | That the store is not ready yet, and that the page opens by itself | [Waking up](store-shopping-screens.md#while-the-store-wakes-up) |
+| SCR-055 | Behind an order. Only on a developer computer | What each service knows about the order | [Behind an order](store-order-screens.md#behind-an-order) |
 
-## Dedicated staff entry and shared work screens
+## The staff website
 
-The normal staff entry is dedicated, but it leads to one workspace rather than separate operations and administrator portals. Administrators use the same permitted operational screens. Queue labels and layout remain proposed; normal customer credentials are not sufficient staff proof.
+<img src="images/staff-pages.webp" width="620" alt="A tree of the staff website with the groups dashboard, orders, after delivery, payments, products and stock, administration, and the courier page. Marks show the pages that only administrators can open or change.">
 
-| Screen | Purpose, permitted actions and business information | Navigation and important feedback | Coverage references |
-| --- | --- | --- | --- |
-| SCR-018: normal staff sign-in | Password and required authenticator proof, or external staff sign-in, for an eligible staff identity; expose no staff work before proof succeeds. | One staff workspace with role-based sections, or controlled recovery; show denied/incomplete/invalid factor state. | INT-021; BW-003; DEC-149, DEC-224. |
-| SCR-019: invited staff activation | Invitation context, selected role, password setup and authenticator enrollment prerequisites, or external staff sign-in; no staff access until complete. Exact proof/expiry remains open. | Dedicated staff entry or activation result; no real invitation through public demo personas. | INT-020; BW-003. |
-| SCR-020: staff-factor recovery | Recovery-code journey or controlled different-administrator verification/re-enrollment request; record authorized outcome and preserve factor boundaries. | Eligible staff sign-in/re-enrollment; lost-all-admin fallback is a separate missing procedure, not a dashboard override. | INT-022/035; GAP-EXP-002/005. |
-| SCR-021: fulfillment queue/order work | Scoped order, remaining quantities, packing/dispatch context and permitted test shipment work. The list shows the payment provider of each parcel by name, with a filter (DEC-234). Include review context for late pre-dispatch cancellation, but exact decision controls remain gated. | Order/work result or related case; block stale conflicting actions, keep label/handover separate, distinguish request from decision. | INT-023/024; BW-007/008. |
-| SCR-022: delivery investigation | Scoped report, missing-item quantities where relevant, parcel/tracking evidence, staff finding, late-arrival context and established remedy handoff under DEC-170. | Related replacement/refund task; findings require evidence/audit and do not grant automatic money movement. | INT-027; BW-011. |
-| SCR-023: return/exchange authorization, receipt and inspection | Scoped claimed units, eligibility, authorization with the way back (buyer drop-off or courier pickup, DEC-229), the warehouse for a drop-off with the address the buyer will see (DEC-230), for a fault whether the item is in stock and so whether a replacement or a refund is authorized (DEC-231), the buyer's receipt number to confirm, carrier handover/physical receipt and inspection facts; record only permitted decisions. Record condition/accessory findings and decision reason under DEC-165; no discretionary deadline/condition override under DEC-166. DEC-169 fixes non-saleable hold without disposal/repair; evidence validation/corrections and detailed resale criteria remain open. | Customer case, exchange, refund proposal or separate resale check; these outcomes stay distinct. | INT-025; BW-009/010. |
-| SCR-024: returned-goods resale check | Received goods, inspected condition, saleability decision, quantity, reason and staff identity; restock only eligible goods once. Record failed units as non-saleable/unavailable under DEC-169, separately from refund/exchange progress; no disposal/repair controls. | Case/stock result; not a general operations stock-adjustment screen. | INT-026; FR-INV-012. |
-| SCR-025: refund proposal | Scoped eligible purchase/components, reason, proposed amount and prior/pending adjustments; submit by operations or administrator. Use DEC-159/160/162/163 allocations/settlement; exact case lineage and form fields remain open. | Another administrator's approval queue or actual proposal state; no self-approval or unsupported refund completion control. | INT-028; BW-012. |
-| SCR-026: refund approval and outcome | Different administrator reviews preparer/terms and approves/rejects; show verified submission/completion/failure/uncertainty separately. | Related case/order; same identity cannot approve after switching views or roles. | INT-029; BW-012. |
-| SCR-038: order lookup | Search by order reference or exact customer email; masked results with status, date and total, opening the permitted task view. | Distinguish no match, invalid input and denied access. | INT-046; BW-003. |
-| SCR-045: customers | A list with name, email, group, paid orders, total spent, refunded and last order, with search; the page of one customer with totals, requests and problems linked to their case, and orders. | Administrators see the whole email, operations staff a masked one (DEC-236). People who signed up but never ordered show "No orders yet" (DEC-237) and no group. The groups are First-time, Repeat and Inactive, with a filter (DEC-238). Distinguish no match from no customers, and keep the page useful when delivery problems cannot be read. | INT-057; BW-003. |
+| Screen | Who | What it is for | What it must make clear | Pictures |
+| --- | --- | --- | --- | --- |
+| SCR-018 | Both | Staff sign-in, with a sample account or an outside service | Why a sign-in was refused | [Signing in](staff-work-screens.md#signing-in) |
+| SCR-032 | Both | Choose a role and a sample person, on the sign-in page | Which role the person has | [Signing in](staff-work-screens.md#signing-in) |
+| SCR-039 | Both | Dashboard. Sales, orders, customers, parcels and stock of a period | Which part cannot be read now | [Dashboard](staff-work-screens.md#dashboard) |
+| SCR-021 | Both | Fulfillment and cancellation requests | The next step. A label is not a handover, and a request is not a decision | [Fulfillment](staff-work-screens.md#fulfillment) |
+| SCR-038 | Both | Order lookup | That it needs the exact number or the complete email address | [Find an order](staff-work-screens.md#find-an-order-or-a-customer) |
+| SCR-045 | Both | Customers. Operations staff see the email address partly hidden | The difference between no match and no customers | [Find a customer](staff-work-screens.md#find-an-order-or-a-customer) |
+| SCR-051 | Both | AI chats of customers | What the customer asked, and what the answer was | [AI chat](staff-work-screens.md#ai-chat-of-customers) |
+| SCR-022 | Both | Delivery cases | That a confirmed problem approves no refund | [Delivery cases](staff-work-screens.md#delivery-cases) |
+| SCR-023 | Both | Returns, exchanges and faults, from the request to the inspection | What the customer will see, and the last day | [Returns](staff-work-screens.md#returns-exchanges-and-faults) |
+| SCR-024 | Both | Put back in stock, a tick at the inspection | That it is a separate choice from the refund | [Returns](staff-work-screens.md#returns-exchanges-and-faults) |
+| SCR-025 | Both | Prepare a refund | That another person has to approve it | [Prepare a refund](staff-work-screens.md#prepare-a-refund) |
+| SCR-053 | Both, courier | Ask AI, the chat about open work | That it only answers and is not saved | [Menu and tools](staff-work-screens.md#menu-and-tools) |
+| SCR-046 | Both see, administrator changes | Sales, also flash sales | When a sale runs, and that placed orders keep their price | [Offers](staff-administration-screens.md#offers) |
+| SCR-030 | Both see, administrator changes | Coupons and free delivery | What can still change after a coupon was made | [Offers](staff-administration-screens.md#offers) |
+| SCR-026 | Administrator | Approve or decline a refund, and follow it to the bank | Who prepared it. Approved is not yet sent | [Refund approvals](staff-administration-screens.md#refund-approvals) |
+| SCR-047 | Administrator | Disputes | That the answer is given at the payment gateway | [Money](staff-administration-screens.md#money) |
+| SCR-048 | Administrator | Money ledger | If the lines match the records | [Money](staff-administration-screens.md#money) |
+| SCR-043 | Administrator | Payment gateway | That a change is for new orders only | [Money](staff-administration-screens.md#money) |
+| SCR-027 | Administrator | Catalog. Products and options, only for reading | That nothing is changed here | [Products and stock](staff-administration-screens.md#products-and-stock) |
+| SCR-028 | Administrator | Prices and stock of the options, on the product page | The same price as in the store | [Products and stock](staff-administration-screens.md#products-and-stock) |
+| SCR-029 | Administrator | Stock. Deliveries, corrections and history | Units on the shelf, held, and free to sell | [Products and stock](staff-administration-screens.md#products-and-stock) |
+| SCR-042 | Administrator | Warehouses for returns | That these are addresses, and that the stock is counted in one place | [Delivery](staff-administration-screens.md#delivery) |
+| SCR-031 | Administrator | Staff access, only for reading | Who has which role | [People and services](staff-administration-screens.md#people-and-services) |
+| SCR-049 | Administrator | Email and text service, and failed messages | Which service is in use, and what still waits | [People and services](staff-administration-screens.md#people-and-services) |
+| SCR-050 | Administrator | AI service | Which AI answers, and that the facts come from the store | [People and services](staff-administration-screens.md#people-and-services) |
+| SCR-044 | Administrator. A customer sees the messages of an own order | Provider messages | The direction, the result, and that private fields are not kept | [Messages](staff-administration-screens.md#messages) |
+| SCR-040 | Administrator | Audit history | Who, what, when and why | [History](staff-administration-screens.md#history-and-sample-data) |
+| SCR-034 | Administrator | Sample data. Put the store back to its start | That it changes the store for everybody | [Sample data](staff-administration-screens.md#history-and-sample-data) |
+| SCR-041 | Courier | Parcels and return pickups of one shipper | Which parcels wait to be accepted | [Courier screens](courier-screens.md) |
 
-### Workspace menu groups
+### The groups of the menu
 
-The owner chose this menu in December 2026. The home page comes first without a group title: the dashboard for operations staff and administrators (SCR-039). The other sections follow the life of an order, and settings come last.
+The dashboard comes first. The other groups follow the life of an order, and the settings come last.
 
 | Group | Operations staff | Added for administrators |
 | --- | --- | --- |
-| Orders | Fulfillment, order lookup, customers, cancellation requests | None |
-| After delivery | Delivery cases, returns and exchanges | None |
-| Payments | Refund preparation | Refund approvals on the same page, disputes, payment provider |
-| Products and stock | Not shown | Catalog and variants, stock, warehouses |
-| Administration | Not shown | Staff access, provider messages, audit history |
+| Orders | Fulfillment, order lookup, customers, AI chat, cancellation requests | |
+| After delivery | Delivery cases, returns and exchanges | |
+| Payments | Refund preparation | Approvals on the same page, disputes, money ledger, payment gateway |
+| Products and stock | Sales, coupons | Catalog, stock, warehouses |
+| Administration | | Staff access, email and text, AI service, provider messages, audit history, sample data |
 
-- A group without a permitted section is not shown. Grouping changes no permission.
-- Groups stay open, so the counts of waiting work are always visible.
-- When the menu is reduced to icons, the titles are hidden and every icon keeps its name as a tooltip.
-- The courier has one page and no menu (see the courier screen).
+- A group without a page for the role is not shown.
+- The numbers in the menu show the open work.
+- Hiding a page is only for comfort. The services check the role again for every request. See the [role-permission matrix](../09-security/role-permission-matrix.md).
+- A courier has one page and no menu.
 
-## Administrator-only management sections
+## Rules for every screen
 
-These are sections inside the shared staff workspace. Their presence does not approve unfinished management lifecycles. Business-field concepts below are information to specify, not final database or JSON fields.
+1. **Show what is recorded.** A pressed button proves nothing. A page says "paid", "delivered" or "refunded" only when the service that owns the fact has saved it.
+2. **Keep different facts apart.** A cancellation is not a refund, a label is not a handover, and an approval is not money.
+3. **Say it when something is missing.** Loading, empty, not found, refused and "not available now" look different and have their own words.
+4. **Pressing twice does no harm.** A repeated request never makes a second order, payment or refund.
+5. **Say that it is a test.** The store shows that payments run in test mode, and the tracking page marks a sample trip.
+6. **Work on a phone.** Every page fits a small screen. Side menus become panels, and long tables have a view as a list.
+7. **Work without a mouse.** Buttons, forms and panels can be used with the keyboard, and a button with only an icon has a name for a screen reader.
 
-| Screen | Purpose, permitted actions and business information | Navigation and important feedback | Coverage references |
-| --- | --- | --- | --- |
-| SCR-027: catalog/variant management | Catalog and variant identities/specifications plus permitted management actions. DEC-156 selects draft/activate/archive/restore and no permanent deletion; fields/assets/history presentation remain GAP-EXP-001/006. | Related variant/price/stock work; accepted purchase references must remain intact. Do not invent delete/publish controls. | INT-030; WF-CAT-002. |
-| SCR-028: current prices/availability | Variant/current price and permitted catalog availability context; accepted purchase snapshots remain separate. Confirmed draft/active/archived lifecycle applies; exact form validation remains. | Catalog/basket impact review as specified later; no silent rewrite of accepted terms or guessed availability controls. | INT-031; FR-CAT-004. |
-| SCR-029: stock management | Variant/location balance, holds/commitments and permitted adjustment information. DEC-157 permits administrator ordinary receipts/corrections with reason/audit; exception/form detail remains GAP-EXP-001/003. | Stock result or related case; operations gets no general stock authority from its resale permission. | INT-032; inventory requirements. |
-| SCR-030: promotions | Supported item-code type/value, eligibility window/minimum/products/global limit and current availability/use context; audited create/change/activate/disable. | Promotion detail/result; accepted discounts and consumed uses remain immutable under their rules. DEC-164 preserves admitted eligibility, current capacity and the consumed-plus-held limit floor; exact form/concurrency validation remains gated. | INT-033; FR-CHK-021 through FR-CHK-026. |
-| SCR-031: staff access | Normal staff invitation and selected role, invitation/activation state and staff-access context. DEC-158 selects other-staff role/suspension/restoration with self-change/last-admin guards; initial setup/owner recovery remain open. | Invitation/activation or explicit unresolved task; real invitations/global controls remain disabled for demo personas. | INT-034; BW-003. |
-| SCR-039: store overview, shown as Dashboard | The home page for operations staff and administrators: order counts for a chosen period, parcels by delivery company (DEC-239), pending work with links to the queues and low-stock warnings at five units (DEC-226). | Each part states unavailable honestly. Informational; it holds nothing. | INT-047; BW-003. |
-| SCR-040: audit history | Read-only staff-access audit, stock adjustment history and payment provider changes (DEC-232) with actor, action, target and time. | No secrets, codes or proof. No edit control. | INT-048; BW-003. |
-| SCR-042: return warehouses | The list of warehouses with name and address, a form to add or change one, and remove with a confirmation. | Say that these are return addresses and that stock is counted in one place. A repeated name and removing the last warehouse are explained. Existing returns keep their address. | INT-054; BW-009. |
-| SCR-043: payment provider | The provider that takes new payments, a choice of the providers with those not set up shown but not selectable, a required reason, and the history of changes. | Say that a change applies to the next new order and that earlier payments and refunds keep their provider. | INT-055; BW-006. |
-| SCR-044: provider messages | A list of messages with purpose, direction, company, order, result and time; search and filters for company, direction and result; a detail view with the request and the answer. | Say that simulated companies send nothing outside and that private fields are never kept. Refused messages and calls without an answer stand out. No edit or resend control. | INT-056; BW-006, BW-007. |
+## Screens that the store does not have
 
-No owner-recovery screen is assigned to INT-035 until the controlled procedure is specified. Deployment ownership is not an application role.
+Their numbers are not used again.
 
-## Courier screen
+| Screen | What it would be | Why it is not there |
+| --- | --- | --- |
+| SCR-010 | A code by email to open a guest order | There are no guest orders |
+| SCR-012 | Add guest orders to an account | There are no guest orders |
+| SCR-019 | Activate an invited staff member | Staff are added in the settings of the server |
+| SCR-020 | Get back a lost second step of staff | The outside sign-in service does this |
+| SCR-037 | A separate receipt | The order page shows the same amounts |
 
-A sample courier signs in through the staff entry and sees only this page (DEC-227).
-
-| Screen | Purpose, permitted actions and business information | Navigation and important feedback | Coverage references |
-| --- | --- | --- | --- |
-| SCR-041: courier parcels | Parcels handed to the courier's delivery company: order reference, recipient, address, delivery service, contents, tracking label and current step. Accept is the only action until the parcel is accepted; then out for delivery, failed attempt with a reason and a try-again or return choice, and delivered. Return pickups are listed separately with the buyer, address, contents and last day, and one action: collected (DEC-229). | Show clearly which parcels wait for acceptance. A returned parcel leaves the list; one delivered in the last day stays listed as finished. A collected return stays listed until the warehouse receipt. A stale action shows the current state. | INT-050/051/052/053; BW-007/009. |
-
-## Demonstration and project presentation
-
-| Screen | Purpose, permitted actions and business information | Navigation and important feedback | Coverage references |
-| --- | --- | --- | --- |
-| SCR-032: guide and persona controls | Current visit/identity/role, optional guide and two customer/one operations/two administrator/sample courier choices; use existing authorized screens. Exact guide scenarios/progress remain open. | Relevant permitted task; switching or skipping guidance does not execute commerce work or change ownership. | INT-037/038; BW-001. |
-| SCR-033: private sample inbox | Authorized synthetic proof/recovery/milestone messages for the correct recipient/persona and visit; never normal customer codes or actual delivery claims. Exact recipient visibility remains open. | Authorized proof/task page; a notification never grants purchase ownership or marks finance complete. | INT-039; BW-001/013. |
-| SCR-034: reset/expired-visit feedback | Own-visit Start fresh confirmation, retirement and expired-access context. Explain when a new isolated workspace is being prepared. | Fresh sample entry when ready; retry/reset must not revive expired grants or affect another visit. | INT-040; BW-001. |
-| SCR-035: project/startup/availability status | About/source/documentation links, factual initialization progress, busy/retry or backend-unavailable state. Distinguish unavailable live work from a reachable overview. | Retry authorized initialization or read actual project links; no queue, false readiness or purchase/refund replay. | INT-041; FR-ACC-035 through FR-ACC-039. |
-
-## Demo-path detail
-
-The [bounded demo-path specification](demo-path-screen-details.md) and [wireframe notes](demo-path-wireframes.md) describe only the existing scenario-pack tasks across BW-001 through BW-013. They are Proposed, preserve current SCR/PERM meanings and keep owner-decision inputs OPEN. They do not close all screen families or the grouped GAP-EXP register.
-
-## Prototype review checklist
-
-The following are planned design reviews, not executed tests or an approval to begin application coding:
-
-1. **Capability coverage:** every INT-001 through INT-057 has its screen family or an explicit missing-procedure gap, a permitted actor and a business source. No unrelated screen or new capability is introduced.
-2. **Guest shopping:** follow browse/search/variant/basket, reviewed checkout, payment outcome and proved order access. Include no matches, out-of-stock/shortage, changed prices and an unknown payment result without replay.
-3. **Customer access:** follow registration, unverified browsing, email verification, sign-in basket review, optional guest-order linking and password recovery. Keep proof purpose and account ownership distinct.
-4. **Post-purchase:** follow authorized cancellation, return/fault, exchange and non-delivery cases; distinguish requests, findings, approvals, stock outcomes and actual financial completion. Use recorded deadline/quantity context and known policy gaps.
-5. **Staff entry and work:** use dedicated normal staff proof, then the same scoped order/case screens for operations and administrators. Operations cannot reach administrator-only management or approve refunds.
-6. **Refund separation:** walk through an operations-prepared proposal approved by an administrator, and an administrator-prepared proposal approved by the other administrator. Same-identity approval remains denied after navigation/persona switching.
-7. **Administrative gaps:** review proposed catalog, price, stock, promotion and staff-access tasks against their documented authority. Resolve or retain explicit gates instead of inventing delete, suspension, publication or override behavior.
-8. **Demonstration scope:** switch between the two customer personas without exposing the other's purchases; keep all personas inside the same visit. Demonstrate private messages, own-visit reset/expiry, guide/free exploration and disabled real invitations/global settings.
-9. **Feedback and accessibility:** specify relevant loading/empty/invalid/denied/pending/success/failure presentation, recovery navigation, keyboard/focus behavior and clear synthetic/test/fallback labels. Exact forms, copy, visual hierarchy and accessibility details require review before prototype design.
-10. **Traceability and evidence:** review against existing BW/FR/AS/domain-TV records and the [gap register](role-and-interaction-coverage.md#remaining-specification-gaps). Record prototype findings and update the written specifications. Prototype review does not prove implemented authorization, external delivery, hosting capacity or executed acceptance tests.
-
-## Readiness boundary
-
-This catalog completes the screen-coverage draft, not the finished UI/UX specification. Complete the affected workflow gaps and screen details, review them together, then design the prototype from that baseline. Required shared and applicable technical specifications must be completed and reviewed before application coding under DEC-150. Hosting-proof execution remains deferred; no deployment or measured performance is established here.
+**Next page:** [customer screens before the order](store-shopping-screens.md).

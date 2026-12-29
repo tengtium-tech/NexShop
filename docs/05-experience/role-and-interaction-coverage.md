@@ -2,164 +2,160 @@
 
 Version 1.0 | December 2026 | Status: first version.
 
-## Purpose and authority
+This page lists everything that a person can do in NexShop. Each line has the screen, the rule behind it and the workflow. So a reader can go from a button to its rule, and a tester can see if something is missing.
 
-Connect every accepted user capability to an entry point, permitted interaction, system response, business outcome and existing workflow. This is the coverage map for the UI/UX preparation work, not a replacement for the detailed business rules or a declaration that the application specification is complete.
+The [role-permission matrix](../09-security/role-permission-matrix.md) says who may do it. INT-001 there is PERM-001, and so on for every number.
 
-Read this map with the [role-permission matrix](../09-security/role-permission-matrix.md), [screen and navigation catalog](screen-and-navigation-catalog.md), [business rules](../02-business/04-business-rules.md) and [individual workflows](../04-workflows/journeys/README.md). INT identifiers describe interactions, PERM identifiers describe the corresponding authorization checks, and SCR identifiers describe proposed screen families. These identifiers are documentation references, not API or database identifiers.
+## Who uses NexShop
 
-## Actors and access states
-
-| Actor | Interaction scope |
+| Person | What they do |
 | --- | --- |
-| Guest shopper | Public shopping and guest checkout; access to an unlinked purchase requires its stored-email proof. |
-| Registered customer | Public shopping plus the account's own purchases and cases; verified email gates account checkout and guest-order linking. |
-| Operations staff | Authorized fulfillment and post-purchase work, refund preparation and separate resale checks. |
-| Store administrator | Permitted operations plus catalog, prices, stock, promotions, staff access and different-identity refund approval. |
-| Courier (demonstration only) | The parcels handed to their own delivery company: accept, progress and delivery (DEC-227), and the returns that company picks up (DEC-229). |
+| Visitor | Looks around, fills a basket and asks the AI chat, without an account |
+| Customer | Orders, pays, follows the own orders and asks for help |
+| Operations staff | Pack parcels, check requests and prepare refunds |
+| Administrator | Everything that operations staff do. Also approves refunds and runs the store |
+| Courier | Delivers the parcels of one shipper and collects returns |
 
-Demonstration access is a mode using these roles inside one isolated visit, not an additional business permission role. The two customer personas and two administrator personas are distinct identities within their existing roles. An unverified customer, an invited staff member and a person recovering a factor are access states, not new roles. Staff identity does not automatically grant access to customer-account journeys as that customer.
+## Shopping and the account
 
-Payment, shipping and email providers and background processing supply system facts; they are not human dashboard roles. Deployment ownership, global secrets and last-administrator recovery do not become storefront permissions.
-
-## Coverage labels
-
-- **Documented:** an explicit main business interaction and its principal restrictions exist in the linked sources. This does not mean its screen design, detailed contracts or tests are complete.
-- **Partial:** the capability or authority is accepted, but its full task flow, permissions, inputs or outcomes need further specification.
-- **Missing:** a required procedure has no usable normal flow yet; its existence is recorded as a gap rather than invented here.
-
-Screen names and groupings are proposed design organization. The separate customer experience, dedicated normal staff sign-in and one staff workspace with role-based sections are confirmed under DEC-148 and DEC-149.
-
-## Shopping and account interactions
-
-| ID | Actor, goal and proposed entry | Action, system response and resulting outcome | Sources | Coverage and remaining detail |
+| Number | What the person does | What the store does | Screen | Rules and workflow |
 | --- | --- | --- | --- | --- |
-| INT-001 | Guest/customer: browse products; SCR-005 | Open the catalog and inspect available sample products; show fictional-product labels and current catalog facts without reserving stock. | [BW-004](../04-workflows/journeys/bw-004.md), FR-CAT-001 through FR-CAT-006 | Documented; exact sample content and screen detail remain GAP-EXP-001/006/009. |
-| INT-002 | Guest/customer: find products; SCR-005 | Enter a query, review/edit filters, clarify ambiguity and change sorting; show qualifying variants, catalog-backed explanations, labeled fallback or an explained no-match result. | [BW-004](../04-workflows/journeys/bw-004.md), [search requirements](../03-domains/04-search-and-discovery.md#requirements) | Documented; query judgments, thresholds and presentation remain GAP-EXP-006/009. |
-| INT-003 | Guest/customer: choose a sellable variant; SCR-006 | Select options; show the matching variant identity, price and availability and preserve that choice into the basket. Unavailable stock does not become purchasable. | [BW-004](../04-workflows/journeys/bw-004.md), FR-CAT-001 through FR-CAT-004 | Documented; exact attributes/assets remain GAP-EXP-001/006. |
-| INT-004 | Guest/customer: prepare a basket; SCR-007 | Add, edit or remove requested quantities; show shopping intent and current review information. Basket actions do not reserve stock, promotion use or accepted prices. | [BW-005](../04-workflows/journeys/bw-005.md), FR-INV-005 | Partial; detailed ordinary basket operations, validation and persistence outcomes remain GAP-EXP-005/006/008. |
-| INT-005 | Guest: create an account; SCR-002 | Submit registration information; establish the account journey and show that email verification is still required for account checkout/linking. Exact registration failure handling is not inferred. | [BW-002](../04-workflows/journeys/bw-002.md), FR-ACC-003/011/014 | Partial; account forms, proof/session limits and detailed outcomes remain GAP-EXP-005/006. |
-| INT-006 | Customer: sign in; SCR-001 | Provide email/password or use external sign-in; show the confirmed sign-in result and account state. Successful sign-in may start basket merging; it does not verify email or place an order. | [BW-002](../04-workflows/journeys/bw-002.md), FR-ACC-014/016/055 | Documented; session/error details remain GAP-EXP-005/006. |
-| INT-007 | Customer: verify account email; SCR-003 | Enter purpose-specific emailed proof; show verified status only after valid proof. Permit account checkout/linking only after the gate is met. | [BW-002](../04-workflows/journeys/bw-002.md), FR-ACC-011/023 | Documented; code timing, attempt and resend rules remain GAP-EXP-005. |
-| INT-008 | Customer: recover a password; SCR-004 | Request recovery and enter the account-email code before choosing a new password; show the actual recovery outcome without treating the code as staff-factor recovery. | [BW-002](../04-workflows/journeys/bw-002.md), FR-ACC-017 | Partial; session invalidation and proof/error rules remain GAP-EXP-005/006. |
-| INT-009 | Verified customer: link guest orders; SCR-012 | Review eligible same-email guest orders and explicitly choose which to link; show confirmed linkage and require account access for those orders afterwards. | [BW-002](../04-workflows/journeys/bw-002.md), FR-ACC-009/021 | Partial; detailed eligibility, competing requests and presentation remain GAP-EXP-005/006/008. |
-| INT-010 | Customer signing in: review merged basket; SCR-007 | Combine matching quantities once and save before retiring the guest basket; flag shortages/unavailable variants, reconcile uncertain saves and block checkout until a failed merge is resolved. | [BW-005](../04-workflows/journeys/bw-005.md), FR-ACC-040 through FR-ACC-046 | Documented; operation contracts and recovery presentation remain GAP-EXP-005/006/008. |
-| INT-042 | Any signed-in actor: sign out; shared header control, no screen | End the current session; show the signed-out state and leave other sessions and the demonstration visit untouched. | [BW-002](../04-workflows/journeys/bw-002.md), [BW-003](../04-workflows/journeys/bw-003.md), FR-ACC-050 | Proposed under DEC-196; control placement is GAP-EXP-006. |
-| INT-043 | Customer: change password; SCR-036 | Enter the current and a new password; show success and that other sessions ended, or a clear rejection. | [BW-002](../04-workflows/journeys/bw-002.md), FR-ACC-051 | Proposed under DEC-196; password rule detail is GAP-EXP-005. |
-| INT-044 | Customer: manage saved delivery addresses; SCR-036 | List, add (up to five), set a default and remove addresses; checkout offers them. Accepted orders keep their own address. | [BW-006](../04-workflows/journeys/bw-006.md), FR-ACC-052 | Proposed under DEC-196; the limit of five is recorded in DEC-196 and other details are Proposed. A saved address becomes the default only when the customer chooses it (DEC-212). |
+| INT-001 | Look at products | Shows the products with their price and stock. Holds nothing | SCR-005 | FR-CAT-001, [BW-004](../04-workflows/journeys/bw-004.md) |
+| INT-002 | Search, filter and sort | Turns the words into filters and says why a product matches | SCR-005 | FR-SRC-002, [BW-004](../04-workflows/journeys/bw-004.md) |
+| INT-003 | Choose an option | Shows its price, stock and details | SCR-006 | FR-CAT-002, [BW-004](../04-workflows/journeys/bw-004.md) |
+| INT-004 | Change the basket | Keeps it in the browser. Never lowers a quantity by itself | SCR-007 | FR-INV-005, [BW-005](../04-workflows/journeys/bw-005.md) |
+| INT-005 | Create an account | The outside sign-in service does it. NexShop makes the customer account | SCR-002 | FR-ACC-003, [BW-002](../04-workflows/journeys/bw-002.md) |
+| INT-006 | Sign in | Checks the proof of the sign-in service and starts a session | SCR-001, SCR-056 | FR-ACC-014, FR-ACC-055, [BW-002](../04-workflows/journeys/bw-002.md) |
+| INT-007 | Verify the email address | Without a verified address, no order | SCR-003 | FR-ACC-011, FR-ACC-023, [BW-002](../04-workflows/journeys/bw-002.md) |
+| INT-008 | Get back into a lost account | The sign-in service sends a code | SCR-004 | FR-ACC-017, [BW-002](../04-workflows/journeys/bw-002.md) |
+| INT-010 | Go on with the basket after signing in | The basket is still there and is checked at checkout | SCR-007 | FR-ACC-016, [BW-005](../04-workflows/journeys/bw-005.md) |
+| INT-042 | Sign out (everybody) | Ends only this session | Every page | FR-ACC-050, [BW-002](../04-workflows/journeys/bw-002.md), [BW-003](../04-workflows/journeys/bw-003.md) |
+| INT-043 | Change the password | Opens the window of the sign-in service | SCR-036 | FR-ACC-051, [BW-002](../04-workflows/journeys/bw-002.md) |
+| INT-044 | Save addresses | Up to five, one of them the usual one | SCR-036 | FR-ACC-052, [BW-006](../04-workflows/journeys/bw-006.md) |
+| INT-067 | Choose what happens if an item runs out | Follows the choice for paid orders | SCR-036 | BR-099, [BW-008](../04-workflows/journeys/bw-008.md) |
+| INT-058 | Ask the AI chat | Answers about products, offers and delivery, and about own orders after signing in. Changes nothing | SCR-052 | FR-NTF-014, FR-NTF-015, [BW-013](../04-workflows/journeys/bw-013.md) |
 
-## Purchase and post-purchase interactions
+## Orders and help after delivery
 
-Guest actions below require the applicable guest-order proof; customer actions require the owning account. The same business deadlines and quantity restrictions apply to both access paths.
-
-| ID | Actor, goal and proposed entry | Action, system response and resulting outcome | Sources | Coverage and remaining detail |
+| Number | What the person does | What the store does | Screen | Rules and workflow |
 | --- | --- | --- | --- | --- |
-| INT-011 | Guest/verified customer: confirm a purchase; SCR-008 | Enter eligible synthetic delivery information, review test/simulated services, one promotion, prices and illustrative tax, then confirm. Admit stock/promotion capacity together or explain rejection and preserve the basket; zero-total acceptance has no provider charge. | [BW-006](../04-workflows/journeys/bw-006.md), [checkout requirements](../03-domains/05-checkout-and-payments.md#requirements) | Partial; rounding/allocation follows DEC-159/160/162; exact input/quote validation and execution contracts remain GAP-EXP-004/006/008. |
-| INT-012 | Purchaser: follow payment resolution; SCR-009 | View actual pending, verified, declined or uncertain outcomes. A definitive decline permits fresh checkout review/new confirmation; uncertainty is reconciled before another payment. Late success follows accepted recovery/compensation rules. | [BW-006](../04-workflows/journeys/bw-006.md), FR-CHK-007 through FR-CHK-014 | Documented; complete state/error contracts remain GAP-EXP-004/006/008. |
-| INT-013 | Guest: access an unlinked order; SCR-010 | Enter order reference and stored-email code; grant only the verified order scope. Linked orders require the owning account instead. | [BW-002](../04-workflows/journeys/bw-002.md), FR-ACC-007/008/021 | Documented; proof duration and session/error rules remain GAP-EXP-005/006. |
-| INT-014 | Purchaser: follow a purchase; SCR-011 | Open authorized order/case detail; show accepted terms, remaining quantities, financial and fulfillment progress separately. Account history lists that customer's purchases; guest proof does not create an account-wide history. | [BW-007](../04-workflows/journeys/bw-007.md), [BW-013](../04-workflows/journeys/bw-013.md), FR-ACC-007 | Partial; precise list/detail information and corrected tracking presentation remain GAP-EXP-003/006. |
-| INT-015 | Purchaser: cancel eligible quantities; SCR-013 | Select all or part of the eligible purchase. Before packing, apply the self-service rule; later pre-dispatch requests enter staff review. Show cancellation and any pending refund as separate outcomes. | [BW-008](../04-workflows/journeys/bw-008.md), [cancellation requirements](../03-domains/07-cancellation-and-refunds.md#requirements) | Partial; staff review authority and component execution lineage remain GAP-EXP-003/004; unit allocation follows DEC-159/160/162. |
-| INT-016 | Purchaser: request a return or report a received-item fault; SCR-014 | Select eligible units/reason and submit within the applicable deadline; show the request, authorization, how the items come back with the drop-off receipt number or the courier pickup (DEC-229), and later inspection/result and the delivery steps of a replacement (DEC-231) as distinct steps. Submission is not refund approval. | [BW-009](../04-workflows/journeys/bw-009.md), [return requirements](../03-domains/08-returns-and-exchanges.md#requirements) | Partial; DEC-165/166 fix structured evidence/no uploads and no discretionary deadline/condition exceptions; evidence validation, instructions, corrections and forms remain GAP-EXP-003/004/006. |
-| INT-017 | Purchaser: resolve an exchange; SCR-015 | Choose a same-product variant and accept the eligible post-inspection quote; show stock holds, verified extra payment or approved difference refund separately from replacement dispatch. | [BW-010](../04-workflows/journeys/bw-010.md), [exchange requirements](../03-domains/08-returns-and-exchanges.md#requirements) | Partial; DEC-163 fixes first-exchange item/tax/no-new-code policy; quote fields, destination and recovery presentation remain GAP-EXP-003/004/006. |
-| INT-018 | Purchaser: report non-delivery; SCR-016 | Submit an authorized report within the delivered/non-delivered deadline; show investigation rather than automatic confirmed loss. Confirmed cases offer the established replacement/refund remedies; DEC-170 covers exact missing-unit store-funded replacement or original-item/tax refund, retaining delivery for partial missing contents. | [BW-011](../04-workflows/journeys/bw-011.md), [shipping requirements](../03-domains/06-shipping-and-fulfillment.md#requirements) | Partial; DEC-170 fixes partial missing-content remedies; evidence validation, replacement-parcel/mixed-remedy lineage, late-arrival resolution and forms remain GAP-EXP-003/004/006. |
-| INT-019 | Purchaser: follow notifications/change commerce-email preference; SCR-017 | View factual progress and milestone updates; mute commerce emails without hiding authoritative pages or requested proof/recovery messages. Customers control their account-wide preference; a verified guest controls only the proved order (DEC-167). Check before sending, skip unsent muted updates and resume future milestones without catch-up (DEC-168). | [BW-013](../04-workflows/journeys/bw-013.md), FR-NTF-001 through FR-NTF-011 | Partial; scope/pre-send/no-backlog policy is selected under DEC-167/168; recipient changes, concrete concurrent handoff, retention and forms remain GAP-EXP-006/009. |
-| INT-045 | Purchaser: view an order receipt; SCR-037 | Open a receipt of the accepted terms, component amounts and later adjustments, labeled a test purchase. A guest needs order proof. | [BW-006](../04-workflows/journeys/bw-006.md), [BW-013](../04-workflows/journeys/bw-013.md), FR-CHK-035 | Proposed under DEC-196. |
-| INT-049 | Purchaser: confirm receipt; SCR-011 | After the carrier's delivery is recorded, choose that the order arrived; the timeline's last step shows Received. A status step only. | [BW-007](../04-workflows/journeys/bw-007.md), [BW-013](../04-workflows/journeys/bw-013.md), FR-CHK-038 | Proposed under DEC-203 to DEC-205. |
+| INT-011 | Place an order | Checks price, stock, coupon and delivery together, holds the units and saves the order | SCR-008 | FR-CHK-002, FR-CHK-005, [BW-006](../04-workflows/journeys/bw-006.md) |
+| INT-012 | Pay | Waits for the payment gateway. A declined payment closes the order | SCR-009 | FR-CHK-009, FR-CHK-013, [BW-006](../04-workflows/journeys/bw-006.md) |
+| INT-014 | Follow an order | Shows each step when it is recorded | SCR-011 | FR-CHK-037, [BW-007](../04-workflows/journeys/bw-007.md), [BW-013](../04-workflows/journeys/bw-013.md) |
+| INT-068 | Follow the parcel | Shows the steps that the shipper reports | SCR-054 | [BW-007](../04-workflows/journeys/bw-007.md) |
+| INT-049 | Confirm that the order arrived | Adds the last step. Changes no deadline | SCR-011 | FR-CHK-038, [BW-007](../04-workflows/journeys/bw-007.md) |
+| INT-015 | Cancel items | At once until packing starts. After that, staff decide | SCR-013 | FR-CAN-001, FR-CAN-002, [BW-008](../04-workflows/journeys/bw-008.md) |
+| INT-016 | Ask for a return or report a fault | Checks the 30 days and opens a case | SCR-014 | FR-RET-001, FR-RET-013, [BW-009](../04-workflows/journeys/bw-009.md) |
+| INT-017 | Exchange an item | Shows the price after the inspection and sends the new item when it is accepted and paid | SCR-015 | FR-SHP-007, FR-INV-013, [BW-010](../04-workflows/journeys/bw-010.md) |
+| INT-018 | Report a delivery problem and choose the solution | Opens a case for staff. After a yes, sends the items again or prepares a refund | SCR-016 | FR-SHP-011, FR-SHP-014, [BW-011](../04-workflows/journeys/bw-011.md) |
+| INT-019 | Switch the order emails on or off | For the whole account. Skipped emails are not sent later | SCR-017 | FR-NTF-008, FR-NTF-011, [BW-013](../04-workflows/journeys/bw-013.md) |
+| INT-056 | Read the messages with other companies | A customer sees those of an own order, an administrator sees all | SCR-044, SCR-011 | FR-CHK-041, [BW-006](../04-workflows/journeys/bw-006.md), [BW-007](../04-workflows/journeys/bw-007.md) |
+| INT-069 | Look behind an order | Shows the events that the services handled. Only on a developer computer | SCR-055 | [BW-001](../04-workflows/journeys/bw-001.md) |
 
-## Staff interactions
+## Work of staff
 
-Operations staff and administrators use the same staff workspace and common task screens. Administrators receive the additional authorized sections. Staff access remains limited to the permitted store/workspace and action; hiding a menu is not the authorization check.
+Operations staff and administrators can do all of this.
 
-| ID | Actor, goal and proposed entry | Action, system response and resulting outcome | Sources | Coverage and remaining detail |
+| Number | What the person does | What the store does | Screen | Rules and workflow |
 | --- | --- | --- | --- | --- |
-| INT-020 | Invited staff member: activate access; SCR-019 | Follow an administrator invitation, set a password and enroll an authenticator, or complete external staff sign-in, before staff access becomes eligible. Invitation presence alone does not activate the role. | [BW-003](../04-workflows/journeys/bw-003.md), FR-ACC-020/056 | Partial; invitation proof/expiry and activation detail remain GAP-EXP-002/005. |
-| INT-021 | Operations/administrator: sign in; SCR-018 | Use dedicated normal staff sign-in with password and authenticator, or external staff sign-in; open only eligible sections of the shared staff workspace after successful proof. | [BW-003](../04-workflows/journeys/bw-003.md), FR-ACC-018/056, DEC-148/149 | Documented; session/error detail remains GAP-EXP-005/006. |
-| INT-022 | Staff member/different administrator: recover a factor; SCR-020 | Use single-use recovery codes under the established proofs, or request controlled identity verification and different-administrator authorization for new enrollment. | [BW-003](../04-workflows/journeys/bw-003.md), FR-ACC-022/024 | Partial; controlled checks, code use and re-enrollment flow remain GAP-EXP-002/005. |
-| INT-023 | Operations/administrator: fulfill an order; SCR-021 | Open authorized work, start packing, prepare the remaining purchase and record test/simulated handover/tracking evidence. One original-order parcel and dispatch-at-handover rules remain authoritative. | [BW-007](../04-workflows/journeys/bw-007.md), FR-SHP-006 | Partial; exact work-queue actions, shipping evidence and correction authority remain GAP-EXP-003/006. |
-| INT-024 | Authorized staff: review a late cancellation request; SCR-021 | Review the pre-dispatch request and actual packing/dispatch state; show request, decision, cancelled quantities and financial follow-up separately. Exact decision authority remains unresolved. | [BW-008](../04-workflows/journeys/bw-008.md), FR-CAN-002/004/005 | Partial; OPEN-001/005 authority and review procedure remain GAP-EXP-003. |
-| INT-025 | Operations/administrator: authorize and inspect returns/exchanges; SCR-023 | Review eligible requested units, authorize under policy, choose buyer drop-off or courier pickup (DEC-229) and, for a drop-off, the warehouse (DEC-230), authorize a replacement or, when out of stock, a refund for a faulty item (DEC-231), and record physical receipt/inspection outcomes with audit. Neither inspection nor authorization completes a refund or makes goods saleable automatically. | [BW-009](../04-workflows/journeys/bw-009.md), [BW-010](../04-workflows/journeys/bw-010.md), FR-ACC-027 | Partial; DEC-165/166 fix structured findings and no discretionary deadline/condition exceptions; evidence validation, corrections and receipt details remain GAP-EXP-003/004. |
-| INT-026 | Operations/administrator: perform a resale check; SCR-024 | Record condition, saleability, quantity, reason and staff identity; restock only eligible received goods once and hold failed units as non-saleable/unavailable (DEC-169). This action does not grant general stock-adjustment powers to operations. | [BW-009](../04-workflows/journeys/bw-009.md), FR-ACC-026, FR-INV-012 | Documented; DEC-169 fixes recorded non-saleable hold without disposal/repair; detailed resale validation/corrections and exact screen inputs remain GAP-EXP-003/006. |
-| INT-027 | Operations/administrator: investigate non-delivery; SCR-022 | Review evidence and record an audited loss/non-receipt finding within scope; hand an eligible remedy to its separate stock/payment/approval workflow. | [BW-011](../04-workflows/journeys/bw-011.md), FR-ACC-029 | Partial; evidence and remedy/correction procedures remain GAP-EXP-003/004. |
-| INT-028 | Operations/administrator: prepare a refund; SCR-025 | Identify eligible purchase/value, reason and existing adjustments; submit a proposal for a different administrator. Preparation is not approval or provider completion. | [BW-012](../04-workflows/journeys/bw-012.md), FR-RFD-001/003/004 | Documented; accepted allocation follows DEC-159/160/162/163; execution lineage and failure presentation remain GAP-EXP-004/006. |
-| INT-029 | Different administrator: authorize a refund; SCR-026 | Review another identity's proposal and approve/reject it. Execute only the approved terms through the original test payment; show actual completion/failure/uncertainty separately. Self-approval is blocked even after role switching. | [BW-012](../04-workflows/journeys/bw-012.md), FR-ACC-010/012, FR-RFD-001 | Documented; financial contracts and screen details remain GAP-EXP-004/006/008. |
-| INT-046 | Operations/administrator: look up an order; SCR-038 | Search by reference or exact customer email; see masked results and open the permitted task view. | [BW-003](../04-workflows/journeys/bw-003.md), FR-CHK-036 | Proposed under DEC-196. |
-| INT-057 | Operations/administrator: view customers; SCR-045 | Search the customer list and open one customer with totals, orders and requests. Read-only. | [BW-003](../04-workflows/journeys/bw-003.md), FR-CHK-043 | Accepted under DEC-235 and DEC-236. |
+| INT-021 | Sign in as staff | Opens only the pages of the role | SCR-018 | FR-ACC-047, FR-ACC-056, [BW-003](../04-workflows/journeys/bw-003.md) |
+| INT-047 | See the dashboard | Shows the numbers of a period | SCR-039 | FR-ACC-054, [BW-003](../04-workflows/journeys/bw-003.md) |
+| INT-023 | Pack and hand over a parcel | Saves each step. Only the handover counts as sent | SCR-021 | FR-SHP-010, [BW-007](../04-workflows/journeys/bw-007.md) |
+| INT-024 | Decide about a cancellation | Checks the parcel again at that moment | SCR-021 | FR-CAN-002, FR-CAN-004, [BW-008](../04-workflows/journeys/bw-008.md) |
+| INT-046 | Find an order | By exact number or complete email address | SCR-038 | FR-CHK-036, [BW-003](../04-workflows/journeys/bw-003.md) |
+| INT-057 | Look at customers | Shows totals, orders and requests. Only for reading | SCR-045 | FR-CHK-043, [BW-003](../04-workflows/journeys/bw-003.md) |
+| INT-060 | Read the AI chats of customers | A courier sees only chats about parcels of the own shipper | SCR-051, SCR-041 | FR-NTF-018, [BW-013](../04-workflows/journeys/bw-013.md) |
+| INT-027 | Check a delivery problem | Saves the evidence and the decision. Approves no refund | SCR-022 | FR-SHP-016, [BW-011](../04-workflows/journeys/bw-011.md) |
+| INT-025 | Authorize and inspect a return | Saves the way back, the receipt and the result | SCR-023 | FR-RET-011, FR-RET-020, [BW-009](../04-workflows/journeys/bw-009.md), [BW-010](../04-workflows/journeys/bw-010.md) |
+| INT-026 | Put a returned item back in stock | Adds it once. Never for a faulty item | SCR-024 | FR-INV-012, FR-INV-016, [BW-009](../04-workflows/journeys/bw-009.md) |
+| INT-028 | Prepare a refund | Calculates the amount and waits for another person | SCR-025 | FR-RFD-001, [BW-012](../04-workflows/journeys/bw-012.md) |
+| INT-059 | Ask the AI chat about open work | Answers with a link to the work. Saves nothing | SCR-053 | FR-NTF-019, [BW-013](../04-workflows/journeys/bw-013.md) |
 
-## Administrator management interactions
+## Work of administrators
 
-These accepted capabilities are not complete task workflows merely because a management screen is listed. They must not acquire undocumented deletion, publication, suspension or override behavior from a prototype.
-
-| ID | Actor, goal and proposed entry | Action, system response and resulting outcome | Sources | Coverage and remaining detail |
+| Number | What the person does | What the store does | Screen | Rules and workflow |
 | --- | --- | --- | --- | --- |
-| INT-030 | Administrator: manage products/variants; SCR-027 | Review and maintain permitted catalog/variant information; preserve existing variant references and accepted purchases. Draft/active/archived lifecycle and reversible archive/restoration are selected under DEC-156; permanent deletion is excluded. | [BW-003](../04-workflows/journeys/bw-003.md), [WF-CAT-002](../03-domains/03-catalog-and-inventory.md#workflows) | Partial; dedicated task flows and exact actions are GAP-EXP-001. |
-| INT-031 | Administrator: manage prices/catalog availability; SCR-028 | Review and change permitted current catalog information while retaining accepted purchase snapshots; shoppers review changed checkout prices. DEC-156 now defines lifecycle controls; exact screen/data validation remains. | [BW-003](../04-workflows/journeys/bw-003.md), FR-CAT-004, [catalog ownership](../03-domains/03-catalog-and-inventory.md#what-administrators-do) | Partial; editing, availability and history behavior are GAP-EXP-001/004. |
-| INT-032 | Administrator: manage stock; SCR-029 | Review variant balances and perform permitted stock management without bypassing reservations or changing accepted order money. DEC-157 permits administrators ordinary receipts/corrections with reason/audit; operations retains only its separate resale/restocking scope. | [BW-003](../04-workflows/journeys/bw-003.md), [inventory requirements](../03-domains/03-catalog-and-inventory.md#requirements) | Partial; dedicated adjustment/receipt and audit flows are GAP-EXP-001/003. |
-| INT-033 | Administrator: manage promotions; SCR-030 | Create/change/activate/disable item codes and supported eligibility rules with audit; preserve accepted allocations and consumed-use history. | [BW-003](../04-workflows/journeys/bw-003.md), FR-ACC-028, FR-CHK-021/022 | Partial; dedicated management flow and rule-edit/usage interactions are GAP-EXP-001/004. |
-| INT-034 | Administrator: manage staff access; SCR-031 | Invite normal staff with a selected role and review staff-access work. Invitation activation is separate; DEC-158 now permits other-staff role changes and suspension/restoration with no self-change or last-admin removal; bootstrap/recovery detail remains. Real invitations stay disabled in demo mode. | [BW-003](../04-workflows/journeys/bw-003.md), FR-ACC-013/020 | Partial; full staff lifecycle and initial setup are GAP-EXP-002. |
-| INT-035 | Deployment owner: resolve last-administrator lockout; no screen assigned | A separate controlled recovery procedure is required when no eligible administrator remains. No customer or dashboard role receives a bypass, and no recovery flow is invented here. | FR-ACC-024, [BW-003 remaining design](../04-workflows/journeys/bw-003.md#16-what-the-store-does-not-do) | Missing; procedure, authority and evidence are GAP-EXP-002. This is not a new application role. |
-| INT-047 | Operations and administrator: view the store overview; SCR-039 | See recent order counts, pending work and low-stock warnings composed from owner reads; say honestly when an owner is unavailable. | [BW-003](../04-workflows/journeys/bw-003.md), FR-ACC-054, FR-INV-017 | Proposed under DEC-196; the low-stock default of five is recorded in DEC-213; operations access and the period choice in DEC-226. |
-| INT-048 | Administrator: view audit history; SCR-040 | Read the staff-access audit and the stock adjustment history, read-only, newest first. | [BW-003](../04-workflows/journeys/bw-003.md), FR-ACC-053, FR-INV-018 | Proposed under DEC-196. |
-| INT-054 | Administrator: manage return warehouses; SCR-042 | Add, change and remove the names and addresses that buyers send returns to. The last one cannot be removed, and existing returns keep their address. | [BW-009](../04-workflows/journeys/bw-009.md), FR-RET-021 | Documented under DEC-230. |
-| INT-055 | Administrator: choose the payment provider; SCR-043 | See which provider takes new payments and which are set up, change it with a reason, and read the history of changes. | [BW-006](../04-workflows/journeys/bw-006.md), FR-CHK-040 | Documented under DEC-232. |
-| INT-056 | Administrator and purchaser: view provider messages; SCR-044, SCR-011 | The administrator searches and filters the messages of every company and opens one. The purchaser opens those of their own order on the order page. Read-only. | [BW-006](../04-workflows/journeys/bw-006.md), [BW-007](../04-workflows/journeys/bw-007.md), FR-CHK-041 | Documented under DEC-233. |
+| INT-029 | Approve or decline a refund | Refuses the person who prepared it. Then sends it to the payment gateway | SCR-026 | FR-ACC-012, FR-CHK-012, [BW-012](../04-workflows/journeys/bw-012.md) |
+| INT-030 | Look at products and options | Only for reading | SCR-027 | FR-CAT-007, [BW-003](../04-workflows/journeys/bw-003.md) |
+| INT-031 | Look at prices and stock of an option | Only for reading. Prices go down only through a sale | SCR-028 | FR-CAT-004, [BW-003](../04-workflows/journeys/bw-003.md) |
+| INT-032 | Add a delivery or correct the stock | Needs a reason for a correction, and keeps every change | SCR-029 | FR-INV-015, FR-INV-018, [BW-003](../04-workflows/journeys/bw-003.md) |
+| INT-033 | Make, change or end a coupon | For new orders only | SCR-030 | FR-CHK-022, FR-CHK-034, [BW-003](../04-workflows/journeys/bw-003.md) |
+| INT-061 | Make or end a sale | The store shows the lower price by itself while the sale runs | SCR-046 | FR-CHK-044, FR-CHK-045, [BW-003](../04-workflows/journeys/bw-003.md) |
+| INT-062 | Set or switch off free delivery | For standard delivery, from an amount, with dates if needed | SCR-030 | FR-CHK-047, [BW-003](../04-workflows/journeys/bw-003.md) |
+| INT-063 | Watch disputes | Shows each one with its reason and state | SCR-047 | [BW-012](../04-workflows/journeys/bw-012.md) |
+| INT-064 | Read the money ledger | Shows every line and compares them with the records | SCR-048 | FR-CHK-050, [BW-003](../04-workflows/journeys/bw-003.md) |
+| INT-055 | Choose the payment gateway | Needs a reason. For new payments only | SCR-043 | FR-CHK-040, [BW-003](../04-workflows/journeys/bw-003.md) |
+| INT-065 | Choose the email or text service, and send a failed message again | Needs a reason. Waiting messages go through the new service | SCR-049 | FR-NTF-012, FR-NTF-013, [BW-013](../04-workflows/journeys/bw-013.md) |
+| INT-066 | Choose the AI service | Needs a reason. The facts still come from the store | SCR-050 | FR-NTF-013, [BW-013](../04-workflows/journeys/bw-013.md) |
+| INT-054 | Keep the warehouses for returns | One always stays. Older returns keep their address | SCR-042 | FR-RET-021, [BW-009](../04-workflows/journeys/bw-009.md) |
+| INT-034 | See who has staff access | Only for reading | SCR-031 | FR-ACC-053, [BW-003](../04-workflows/journeys/bw-003.md) |
+| INT-048 | Read the audit history | Decisions and stock changes. Only for reading | SCR-040 | FR-INV-018, [BW-003](../04-workflows/journeys/bw-003.md) |
+| INT-040 | Put the sample data back | Changes the store for everybody. Asks first | SCR-034 | FR-ACC-025, [BW-001](../04-workflows/journeys/bw-001.md) |
 
-## Courier interactions
+## Work of couriers
 
-The courier is a demonstration role (DEC-227). It uses the staff entry but sees only its own page, not the staff workspace sections.
-
-| ID | Actor, goal and proposed entry | Action, system response and resulting outcome | Sources | Coverage and remaining detail |
+| Number | What the person does | What the store does | Screen | Rules and workflow |
 | --- | --- | --- | --- | --- |
-| INT-050 | Courier: view their parcels; SCR-041 | See the parcels handed to their delivery company, with recipient, address, contents and current step. Other companies' parcels never appear. | [BW-007](../04-workflows/journeys/bw-007.md), FR-SHP-020 | Documented under DEC-227. |
-| INT-051 | Courier: accept a parcel and record its progress; SCR-041 | Accept the parcel, then record out for delivery or a failed attempt with a reason, tried again or returned to the warehouse. The customer sees each step. | [BW-007](../04-workflows/journeys/bw-007.md), FR-SHP-020 | Documented under DEC-227. |
-| INT-052 | Courier: record the delivery; SCR-041 | Mark an accepted parcel delivered. The order moves to delivered and the customer may confirm receipt. | [BW-007](../04-workflows/journeys/bw-007.md), FR-SHP-020 | Documented under DEC-227. |
-| INT-053 | Courier: collect a return; SCR-041 | See the returns their delivery company picks up, with the buyer, address, contents and last day, and record the collection. The buyer sees the case as handed over. | [BW-009](../04-workflows/journeys/bw-009.md), FR-RET-020 | Documented under DEC-229. |
+| INT-050 | See the own parcels | Only those of the own shipper | SCR-041 | FR-SHP-020, [BW-007](../04-workflows/journeys/bw-007.md) |
+| INT-051 | Accept a parcel and record how it goes | The customer sees each step | SCR-041 | FR-SHP-020, [BW-007](../04-workflows/journeys/bw-007.md) |
+| INT-052 | Record the delivery | Only this makes the parcel delivered | SCR-041 | FR-SHP-020, [BW-007](../04-workflows/journeys/bw-007.md) |
+| INT-053 | Collect a return | The customer sees that it is on its way | SCR-041 | FR-RET-020, [BW-009](../04-workflows/journeys/bw-009.md) |
 
-## Demonstration-mode interactions
+## Trying the store
 
-| ID | Actor, goal and proposed entry | Action, system response and resulting outcome | Sources | Coverage and remaining detail |
+| Number | What the person does | What the store does | Screen | Rules and workflow |
 | --- | --- | --- | --- | --- |
-| INT-036 | Visitor: enter an isolated demonstration; SCR-001 | Choose clearly labeled sample access or guest browsing; start/resume the authorized visit and load labeled sample records. Sample credentials are not real staff credentials. | [BW-001](../04-workflows/journeys/bw-001.md), FR-ACC-004/013/033/047 | Partial; initialization, sample data and staff-factor presentation are GAP-EXP-005/007. |
-| INT-037 | Visitor: explore permitted personas; SCR-032 | Switch among the visit's two customers, one operations persona, two administrators and the sample couriers (DEC-227); show current identity and role while enforcing ownership and approval separation. | [BW-001](../04-workflows/journeys/bw-001.md), FR-ACC-030/034 | Documented; selector placement and visit linkage remain GAP-EXP-005/006/007. |
-| INT-038 | Visitor: follow a guide or explore freely; SCR-032 | Open optional instructions and relevant permitted task pages; guide navigation does not place orders, approve refunds or bypass normal gates. | [BW-001](../04-workflows/journeys/bw-001.md), FR-ACC-031/032 | Partial; exact scenario sequence and progress behavior are GAP-EXP-007. |
-| INT-039 | Demo persona: inspect synthetic messages; SCR-033 | Open only messages authorized for the current persona and visit; proof/recovery and commerce messages remain synthetic and cannot expose normal customer codes. Recipient/persona presentation must still be specified. | [BW-001](../04-workflows/journeys/bw-001.md), [BW-013](../04-workflows/journeys/bw-013.md), FR-ACC-019, FR-NTF-002/004 | Partial; precise inbox recipient/action visibility and sample content are GAP-EXP-005/007/009. |
-| INT-040 | Visitor: reset or handle an expired visit; SCR-034 | Confirm Start fresh for the current visit; retire it safely and start new isolated data. At idle/absolute expiry, deny expired access rather than inherit it. | [BW-001](../04-workflows/journeys/bw-001.md), FR-ACC-015/025 | Partial; safe retirement and form/retry presentation are GAP-EXP-005/006/007. |
-| INT-041 | Visitor: understand startup/unavailability; SCR-035 | Show factual initialization status, busy/retry without a queue, or backend-unavailable project links. A visible page is not a ready visit; do not replay commerce actions on retry. | [BW-001](../04-workflows/journeys/bw-001.md), FR-ACC-035 through FR-ACC-039 | Partial; readiness/retry contracts and exact copy are GAP-EXP-006/008. Performance remains unverified. |
+| INT-036 | Open the store | Shows the shop with sample data. No account is needed to look around | SCR-005 | FR-ACC-033, [BW-001](../04-workflows/journeys/bw-001.md) |
+| INT-037 | Try a staff role | Lists the sample people and fills in the password | SCR-032 | FR-ACC-047, [BW-001](../04-workflows/journeys/bw-001.md) |
+| INT-041 | Wait while the store wakes up | Says so and opens by itself | SCR-035 | FR-ACC-035, FR-ACC-036, [BW-001](../04-workflows/journeys/bw-001.md) |
 
-## Release capability crosswalk
+## What each part of the product needs
 
-The [product release checklist](../02-business/01-product-specification.md) remains authoritative. This crosswalk accounts for its user-facing capabilities without converting system-wide acceptance requirements into extra screens or claiming them as passed.
+The [capability map](../02-business/03-business-capability-map.md) describes the thirteen capabilities.
 
-| Release capability | Related interactions | Boundary |
+| Capability | Interactions |
+| --- | --- |
+| CAP-001 | INT-006, INT-036, INT-041 |
+| CAP-002 | INT-005 to INT-008, INT-014, INT-021, INT-029, INT-034, INT-042, INT-043, INT-046, INT-048, INT-057 |
+| CAP-003 | INT-001, INT-003, INT-004, INT-010, INT-030 to INT-032, INT-047, INT-067 |
+| CAP-004 | INT-011, INT-012, INT-044, INT-055, INT-056, INT-063 |
+| CAP-005 | INT-011, INT-014, INT-023, INT-049 to INT-052, INT-068 |
+| CAP-006 | INT-015 to INT-018, INT-024 to INT-029, INT-053, INT-054 |
+| CAP-007 | INT-002, INT-003 |
+| CAP-008 | INT-019, INT-065 |
+| CAP-009 | INT-036, INT-037, INT-040 |
+| CAP-010 | INT-041 |
+| CAP-011 | INT-033, INT-061, INT-062 |
+| CAP-012 | INT-058 to INT-060, INT-066 |
+| CAP-013 | INT-032, INT-048, INT-064, INT-069 |
+
+## What nobody can do
+
+These interactions are not in the store. Their numbers are not used again.
+
+| Number | What it would be | Why it is not there |
 | --- | --- | --- |
-| CAP-001 | INT-006/036/038/041 | Login-first sample/guest/guide/project access; normal accounts stay separate. |
-| CAP-002 | INT-005 through INT-009, INT-013/014, INT-020 through INT-022, INT-028/029/034/035, INT-042/043/046/048 | Account/order ownership and staff authority; missing recovery/lifecycle work remains explicit. |
-| CAP-003 | INT-001/003/004/010/030/031/032/047 | Catalog/variants/basket plus management context; actual sample data and adjustment rules remain unfinished. |
-| CAP-004 | INT-011/012/033/044/045/055/056 | Checkout/payment and promotion management; UI coverage does not prove stock/payment concurrency or recovery. |
-| CAP-005 | INT-011/014/023/049/050/051/052 | Delivery selection, fulfillment and tracking; only test/simulated carrier work. |
-| CAP-006 | INT-015 through INT-018, INT-024 through INT-029, INT-053, INT-054 | Cancellation, returns, exchanges, non-delivery, restocking and refunds retain their separate gates. |
-| CAP-007 | INT-002/003 | Search correctness, explanations and sorting; evaluation thresholds/results remain GAP-EXP-009. |
-| CAP-008 | INT-019/039 | Normal authorized notifications and private synthetic messages; DEC-167/168 fix preference scope and sending/resumption policy; recipient mapping/contracts remain open. |
-| CAP-009 | INT-036 through INT-040 | Personas, samples, guide, isolation, reset and expiry; no cross-customer or cross-visit grant. |
-| CAP-010 | INT-041 | Startup/status/retry presentation only. Actual 60-second/three-visitor measurements remain deferred deployment evidence, not a screen outcome. |
+| INT-009 | Add guest orders to an account | There are no guest orders |
+| INT-013 | Open a guest order with a code | There are no guest orders |
+| INT-020 | Accept an invitation as staff | Staff are added in the settings of the server |
+| INT-022 | Get back a lost second step of staff | The outside sign-in service does this |
+| INT-035 | Get back in when no administrator is left | Whoever runs the server adds one in the settings |
+| INT-038 | Follow a guided tour inside the store | There is no tour. The [demo script](guided-demo-script.md) is a page to read |
+| INT-039 | Read sample messages in an inbox | There is no inbox inside the store |
+| INT-045 | Open a separate receipt | The order page shows the same amounts |
 
-## Remaining specification gaps
+## Limits of the screens
 
-These are grouped work items, not new permissions or a request to answer every technical detail separately. Resolve a material policy choice only when it blocks the relevant workflow or prototype detail; otherwise document the engineering design under accepted behavior.
-
-| Gap | Missing detail and existing source | Blocks |
+| Number | The limit | Where |
 | --- | --- | --- |
-| GAP-EXP-001 | Dedicated product/variant, price/availability, general stock and promotion management task flows; DEC-156/157 now define catalog lifecycle/no deletion and ordinary stock authority; DEC-164 now fixes promotion-edit/admitted-use policy; remaining fields/forms/history/assets and operation contracts need specification. OPEN-003/014 and WF-CAT-002. | INT-030 through INT-033; SCR-027 through SCR-030; PERM-030 through PERM-033. |
-| GAP-EXP-002 | Full staff-access lifecycle, initial administrator setup, controlled factor recovery and last-administrator owner procedure. OPEN-001/012 and FR-ACC-020/022/024. | INT-020/022/034/035; SCR-019/020/031; PERM-020/022/034/035. No owner-recovery screen is approved. |
-| GAP-EXP-003 | Exact staff cancellation/packing/dispatch/stock actions, evidence/corrections, detailed inspection findings and late-arrival/remedy handling. DEC-165/166 now fix structured evidence without uploads and no discretionary deadline/condition exceptions. OPEN-001/005/006/007. | INT-014 through INT-018 and INT-023 through INT-027; corresponding staff and case screens/permissions. |
-| GAP-EXP-004 | DEC-159/160/162/163 fix discount/tax allocation, rounding and first-exchange settlement; prior-adjustment lineage, exact quote fields and financial outcome/recovery contracts still need specification. OPEN-004/005/006/014. | Purchase/cancellation/exchange/refund forms and acceptance examples; do not invent rounding or override policy. |
-| GAP-EXP-005 | Normal proof/session limits, basket/link recovery, demonstration persona/session linkage and factor presentation. OPEN-002/011/012/013. | Account/proof/staff-entry and demonstration interactions; exact recoverable and denied UI states. |
-| GAP-EXP-006 | Screen-level forms, business-field validation, navigation detail, feedback copy, focus/accessibility behavior and grouped design review. Proposed screen inventory and the [screen catalog](screen-and-navigation-catalog.md). | Prototype readiness across all SCR families; current labels are not finished wireframes. |
-| GAP-EXP-007 | Exact synthetic products/orders/cases, guide sequence/progress, reset retirement and safe demonstration of privileged actions. OPEN-002/003 and FR-ACC-030 through FR-ACC-034. A Proposed sixteen-step guide now exists as the guided demo script. | Repeatable role-based prototype walkthroughs and later demonstration implementation. |
-| GAP-EXP-008 | Area/service ownership, shared dictionary/UBL mappings, API/event and failure/recovery contracts. OPEN-004/009/013/016 and [whole-system coverage](../13-delivery/documentation-coverage-assessment.md). | Applicable implementation specifications before application coding; this matrix does not choose technical interfaces. |
-| GAP-EXP-009 | Search evaluation/judgments and exact notification event, recipient and retention mappings, concurrent preference/handoff contracts and sample inbox presentation. DEC-167/168 select account-wide customer/per-order guest scope and no-backlog resumption. OPEN-008/015. | Search and notification interactions, sample scenarios and verification coverage. |
+| GAP-EXP-001 | Products and prices cannot be changed on a page | INT-030, INT-031 |
+| GAP-EXP-002 | People cannot be invited, blocked or given another role on a page | INT-020, INT-034, INT-035 |
+| GAP-EXP-003 | A parcel that arrives after it was confirmed as lost cannot be recorded | INT-027 |
+| GAP-EXP-004 | A declined payment for the difference of an exchange cannot be paid again | INT-017 |
+| GAP-EXP-005 | The basket stays in one browser. Another device has its own | INT-010 |
+| GAP-EXP-006 | The pages are in English only, and prices are in US dollars only | All pages |
+| GAP-EXP-007 | All visitors share one store, so one visitor can change what another one sees | INT-036, INT-037 |
+| GAP-EXP-008 | Evidence for a dispute cannot be sent from the staff website | INT-063 |
+| GAP-EXP-009 | Chats of staff and couriers are not kept, so they cannot be read later | INT-059 |
 
-## Review gate and next work
-
-The [screen catalog](screen-and-navigation-catalog.md#prototype-review-checklist) supplies the planned prototype review checklist. Before prototype design, review the role coverage and finish the affected workflow gaps and screen details. Every screen/action must trace back to an accepted capability and permitted actor; no prototype control may decide an unresolved policy silently.
-
-DEC-150 keeps application coding blocked until the required specifications are completed and reviewed, including the applicable shared technical specifications. Prototype findings must update the specifications before coding. Written coverage, prototype review, implemented behavior, executed tests and verified deployment are separate milestones. Hosting proof remains deferred and the $0/no-card constraints remain in force.
+**Next page:** [demo script](guided-demo-script.md).

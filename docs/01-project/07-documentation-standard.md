@@ -55,8 +55,8 @@ In the table, `nnn` is a number with three digits, `nn` is a number with two dig
 | `LC` | LC-nnn | The states of one thing, such as an order | [Business lifecycles](../04-workflows/business-lifecycles.md) |
 | `DG` | DG-AAA-nnn | Diagram of a workflow | [Verification matrix](../12-traceability/workflow-verification-matrix.md) |
 | `INT` | INT-nnn | Something a role can do | [Role and interaction coverage](../05-experience/role-and-interaction-coverage.md) |
-| `SCR` | SCR-nnn | Group of screens | [Screen and navigation catalog](../05-experience/screen-and-navigation-catalog.md) |
-| `GAP-EXP` | GAP-EXP-nnn | Missing detail of a screen | [Role and interaction coverage](../05-experience/role-and-interaction-coverage.md) |
+| `SCR` | SCR-nnn | A screen | [Screen and navigation catalog](../05-experience/screen-and-navigation-catalog.md) |
+| `GAP-EXP` | GAP-EXP-nnn | A limit of the screens | [Role and interaction coverage](../05-experience/role-and-interaction-coverage.md) |
 | `BC` | BC-nnn | Business area with one owner | [Bounded contexts](../06-architecture/bounded-contexts-and-service-boundaries.md) |
 | `SVC` | SVC-nnn | Responsibility of a service | [Components and deployment](../06-architecture/system-components-and-deployment-view.md) |
 | `BND` | BND-nnn | Question about a border between areas | [Bounded contexts](../06-architecture/bounded-contexts-and-service-boundaries.md) |

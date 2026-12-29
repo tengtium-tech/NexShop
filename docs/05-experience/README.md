@@ -1,25 +1,37 @@
-# Customer and staff experience
+# Experience
 
 Version 1.0 | December 2026 | Status: first version.
 
-Translate accepted journeys into screens and navigation while preserving actual business state, role permissions and synthetic/test labels.
+This folder shows what people see: every page, panel, form and menu of NexShop, on a computer and on a phone. The [workflows](../04-workflows/README.md) explain the steps behind these pages.
 
-## Current NexShop records
+## See the screens
 
-| Record | Shared coverage |
+| Page | What it shows |
 | --- | --- |
-| [Demo-path screen details](demo-path-screen-details.md) | Proposed task/input/action/state/navigation detail for BW-001 through BW-013 and the scenario pack only |
-| [Guided demo script](guided-demo-script.md) | Proposed sixteen-step walkthrough of the demonstration from entry to reset, tying personas, sample orders and cases to screens, operations and rules |
-| [Demo-path wireframe notes](demo-path-wireframes.md) | Proposed low-fidelity layouts that illustrate task details; no application prototype or additional permissions |
-| [Role and interaction coverage](role-and-interaction-coverage.md) | Fifty-seven interactions, actor/access-state distinctions, workflow sources, coverage labels and grouped gaps |
-| [Screen and navigation catalog](screen-and-navigation-catalog.md) | Forty-five proposed screen families, dedicated normal staff entry, shared role-based staff workspace and planned prototype checklist |
-| [Role-permission matrix](../09-security/role-permission-matrix.md) | Action stages, ownership, staff authority, demonstration restrictions and unresolved permissions |
-| [Pages of the store](../02-business/01-product-specification.md) | Customer, staff, administration and demo views |
-| [Login-first recruiter entry](../03-domains/02-access-and-identity.md#trying-the-staff-roles) | Sample credentials, guest/guide/project links |
-| [Unavailable entry](../13-delivery/documentation-and-github-plan.md#backend-unavailable-entry-point) | Reachable frontend shows truthful status and valid project links |
+| [Customer screens: from the shop to the order](store-shopping-screens.md) | Shop, product, basket, signing in, checkout, account and AI chat |
+| [Customer screens: orders and help after delivery](store-order-screens.md) | Purchases, one order in every state, cancellation, return, exchange, fault and delivery problem |
+| [Staff screens: the daily work](staff-work-screens.md) | Dashboard, parcels, customers, requests, returns and preparing a refund |
+| [Staff screens: running the store](staff-administration-screens.md) | Approvals, money, stock, offers, services, messages and history |
+| [Courier screens](courier-screens.md) | The one page of a courier |
 
-## Work still needed
+## Find a screen or an action
 
-The interaction, permission and screen-coverage drafts are available for review. Dedicated normal staff sign-in and one shared staff workspace are confirmed; exact forms, action/lifecycle gaps, navigation detail, accessibility, messages and feedback design remain pending. Complete affected workflow and screen details before prototype design, then feed findings back into the specifications. Application coding remains gated by completion/review of required specifications under DEC-150.
+| Page | What it answers |
+| --- | --- |
+| [Screen and navigation catalog](screen-and-navigation-catalog.md) | Which screens are there, who can open them, and how are they connected? |
+| [Role and interaction coverage](role-and-interaction-coverage.md) | What can each person do, and which rule stands behind it? |
+| [Demo script](guided-demo-script.md) | How do I try the most important parts in 15 minutes? |
 
-Use the [documentation structure](../01-project/06-documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
+## The numbers on these pages
+
+| Number | What it is |
+| --- | --- |
+| `SCR-005` | A screen |
+| `INT-011` | Something that a person can do |
+| `GAP-EXP-001` | A limit of the screens |
+
+## About the pictures
+
+The pictures come from the running store with its sample data. The names, email addresses and home addresses in them are made up. Two moments, the choice after a lost parcel and the price of an exchange, were prepared only for the picture.
+
+**Next page:** [screen and navigation catalog](screen-and-navigation-catalog.md).

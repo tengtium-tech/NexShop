@@ -12,7 +12,7 @@ Trace expected business behavior to implementation evidence without equating doc
 | [Demonstration test strategy](test-strategy.md) | Planned verification levels, contract/fixture/isolation approach, source-case mapping and M0 through M9 exit criteria |
 | [Architecture coverage and verification gates](../06-architecture/architecture-review-and-completion.md) | All-view/all-journey writing coverage, planned concurrency/recovery/isolation/restore checks and explicit absence of executed application evidence |
 | [Checkout and payment, when it does not go well](../06-architecture/checkout-and-payment-collaboration.md#when-it-does-not-go-well) | What the store does when stock is short, a payment is declined, late or reported twice, or a service does not answer |
-| [Planned prototype review checklist](../05-experience/screen-and-navigation-catalog.md#prototype-review-checklist) | Role/task walkthroughs, important feedback, ownership/approval restrictions and explicit gaps; not executed tests |
+| [Rules for every screen](../05-experience/screen-and-navigation-catalog.md#rules-for-every-screen) | What each page must make clear, for a check by hand |
 | [Search evaluation set](search-evaluation-set.md) | Proposed judged query set with machine-readable [queries](fixtures/search-queries.json); results are recomputed from the sample catalog |
 | [Shared acceptance scenarios](acceptance-scenarios.md) | Release/business outcomes planned across variants |
 | [Workflow cases and mapping](../12-traceability/workflow-verification-matrix.md) | Planned workflow cases and existing domain verification sources |

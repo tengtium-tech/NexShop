@@ -27,6 +27,8 @@ The customer and guest columns describe those access contexts only. Staff author
 | PERM-042 | Sign out | End own guest session | End own session | End own staff session | End own staff session | Ends the current session only; a persona ends its persona session and keeps the visit; INT-042, FR-ACC-050. |
 | PERM-043 | Change own password | Not granted | Change own password with the current password | Not through this journey; staff use recovery | Not through this journey; staff use recovery | Other sessions of the account end; INT-043, FR-ACC-051. |
 | PERM-044 | Manage saved delivery addresses | Not granted; enters an address at checkout | Own saved addresses, up to five | No additional grant | No additional grant | Accepted orders keep their own address; INT-044, FR-ACC-052. |
+| PERM-058 | Ask the AI chat | Products, offers and delivery | The same, and own orders | No additional grant | No additional grant | Only answers; at most 30 questions a day; INT-058, FR-NTF-014, FR-NTF-017. |
+| PERM-067 | Choose what happens if an item runs out | Not granted | Own account | No grant | No grant | Used for paid orders when a count finds too few units; INT-067, BR-099. |
 
 Public shopping is available without staff authority; a staff persona using the staff workspace does not receive a separate customer identity by implication.
 
@@ -45,6 +47,8 @@ Public shopping is available without staff authority; a staff persona using the 
 | PERM-019 | View updates/mute commerce email | Own proved guest order only (DEC-167) | Own account-wide setting (DEC-167) | No customer preference override established | No customer preference override established | Requested proof/recovery separate; pre-send check and no-backlog future resumption under DEC-168; INT-019, BW-013, OPEN-015. |
 | PERM-045 | View order receipt | Own proved order only | Own purchases | Scoped operational view only (PERM-014) | Scoped operational view only (PERM-014) | Test purchase, not a tax invoice; INT-045, FR-CHK-035. |
 | PERM-049 | Confirm receipt | Own proved order after delivery is recorded | Own purchases after delivery is recorded | Not granted | Not granted | Status step only; never changes a deadline; INT-049, FR-CHK-038, BR-083. |
+| PERM-068 | Follow a parcel | Not granted | Own order | Through the order | Through the order | Steps as the shipper reports them; INT-068, BW-007. |
+| PERM-069 | Look behind an order | Not granted | Own order | No grant | No grant | Only on a developer computer. The online store does not have these tools; INT-069. |
 
 ## Staff-task authority
 
@@ -62,6 +66,8 @@ Public shopping is available without staff authority; a staff persona using the 
 | PERM-029 | Approve/reject and execute refund terms | View own outcome only | View own outcome only | Cannot authorize | Authorize only another identity's proposal | Verified system/provider execution follows approved terms; material change needs fresh approval; INT-029, FR-ACC-012. |
 | PERM-046 | Look up an order | Not granted | Not granted; own history is PERM-014 | Find by reference or exact email within scope | Find by reference or exact email within scope | Results mask the email; INT-046, FR-CHK-036. |
 | PERM-057 | View customers | Not granted | Not granted; own history is PERM-014 | List and one customer, email masked | List and one customer, whole email (DEC-236) | Read-only. A search takes part of a name or a complete email; couriers are refused; INT-057, FR-CHK-043, DEC-235. |
+| PERM-059 | Ask the AI chat about open work | Not granted | Not granted | Own work | Own work | A courier asks about the own parcels. Only answers and is not saved; INT-059, FR-NTF-019. |
+| PERM-060 | Read AI chats of customers | Not granted | Own chat | All | All | A courier reads only chats about parcels of the own shipper; INT-060, FR-NTF-018. |
 
 Technical compensation is a separate system policy with narrowly defined eligibility, audit and duplicate protection under DEC-049/068/087. It is not a staff permission to bypass approval by choosing a technical-failure reason. No customer or staff screen may manufacture a successful payment/refund outcome.
 
@@ -80,6 +86,12 @@ Technical compensation is a separate system policy with narrowly defined eligibi
 | PERM-054 | Manage return warehouses | Sees only the address on their own case | Sees only the address on their own case | Read the list and choose one under PERM-025; no editing grant | Add, change and remove | At least one stays; grants no stock authority and changes no existing case; INT-054, FR-RET-021, DEC-230. |
 | PERM-055 | Choose the payment provider | Not granted | Not granted | Not granted | Read, and change with a reason | Only a provider that is set up; new payments only; never marks a payment successful; INT-055, FR-CHK-040, DEC-232. |
 | PERM-056 | View provider messages | Own order | Own order | Not granted | All, read-only | Listed safe fields only; couriers are refused; INT-056, FR-CHK-041, DEC-233. |
+| PERM-061 | Make or end a sale | Sees the price | Sees the price | View | Make and end | A sale is not edited; every change is kept; INT-061, FR-ACC-028, FR-CHK-044. |
+| PERM-062 | Set or switch off free delivery | Sees the offer | Sees the offer | View | Set and switch off | Standard delivery only; every change is kept; INT-062, FR-CHK-047. |
+| PERM-063 | Watch disputes | Not granted | Not granted | Not granted | View | The answer is given at the payment gateway; INT-063. |
+| PERM-064 | Read the money ledger | Not granted | Not granted | Not granted | View | Nobody can change or delete a line; INT-064, FR-CHK-050. |
+| PERM-065 | Choose the email or text service and send a failed message again | Not granted | Not granted | Not granted | Read, and change with a reason | Only a service that is set up; INT-065, FR-NTF-012, FR-NTF-013. |
+| PERM-066 | Choose the AI service | Not granted | Not granted | Not granted | Read, and change with a reason | Only a service that is set up; INT-066, FR-NTF-013. |
 
 ## Courier authority in the demonstration
 
@@ -113,4 +125,4 @@ DEC-165/166 require structured return/fault details without file uploads and den
 2. Keep viewing, requesting, preparing, authorizing and executing separate. Inspecting a return cannot approve a refund; preparing a shipment cannot prove carrier handover.
 3. Block self-approval and cross-customer/cross-visit access even after navigation, role switching or repeated actions.
 4. Show unresolved authority as a gap in the design; do not add an executable prototype action that silently supplies it.
-5. Review the [gap register](../05-experience/role-and-interaction-coverage.md#remaining-specification-gaps) before treating permissions as complete. Implementation enforcement, threat/trust design and service authorization remain later specifications; no security or runtime test has been executed by this matrix.
+5. Review the [limits of the screens](../05-experience/role-and-interaction-coverage.md#limits-of-the-screens) before treating permissions as complete. Implementation enforcement, threat/trust design and service authorization remain later specifications; no security or runtime test has been executed by this matrix.
