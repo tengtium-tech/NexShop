@@ -77,7 +77,7 @@ Details: [checkout and payments](../03-domains/05-checkout-and-payments.md) and 
 | BR-079 | The order pages never show internal payment numbers. The browser does receive one with the order. |
 | BR-091 | An administrator chooses the payment gateway for new orders and gives a reason. Older payments and their refunds stay where they started. |
 | BR-093 | Staff see which payment gateway each parcel was paid with, and can filter by it. |
-| BR-100 | When a customer asks their bank to take a payment back, administrators see it with the order. This works for one payment gateway. |
+| BR-100 | When a customer asks their bank to take a payment back, administrators see it with the order. This works for two payment gateways. |
 
 ## Offers
 

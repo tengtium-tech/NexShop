@@ -47,6 +47,10 @@ When a payment is confirmed, several things must happen, and one of them can fai
 
 A slow email never holds up the parcel, and an event that comes twice counts once.
 
+## How the project is managed
+
+The documents come first. They become a plan, and the plan becomes the store. The **[project board](https://github.com/users/tengtium-tech/projects/11)** shows that plan: 23 epics, 130 stories with their tasks, and what comes next. No account is needed to read it. [How we work](docs/13-delivery/how-we-work.md) explains it on one page.
+
 ## Read more
 
 Start with the [architecture story](docs/06-architecture/README.md#read-it-as-a-story). It follows one customer in 13 short chapters, from the first visit to the money coming back. Short on time? Read these four:

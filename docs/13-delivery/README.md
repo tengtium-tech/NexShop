@@ -2,10 +2,11 @@
 
 Version 1.0 | December 2026 | Status: first version.
 
-This folder answers two questions: how does a change get online, and what works today?
+This folder answers three questions: how is the work planned, how does a change get online, and what works today?
 
 | Page | What it answers |
 | --- | --- |
+| [How we work](how-we-work.md) | How the documents become a plan, and the plan becomes the store |
 | [What works today](readiness-dashboard.md) | Which parts of the store are built, how they were checked, and what is missing |
 
 ## How a change gets online
@@ -27,4 +28,4 @@ This folder answers two questions: how does a change get online, and what works 
 - **Small steps.** A small change is easy to test, and easy to correct.
 - **No way back with a button.** If a version has a mistake, a corrected version is released. The [operations page](../11-operations/README.md#when-something-goes-wrong) says more.
 
-**Next page:** [What works today](readiness-dashboard.md).
+**Next page:** [How we work](how-we-work.md).

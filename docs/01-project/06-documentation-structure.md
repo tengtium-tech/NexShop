@@ -27,7 +27,7 @@ Each folder answers one question.
 | [11-operations](../11-operations/README.md) | How is the store kept healthy while it is online? |
 | [12-traceability](../12-traceability/README.md) | Which rule, journey and test belong together? |
 | **Records** | |
-| [13-delivery](../13-delivery/README.md) | How does a change get online, and what works today? |
+| [13-delivery](../13-delivery/README.md) | How is the work planned, how does a change get online, and what works today? |
 | [14-reference](../14-reference/README.md) | Which outside sources does the project use? |
 
 ## Build something from the documents
