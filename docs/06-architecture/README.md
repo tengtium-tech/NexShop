@@ -74,7 +74,7 @@ A receiver uses only the events it needs. Fulfillment, for example, acts on "ord
 | --- | --- |
 | No event is lost | An event is saved together with the change it reports, and sent afterwards. If sending fails, it is sent again |
 | A repeated event has no second effect | Each service records the events it has handled and ignores a repeat |
-| A failed event does not disappear | After several failed tries it is set aside, where staff tools and alerts can see it |
+| A failed event does not disappear | After several failed tries, the broker sets it aside and keeps it for a person. An alert tells the team, when alerts are on |
 | Two changes at once cannot overwrite each other | Orders, stock, payments and parcels carry a version; a change based on an old version is refused |
 | The last unit is sold once | Stock, flash sale units and coupon uses are checked and saved with the order in one step |
 | Money and stock can be explained later | The money ledger and the stock history only grow. The database refuses to change a line |

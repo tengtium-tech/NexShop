@@ -27,7 +27,7 @@ A mapped WF identifier proves navigation coverage, not that every participating 
 
 The [checkout/payment collaboration draft](../06-architecture/checkout-and-payment-collaboration.md) now provides three logical sequence views and recovery checkpoints for BW-006. Companion collaboration, conceptual model, reliability, trust and operational architecture drafts are now provided in the complete architecture package. Their review, concrete contracts and execution evidence remain unfinished; this is not whole-system specification completion.
 
-The [architecture coverage and completion review](../06-architecture/architecture-review-and-completion.md) records complete first-draft architecture writing for all scoped views and all thirteen journeys. Remaining architecture work is design review and downstream policy/contract/branch/evidence closure, rather than another set of missing overview sections.
+The [architecture](../06-architecture/README.md) covers all parts of the store and all thirteen journeys, with one page for each service.
 
 The [business folder](../02-business/README.md) supplies a glossary/capability map and twenty-three confirmed business policies under DEC-156 through DEC-178. The big questions are answered in the [business requirements](../01-project/03-decisions-and-open-questions.md); no business-completion or executed acceptance claim is made.
 

@@ -44,7 +44,7 @@ Several messages are handled at the same time, so a later one can finish first. 
 
 The broker delivers a failed message again, and the wait between tries gets longer. How many tries there are depends on the broker and its settings. After the last one, the message is set aside with the failed messages, so it does not block the others. A message that cannot be read at all is set aside at once.
 
-Nothing is deleted at that moment. When [alerts to staff](refund-and-notification-collaboration.md#alerts-to-staff) are on, the team hears about failed messages, and about events that waited more than five minutes to be sent. NexShop can show the failed messages, but this version has no button to send them again.
+Nothing is deleted at that moment. When [alerts to staff](refund-and-notification-collaboration.md#alerts-to-staff) are on, the team hears about failed messages, and about events that waited more than five minutes to be sent. On the staff site, an administrator sees an event that nobody has handled as "Sent" and not as "Handled". The failed message itself is in the tools of the broker. This version has no button to send it again.
 
 ## When an outside company does not answer
 

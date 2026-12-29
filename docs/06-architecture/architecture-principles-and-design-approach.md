@@ -8,7 +8,7 @@ The [chapters of the story](README.md#read-it-as-a-story) show how NexShop works
 
 | ID | Principle | What it means in NexShop |
 | --- | --- | --- |
-| ARC-001 | Start from the business, then place the services | A service exists because its facts and rules belong together. A screen, a table or a folder of documents is not a reason for a service. The business has ten areas, and [five services](bounded-contexts-and-service-boundaries.md) hold them |
+| ARC-001 | Start from the business, then place the services | A service exists because its facts and rules belong together. A screen, a table or a folder of documents is not a reason for a service. The business has twelve areas, and [five services](bounded-contexts-and-service-boundaries.md) hold them |
 | ARC-002 | Give each word one meaning inside a border | Ordering says "order" and Fulfillment says "parcel" for the same purchase, because each decides something different. Words are translated at the border |
 | ARC-003 | One owner for each fact | Only Ordering changes stock, and only Payments says that money arrived. The owner also protects the rule when two people act at the same moment |
 | ARC-004 | Choose the inner structure for each service | A service with many rules gets layers. A small service is organized by feature. See [inside the services](#inside-the-services) |
@@ -47,7 +47,7 @@ Services do not have to look the same inside. The number of rules decides.
 | Layer | What it holds | What it must not know |
 | --- | --- | --- |
 | Business rules | Orders, stock, offers, cases, and the rules that always hold | The web, the database, other services |
-| Use cases | One class for each thing a person can do, such as placing an order. It also says what it needs from outside, for example "give me today's delivery prices" | Which database product is used, and how another service is called |
+| Use cases | One class for each subject, such as purchases, cancellations or coupons, with one method for each thing a person can do. This layer also says what it needs from outside, for example "give me today's delivery prices" | Which database product is used, and how another service is called |
 | Outside connections | The database, the calls to other services, and the events that arrive | Business choices |
 | Web | Who is asking, and which use case to start | Business rules |
 

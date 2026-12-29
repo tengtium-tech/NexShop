@@ -4,7 +4,7 @@ Version 1.0 | December 2026 | Status: first version.
 
 ## How to use this page
 
-This is the one place that summarizes overall status. The [coverage assessment](documentation-coverage-assessment.md), [completeness review](specification-completeness-review.md), [workflow package review](workflow-package-review.md), and [architecture review](../06-architecture/architecture-review-and-completion.md) keep their own scope and should link here rather than restate totals. Update this page in the same change that alters a status. The [audit](documentation-audit-and-completion-plan.md) explains why each missing item matters.
+This is the one place that summarizes overall status. The [coverage assessment](documentation-coverage-assessment.md), [completeness review](specification-completeness-review.md), and [workflow package review](workflow-package-review.md) keep their own scope and should link here rather than restate totals. Update this page in the same change that alters a status. The [audit](documentation-audit-and-completion-plan.md) explains why each missing item matters.
 
 Nothing here reports an executed test, a built service or a verified deployment. Application code does not exist yet.
 

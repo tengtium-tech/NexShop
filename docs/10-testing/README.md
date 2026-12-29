@@ -10,7 +10,7 @@ Trace expected business behavior to implementation evidence without equating doc
 | --- | --- |
 | [Operation coverage matrix](../12-traceability/operation-coverage-matrix.md) | Derived Planned trace from every public operation to journeys, TV cases, level and milestone |
 | [Demonstration test strategy](test-strategy.md) | Planned verification levels, contract/fixture/isolation approach, source-case mapping and M0 through M9 exit criteria |
-| [Architecture coverage and verification gates](../06-architecture/architecture-review-and-completion.md) | All-view/all-journey writing coverage, planned concurrency/recovery/isolation/restore checks and explicit absence of executed application evidence |
+| [Operations and quality](../06-architecture/operations-observability-and-quality.md#tests-before-a-release) | What the automatic tests do before a release |
 | [Checkout and payment, when it does not go well](../06-architecture/checkout-and-payment-collaboration.md#when-it-does-not-go-well) | What the store does when stock is short, a payment is declined, late or reported twice, or a service does not answer |
 | [Rules for every screen](../05-experience/screen-and-navigation-catalog.md#rules-for-every-screen) | What each page must make clear, for a check by hand |
 | [Search evaluation set](search-evaluation-set.md) | Proposed judged query set with machine-readable [queries](fixtures/search-queries.json); results are recomputed from the sample catalog |

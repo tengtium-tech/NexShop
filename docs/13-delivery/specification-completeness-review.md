@@ -50,7 +50,7 @@ Startup/readiness measurement and recovery detail remain under OPEN-009. Release
 
 The [checkout/payment collaboration draft](../06-architecture/checkout-and-payment-collaboration.md) advances BW-006 service handoffs with three sequence views and planned owner-level evidence. Companion architecture drafts now cover all principal journeys and cross-cutting views. Existing policy gaps, detailed contracts, design review and executed tests remain open.
 
-The [complete first architecture package](../06-architecture/README.md) and [coverage review](../06-architecture/architecture-review-and-completion.md) provide the scoped shared views without claiming whole-project readiness. Complete the explicit business/security/data/screen contracts, review designs and record branch/execution evidence next.
+The [architecture](../06-architecture/README.md) provides the shared views without claiming whole-project readiness. Complete the explicit business/security/data/screen contracts, review designs and record branch/execution evidence next.
 
 DEC-156 through DEC-178 resolve twenty-three business-policy choices with canonical policies and BR-047 through BR-068.
 

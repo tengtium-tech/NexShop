@@ -89,7 +89,7 @@ One job runs every few seconds. Only one copy of the service does it at a time.
 | --- | --- |
 | Ask the gateway about payments without a result, also declined ones that could still be paid | Every 20 seconds for the first ten minutes, then every hour for about a day |
 | Close payments that are older than 15 minutes | In every round. If the customer paid in the last moment, the payment counts |
-| Send refunds again that have no result | After 30 seconds, and then in every round |
+| Send refunds again that have no result | After 30 seconds, and then in every round. One of the gateways is asked every ten minutes |
 | Ask what the gateway kept as its fee | Up to 12 times: a few times at once, then every six hours |
 
 The extra payment of an exchange is not closed after 15 minutes, because nothing is held for it.
