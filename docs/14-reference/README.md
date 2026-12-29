@@ -1,19 +1,14 @@
-# References and evidence
+# Reference
 
 Version 1.0 | December 2026 | Status: first version.
 
-Record the sources behind shared definitions and distinguish a referenced standard, a project choice and verified implementation behavior.
+This folder names the outside sources that NexShop uses, and says what each one is used for.
 
-## Current NexShop records
+| Source | What NexShop takes from it | Read more |
+| --- | --- | --- |
+| UBL 2.4, a public standard for trade documents | The meaning of business words, such as order and item | [Where the business words come from](edi-standards-evaluation.md) |
+| Books and articles about software design | How the business areas are divided, and how the code of a service is organized | [Architecture principles](../06-architecture/architecture-principles-and-design-approach.md) |
 
-| Record | Shared coverage |
-| --- | --- |
-| [Architecture conceptual sources](../06-architecture/architecture-principles-and-design-approach.md) | Eric Evans's DDD reference, plus Robert C. Martin's Clean Architecture and Jimmy Bogard's vertical-slice articles as internal architecture option references |
-| [UBL semantic reference and scope](../02-business/01-product-specification.md#the-words-the-store-uses) | Selected UBL 2.4 definitions, JSON exchange and current conformance limits |
-| [Standards evaluation](edi-standards-evaluation.md) | Sources considered and the accepted reference |
+A source is a guide. It does not prove that the store follows it in every detail. The pages say where NexShop does something different.
 
-## Work still needed
-
-Maintain authoritative standards sources, selected versions, applicable usage terms and links to the relevant project decisions and validation evidence. Distinguish published standards from implemented and verified NexShop behavior.
-
-Use the [documentation structure](../01-project/06-documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
+**Next page:** [Where the business words come from](edi-standards-evaluation.md).

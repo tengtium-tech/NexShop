@@ -1,38 +1,46 @@
-# EDI standards evaluation
+# Where the business words come from
 
 Version 1.0 | December 2026 | Status: first version.
 
-**Selected scope — DEC-144 / PQA-157:** Use UBL 2.4 as the reference for applicable shared order, party, item, quantity, amount and shipment definitions. DEC-143 keeps JSON as the service exchange format. Complete shared business review before detailed field mappings/constraints. The document-exchange examples below remain research history, not approved import/export, partner-integration or transport scope. JSON payloads are not claimed to be conformant UBL documents; see the [current product requirement](../02-business/01-product-specification.md#the-words-the-store-uses).
+Companies have sent orders and invoices to each other by computer for many years. For this, they need standards that say exactly what an order, a line or an amount is. NexShop takes the meaning of its business words from one of them: **UBL 2.4**.
 
-## Requirement and decision boundary
+## Why use a standard for words
 
-DEC-140 introduced EDI conformance; DEC-143 clarifies domain-model alignment alongside JSON service exchange. DEC-141 requested evaluation without a preselected partner standard; DEC-144 now selects UBL 2.4 as the semantic reference. The [product requirement](../02-business/01-product-specification.md#the-words-the-store-uses) remains authoritative. OPEN-016 retains detailed mappings, constraints and evidence. The comparison records the research basis rather than an implemented technical design.
+"Order", "item" and "amount" sound simple, but two teams can mean different things. Is the amount of a line before or after the discount? Is an order still an order when nobody paid? A public standard already has careful answers, and other developers can look them up.
 
-This comparison concerns shared business-document standards, independent of an implementation language or hosting provider. Public documentation access is evidence of availability, rather than proof of a tested integration or unrestricted redistribution.
+## Three standards compared
 
-## Candidate comparison
-
-| Candidate | Documentation and licensing observations | Validation approach to evaluate | Assessment for NexShop |
+| Standard | What it is | Free to use? | Fits NexShop? |
 | --- | --- | --- | --- |
-| X12 | Official transaction descriptions include 850 Purchase Order, 855 Purchase Order Acknowledgment, 856 Ship Notice/Manifest and 810 Invoice. The publisher lists paid licensing categories, including development use. A qualifying $0 route for this project has not been established. | Select a version and partner guide, then assess access to permitted definitions, parser/validator tooling and message rules. No tool has been selected. | Relevant candidate for partner-driven transaction requirements; do not commit to it while budget feasibility is unresolved. |
-| UN/EDIFACT | UNECE publishes an international message standard and public directories. Public message definitions include ORDERS, DESADV and INVOIC. Full applicable syntax, implementation resources and their terms still require review. | Pin a directory release and usage profile; evaluate parser, syntax and business-rule validation. No tool has been selected. | Strong candidate if traditional EDIFACT messaging is the desired demonstration; public directories alone do not establish the entire implementation path as verified free. |
-| OASIS UBL 2.4 | The OASIS Standard publishes business-document schemas, examples and validation resources. It uses the RF on Limited Terms IPR mode and includes document-use notices. | Use normative schemas plus additional document constraints and the agreed profile; schema validity alone is insufficient for full conformance. Actual validator choice and execution remain pending. | Selected semantic reference for shared commerce definitions under DEC-144. Document generation and external exchange are outside the accepted scope; this does not establish X12 or EDIFACT compatibility. |
+| [X12](https://x12.org/products/transaction-sets) | Numbered messages, for example 850 for an order and 856 for a parcel that is on its way | No. A license for developers has a [yearly fee](https://x12.org/products/licensing-program) | No. The project must cost nothing |
+| [UN/EDIFACT](https://unece.org/trade/uncefact/introducing-unedifact) | Messages from the United Nations with short codes, for example ORDERS and INVOIC | The lists of messages are public | Less. It is made for sending messages, and its codes are hard to read |
+| [UBL 2.4](https://docs.oasis-open.org/ubl/os-UBL-2.4/UBL-2.4.html) | Business documents with full English names, such as Order and Item, and a definition for each part | Yes. It is public | **Yes.** The words are clear and can be used without the documents |
 
-Evidence: [X12 transaction sets](https://x12.org/products/transaction-sets), [X12 licensing program](https://x12.org/products/licensing-program), [UNECE introduction](https://unece.org/trade/uncefact/introducing-unedifact), [UNECE directories](https://unece.org/trade/untdid/welcome.htm), and [OASIS UBL 2.4 Standard](https://docs.oasis-open.org/ubl/os-UBL-2.4/UBL-2.4.html), particularly its artifacts, status, conformance and notices sections.
+## The words side by side
 
-## Selection and earlier scope proposals
+| In NexShop | In UBL 2.4 | The same? |
+| --- | --- | --- |
+| Order | Order: a document to order goods and services | Nearly. In NexShop, an order is also the record that follows the purchase until the delivery |
+| Order line | Order Line, with a Line Item | Yes |
+| Product and option | Item | Nearly. UBL has one item. NexShop has a product with options, and the option is what the customer buys |
+| Code of an option (`sku`) | The seller's identification of an item | Yes |
+| Quantity | Quantity, with a unit such as box or kilogram | Nearly. NexShop always counts pieces |
+| Price | Price Amount: the price of one unit | Yes, without tax |
+| Discount | Allowance Charge: one part for discounts and for extra costs | Nearly. NexShop has only discounts, and keeps the coupon and the free delivery apart |
+| Tax | Tax Total | Nearly. NexShop has one sample tax |
+| Total to pay | Payable Amount | Yes |
+| Cancellation | Order Cancellation: stops the whole order | **No.** In NexShop, a customer can also cancel one item or some units |
+| Parcel | Shipment, with packages in it | Nearly. In NexShop, an order has one parcel, and a replacement has its own |
+| Tracking number | Tracking ID of a delivery | Yes |
+| Refund | Credit Note: says that the customer gets money back | **No.** A refund in NexShop is the money itself, and the payment gateway confirms it |
 
-UBL 2.4 was recommended based on its published schemas, examples and explicit conformance rules. DEC-144 accepts it as the shared commerce semantic reference. This does not approve every dependency or the original file-exchange proposals below. Version 2.4 is the selected release, not a claim to be the newest release.
+## What NexShop does not do with it
 
-The earlier evaluation considered Order, OrderResponse, DespatchAdvice, Invoice and CreditNote documents. That document-generation proposal was superseded by the shared semantic-reference scope under DEC-143 and DEC-144. It is retained as evaluation history, not an implementation requirement. A credit document would not itself prove payment-provider refund completion.
+- **It does not read or send UBL documents.** The services send [their own events and requests](../07-data-and-contracts/README.md) as JSON.
+- **It does not claim to conform to UBL.** For that, complete documents would have to follow all rules of the standard.
+- **It is not connected to other companies through such a standard.** Payment gateways and shippers have [their own messages](../07-data-and-contracts/outside-companies.md).
+- **No automatic test compares the words.** The table above was made from the published definitions of UBL 2.4.
 
-The earlier synthetic partner profile, file generation and import/export walkthrough are also outside the accepted scope. No external partner connection, procurement subsystem, paid exchange network or business workflow expansion is approved.
+The rule behind this page is [BR-046](../02-business/04-business-rules.md), and the requirement is FR-DAT-001 in the [product specification](../02-business/01-product-specification.md#the-words-the-store-uses).
 
-## Later shared model work
-
-1. **Business review first:** finish the shared rules, workflows/diagrams and acceptance review under DEC-142. No detailed schema is required to record this selection.
-2. **Data dictionary and mappings:** map applicable references, parties, variant identifiers, quantities/units, currency, prices, discounts, illustrative tax, delivery and adjustment concepts to UBL 2.4 definitions. Preserve accepted business values and agreed rounding.
-3. **Profile constraints and contracts:** define required/optional concepts and validation constraints, then preserve those meanings in JSON service contracts. Internal database representations belong to later design; no document transport or partner workflow is added.
-4. **Validation evidence:** review representative and intentionally invalid synthetic domain/exchange data against the agreed mappings and business constraints. Record results before claiming semantic alignment; this is separate from UBL document conformance.
-
-Retain required notices for any included third-party artifacts. No standards files, validator dependencies, credentials or external accounts were added by this evaluation. Hosting proof remains deferred.
+**Back to:** [All documents](../README.md).

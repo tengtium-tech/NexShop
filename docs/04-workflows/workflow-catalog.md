@@ -194,6 +194,6 @@ Emails tell the customer about important moments. The AI chat answers questions.
 
 ## Shared business words
 
-The same words mean the same thing in all workflows: customer, product, option, order, line, quantity, price, discount, tax, delivery, parcel and refund. They follow a common trade vocabulary, UBL 2.4, as the [glossary](../02-business/02-business-glossary.md) explains. The store uses the words only. It does not exchange UBL documents with other companies.
+The same words mean the same thing in all workflows: customer, product, option, order, line, quantity, price, discount, tax, delivery, parcel and refund. They follow a common trade vocabulary, UBL 2.4, as [this comparison](../14-reference/edi-standards-evaluation.md) shows. The store uses the words only. It does not exchange UBL documents with other companies.
 
 **Next page:** [The thirteen workflows](journeys/README.md), step by step.
