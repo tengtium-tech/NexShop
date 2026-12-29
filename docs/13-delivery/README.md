@@ -6,7 +6,7 @@ This folder answers three questions: how is the work planned, how does a change 
 
 | Page | What it answers |
 | --- | --- |
-| [How we work](how-we-work.md) | How the documents become a plan, and the plan becomes the store |
+| [How I work](how-i-work.md) | How the documents become a plan, and the plan becomes the store |
 | [What works today](readiness-dashboard.md) | Which parts of the store are built, how they were checked, and what is missing |
 
 ## How a change gets online
@@ -28,4 +28,4 @@ This folder answers three questions: how is the work planned, how does a change 
 - **Small steps.** A small change is easy to test, and easy to correct.
 - **No way back with a button.** If a version has a mistake, a corrected version is released. The [operations page](../11-operations/README.md#when-something-goes-wrong) says more.
 
-**Next page:** [How we work](how-we-work.md).
+**Next page:** [How I work](how-i-work.md).

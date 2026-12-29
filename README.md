@@ -49,7 +49,7 @@ A slow email never holds up the parcel, and an event that comes twice counts onc
 
 ## How the project is managed
 
-The documents come first. They become a plan, and the plan becomes the store. The **[project board](https://github.com/users/tengtium-tech/projects/11)** shows that plan: 23 epics, 130 stories with their tasks, and what comes next. No account is needed to read it. [How we work](docs/13-delivery/how-we-work.md) explains it on one page.
+The documents come first. They become a plan, and the plan becomes the store. The **[project board](https://github.com/users/tengtium-tech/projects/11)** shows that plan: 23 epics, 130 stories with their tasks, and what comes next. No account is needed to read it. [How I work](docs/13-delivery/how-i-work.md) explains it on one page.
 
 ## Read more
 

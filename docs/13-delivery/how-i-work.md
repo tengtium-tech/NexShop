@@ -1,8 +1,8 @@
-# How we work
+# How I work
 
 Version 1.0 | December 2026 | Status: first version.
 
-NexShop is built in three steps: the documents say what the store must do, the plan divides the work, and then each piece is built and checked.
+I build NexShop in three steps: the documents say what the store must do, the plan divides the work, and then I build and check each piece.
 
 | Step | What happens | Where to see it |
 | --- | --- | --- |
@@ -33,13 +33,13 @@ Every story links to the documents it comes from. This is how one of them travel
 1. **Document:** the [basket workflow](../04-workflows/journeys/bw-005.md) says how a basket works.
 2. **Story:** "As a visitor, I want to add an option with a quantity, so that I can buy it later."
 3. **Tasks:** add the quantity to what is in the basket, keep the basket in the browser, and show the number in the header.
-4. **Check:** a person tries it on the page. Other stories have automatic tests.
+4. **Check:** I try it on the page. Other stories have automatic tests.
 5. **Store:** the basket works in the customer store.
 
 ## When a story is done
 
 - The store does what the story and its documents say.
-- Its automatic tests pass, or a person tried it on the page.
+- Its automatic tests pass, or I tried it on the page.
 - The documents say what the store really does.
 
 An epic is done when all its stories and next items are done. An epic with a next item stays in progress.
