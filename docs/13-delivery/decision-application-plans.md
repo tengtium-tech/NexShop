@@ -47,7 +47,7 @@ A new error or operation takes the next unused number in its own service (the sh
 
 | ODN | Option | Records | Files edited, in order | Contract change | Cases affected |
 | --- | --- | --- | --- | --- | --- |
-| ODN-005 | A fifteen minutes | DEC; PQA; BR; OPEN-006 narrowed | [Returns and exchanges](../03-domains/08-returns-and-exchanges.md); [open-input proposals](../07-data-and-contracts/open-input-proposals.md); `ExchangeQuote.valid_until` in `after-sales.json` (make it required and non-null); an expiry error only if ERR-AFT-007 does not cover it | Yes: field shape and description; the data dictionary field count is unchanged unless a field is added | New TV in EXC for quote expiry; screen SCR-015 |
+| ODN-005 | A fifteen minutes | DEC; PQA; BR; OPEN-006 narrowed | [Returns and exchanges](../03-domains/08-returns-and-exchanges.md); open-input proposals; `ExchangeQuote.valid_until` in `after-sales.json` (make it required and non-null); an expiry error only if ERR-AFT-007 does not cover it | Yes: field shape and description; the data dictionary field count is unchanged unless a field is added | New TV in EXC for quote expiry; screen SCR-015 |
 | ODN-005 | B thirty minutes | As A with the value | As A | As A | As A |
 | ODN-005 | C reprice at every acceptance | DEC; PQA | Same documents; keep the field nullable and state that null means no promised lifetime | Description only | New TV in EXC |
 | ODN-006 | A ten minutes or source expiry | DEC; PQA; BR; OPEN-007 narrowed | [Shipping and fulfillment](../03-domains/06-shipping-and-fulfillment.md); add a validity timestamp to the delivery quote schema in `fulfillment.json` and the checkout terms in `ordering-and-promotions.json`; service tables | Yes: new field in two documents; field counts change in the data dictionary | New TV in SHP; SCR-008 |
@@ -73,7 +73,7 @@ A new error or operation takes the next unused number in its own service (the sh
 
 | ODN | Option | Records | Files edited, in order | Contract change | Cases affected |
 | --- | --- | --- | --- | --- | --- |
-| ODN-009 | A authenticated adapter handoff | DEC; PQA; BR | [Integration ports](../07-data-and-contracts/integration-ports.md); contract conventions security section (a fifth scheme); security entries of OP-PAY-004, OP-FUL-008 and OP-NTF-008 | Yes: security scheme and three operations | New TV for forged handoff |
+| ODN-009 | A authenticated adapter handoff | DEC; PQA; BR | Integration ports; contract conventions security section (a fifth scheme); security entries of OP-PAY-004, OP-FUL-008 and OP-NTF-008 | Yes: security scheme and three operations | New TV for forged handoff |
 | ODN-009 | B service verifies the original signature | DEC; PQA; BR | Ports; add the raw signature evidence to the three callback request schemas | Yes: three request shapes; field counts change | As A |
 | ODN-009 | C defer callbacks | None | Keep the finding open; the three operations cannot be coded | None | None |
 | ODN-010 | A shared invalid-callback error | DEC; PQA | Error catalog (the next unused shared error number); change the error lists of OP-FUL-008 and OP-NTF-008 | Yes: one error, so the error count rises | New TV |
@@ -87,7 +87,7 @@ A new error or operation takes the next unused number in its own service (the sh
 
 | ODN | Option | Records | Files edited, in order | Contract change | Cases affected |
 | --- | --- | --- | --- | --- | --- |
-| ODN-008 | A retain notes and review | DEC; PQA; OPEN-016 narrowed | [UBL mapping review](../07-data-and-contracts/ubl-mapping-review.md) status and dispositions | None | AS-030 and TV-DAT-001 stay Planned |
+| ODN-008 | A retain notes and review | DEC; PQA; OPEN-016 narrowed | UBL mapping review status and dispositions | None | AS-030 and TV-DAT-001 stay Planned |
 | ODN-008 | B revise named mappings | As A | Edit the `x-ubl` notes in the named JSON files, then the data dictionary text by hand; counts stay the same | Annotations only | As A |
 | ODN-008 | C narrow the scope | DEC; PQA | Product specification requirement text (owner approval needed), data dictionary note, mapping review | None | AS-030 and TV-DAT-001 wording |
 

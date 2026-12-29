@@ -48,7 +48,7 @@ The folders are numbered in reading order: the idea first, then how the shop wor
 | 04 | [Workflows](04-workflows/README.md) | Step-by-step journeys with diagrams |
 | 05 | [Experience](05-experience/README.md) | Screens and navigation for customers and staff |
 | 06 | [Architecture](06-architecture/README.md) | The parts of the store and how they work together, on any cloud |
-| 07 | [Data and contracts](07-data-and-contracts/README.md) | Fields, service requests, events, errors and permissions |
+| 07 | [Data and contracts](07-data-and-contracts/README.md) | Requests, events, stored records, and the messages to outside companies |
 | 08 | [Platform foundation](08-platform-foundation/README.md) | Behavior that all services share |
 | 09 | [Security](09-security/README.md) | Roles, permissions, privacy and threats |
 | 10 | [Testing](10-testing/README.md) | Test approach and acceptance scenarios |

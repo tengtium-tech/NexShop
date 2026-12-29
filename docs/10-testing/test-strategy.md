@@ -10,7 +10,7 @@ DEC-150 still requires completion and review of required specifications before a
 
 Use [AS acceptance scenarios](acceptance-scenarios.md), [BW specifications](../04-workflows/journeys/README.md), [workflow traceability](../12-traceability/workflow-verification-matrix.md), the domain TV catalogs and [five service specifications](../06-architecture/services/README.md). Written rules remain authoritative. A diagram or generated example cannot add a business policy.
 
-The [API catalog](../07-data-and-contracts/api-catalog.md), [OpenAPI documents](../07-data-and-contracts/openapi/access.json), [event catalog](../07-data-and-contracts/event-catalog.md), [event envelope](../07-data-and-contracts/schemas/event-envelope.json), [common definitions](../07-data-and-contracts/schemas/common.json), [error catalog](../07-data-and-contracts/error-catalog.md) and [permission catalog](../07-data-and-contracts/permission-catalog.md) are the Proposed contract inputs. Implementation branches choose tools; the shared strategy chooses no framework or provider.
+The [requests](../07-data-and-contracts/requests.md), [events](../07-data-and-contracts/events.md) and [common rules](../07-data-and-contracts/common-rules.md) say what each service accepts, sends and refuses. Implementation branches choose tools; the shared strategy chooses no framework or provider.
 
 The [quality requirements](../11-operations/quality-requirements.md) and [threat model](../09-security/threat-model.md) add Proposed measurements and Planned abuse cases. Their existence is not owner acceptance of a new target or abuse budget.
 
@@ -36,7 +36,7 @@ Prefer a focused owner test for arithmetic and a focused collaboration test for 
 4. For commands, repeat the same operation identity and terms, then reuse it with changed terms. Check the recorded outcome and capacity effects. Exercise stale If-Match and changed checkout terms without silently charging a revised amount.
 5. For each published event, verify the envelope, event identity/version, source owner, payload, scope and confidentiality. Exercise duplicate, late and reordered delivery. Include consumers that tolerate compatible extra fields; do not invent an event for a service that publishes none.
 6. Check Unresolved separately from a definitive rejection or failure. A 202 response or missing acknowledgment does not authorize a new charge, refund, claim or shipment. Reconcile against the same operation and inspect owner state.
-7. Exercise the adapterAuth operations through controlled valid and invalid adapter handoffs. OP-PAY-004, OP-FUL-008 and OP-NTF-008 must not accept untrusted source/association claims. Exact provider-neutral port tests follow Batch 2; no provider protocol is invented here.
+7. Send valid and false messages to the requests for outside companies, `POST /provider-callbacks/{provider}` and `POST /delivery-callbacks/{provider}`. A message without a valid signature or secret must change nothing.
 8. Check actual producer and consumer boundaries, not only local example validation. Contract compatibility and authorization require implementation evidence; the current JSON examples supply none.
 
 ## Traceability without new case catalogs
@@ -46,7 +46,7 @@ Prefer a focused owner test for arithmetic and a focused collaboration test for 
 | AS release scenarios | User-visible acceptance, usually a browser/task or cross-service scenario. Attach lower-level supporting evidence where needed. |
 | VC-BW cases in each journey | Normal and material alternative/recovery paths. Map each applicable case to collaboration and, where useful, owner or task tests. Preserve its original identifier. |
 | Domain TV cases | Detailed business boundaries, denied access, duplicate/concurrent actions and failure handling. Run at the smallest level that can establish the outcome. |
-| OP, EVT, ERR and permission catalogs | Contract cases and caller/owner authority checks. Link these to the relevant AS/VC-BW/TV case rather than create a competing business rule. |
+| Requests, EVT events and the permission matrix | Contract cases and caller/owner authority checks. Link these to the relevant AS/VC-BW/TV case rather than create a competing business rule. |
 | NFR-DEM targets and threat rows | Proposed performance/recovery profiles and Planned adversarial checks. Record scope and owner acceptance before treating a new numerical target as binding. |
 
 Maintain one execution manifest per run. List every applicable source case and its planned level, then record actual results only after execution. An unexecuted case remains Planned. If a case cannot run because a policy or contract input is OPEN, record the dependency; do not count it as evidence. No new AS, TV or VC-BW identifiers are allocated in this batch.

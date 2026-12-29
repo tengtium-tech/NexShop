@@ -8,41 +8,35 @@ This report is rewritten each time the checks run. Do not edit it by hand. It ch
 
 | ID | Check | Result | Detail |
 | --- | --- | --- | --- |
-| V01 | Every relative Markdown link and heading anchor resolves | PASS | 1697 relative links checked |
-| V02 | The identifier register parses and every canonical location exists | PASS | 33 identifier families registered |
-| V03 | Every referenced identifier is defined in its canonical location | PASS | 2115 distinct identifiers checked |
+| V01 | Every relative Markdown link and heading anchor resolves | PASS | 1618 relative links checked |
+| V02 | The identifier register parses and every canonical location exists | PASS | 31 identifier families registered |
+| V03 | Every referenced identifier is defined in its canonical location | PASS | 1827 distinct identifiers checked |
 | V04 | Every identifier prefix in use is registered | PASS | prefixes found compared with the register |
 | V05 | Sequential identifiers are contiguous from 001 | PASS | 23 sequences checked |
-| V06 | Every stated "X-001 through X-nnn" catalog range ends at the real maximum | PASS | 13 stated ranges checked |
-| V07 | Permission records and role interactions correspond one to one | PASS | 57 interactions, 57 permissions |
+| V06 | Every stated "X-001 through X-nnn" catalog range ends at the real maximum | PASS | 10 stated ranges checked |
+| V07 | Permission records and role interactions correspond one to one | PASS | 69 interactions, 69 permissions |
 | V08 | Every domain workflow appears in the workflow verification matrix | PASS | 35 domain workflows |
 | V09 | Each business workflow has a specification, 16 sections, a flowchart and catalog entry | PASS | 13 workflows |
 | V10 | Every workflow picture is not empty, is used on a page and is in the verification matrix | PASS | 58 pictures |
-| V11 | Every document carries a version, month and year header | PASS | 113 documents |
+| V11 | Every document carries a version, month and year header | PASS | 111 documents |
 | V12 | Dates are month and year only | PASS | ISO and long-form dates scanned |
 | V13 | No placeholder or unfinished text | PASS | placeholder markers scanned |
-| V14 | No stub document (under 600 bytes) | PASS | 114 Markdown files |
+| V14 | No stub document (under 600 bytes) | PASS | 112 Markdown files |
 | V15 | Every document is linked from another document | PASS | inbound links from documents and the root README |
 | V16 | No technology or provider names in the shared baseline | PASS | 28 terms scanned; 4 reference documents exempt |
-| V17 | Text files are UTF-8 without a byte order mark | PASS | 114 files |
+| V17 | Text files are UTF-8 without a byte order mark | PASS | 112 files |
 | V18 | Test-case counts in the readiness dashboard match the domain documents | PASS | 11 stated counts |
-| V19 | Operation and event numbers are contiguous for each service | PASS | 199 operations, 35 events |
+| V19 | The events page defines the 13 events | PASS | 13 events |
 | V20 | Each journey lists the same business rules in its header, section 14 and the verification matrix | PASS | 13 journeys |
-| V21 | Every JSON data file parses and is UTF-8 without a byte order mark | PASS | 25 JSON files |
+| V21 | Every JSON data file parses and is UTF-8 without a byte order mark | PASS | 2 JSON files |
 | V22 | The sample catalog has 24 products, four in each of six categories, with valid variants | PASS | 24 products, 40 variants |
-| V23 | Sample orders recompute exactly from the catalog and the money policy, and cases reference real records | PASS | 7 orders, 4 cases, 5 personas |
 | V24 | The search evaluation set matches the catalog: expected products, order and judgments recompute | PASS | 36 queries |
 | V25 | Counts stated in the sample-data and search-evaluation documents match the data files | PASS | document counts compared with data |
-| V26 | Every OpenAPI document is well formed: references resolve, security is declared and error codes exist | PASS | 10 OpenAPI documents |
-| V27 | OpenAPI operations match the API catalog exactly | PASS | 191 public and 8 internal operations |
-| V28 | The error catalog is contiguous per area, its counts agree and OpenAPI uses the catalog status codes | PASS | 102 errors in 11 areas |
-| V29 | Every event of every service has a schema and an example that validates against the envelope and its payload | PASS | 35 events |
-| V30 | Every property in the contracts has a description and the data dictionary counts match the schemas | PASS | 258 component schemas, 989 top-level fields |
-| V31 | Counts in the API, permission and event catalogs match the contracts | PASS | catalog counts compared with the contract files |
-| V32 | Markdown tables are well formed: no blank line between rows and the same number of columns in every row | PASS | 815 tables checked |
+| V26 | Every request has one row in the request coverage, with workflows and test cases that exist | PASS | 121 requests, 17 without a test case |
+| V29 | The event example parses and uses an event of the events page | PASS |  |
+| V32 | Markdown tables are well formed: no blank line between rows and the same number of columns in every row | PASS | 573 tables checked |
 | V33 | The owner-decision queue, the contract review findings and the quality profiles have the required shape | PASS | 34 owner decisions, 73 review findings, 12 quality profiles |
-| V34 | The operation coverage matrix lists every public operation once and its counts, classes and gaps agree | PASS | 191 matrix rows, 0 gaps |
-| V35 | Counts of operations, errors, events, interactions, permissions and screens stated in current documents match the records | PASS | 24 stated counts compared with the contracts |
+| V35 | Counts of events, interactions, permissions and screens stated in current documents match the records | PASS | 8 stated counts compared with the contracts |
 
 ## Completeness gaps
 
@@ -59,10 +53,10 @@ Gaps are measured against the documentation standard. They do not fail the run.
 
 | Item | Count |
 | --- | --- |
-| Markdown documents | 114 |
+| Markdown documents | 112 |
 | Pictures (.png) | 58 |
-| Relative links checked | 1697 |
-| Identifier families registered | 33 |
+| Relative links checked | 1618 |
+| Identifier families registered | 31 |
 | DEC identifiers defined | 262 |
 | PQA identifiers defined | 266 |
 | OPEN identifiers defined | 16 |
@@ -73,9 +67,9 @@ Gaps are measured against the documentation standard. They do not fail the run.
 | BW identifiers defined | 13 |
 | AS identifiers defined | 33 |
 | LC identifiers defined | 12 |
-| INT identifiers defined | 57 |
-| PERM identifiers defined | 57 |
-| SCR identifiers defined | 45 |
+| INT identifiers defined | 69 |
+| PERM identifiers defined | 69 |
+| SCR identifiers defined | 56 |
 | BC identifiers defined | 12 |
 | SVC identifiers defined | 10 |
 | FR identifiers defined | 240 |

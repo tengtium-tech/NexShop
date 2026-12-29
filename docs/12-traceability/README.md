@@ -14,7 +14,7 @@ Connect decisions, rules, workflow outcomes, diagrams, verification and later se
 | [Decision register](../01-project/03-decisions-and-open-questions.md) | Confirmed decisions and unresolved gates |
 | [Workflow verification matrix](workflow-verification-matrix.md) | Current business traceability and domain-ID crosswalk |
 | [Acceptance catalog](../10-testing/acceptance-scenarios.md) | Cross-implementation and release-level outcomes |
-| [Operation coverage matrix](operation-coverage-matrix.md) | Each public operation tied to its journeys, TV cases, test level and milestone, with the operations that have journey coverage only |
+| [Request coverage](operation-coverage-matrix.md) | Every request of the store, with the workflows that use it and the test cases that describe it |
 
 ## Work still needed
 

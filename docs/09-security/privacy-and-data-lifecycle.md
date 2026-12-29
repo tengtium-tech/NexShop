@@ -8,7 +8,7 @@ This document classifies the data in the existing design and proposes a safe ret
 
 DEC-173 and BR-064 are the authoritative source for message, delivery-metadata and diagnostic retention and removal of consumed/expired proof from active use. DEC-174 and BR-065 govern retired synthetic content and the exception for minimal unresolved recovery evidence. The periods are in [recipient and retention](../03-domains/09-customer-notifications.md#the-address-and-the-text).
 
-The [data dictionary](../07-data-and-contracts/data-dictionary.md), [owner boundaries](../06-architecture/services/README.md), [threat model](threat-model.md) and [integration ports](../07-data-and-contracts/integration-ports.md) supply record and access context. The shared dictionary describes exchange fields; it is not a chosen storage or backup design.
+The [records](../07-data-and-contracts/records.md), the [services](../06-architecture/services/README.md), the [threat model](threat-model.md) and the page about [outside companies](../07-data-and-contracts/outside-companies.md) show which data exists, who owns it and what leaves the store.
 
 Commerce fixtures are synthetic. Normal account email, password/factor material, proof delivery and operational credentials can still be confidential actual data. Never publish them in samples, source, logs, screenshots, documents or evidence. A test-mode transaction is not permission to disclose its associated recipient or credentials.
 

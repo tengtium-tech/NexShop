@@ -62,9 +62,7 @@ In the table, `nnn` is a number with three digits, `nn` is a number with two dig
 | `BND` | BND-nnn | Question about a border between areas | [Bounded contexts](../06-architecture/bounded-contexts-and-service-boundaries.md) |
 | `ARC` | ARC-nnn | Architecture principle | [Architecture principles](../06-architecture/architecture-principles-and-design-approach.md) |
 | `SEQ` | SEQ-AAA-nnn | Order of steps between services | [Architecture](../06-architecture/README.md) |
-| `OP` | OP-AAA-nnn | Request that a service accepts | [API catalog](../07-data-and-contracts/api-catalog.md) |
-| `EVT` | EVT-AAA-nnn | Event that a service sends | [Event catalog](../07-data-and-contracts/event-catalog.md) |
-| `ERR` | ERR-AAA-nnn | Error code | [Error catalog](../07-data-and-contracts/error-catalog.md) |
+| `EVT` | EVT-AAA-nnn | Event that a service sends | [Events](../07-data-and-contracts/events.md) |
 | `PERM` | PERM-nnn | Permission, with the same number as its INT | [Role-permission matrix](../09-security/role-permission-matrix.md) |
 | `VC-BW` | VC-BW-nnn-nn | Test case of a business workflow | [Journey specifications](../04-workflows/journeys/README.md) |
 | `AS` | AS-nnn | Example that shows a rule at work | [Acceptance scenarios](../10-testing/acceptance-scenarios.md) |
