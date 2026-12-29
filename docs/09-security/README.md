@@ -2,22 +2,26 @@
 
 Version 1.0 | December 2026 | Status: first version.
 
-Apply customer ownership, staff-role boundaries and visitor isolation to every business and later service operation.
+This folder answers three questions: who may do what, what could go wrong, and what happens to personal data.
 
-## Current NexShop records
-
-| Record | Shared coverage |
+| Page | What it answers |
 | --- | --- |
-| [Privacy and data lifecycle](privacy-and-data-lifecycle.md) | Proposed classification/retirement procedure; existing retention periods linked, remaining purge clocks and protected history OPEN |
-| [Demonstration threat model](threat-model.md) | Assets, trust boundaries and Planned abuse checks mapped to existing rules/permissions; additional request budgets Proposed |
-| [Architecture trust/security view](../06-architecture/security-and-trust-boundaries.md) | Threat/control map, service/provider/resource/visit boundaries, proof secrecy and restricted operational replay |
-| [Role-permission matrix](role-permission-matrix.md) | Sixty-nine action records separating view/request/preparation/authorization/execution, with scoped and unresolved authority |
-| [Identity and permissions](../03-domains/02-access-and-identity.md) | Guest proof, verified accounts, normal staff factors and distinct refund identities |
-| [Authorization in workflow specs](../04-workflows/journeys/README.md) | Action-specific access and data exposure |
-| [Business questions](../01-project/03-decisions-and-open-questions.md#the-big-questions) | Questions about roles, sign-in and recovery, and where the answers are |
+| [Role-permission matrix](role-permission-matrix.md) | What may a visitor, a customer, a courier, operations staff and an administrator do? |
+| [Threat model](threat-model.md) | What could somebody try, what stops them, and what is still possible? |
+| [Privacy and data lifecycle](privacy-and-data-lifecycle.md) | Which personal data is kept, who can see it, and when does it go away? |
 
-## Work still needed
+## The main ideas
 
-The permission matrix summarizes Confirmed authority and explicitly retains unresolved action/lifecycle gates. DEC-172 fixes normal-access limits; the threat model links to their canonical policy and proposes separate non-access abuse budgets. Review the model, concrete service authorization, callback adapters and remaining input/retention controls before applicable implementation. No enforced security or certification is implied.
+- **The service decides, not the page.** A hidden button protects nothing. The service checks the person and the role for every request.
+- **Customers see only what is theirs.** The order of another customer is "not found", as if it did not exist.
+- **Money needs two people.** The person who prepares a refund can never approve it.
+- **What we do not have cannot be stolen.** Card numbers and customer passwords never reach NexShop.
+- **This is a public demo.** Everybody can try the staff roles. So the checkout page asks for a made-up address, and all payments are test payments.
 
-Use the [documentation structure](../01-project/06-documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
+## Related pages
+
+- [Security](../06-architecture/security-and-trust-boundaries.md) is the chapter of the architecture story that shows how the parts protect each other.
+- [Access and identity](../03-domains/02-access-and-identity.md) has the detailed rules for accounts, sign-in and sessions.
+- [Requests](../07-data-and-contracts/requests.md) names who may use each request.
+
+**Next page:** [Role-permission matrix](role-permission-matrix.md).

@@ -1,66 +1,102 @@
-# Demonstration threat model
+# Threat model
 
 Version 1.0 | December 2026 | Status: first version.
 
-Scope: threats to the existing demonstration and normal account/staff journeys. This is a design review input, not a security assessment of running software. Controls trace to existing rules, permissions and Proposed service contracts. The additional request budgets below remain Proposed, and DEC-180 defers their adoption.
+This page lists what somebody could try against the store, what stops them, and what is still possible. It covers the store as it is: a public demo with test payments. No outside expert has tested the security of the store.
 
-## Sources and assets
+The chapter about [security](../06-architecture/security-and-trust-boundaries.md) shows how the protection is built. This page looks at it from the other side.
 
-Use the [architecture trust view](../06-architecture/security-and-trust-boundaries.md), [permission matrix](role-permission-matrix.md), [service specifications](../06-architecture/services/README.md), [common rules for requests](../07-data-and-contracts/common-rules.md), [access requirements](../03-domains/02-access-and-identity.md) and [confirmed access policy](../03-domains/02-access-and-identity.md#sessions).
+## What is worth protecting
 
-| Asset | Authority and confidentiality |
+| What | Why |
 | --- | --- |
-| Normal credentials, authenticator material, proof and recovery codes | Access owns issuance and validation. Confidential delivery carries only what the intended recipient needs. Never publish normal secrets through commerce events, logs, fixtures or a sample inbox. |
-| Session, guest grant, role and visit membership | Access and Demonstration establish authority; each business owner rechecks current resource and visit scope. Displayed sample credentials authorize only synthetic identities in the current visit. |
-| Accepted purchases, unit claims, stock and promotion capacity | Ordering and Inventory own their records. A browser, callback or projection cannot rewrite accepted terms or invent available units. |
-| Payment evidence, refund capacity and approval history | Payments owns financial progress. Preparation, authorization, handoff and completion are separate facts. |
-| Customer contact and shipping/case information | The relevant owner permits task-specific reads. The page about [records](../07-data-and-contracts/records.md#where-personal-data-is) shows which service holds personal data. |
-| Audit, operation identity and recovery records | Each owner preserves the evidence needed to reconcile its work. Retirement and retention cannot silently erase an unresolved external effect. Exact remaining retention is OPEN. |
+| Orders, names and addresses | They belong to a customer |
+| Payments and refunds | A mistake costs money, in a real shop |
+| Stock, prices and offers | A false change hurts every customer |
+| Sign-ins | Who has one can act as this person |
+| Keys for outside companies | Who has one can act as the store |
+| The history | It shows who did what |
 
-## Trust boundaries and abuse actors
+## What we do not trust
 
-Treat the browser and displayed role/persona values as untrusted. Distinguish the browser-to-owner boundary, service-to-service delegation, confidential proof delivery, external callback adapters, owner-private storage, and deployment/recovery operations. Share no private-store authority across services.
+- **The browser.** Everything that it sends can be changed: the price, the role, the number of an order.
+- **A message from outside.** Anybody can send one and say "this is paid".
+- **The words of a visitor.** A search, a description or a question to the AI chat can be a trick.
+- **The AI service.** Its answer can be wrong.
 
-Consider an unauthenticated visitor, a customer seeking another order, a visitor seeking another workspace, an operations identity seeking administrator authority, an administrator attempting self-approval, a forged workload or callback sender, and a caller sending repeated or oversized requests. These are abuse scenarios, not claims about any person.
+## What somebody could try
 
-Each [request](../07-data-and-contracts/requests.md) names who may use it, and the service checks this each time. Test and simulated callbacks remain untrusted inputs until their provenance and association are checked.
+### To see or change the data of others
 
-## Threats, existing controls and Planned checks
-
-| Threat and consequence | Owner control / source | Planned adversarial check |
+| Somebody tries to | What stops it | Rules |
 | --- | --- | --- |
-| Guess an order reference, enumerate a recipient or send proof to an attacker-selected mailbox. | Access issues purpose-bound proof and gives a generic pre-verification response. BR-006/063; PERM-013. | Compare known and unknown order/account responses; submit a foreign destination; deny access without exposing another recipient. |
-| Reuse an expired, consumed or wrong-purpose guest/recovery code. | DEC-172 applies. A guest grant remains tied to the current association version; linked orders are account-only. BR-006/063; PERM-007/008/013. | Reuse proof across purposes/orders, resend then submit the older code, replay consumed proof and use a stale grant after linking. |
-| Bypass normal staff authentication or turn password reset into authenticator removal. | Normal staff require password and authenticator, or external evidence of both (DEC-224); different-administrator recovery and the separate owner procedure remain controlled. BR-007/063; PERM-020/021/022/035. | Try password-only entry, unfinished activation, reused recovery material and a customer reset as staff recovery. |
-| Use forged or replayed external sign-in evidence, or a matching email, to take over an account. | Access validates the evidence, maps the permanent identifier and requires the password before connecting an existing account. A customer sign-in never opens staff work. BR-005/007; PERM-006/021. | Replay evidence; send evidence meant for another application; match an existing email without its password; claim a staff role. |
-| Change a caller's role, access another visit or keep using a reset/retired visit. | Each owner checks identity, original actor, resource ownership and live visit state through its contracted authority. BR-010/011/065; PERM-036 through PERM-040. | Substitute record/visit/persona identifiers; delay retirement events; deny old grants while preserving the other visitor's data. |
-| Forge a workload identity or delegated actor to perform privileged work. | Services authenticate their caller and repeat action/resource checks; a forwarded role or header is not authority. BR-008/010; PERM-023/030/032/033/034. | Call service-only operations as a browser; alter delegated actor or scope; attempt cross-owner storage access. |
-| Forge, replay or reorder a payment, tracking or email-channel result. | The integration adapter verifies the provider's original signature and hands the result over under its own authenticated identity (DEC-187). The owner then checks that identity, the expected source, operation/record association and current state. Payments also checks accepted amount/currency. `POST /provider-callbacks/{provider}`, `POST /delivery-callbacks/{provider}`; BR-019/026/043. | Invalid signature, altered body, foreign operation, duplicate evidence and older evidence after a terminal outcome cannot create another effect. Exact adapter protocols remain Batch 2 work. |
-| Approve one's own refund, revise approved terms or exploit a suspended approver. | Payments binds preparer, different eligible approver and exact proposal revision. Recheck authority before an unhanded-off effect; reconcile work already handed off. BR-040/066/067; PERM-028/029. | Switch persona/role, change amount after approval, suspend the approver and retry an uncertain execution. Preserve per-payment limits. |
-| Replay checkout, cancellations or remedies to oversell or obtain both replacement and refund. | Owner operation identity, conditional unit/allocation/financial guards and recorded recovery outcomes. BR-017/020/028/032/061/067; PERM-011/015/016/017/018. | Competing confirmations, reused identity with altered terms, duplicate events, expiry races and overlapping case claims retain one eligible effect. |
-| Introduce malicious search/description content or evade confirmed filters. | Treat all inputs as data, apply existing schemas and owner checks, and encode displayed content. Discovery cannot read private account/commerce records or invent product facts. BR-012/013/068; PERM-001/002. | Control characters, markup, long text and crafted queries cannot execute content, expose another record or relax hard constraints. Remaining input-size limits stay Proposed or OPEN. |
-| Leak normal proof or confidential fields through logs, events, samples or evidence. | Access controls confidential delivery; owners redact diagnostics and minimize responses. BR-006/010/043/056/064; PERM-014/039. | Inspect serialized responses, event examples, diagnostics and the sample inbox. Search for seeded secret sentinels and verify their absence outside the intended path. |
-| Use invitations, corrections or stock tools for an administrator override. | Demo invitations/global changes stay disabled. Ordinary stock is administrator-only; factual correction needs the recorded different-administrator decision. BR-048/049/057/062/066; PERM-025/027/032/034/035. | Deny operations stock correction, self role changes, last-admin removal, self-authorized evidence correction and deadline-waiver attempts. |
-| Exhaust free resources or bypass mute through retries. | Bounded admission/recovery, no paid overages, existing access limits and preference checks before handoff/retry. BR-001/044/059/063; PERM-019/036. | Abuse repeated starts/searches/commands; preserve truthful busy/unavailable state and the same operation identity. Suppressed messages stay suppressed. |
+| Open the order of another customer by guessing its number | The service checks the owner. The answer is "Order not found" | BR-010 |
+| Do the work of staff with a customer sign-in | Staff have a separate sign-in and cookie. The service checks the role each time | BR-008, PERM-021 |
+| Do more than the role allows, with a request made by hand | The service checks the role, not the page | BR-008, PERM-029, PERM-032 |
+| See the parcels of another shipper as a courier | The parcel is "not found" | PERM-050 |
+| Collect the email addresses of customers with a sample account | They are partly hidden, also for a sample administrator | BR-095 |
+| Call a service directly, without the website | It refuses every request without a key that the browser never sees | |
 
-## Access limits and Proposed additional budgets
+### To take over a sign-in
 
-DEC-172 and BR-063 are authoritative for normal email proof, attempts, resends, sessions, invitations, recovery-code sets and sign-in throttling. Do not duplicate their numerical values here or override them through a general request budget. See [confirmed access limits](../03-domains/02-access-and-identity.md#sessions).
-
-The following budgets cover different request classes. They are Proposed engineering controls, not Confirmed business limits or current contract behavior. DEC-180 defers their adoption until normal guided tasks have been measured, and implementation design is still required.
-
-| Request class | Proposed budget and scope | Consequence / Planned check |
+| Somebody tries to | What stops it | Rules |
 | --- | --- | --- |
-| New visit creation | Three fresh starts per request source per minute; evaluate repeat delivery of the same operation against its recorded result rather than create another visit. | Shared-network visitors may need retry. This is not a global three-visitor cap and does not extend startup timing. The Proposed startup profile spaces waves at least one minute apart per source or uses independent documented sources, and reports source-throttled starts separately from actual startup misses. Exercise several visitors behind one source before adopting the budget. |
-| Catalog/search reads | One hundred twenty requests per minute per authorized visit, with a burst of twenty. | Legitimate rapid input may be throttled; debounce is a branch/UI choice. Denial must not relax filters or switch to another visitor's scope. |
-| Non-access commerce/staff mutations | Thirty requests per minute per authenticated actor within its visit/store scope, with a burst of ten. | Repeated clicks cannot duplicate effects. Account/staff sign-in and proof issuance retain DEC-172 instead. Check normal guided tasks against the budget before adoption. |
+| Guess the password of a customer | NexShop has no customer passwords. The sign-in service protects them | BR-007 |
+| Sign in with a false or old proof | The proof is checked: who made it, for which website, and until when | BR-007 |
+| Take over an account with the same email address | A second sign-in with a used address is refused, and nothing is connected | FR-ACC-055 |
+| Steal the session with a script in a page | Scripts cannot read the cookie | |
+| Send a request from another website with the cookie of a customer | The browser does not send the cookie with it | |
+| Use an old session | It ends by itself, and signing out ends it in every service | BR-063 |
+| Use a copy of the database to sign in | Only fingerprints of sessions are saved | |
+| Become staff | The role comes only from the list of staff in the settings | BR-049 |
 
-Use the existing 429 answer where an adopted control applies. Do not add a new schema field or change the contracts in this batch. Global request limits, callback burst handling, input/body-size bounds and any exact authenticator verification controls not set by DEC-172 remain OPEN for contract/security design. A callback limit must not silently lose financial evidence. No new live payment, shipping, invitation or email authorization follows from this model.
+### To get money or goods
 
-## Residual risk and review boundary
+| Somebody tries to | What stops it | Rules |
+| --- | --- | --- |
+| Pay less by changing the price in the browser | The store uses its own prices. The payment is for the amount from Ordering | BR-016 |
+| Send a false "this is paid" message | It needs a valid signature. The amount and the currency must match too | BR-019 |
+| Approve the own refund | A different administrator must approve. The store checks who prepared it | BR-040, PERM-029 |
+| Get two refunds, or a refund and a replacement | Each problem has one solution. The store checks again what is owed before money moves | BR-067 |
+| Get more back than was paid | The payment keeps count of all its refunds | BR-067 |
+| Buy the last unit twice, or use a coupon too often | Orders go through this check one after the other | BR-017, BR-023 |
+| Send the same request many times | The number of the operation gives back the first result | |
+| Mark a parcel as delivered with a false message | The message needs a signature or a secret, and only the courier's record counts as a delivery | PERM-052 |
 
-Shared request sources can cause unfair throttling. Free quotas and idle sleep can deny service despite correct controls. A delayed event cannot be the sole revocation mechanism. Last-administrator recovery needs a branch procedure and evidence without a public bypass. Normal recipient data remains confidential even though commerce fixtures are synthetic.
+### To hide something
 
-Prioritize ownership/proof leaks, unauthorized financial effects, callback forgery and live-visit revocation in the first applicable milestone. Then review resource abuse and truthful degraded behavior at the declared workload. No numerical probability or production-risk rating is assigned here.
+| Somebody tries to | What stops it | Rules |
+| --- | --- | --- |
+| Change the money ledger or the stock history | No page can do it, and the database refuses it | BR-116 |
+| Correct the stock without a trace | A correction needs a reason, and is kept with the name and the time | BR-048 |
 
-The [test strategy](../10-testing/test-strategy.md) maps these checks to milestones. The [quality profile](../11-operations/quality-requirements.md) defines Proposed workload/timing measurements. Privacy/data-lifecycle writing, provider-neutral ports and later contract/screen review remain separate batches. No threat is marked resolved and no application security case is Executed by this document.
+### To misuse the AI chat
+
+| Somebody tries to | What stops it | Rules |
+| --- | --- | --- |
+| Make it tell a secret | It gets only facts that this person may see. Private coupon codes never reach it | PERM-058 |
+| Make it change an order or a price | It can only read | PERM-058 |
+| Make it promise a wrong price | Prices, stock, order numbers and codes in an answer are compared with the facts | |
+| Use up the free questions | 30 questions a day and 5 a minute for one visitor | |
+
+### To stop the store
+
+| Somebody tries to | What stops it | Rules |
+| --- | --- | --- |
+| Send very many requests | A limit for each visitor, at the gateway or at the host of the website | |
+| Lock out a sample account with wrong passwords | Wrong passwords do not lock a public sample account | |
+| Break the store with a lost or repeated message | Messages are saved first, and a repeated one changes nothing | |
+
+## What is still possible
+
+We know these limits and accept them in this version, because the store is a demo:
+
+- **A visitor with a sample account can change the shared store.** They can end a sale or correct the stock. An administrator can put the sample data back.
+- **A visitor with a sample account can see names and delivery addresses in orders.** So the checkout page asks for a made-up address.
+- **One visitor can be both people of a refund,** by using two sample accounts. In a real shop, these are two people with their own sign-in.
+- **The staff website has no second sign-in step** for sample accounts. A shop with real staff can use an outside sign-in service with a second step.
+- **All services share one key** when they call each other. If it leaked, somebody could act as any of them, but only after finding their addresses.
+- **An attack with very many computers** could make the store slow or use up its free plan. The limit for each visitor does not stop that.
+- **A person with full rights to a database** can remove its guard and change the history.
+
+**Next page:** [Privacy and data lifecycle](privacy-and-data-lifecycle.md).

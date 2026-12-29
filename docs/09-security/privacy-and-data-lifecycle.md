@@ -2,57 +2,75 @@
 
 Version 1.0 | December 2026 | Status: first version.
 
-This document classifies the data in the existing design and proposes a safe retirement/purge process. It does not add a deletion endpoint. The clocks and the protected-history period come from DEC-181 and BR-069, and account retirement from DEC-182. Branch storage and backup detail stays OPEN.
+This page says which personal data the store keeps, who can see it, where it goes, and when it goes away. It describes what the store does. It is not legal advice, and it does not claim that the store follows a certain law.
 
-## Authority and scope
+**The store is a public demo.** Everybody can open the staff website with a sample account. So the store asks customers not to use real details: a new account starts with a made-up address, the checkout page says that others can see the address, and the AI chat asks not to share personal details.
 
-DEC-173 and BR-064 are the authoritative source for message, delivery-metadata and diagnostic retention and removal of consumed/expired proof from active use. DEC-174 and BR-065 govern retired synthetic content and the exception for minimal unresolved recovery evidence. The periods are in [recipient and retention](../03-domains/09-customer-notifications.md#the-address-and-the-text).
+## What is kept, and where
 
-The [records](../07-data-and-contracts/records.md), the [services](../06-architecture/services/README.md), the [threat model](threat-model.md) and the page about [outside companies](../07-data-and-contracts/outside-companies.md) show which data exists, who owns it and what leaves the store.
-
-Commerce fixtures are synthetic. Normal account email, password/factor material, proof delivery and operational credentials can still be confidential actual data. Never publish them in samples, source, logs, screenshots, documents or evidence. A test-mode transaction is not permission to disclose its associated recipient or credentials.
-
-## Classification and ownership
-
-| Data class | Owner and permitted use | Lifecycle authority / unresolved input |
+| Data | Service | Why |
 | --- | --- | --- |
-| Fictional catalog, sample personas and labelled scenarios | Each sample-data owner holds its own visit copy. The visitor sees only permitted persona/task data. | DEC-174; retirement revokes interactive scope before cleanup. Global fixture definitions are separate from mutable visit copies. |
-| Normal identity/contact and staff-access records | Access owns identities, factors and sessions. Ordering owns purchase association; Notifications uses the fixed authorized recipient. | DEC-172/173; normal account retirement follows the owner-reviewed request of DEC-182. |
-| Proof and recovery secrets | Access issues/validates; Notifications carries the confidential message only to its intended recipient. No commerce-event or diagnostic publication. | DEC-172/173. Invalidation/removal from active use is not permission to disclose plaintext in audit or backup. |
-| Commerce notification body, redacted delivery metadata and diagnostics | Notifications owns messages/attempts; each owner limits its diagnostic information. | Existing periods remain under DEC-173. Clocks start at creation or at the recorded terminal attempt (DEC-181). |
-| Purchase, per-unit funding, stock and remedy history | Ordering, Inventory, Payments, Fulfillment and After-sales retain their own authoritative facts. | Minimal redacted history is kept ninety days after safe resolution, and longer while a replay horizon or unresolved reference remains (DEC-181). Do not apply message expiry to these records. |
-| Callback/source evidence and operation identities | The effect owner records minimum source/reference, outcome and association needed for replay protection or reconciliation. Raw evidence access is restricted. | Required content follows existing contracts. Raw payload retention, source replay horizons and protected-history purge follow DEC-181 and need branch capability evidence. |
-| Published fixture/source files and sanitized evidence | Documentation authors maintain synthetic examples; execution evidence excludes secrets and private recipient details. | Git history is a revision record, not a privacy deletion mechanism. Do not commit actual confidential values in the first place. |
+| Name and email address of the account | Access | To know the customer |
+| Address book, five addresses at most | Access | To fill in the checkout |
+| Name, email address and delivery address of each order | Ordering | To send the order. It is a copy, so a later change of the account does not change an old order |
+| Reasons and descriptions that a customer writes | Ordering, Fulfillment | To decide about a cancellation, a return or a missing parcel |
+| Name and address of each parcel | Fulfillment | To deliver it |
+| Email address and subject of each email | Notifications | To see what was sent |
+| Questions to the AI chat, and the answers | Notifications | So that the customer can go on, and staff can help |
+| Fingerprint of the internet address of a chat visitor | Notifications | To count the questions |
+| Names of staff who decided something | All but Access | For the history |
 
-Confidentiality follows the business rule even when a schema lacks an annotation. An opaque identifier is not anonymous if it can be joined back to a person. Do not introduce cross-owner private-store reads to simplify cleanup or export.
+The page about [records](../07-data-and-contracts/records.md) lists every field.
 
-## Clock and retention handling
+**What the databases do not have:** card numbers, passwords of customers, the internet address itself, and the text of an email that was sent.
 
-DEC-181 (BR-069) sets the clocks and the minimal protected history, and the existing numerical periods stay unchanged. Protected-record deletion is allowed only for a record that is outside the ninety-day period with no replay horizon or unresolved reference remaining. Access revocation, secret invalidation and cleanup of safely separable synthetic content continue under the existing rules.
+## Who can see it
 
-Do not reset a retention clock because of background polling, repeated callbacks, a new visit or reading a message. A terminal-outcome clock must distinguish a genuinely unresolved effect from a settled operation receiving duplicate evidence. Do not invent a callback age after which money evidence is ignored.
+| Who | What they see |
+| --- | --- |
+| The customer | The own account, addresses, orders and chat |
+| Operations staff | Names and delivery addresses in their work, chats, and email addresses partly hidden |
+| Administrator | The same, with the whole email address on the page about customers |
+| Sample administrator | Like an administrator, but the email address is always partly hidden |
+| Courier | Name and address of the parcels and pickups of one shipper, and the chat questions about these parcels |
 
-DEC-182 covers normal account retirement/deletion: an authenticated, owner-reviewed request with no automatic period. No existing operation may be treated as a new customer-account erase function. Staff suspension is access revocation, not deletion of staff identity or approval history. A retired demo persona is not a normal account-deletion request.
+A customer sees the notes of the staff, but not what staff wrote down as evidence, and not who worked on a refund.
 
-## Proposed retirement and purge procedure
+## What leaves the store
 
-1. Revoke the old interactive visit/session grants through the existing owners. Keep the original retirement decision and ensure delayed events cannot revive it.
-2. Inventory owner records by class and outstanding references. Separate presentation content from minimal unit, financial, approval, operation and callback history. Cleanup has no general commerce override.
-3. Remove secrets from active use and restrict confidential delivery/history. Record a redacted purge reason and reference, never the secret itself. Apply only the already-decided periods and any later expressly adopted clocks.
-4. Reconcile or preserve unresolved external effects and pending owner-to-owner work. Retain the minimum safe reference/outcome evidence. Unavailable dependencies or an old backup do not prove an effect never happened.
-5. Purge eligible owner-controlled synthetic/message/diagnostic content without deleting another owner's records. Record counts/class and outcome in a restricted cleanup audit. A failed purge remains pending; do not claim deletion.
-6. Before restoring a checkpoint or replaying work, reapply retirement and available purge decisions, reconcile external references and prevent duplicate effects. Restoring an old file cannot revive a retired visitor or a consumed proof.
+| Company | What it gets | What it does not get |
+| --- | --- | --- |
+| Sign-in service | The email address, the password and what the customer types there | Orders |
+| Payment gateway | The amount, and the numbers of the payment and the order. The customer types the card there | Name and address from NexShop |
+| Shipper | The order number, or the city, state and ZIP code | Name, phone number and street |
+| Email service | The email address and the text of the email | |
+| Text service | The phone number of the team, and the alert | Anything about a customer |
+| AI service | The question, the last answers, and facts about products or the own orders | The name, the email address, the delivery address and the payment number, unless the customer types them in the question |
 
-If free quotas prevent safe preservation and cleanup, suspend unsafe new work under the existing $0 policy and record the limitation. Do not silently shorten protected retention, discard unknown financial effects or activate billing. Exact purge scheduling, tombstone representation and maximum replay windows require owner/branch design; this document chooses no schema.
+Between the services, events carry no name and no address. The saved [messages with outside companies](../07-data-and-contracts/outside-companies.md#what-nexshop-saves-about-these-messages) have only harmless fields.
 
-## Proposed access, evidence and correction boundaries
+## When it goes away
 
-Only the relevant owner and a restricted operational process can inspect raw confidential history needed for a task. Customer/staff screens expose their existing permitted view; there is no new export, bulk search, erase or administrator bypass. A material business-evidence correction retains the existing different-administrator process and original history; a privacy cleanup cannot rewrite an accepted amount or deadline.
+| Data | How long |
+| --- | --- |
+| Text of an email or a text message | Until it is sent. If it can never be sent, it stays until the sample data is reset |
+| Session | Stops working after 30 minutes without activity or 24 hours. For staff, after 15 minutes or 8 hours. It is deleted at the sign-out, or when somebody tries to use it after that time |
+| Count of chat questions | One day. The next question deletes the old ones |
+| Saved address | Until the customer deletes it |
+| Orders, parcels, payments, refunds, the ledger and all histories | Until the sample data is reset |
+| Accounts | Until the sample data is reset. The account at the sign-in service is separate and stays |
+| Chats | They stay, also after a reset |
 
-A future privacy request procedure must authenticate the requester, identify affected owner references and record which data can safely be removed or must remain restricted. Its scope and retained normal-account evidence follow DEC-182. Do not imply that an accepted request has already removed data from backups, delivery channels or external test systems. Those capabilities require branch evidence and an explicit procedure.
+**A reset** puts every service back to its saved copy. What came later is gone: accounts, orders and addresses. What is in the saved copy comes back. Only chats, open alerts and sessions are not touched.
 
-## Planned verification and remaining gates
+## Limits of this version
 
-Use controlled secret sentinels and fictional identities. Check cross-visit/account reads, stale grants, expired proof, removal from active use, purge/recovery races, callbacks after retirement, checkpoint restore and a source outage during cleanup. Compare owner records and confirm that restricted recovery cannot create a fresh purchase or repeat a payment/refund. Do not place secret values in the evidence.
+- **No page deletes an account with its orders.** A customer cannot do it alone. Whoever runs the store must do it in the database.
+- **No page gives a customer a copy of all their data.** The account and order pages show it.
+- **Nothing is deleted by age,** apart from the count of chat questions. An old session stops working. If nobody uses it again, its line stays, with only a fingerprint.
+- **Chats have no end date.** They hold the name of the customer and everything that was typed.
+- **Backups** of the host can still have data that was deleted in the store. The time depends on the host.
 
-All cases remain Planned. Exact branch storage/backup behavior and a reviewed execution procedure block claims of a complete privacy lifecycle. This document claims neither legal compliance nor actual removal of any data. Keep the [dashboard](../13-delivery/readiness-dashboard.md) explicit about these gates.
+A shop with real customers needs answers to these points first.
+
+**Back to:** [Security and access](README.md).
