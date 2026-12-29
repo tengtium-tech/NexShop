@@ -4,9 +4,9 @@ Version 1.0 | December 2026 | Status: first version.
 
 This page connects every [request](../07-data-and-contracts/requests.md) of the store with the workflows that use it and the test cases that describe it. Use it to find what to check again after a change.
 
-**What it does not say.** A test case tells what must be true. It is not a test result, and a row here does not mean that an automatic test runs. The connection was made by hand, by reading both sides.
+**What it does not say.** A test case tells what must be true. It is not a test result, and a row here does not mean that an automatic test runs. The connection was made by hand, by reading both sides. The [test strategy](../10-testing/test-strategy.md) says what the automatic tests do.
 
-"None" means that no test case describes this request yet. The [last section](#requests-without-a-test-case) says why.
+"None" means that no written test case names this request. An automatic test can still use it. The [last section](#requests-without-a-test-case) shows this.
 
 ## Ordering
 
@@ -130,19 +130,20 @@ This page connects every [request](../07-data-and-contracts/requests.md) of the 
 
 ## Requests without a test case
 
-| Request | Why there is none |
-| --- | --- |
-| `GET /order-settings`, `PUT /order-settings` | Not described yet |
-| `POST /order-references` | It only looks up order numbers for lists |
-| `GET /payment-gateways/current` | It only gives a name to the chat |
-| `GET /refund-prepared/{kind}/{id}` | It only tells the replacement check that a refund exists |
-| `GET /disputes` | It only shows what the gateway reported |
-| `GET /orders/{orderId}/tracking`, `GET /orders/{orderId}/tracking/{parcel}` | Not described yet |
-| `POST /fulfillment-orders/{id}/simulated-delivery` | It exists only for automatic tests |
-| `GET /shipper-counts` | It only counts parcels for the dashboard |
-| `GET /delivery-providers`, `PUT /delivery-providers/default` | Not described yet |
-| `GET /chat`, `POST /staff-chat/questions`, `GET /chats`, `GET /chats/{id}` | Not described yet. The cases of the customer chat cover the shared rules |
-| `POST /confidential-deliveries` | It is used only with the password sign-in on a developer's computer |
+| Request | What it is for | In an automatic test |
+| --- | --- | --- |
+| `GET /order-settings`, `PUT /order-settings` | A customer chooses what happens when an item is missing. See scenario [AS-040](../10-testing/acceptance-scenarios.md#cancellations-returns-and-exchanges) | Yes |
+| `POST /order-references` | Gives the order numbers for lists | Not by itself |
+| `GET /payment-gateways/current` | Gives the name of the payment gateway to the AI chat | No |
+| `GET /refund-prepared/{kind}/{id}` | Tells if a refund was prepared, so that nobody also gets a replacement | Yes, as a part of a replacement |
+| `GET /disputes` | Shows what the payment gateway reported | Yes |
+| `GET /orders/{orderId}/tracking`, `GET /orders/{orderId}/tracking/{parcel}` | Shows the steps of a parcel | Partly: who may see it |
+| `POST /fulfillment-orders/{id}/simulated-delivery` | Delivers a parcel of the stand-in shipper | Yes. It exists only for tests |
+| `GET /shipper-counts` | Counts the parcels for the dashboard | Yes |
+| `GET /delivery-providers`, `PUT /delivery-providers/default` | Shows and changes the shipper that is chosen first | Yes |
+| `POST /staff-chat/questions` | Staff ask the AI chat | Partly: the answers and what each role may see, with a prepared AI answer |
+| `GET /chat`, `GET /chats`, `GET /chats/{id}` | Show the questions to the AI chat | No |
+| `POST /confidential-deliveries` | Sends a code, only with the password sign-in on a developer's computer | Yes |
 
 The requests that [every service has](../07-data-and-contracts/requests.md#in-every-service) are not in these tables, because they do not belong to one workflow.
 
