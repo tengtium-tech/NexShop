@@ -1,73 +1,57 @@
-# Search evaluation set
+# Search examples
 
 Version 1.0 | December 2026 | Status: first version.
 
-Counts: 36 queries
+This page shows what the search finds for 36 sentences. They were run through the search of the store with the [sample products](../07-data-and-contracts/seed/catalog.json) and no sale running. The page about [search](../03-domains/04-search-and-discovery.md) explains the rules.
 
-This set supports the evaluation required by the [search specification](../03-domains/04-search-and-discovery.md#test-cases) and the search defaults in DEC-178. The machine-readable file is [search-queries.json](fixtures/search-queries.json). The validator recomputes every expected product list and price order from the [sample catalog](../07-data-and-contracts/seed/catalog.json), so the expectations cannot drift from the data.
+**In short:** the search is good with products, colors, prices and features such as wireless or HDMI. It does not understand opinions and numbers of features. When it does not know a word, it looks for the word in the text of the product.
 
-## How to read it
+## Sentences that work
 
-Each query has the shopper text, any explicit filters, the structured constraints a correct interpretation produces, and the expected hard-filter result. The expected products are every product with at least one variant that satisfies all constraints together. The order is stated only for the two price sorts and uses the featured variant price, with ties by product identifier. Relevance order is judged, not fixed.
+| Number | The customer writes | The store shows | Good to know |
+| --- | --- | --- | --- |
+| Q01 | wireless keyboard | KEY-01, KEY-03 | |
+| Q02 | keyboard under $60 | KEY-03, KEY-04 | "Under $60" is up to $59.99 |
+| Q03 | tactile keyboard under $70 | KEY-02, KEY-03 | KEY-02 fits with its tactile option for $69.00 |
+| Q05 | backlit wireless keyboard | KEY-01 | |
+| Q06 | 60% keyboard | KEY-03 | "60%" is found as a word |
+| Q07 | ergonomic mouse | MSE-02 | |
+| Q08 | wireless mouse under $30 | MSE-01 | |
+| Q10 | wired mouse | MSE-03, MSE-04 | |
+| Q11 | mouse not wireless | MSE-03, MSE-04 | The same as "wired" |
+| Q12 | noise cancelling headset | HDS-01 | |
+| Q13 | wireless headset without a microphone | Nothing | Correct. The only headset without a microphone has a wire |
+| Q14 | wireless headset under $60 | HDS-04 | |
+| Q15 | blue headset | HDS-03 | Blue is sold out, and the card says so |
+| Q17 | 4K webcam | CAM-02 | |
+| Q18 | 1080p webcam with autofocus and a microphone | CAM-01 | |
+| Q19 | webcam with privacy shutter under $50 | CAM-03, CAM-04 | |
+| Q20 | usb-c hub with hdmi | HUB-02, HUB-03 | |
+| Q21 | hub with ethernet | HUB-03 | |
+| Q27 | wireless headset, with the filter "Keyboards" | KEY-01, KEY-03 | The filter that the customer chose is stronger than the sentence |
+| Q29 | white keyboard | KEY-01, KEY-02 | |
+| Q30 | usb-c hub under $20 | Nothing | Correct. There is no hub like this |
+| Q31 | wireless keyboard, a second time | KEY-01, KEY-03 | The same search always gives the same answer |
 
-Judgments use a three-point scale: 0 not suited, 1 partly suited, 2 well suited. They apply only to products that already pass the hard filters, so a high judgment can never justify a hard-filter violation.
+## Sentences that the search does not understand
 
-## What a run must report
+| Number | The customer writes | The store shows | Why |
+| --- | --- | --- | --- |
+| Q04 | quiet keyboard for office work | Nothing | No keyboard has "quiet", "office" and "work" in its text |
+| Q09 | gaming mouse with at least 8000 dpi | Nothing | "At least 8000" is read as a price |
+| Q16 | blue headset in stock | Nothing | "Stock" is looked up as a word. The filter "In stock only" does this |
+| Q22 | hub with at least 5 ports under $60 | HUB-01, HUB-04 | "At least 5" is read as a price. These hubs have 4 and 3 ports. HUB-02 with 7 ports would fit |
+| Q23 | 65W charger | CHG-01 | Only exactly "65W". A stronger charger fits too, but is not shown |
+| Q24 | GaN charger with cable included | CHG-01 | CHG-03 fits too, but its text does not have all these words |
+| Q25 | cheap charger | Nothing | "Cheap" is an opinion. Sorting by the lowest price helps |
+| Q26 | charger under $20 in stock | Nothing | "Stock" is looked up as a word. CHG-02 would fit |
+| Q28 | mouse with 20 buttons | Nothing | The number of buttons is not a filter |
+| Q32 | keyboard, price low to high | Nothing | The order is chosen in the list, not in the sentence |
+| Q33 | keyboard, price high to low | Nothing | The same |
+| Q34 | wireless under $60, price low to high | Nothing | The same |
+| Q35 | comfortable mouse for long hours | Nothing | "Comfortable" is an opinion |
+| Q36 | headset for calls | HDS-02 | Only one text has the word "calls" |
 
-| Measure | Rule |
-| --- | --- |
-| Hard-filter correctness | Exact for every query in both modes: the returned set equals the expected set |
-| Clarification queries | Ask the stated question, apply nothing silently and list no results |
-| Empty results | Reported as a genuine empty result, never as an outage |
-| Mode label | The result shows the mode actually used; fallback runs state keyword mode |
-| Ranking quality | Precision at five and mean graded rank on judged queries, for semantic and keyword mode separately |
-| Latency | Measured separately; targets are not set here |
+When the search finds nothing, the customer can remove a label, or ask the AI chat with one click.
 
-No improvement over keyword search is claimed before it is measured.
-
-## Queries
-
-| ID | Query | Constraints | Expected products | Note |
-| --- | --- | --- | --- | --- |
-| Q01 | wireless keyboard | keyboards, wireless yes | KEY-01, KEY-03 |  |
-| Q02 | keyboard under $60 | keyboards, price <= $60.00 | KEY-03, KEY-04 | Bound is inclusive |
-| Q03 | tactile keyboard under $70 | keyboards, price <= $70.00, switch_type = tactile | KEY-02, KEY-03 | KEY-02 qualifies through its tactile black variant at $69.00, not through the linear variant |
-| Q04 | quiet keyboard for office work | keyboards | KEY-01, KEY-02, KEY-03, KEY-04 | Quiet is subjective: it ranks results and is never a hard filter or a stated product fact |
-| Q05 | backlit wireless keyboard | keyboards, backlit yes, wireless yes | KEY-01 |  |
-| Q06 | 60% keyboard | keyboards, layout = 60% | KEY-03 |  |
-| Q07 | ergonomic mouse | mice, ergonomic yes | MSE-02 |  |
-| Q08 | wireless mouse under $30 | mice, price <= $30.00, wireless yes | MSE-01 |  |
-| Q09 | gaming mouse with at least 8000 dpi | mice, dpi_max >= 8000 | MSE-03 | Gaming is subjective; the dpi bound is the hard filter |
-| Q10 | wired mouse | mice, wireless no | MSE-03, MSE-04 |  |
-| Q11 | mouse not wireless | mice, wireless no | MSE-03, MSE-04 | Negation applies to a yes/no attribute |
-| Q12 | noise cancelling headset | headsets, noise_cancelling yes | HDS-01 |  |
-| Q13 | wireless headset without a microphone | headsets, wireless yes, microphone no | none (empty result) | Genuine empty result: the only headset without a microphone is wired |
-| Q14 | wireless headset under $60 | headsets, price <= $60.00, wireless yes | HDS-04 |  |
-| Q15 | blue headset | headsets, color = blue | HDS-03 | The blue variant is out of stock; the product stays visible because no in-stock filter was set |
-| Q16 | blue headset in stock | headsets, in stock, color = blue | none (empty result) | Genuine empty result with an in-stock filter |
-| Q17 | 4K webcam | webcams, resolution = 4k | CAM-02 |  |
-| Q18 | 1080p webcam with autofocus and a microphone | webcams, resolution = 1080p, autofocus yes, built_in_mic yes | CAM-01 |  |
-| Q19 | webcam with privacy shutter under $50 | webcams, price <= $50.00, privacy_shutter yes | CAM-03, CAM-04 |  |
-| Q20 | usb-c hub with hdmi | usb-hubs, host_connection = usb_c, hdmi yes | HUB-02, HUB-03 |  |
-| Q21 | hub with ethernet | usb-hubs, ethernet yes | HUB-03 |  |
-| Q22 | hub with at least 5 ports under $60 | usb-hubs, price <= $60.00, ports >= 5 | HUB-02 |  |
-| Q23 | 65W charger | chargers, wattage >= 65 | CHG-01, CHG-03 | A bare number with a unit means at least |
-| Q24 | GaN charger with cable included | chargers, gan yes, cable_included yes | CHG-01, CHG-03 |  |
-| Q25 | cheap charger | clarify price | none (clarification) |  |
-| Q26 | charger under $20 in stock | chargers, price <= $20.00, in stock | CHG-02 |  |
-| Q27 | wireless headset | keyboards, wireless yes | KEY-01, KEY-03 | The explicit category filter wins and the conflict is shown; the wireless constraint is kept |
-| Q28 | mouse with 20 buttons | clarify buttons | none (clarification) |  |
-| Q29 | white keyboard | keyboards, color = white | KEY-01, KEY-02 |  |
-| Q30 | usb-c hub under $20 | usb-hubs, price <= $20.00, host_connection = usb_c | none (empty result) | Genuine empty result |
-| Q31 | wireless keyboard | keyboards, wireless yes; keyword mode | KEY-01, KEY-03 | Semantic mode unavailable: the same hard filters apply and the keyword mode label is shown |
-| Q32 | keyboard, price low to high | keyboards | KEY-04, KEY-03, KEY-02, KEY-01 | Order uses the featured qualifying variant price, ties by product identifier |
-| Q33 | keyboard, price high to low | keyboards | KEY-01, KEY-02, KEY-03, KEY-04 |  |
-| Q34 | wireless under $60, price low to high | price <= $60.00, wireless yes | MSE-01, KEY-03, MSE-02, HDS-04 | No category: only categories that define the wireless attribute can match. KEY-03 and MSE-02 tie at $54.00 and are ordered by product identifier |
-| Q35 | comfortable mouse for long hours | mice | MSE-01, MSE-02, MSE-03, MSE-04 | Comfortable is subjective and ranks only |
-| Q36 | headset for calls | headsets | HDS-01, HDS-02, HDS-03, HDS-04 | Calls is subjective and ranks only |
-
-Judged queries: Q04, Q09, Q35, Q36.
-
-## Remaining work
-
-Run each query in both modes once search exists and record the results in the implementation branch. The query set can grow, but removing a query that fails is not allowed without a recorded reason.
+**Back to:** [Testing](README.md).

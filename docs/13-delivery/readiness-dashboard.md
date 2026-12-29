@@ -33,7 +33,7 @@ DEC-150 requires the required specifications to be complete and reviewed before 
 | Returns and exchanges (SVC-009) | Partial | Drafted: [BW-009](../04-workflows/journeys/bw-009.md), [BW-010](../04-workflows/journeys/bw-010.md) | Partial: [returns and exchanges](../03-domains/08-returns-and-exchanges.md) | Drafted: [returns, exchanges and delivery](../06-architecture/returns-exchanges-and-delivery-collaboration.md) | Specification Drafted; operations and events Proposed; contracts Proposed | 30 (TV-RET), 21 (TV-EXC) | OPEN-006, 014; GAP-EXP-003 |
 | Customer notifications (SVC-010) | Partial | Drafted: [BW-013](../04-workflows/journeys/bw-013.md) | Partial: [customer notifications](../03-domains/09-customer-notifications.md) | Drafted: [refund and notification](../06-architecture/refund-and-notification-collaboration.md) | Specification Drafted; operations and events Proposed; contracts Proposed | 20 (TV-NTF) | OPEN-015; GAP-EXP-009 |
 
-Planned test cases are written cases, none executed. Fifty-four workflow cases (VC) and thirty-three acceptance scenarios (AS) sit across these areas in the [verification matrix](../12-traceability/workflow-verification-matrix.md) and [acceptance scenarios](../10-testing/acceptance-scenarios.md).
+Test cases say what must be true. They are not test results. Fifty-four workflow cases (VC) and forty acceptance scenarios (AS) sit across these areas in the [verification matrix](../12-traceability/workflow-verification-matrix.md) and [acceptance scenarios](../10-testing/acceptance-scenarios.md).
 
 ## Cross-cutting layers
 
@@ -49,13 +49,13 @@ Planned test cases are written cases, none executed. Fifty-four workflow cases (
 | Security and threat model | Drafted | [Threat model](../09-security/threat-model.md): what somebody could try, what stops it and what is still possible. No outside expert has tested it |
 | Privacy and data lifecycle | Drafted | [Privacy page](../09-security/privacy-and-data-lifecycle.md): what is kept, who sees it, what leaves the store and when it goes away. No page deletes an account |
 | Platform foundation | Drafted | [Platform foundation](../08-platform-foundation/README.md): the parts that all services share, written from the code |
-| Test strategy | Drafted | [Strategy](../10-testing/test-strategy.md) maps AS, VC-BW and TV sources to Planned owner/contract/collaboration/task/operational levels and M0 through M9 exits. No application tests Executed |
+| Tests | Drafted | [Test strategy](../10-testing/test-strategy.md): about 140 automatic checks with the real services, and what they do not cover. Each of the 40 [acceptance scenarios](../10-testing/acceptance-scenarios.md) says how it is checked |
 | Request coverage | Partial | [Request coverage](../12-traceability/operation-coverage-matrix.md): each request with its workflows and test cases, and the requests without a test case. Made by hand; not a test result |
 | Coding gate checklist | Drafted | [Checklist](coding-gate-checklist.md) lists each DEC-150 item with its blockers and reviewer; the owner signed off the gate (DEC-221) without an independent review |
 | Decision application plans | Drafted | [Plans](decision-application-plans.md) record the method used to apply the seventeen answers and what each option would have changed |
 | Guided demo script | Proposed | [Script](../05-experience/guided-demo-script.md): sixteen steps from entry to reset using the sample personas, orders and cases. Nothing has been run |
 | Portfolio overview | Drafted | [Overview](../01-project/05-portfolio-overview.md) summarizes what exists, what is open and what is not built |
-| Seed data and search evaluation set | Drafted | [Demonstration sample data](../02-business/07-demonstration-sample-data.md), [search evaluation set](../10-testing/search-evaluation-set.md); Proposed content, with totals and expected results recomputed by the validator |
+| Sample data and search examples | Drafted | [Demonstration sample data](../02-business/07-demonstration-sample-data.md), and [search examples](../10-testing/search-evaluation-set.md) with what the store shows for 36 sentences |
 | Hosting and provider verification | Deferred | VERIFY-001 to VERIFY-010; see [decisions](../01-project/03-decisions-and-open-questions.md) |
 | Identifier register, status vocabulary and changelog | Drafted | [Documentation standard](../01-project/07-documentation-standard.md), [changelog](../01-project/08-documentation-changelog.md); existing documents adopt the status vocabulary when next changed |
 | Automated document checks and report | Drafted | An automatic checker (35 checks, including table shape, queue shape and coverage-matrix agreement) and the generated [validation report](validation-report.md); structural checks only |

@@ -191,7 +191,7 @@ This stops working when the list is long. A shop with thousands of products need
 
 ## Test cases
 
-Each line says what must be true. These are descriptions of tests, not test results. The [search evaluation set](../10-testing/search-evaluation-set.md) has more example searches.
+Each line says what must be true. These are descriptions of tests, not test results. The [search examples](../10-testing/search-evaluation-set.md) show what the store finds for 36 sentences.
 
 ### Search and filters
 

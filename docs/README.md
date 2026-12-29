@@ -51,7 +51,7 @@ The folders are numbered in reading order: the idea first, then how the shop wor
 | 07 | [Data and contracts](07-data-and-contracts/README.md) | Requests, events, stored records, and the messages to outside companies |
 | 08 | [Platform foundation](08-platform-foundation/README.md) | Behavior that all services share |
 | 09 | [Security](09-security/README.md) | Roles, permissions, privacy and threats |
-| 10 | [Testing](10-testing/README.md) | Test approach and acceptance scenarios |
+| 10 | [Testing](10-testing/README.md) | Which tests there are, what they cover, and what the search finds |
 | 11 | [Operations](11-operations/README.md) | Quality, availability and outside services |
 | 12 | [Traceability](12-traceability/README.md) | Which rule, journey and test belong together |
 | 13 | [Delivery](13-delivery/README.md) | Planning and review records |

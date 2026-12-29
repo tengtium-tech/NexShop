@@ -1,25 +1,26 @@
-# Testing and verification
+# Testing
 
 Version 1.0 | December 2026 | Status: first version.
 
-Trace expected business behavior to implementation evidence without equating document validation with application tests.
+This folder answers one question: how do we know that the store works?
 
-## Current NexShop records
-
-| Record | Shared coverage |
+| Page | What it answers |
 | --- | --- |
-| [Request coverage](../12-traceability/operation-coverage-matrix.md) | Every request of the store, with its workflows and test cases |
-| [Demonstration test strategy](test-strategy.md) | Planned verification levels, contract/fixture/isolation approach, source-case mapping and M0 through M9 exit criteria |
-| [Operations and quality](../06-architecture/operations-observability-and-quality.md#tests-before-a-release) | What the automatic tests do before a release |
-| [Checkout and payment, when it does not go well](../06-architecture/checkout-and-payment-collaboration.md#when-it-does-not-go-well) | What the store does when stock is short, a payment is declined, late or reported twice, or a service does not answer |
-| [Rules for every screen](../05-experience/screen-and-navigation-catalog.md#rules-for-every-screen) | What each page must make clear, for a check by hand |
-| [Search evaluation set](search-evaluation-set.md) | Proposed judged query set with machine-readable [queries](fixtures/search-queries.json); results are recomputed from the sample catalog |
-| [Shared acceptance scenarios](acceptance-scenarios.md) | Release/business outcomes planned across variants |
-| [Workflow cases and mapping](../12-traceability/workflow-verification-matrix.md) | Planned workflow cases and existing domain verification sources |
-| [Workflow package checks](../13-delivery/workflow-package-review.md) | Actual link, structure and diagram checks |
+| [Test strategy](test-strategy.md) | Which tests are there, when do they run, and what do they not cover? |
+| [Acceptance scenarios](acceptance-scenarios.md) | What must the store do in each situation, and how is it checked? |
+| [Search examples](search-evaluation-set.md) | What does the search find for 36 sentences, and what does it not understand? |
 
-## Work still needed
+## The main ideas
 
-Contract, integration, isolation, competing-request, recovery and deployed acceptance tests still need implementation/execution. The future 60-second/three-visitor targets remain unmeasured.
+- **The tests use the real services.** They start the whole store with real databases and a message broker, and then order, pay, send and refund like people do.
+- **No version goes online with a failed test.** The release checks this by itself.
+- **The bad days are tested too:** the same message twice, a service that stopped, and four people who buy the last unit at the same moment.
+- **A gap is shown as a gap.** Each scenario says if an automatic test checks it, or only a person.
 
-Use the [documentation structure](../01-project/06-documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
+## Related pages
+
+- [Workflow verification matrix](../12-traceability/workflow-verification-matrix.md) connects each workflow to its rules and scenarios.
+- [Request coverage](../12-traceability/operation-coverage-matrix.md) shows which test cases describe each request.
+- [Operations and quality](../06-architecture/operations-observability-and-quality.md#tests-before-a-release) shows the tests as a part of the release.
+
+**Next page:** [Test strategy](test-strategy.md).

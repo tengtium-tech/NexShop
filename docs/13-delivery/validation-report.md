@@ -8,9 +8,9 @@ This report is rewritten each time the checks run. Do not edit it by hand. It ch
 
 | ID | Check | Result | Detail |
 | --- | --- | --- | --- |
-| V01 | Every relative Markdown link and heading anchor resolves | PASS | 1609 relative links checked |
+| V01 | Every relative Markdown link and heading anchor resolves | PASS | 1603 relative links checked |
 | V02 | The identifier register parses and every canonical location exists | PASS | 31 identifier families registered |
-| V03 | Every referenced identifier is defined in its canonical location | PASS | 1827 distinct identifiers checked |
+| V03 | Every referenced identifier is defined in its canonical location | PASS | 1834 distinct identifiers checked |
 | V04 | Every identifier prefix in use is registered | PASS | prefixes found compared with the register |
 | V05 | Sequential identifiers are contiguous from 001 | PASS | 23 sequences checked |
 | V06 | Every stated "X-001 through X-nnn" catalog range ends at the real maximum | PASS | 10 stated ranges checked |
@@ -28,13 +28,13 @@ This report is rewritten each time the checks run. Do not edit it by hand. It ch
 | V18 | Test-case counts in the readiness dashboard match the domain documents | PASS | 11 stated counts |
 | V19 | The events page defines the 13 events | PASS | 13 events |
 | V20 | Each journey lists the same business rules in its header, section 14 and the verification matrix | PASS | 13 journeys |
-| V21 | Every JSON data file parses and is UTF-8 without a byte order mark | PASS | 2 JSON files |
+| V21 | Every JSON data file parses and is UTF-8 without a byte order mark | PASS | 1 JSON files |
 | V22 | The sample catalog has 24 products, four in each of six categories, with valid variants | PASS | 24 products, 40 variants |
-| V24 | The search evaluation set matches the catalog: expected products, order and judgments recompute | PASS | 36 queries |
-| V25 | Counts stated in the sample-data and search-evaluation documents match the data files | PASS | document counts compared with data |
+| V24 | The search examples are numbered once, match the stated count and name products of the catalog | PASS | 36 search examples |
+| V25 | Counts stated in the sample-data document match the data files | PASS | document counts compared with data |
 | V26 | Every request has one row in the request coverage, with workflows and test cases that exist | PASS | 121 requests, 17 without a test case |
 | V29 | The event example parses and uses an event of the events page | PASS |  |
-| V32 | Markdown tables are well formed: no blank line between rows and the same number of columns in every row | PASS | 585 tables checked |
+| V32 | Markdown tables are well formed: no blank line between rows and the same number of columns in every row | PASS | 592 tables checked |
 | V33 | The owner-decision queue, the contract review findings and the quality profiles have the required shape | PASS | 34 owner decisions, 73 review findings, 12 quality profiles |
 | V35 | Counts of events, interactions, permissions and screens stated in current documents match the records | PASS | 7 stated counts compared with the contracts |
 
@@ -44,7 +44,7 @@ Gaps are measured against the documentation standard. They do not fail the run.
 
 | ID | Gap | Count | Items |
 | --- | --- | --- | --- |
-| G01 | Business rules not cited by any acceptance scenario | 39 | BR-086; BR-087; BR-088; BR-089; BR-090; BR-091; BR-092; BR-093; BR-094; BR-095; BR-096; BR-097; and 27 more |
+| G01 | Business rules not cited by any acceptance scenario | 0 | none |
 | G02 | Documents whose header has no Status | 0 | none |
 | G03 | Business workflows with fewer than three planned verification cases | 0 | none |
 | G04 | Layers named in the standard with no document yet | 0 | none |
@@ -55,7 +55,7 @@ Gaps are measured against the documentation standard. They do not fail the run.
 | --- | --- |
 | Markdown documents | 112 |
 | Pictures (.png) | 58 |
-| Relative links checked | 1609 |
+| Relative links checked | 1603 |
 | Identifier families registered | 31 |
 | DEC identifiers defined | 262 |
 | PQA identifiers defined | 266 |
@@ -65,7 +65,7 @@ Gaps are measured against the documentation standard. They do not fail the run.
 | RSK identifiers defined | 14 |
 | BR identifiers defined | 124 |
 | BW identifiers defined | 13 |
-| AS identifiers defined | 33 |
+| AS identifiers defined | 40 |
 | LC identifiers defined | 12 |
 | INT identifiers defined | 69 |
 | PERM identifiers defined | 69 |

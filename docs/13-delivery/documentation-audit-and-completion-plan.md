@@ -15,7 +15,7 @@ Run over all 127 tracked files under the repository root.
 | Check | Result |
 | --- | --- |
 | Relative Markdown links and heading anchors in `docs/` | 0 broken |
-| BR-001 to BR-124, BW-001 to BW-013, AS-001 to AS-033, DEC-001 to DEC-225, PQA-001 to PQA-238, OPEN-001 to OPEN-016, VERIFY-001 to VERIFY-010, INT/PERM-001 to 041, SCR-001 to 035, LC-001 to 011, SVC-001 to 010, BC-001 to 012 | Every referenced identifier has a definition |
+| BR-001 to BR-124, BW-001 to BW-013, AS-001 to AS-040, DEC-001 to DEC-225, PQA-001 to PQA-238, OPEN-001 to OPEN-016, VERIFY-001 to VERIFY-010, INT/PERM-001 to 041, SCR-001 to 035, LC-001 to 011, SVC-001 to 010, BC-001 to 012 | Every referenced identifier has a definition |
 | BW and LC diagrams | 24 source/render pairs present |
 | Counts stated in the README and docs index | Match the catalogs |
 
@@ -83,7 +83,7 @@ HMO built up in stages: v0.1 foundation and workflows, v0.2 module specification
 | 05-data | Conceptual model, data classification, audit and evidence model, retention and legal hold | Conceptual model in architecture only | Add classification, audit-record model and retention |
 | 06-ui-ux | Surface catalog, principles, localization and formats, then 197 screen specifications | 42 screen families and a prototype checklist, which already goes beyond HMO's surface catalog | No per-screen specifications, design principles, or format and accessibility rules. HRIS adds a design system, navigation model and HTML wireframes |
 | 07-security-and-privacy | Security architecture, access-control model, privacy controls, threat model, fraud and abuse controls | Permission matrix and architecture trust view | No threat model, privacy controls or abuse controls |
-| 08-testing | Test strategy, verification-case register, gate verification, control cases | AS-001 to AS-033, 230 TV cases in domain documents, 39 VC cases | No strategy and no single verification register |
+| 08-testing | Test strategy, verification-case register, gate verification, control cases | AS-001 to AS-040, 230 TV cases in domain documents, 39 VC cases | No strategy and no single verification register |
 | 09-devops and operations | Delivery pipeline, 24 runbooks, vendor procedures | Operational qualities in architecture; runbooks belong to branches | Shared pipeline rules only (synthetic-data guard, rollback, evidence) |
 | 10-project-management | Governance, backlog plan, Jira kit | [Documentation and GitHub plan](documentation-and-github-plan.md) | Issues are not yet derived from the specifications |
 | 11-traceability | Matrices plus machine-readable CSV links and a permission matrix CSV | Markdown matrices only | Add CSV links so checks can run automatically |
