@@ -52,7 +52,7 @@ The folders are numbered in reading order: the idea first, then how the shop wor
 | 08 | [Platform foundation](08-platform-foundation/README.md) | Behavior that all services share |
 | 09 | [Security](09-security/README.md) | Roles, permissions, privacy and threats |
 | 10 | [Testing](10-testing/README.md) | Which tests there are, what they cover, and what the search finds |
-| 11 | [Operations](11-operations/README.md) | Quality, availability and outside services |
+| 11 | [Operations](11-operations/README.md) | What to do when something goes wrong, and the goals for speed and reliability |
 | 12 | [Traceability](12-traceability/README.md) | Which rule, journey and test belong together |
 | 13 | [Delivery](13-delivery/README.md) | Planning and review records |
 | 14 | [Reference](14-reference/README.md) | Standards the project looked at |

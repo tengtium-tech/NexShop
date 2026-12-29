@@ -1,46 +1,59 @@
-# Demonstration quality requirements
+# Quality goals
 
 Version 1.0 | December 2026 | Status: first version.
 
-This document defines a small quality-verification profile for the portfolio demonstration. It selects no implementation technology or hosting provider. New numerical targets and measurement procedures are Proposed, and DEC-179 keeps them Proposed until the hosting evidence of milestone M1 is reviewed. No result has been measured.
+This page says how fast and how reliable the store should be, how the store reaches it, and what is known today. These are goals for a sample store with a few visitors at a time. They are not promises.
 
-The existing sixty-second usable-visit target and three-simultaneous-visitor workload remain Confirmed under BR-044 and FR-ACC-035/037. Their Proposed measurement profile below does not replace them. Three is a verification workload, not an admission cap. Idle sleep and suspension at free limits remain permitted. Hosting proof stays Deferred under DEC-132 and DEC-176.
+## What is known
 
-## Scope and measurement rules
+| Word | Meaning |
+| --- | --- |
+| **Measured** | Somebody measured the time in the store that is online |
+| **Tested** | An automatic test checks it before each release, but not with a large number of visitors |
+| **Partly** | A part of the goal is measured or tested. The text says which |
+| **Not measured** | The store is made for it, but nobody has checked the number |
 
-Use the [operational architecture](../06-architecture/operations-observability-and-quality.md), [startup acceptance protocol](../13-delivery/documentation-and-github-plan.md#startup-acceptance-target), [sample-data pack](../02-business/07-demonstration-sample-data.md) and [test strategy](../10-testing/test-strategy.md). All services retain their adopted authority and recovery rules. Numerical targets cannot justify relaxed ownership, duplicate effects or altered purchase terms.
+"95 of 100" means that at least 95 of 100 tries must reach the goal. The slowest ones may take longer.
 
-Measure the future assembled implementation at a named revision. Record environment, resource limits, dependency modes, fixture revision, active visits, sample count, failures and timing boundaries. Record cold and warm runs separately. Do not warm services through routine keep-alive traffic or omit a slow first search. A simulator result is evidence only for the labelled simulator path.
+## Speed
 
-For percentiles, use at least one hundred observations for the operation class. Sort elapsed times and take the observation at the rounded-up ninety-fifth-percentile position. Also report the maximum and failures. Startup uses its separate small-wave protocol, not a percentile claim. Each owner's internal spans may explain an end-to-end result; do not add overlapping spans as if they were elapsed time.
-
-## Proposed verification profile
-
-| ID | Scope and target | Planned measurement | Source / milestone |
+| Number | Goal | How the store does it | Known today |
 | --- | --- | --- | --- |
-| NFR-DEM-001 | Startup profile: every attempted visit in the measured waves becomes usable within the existing sixty-second target. | Five cold waves and five warm waves, with three independent visitors starting together per wave. Space waves from one request source at least one minute apart, or use separately documented request sources within their own budgets. A fresh-start retry must wait for that source budget; a retry of the same operation resumes it without creating another visit. Time from the original startup action until required owner data and an authorized catalog/task action work. Retain original timings through retries. Report source-throttled starts separately from admitted visits that miss the startup target; never label a throttled start ready or remove it from the attempt log. Count busy, unavailable and unfinished admitted starts as startup misses. Report both populations and every result. | BR-044; BW-001; M1, M2, M9 |
-| NFR-DEM-002 | Concurrency profile: three independent visitors complete a ten-minute mixed shopping/staff workload with no scope leak or contradictory commerce effect. | Separate visitors and sessions, not three personas of one visit. Include browsing, basket changes, checkout and one permitted staff action per visitor. Follow actual recorded outcomes. Retain the same workload for comparisons. | FR-ACC-037; AS-004/029; M4 through M9 |
-| NFR-DEM-003 | Warm catalog, basket and authorized order/case reads: ninety-fifth-percentile end-to-end latency at most two seconds. | Measure from user action until usable content or the correct business response appears. Include network, required owner reads and rendering. Search and cold startup have separate targets. | BW-004/005/011; M3 through M9 |
-| NFR-DEM-004 | Search: ninety-fifth-percentile latency at most three seconds in semantic mode and two seconds in keyword mode. | Repeat the complete [labelled query set](../10-testing/search-evaluation-set.md) in each mode until at least one hundred observations exist per mode. Do not combine the semantic and keyword observations to meet that minimum. Include interpretation, filtering and displayed cards. Count the first search after readiness. Show actual fallback mode and report both modes separately. This sets no ranking-quality threshold. | DEC-178; OPEN-008; M8, M9 |
-| NFR-DEM-005 | Mutations: ninety-fifth-percentile acknowledgment at most three seconds; visible pending feedback within one second of the action. | Exercise basket, final confirmation and permitted staff commands. Measure acknowledgment of the recorded operation, which may be Unresolved. Separately record time to the eventual business outcome. An acknowledgment is not payment, dispatch or refund completion. | Contract outcome classes; BW-005/006/012; M3 through M9 |
-| NFR-DEM-006 | Recorded milestone to in-app visibility: ninety-fifth percentile at most five seconds. Eligible email handoff: ninety-fifth percentile at most thirty seconds while dependencies are available. | Time from the owner's durable fact to the authorized update and, separately, channel handoff. Exclude legitimately suppressed email from the handoff denominator but report suppression. Provider inbox delivery is not covered. Expired proof cannot be sent merely to meet a timing target. | BR-043/058/059/064; M5 through M9 |
-| NFR-DEM-007 | Controlled workload availability: at least ninety-five percent of eligible scripted requests receive their expected contract response during the ten-minute mixed run. | Divide expected, timely contract responses by eligible attempted requests. Report response class and failed request separately. Busy, dependency-unavailable and timeout responses count as unavailable. Do not discard quota outages. Intentional fault-injection runs are separate and fully reported. This is not a calendar uptime guarantee. | BR-044; NFR-DEM-002; M1, M9 |
-| NFR-DEM-008 | Data-volume profile: three active visits, each with its own sample pack, twenty additional orders and five additional cases; one retired visit retained for revocation/recovery checks. | Initialize from the canonical pack without changing it. Create additional scenario-owned records through authorized fixture setup and operations. Repeat the relevant latency and isolation checks. These are verification volumes, not customer limits, retention periods or demonstrated free-tier capacity. | DEC-174; sample-data pack; M4 through M9 |
-| NFR-DEM-009 | Process-restart recovery: resume a recorded test operation within sixty seconds after its owner and required dependencies become reachable. | Restart between durable intent and acknowledgment. Use controlled evidence with a known outcome, resume the same identity and compare financial, unit-claim and allocation effects. Legitimate approval waits remain pending and are reported separately. New-visit startup still uses its original deadline. | Reliability protocol; BW-006/008/012; M5, M9 |
-| NFR-DEM-010 | Dependency recovery: reconcile the controlled pending-work set within one hundred twenty seconds after the required dependency is restored. | Interrupt communication, queue duplicate/reordered evidence, restore the dependency and compare owner records. Use the same operation identities. Report unreconciled work; do not reinterpret an unknown external outcome as failure to finish the run. | OPEN-004; messaging/recovery architecture; M5, M9 |
-| NFR-DEM-011 | Checkpoint restore: restore the demonstration dataset and reconcile it within fifteen minutes after an authorized restore starts. | Use a known quiesced checkpoint, record its marker, restore owner-private records, rebuild derived views and compare expected records/effects before reopening unsafe writes. This is not a zero-data-loss guarantee for arbitrary backup age. Continuous backup frequency and a general data-loss objective remain OPEN. | Operational restore design; M1, M5, M9 |
-| NFR-DEM-012 | Correctness profile: zero unauthorized disclosures, duplicate financial effects, duplicated remedy entitlements or oversold committed units in the executed scenario set. | Include fifty duplicate deliveries of the same selected event/command and competing final confirmations. Compare authoritative before/after quantities, per-payment value and identity/approval evidence. Existing business invariants remain mandatory regardless of timing results. | BR-010/017/020/028/040/067; M2 through M9 |
+| NFR-DEM-001 | A visitor can start within 60 seconds, also when the services were asleep | The website wakes all services at once, and opens by itself | **Partly.** The store that is online now answered after 11 seconds in one try. On a slower free host it took about two minutes, so there the goal is missed |
+| NFR-DEM-003 | Products, basket and orders are there within 2 seconds, in 95 of 100 tries | One request brings all products. The basket is kept in the browser | **Partly.** The list of products took 1.3 seconds or less in 95 of 100 tries. The slowest took 5.1 seconds. Order pages are not measured |
+| NFR-DEM-004 | A search shows its result within 2 seconds, in 95 of 100 tries | The browser searches in the products that it already has, without a request | **Not measured** |
+| NFR-DEM-005 | The store confirms an action within 3 seconds, in 95 of 100 tries. The page shows within 1 second that it is working | The answer comes when the action is saved. Slow work, such as an email, comes after it | **Not measured** |
+| NFR-DEM-006 | A new step is on the order page within 5 seconds, and its email leaves within 30 seconds, in 95 of 100 tries | An open order page asks again after 1.5 seconds. Emails are sent as soon as possible | **Partly.** A test checks that the email about a payment is ready within 8 seconds. No real email service is part of it |
 
-All rows are Proposed verification profiles. The underlying already Confirmed business constraints remain authoritative. An unavailable dependency or resource ceiling may show that a Proposed target is unsuitable; record the observation and request a decision rather than silently lower the target or enable billing.
+The numbers for the products come from December 2026: three visitors at once, 40 requests each, from one place. They have the time of the network, but not the time that the browser needs to draw the page.
 
-## Evidence and interpretation
+## Several visitors
 
-Keep a run manifest, scenario references, sanitized timing observations, actual outcome classes, owner-record comparisons and limitations. Do not store credentials, proof values, raw confidential messages or personal account details in evidence. See the [threat model](../09-security/threat-model.md).
+| Number | Goal | How the store does it | Known today |
+| --- | --- | --- | --- |
+| NFR-DEM-002 | Three visitors use the store and the staff website for ten minutes, and nobody sees or changes the work of another | Each request is checked against the person who is signed in. Two changes of the same order at the same moment cannot overwrite each other | **Partly.** Tests check who may see what, and actions at the same moment. Ten minutes with three people were not tried |
+| NFR-DEM-007 | At least 95 of 100 requests get the right answer in these ten minutes | A request that the hosting refused because it was busy is sent again, if nothing has happened yet | **Partly.** All 120 requests for the products worked, in 35 seconds |
+| NFR-DEM-008 | The goals for speed are also true with the sample data and at least 20 more orders | An order page reads only its own order, not the whole list | **Not measured** |
 
-A future execution record must distinguish the business invariant from the timing result. Correctly reporting an unresolved payment does not mean settlement finished. A keyword fallback does not establish semantic-search quality. A source-page response does not establish a usable visit.
+Three visitors are the size of the check, not a limit of the store. One visitor can send only a certain number of requests in a minute. After that, the store asks to wait.
 
-Acceptance of new targets requires an owner decision. Execution requires an assembled implementation and evidence. This document supplies neither. Keep the [readiness dashboard](../13-delivery/readiness-dashboard.md) and [verification strategy](../10-testing/test-strategy.md) aligned when targets or evidence change.
+## Reliability
 
-## Remaining inputs
+| Number | Goal | How the store does it | Known today |
+| --- | --- | --- | --- |
+| NFR-DEM-009 | After a stop, a service continues its waiting work within 60 seconds | The work is saved in the database and in the message broker, not only in memory | **Tested.** Ordering stops receiving while a payment arrives. After it starts again, the order is paid within 25 seconds |
+| NFR-DEM-010 | When an outside service is back, open work is in order within 2 minutes | The store asks the payment gateway about open payments, and sends waiting events and emails again | **Partly.** A test loses the message about a payment. The store finds the payment within 45 seconds. Longer breaks can take longer, because the wait between tries grows |
+| NFR-DEM-011 | The sample data is back within 15 minutes | An administrator resets the store with one button | **Partly.** The reset was done by hand and worked. Its time was not written down. It is not a backup: newer orders are lost |
+| NFR-DEM-012 | No mistake at all in four things: nobody sees the data of another person, nothing is paid or refunded twice, nobody gets both a replacement and a refund, and nothing is sold that is not there | Each service checks its own rules again when it saves | **Tested,** with ten identical orders, several refunds and four buyers of the last unit at the same moment |
 
-Branch resource fit, provider behavior, measurement tooling, snapshot procedures and approved operating limits remain unfinished. Quality drafting does not close the privacy/recovery-record retention decisions, quote validity, basket clearing or OPEN-016. DEC-150 and the adopted M0 through M9 order remain unchanged.
+NFR-DEM-012 is the most important goal. The store may be slow for a moment, but it may not be wrong. No goal for speed is a reason to leave out a check.
+
+## Measuring again
+
+1. Use the store that is online, and write down the month, the host and the number of requests.
+2. Measure the first start after a quiet time separately from the normal use.
+3. Do not leave out slow or failed requests.
+4. Do not send real load to the outside companies.
+5. If a goal is missed, write it here. Do not change the goal to fit the result.
+
+**Back to:** [Operations](README.md).

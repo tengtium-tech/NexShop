@@ -45,7 +45,7 @@ Test cases say what must be true. They are not test results. Fifty-four workflow
 | Data records | Drafted | The [records](../07-data-and-contracts/records.md) of every service, field by field. UBL 2.4 is a guide for words only |
 | Requests, events and refusals | Drafted | [Requests](../07-data-and-contracts/requests.md), [events](../07-data-and-contracts/events.md) and [common rules](../07-data-and-contracts/common-rules.md), written from the code |
 | Service specifications | Done | [Five specifications](../06-architecture/services/README.md), one for each service |
-| Quality requirements with numbers | Proposed | [Demonstration quality profile](../11-operations/quality-requirements.md): latency, concurrency/startup measurement, controlled workload availability, data volume and recovery. DEC-179 keeps the new targets Proposed until the hosting evidence of milestone M1 is reviewed; existing Confirmed thresholds are unchanged; nothing is measured |
+| Quality goals with numbers | Drafted | [Quality goals](../11-operations/quality-requirements.md): 12 goals for speed, several visitors and reliability. Each one says what was measured or tested, and what was not |
 | Security and threat model | Drafted | [Threat model](../09-security/threat-model.md): what somebody could try, what stops it and what is still possible. No outside expert has tested it |
 | Privacy and data lifecycle | Drafted | [Privacy page](../09-security/privacy-and-data-lifecycle.md): what is kept, who sees it, what leaves the store and when it goes away. No page deletes an account |
 | Platform foundation | Drafted | [Platform foundation](../08-platform-foundation/README.md): the parts that all services share, written from the code |
