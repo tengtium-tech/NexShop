@@ -22,7 +22,7 @@ The [project board](https://github.com/users/tengtium-tech/projects/11) is publi
 | **Epic** | One feature of the store. There are 23 | [Basket](https://github.com/tengtium-tech/NexShop/issues/42) |
 | **Story** | One thing a person wants to do, and why. There are 130 | [Add a product to the basket](https://github.com/tengtium-tech/NexShop/issues/43) |
 | **Task** | One piece of work for a story: website, service, database, events or test | Show the number of items in the header |
-| **Next item** | Something the store does not do yet | [Send a broken event again with a button](https://github.com/tengtium-tech/NexShop/issues/33) |
+| **Idea** | Something the store does not do yet. Ideas are not part of an epic | [Send a broken event again with a button](https://github.com/tengtium-tech/NexShop/issues/33) |
 
 The stages show the order of building, not dates: first the structure of the project, then the shop, then orders and payments, and so on.
 
@@ -42,6 +42,6 @@ Every story links to the documents it comes from. This is how one of them travel
 - Its automatic tests pass, or I tried it on the page.
 - The documents say what the store really does.
 
-An epic is done when all its stories and next items are done. An epic with a next item stays in progress.
+An epic is done when all its stories are done. All 23 epics are done. The ideas in the backlog are not built.
 
 **Next page:** [What works today](readiness-dashboard.md).
