@@ -8,7 +8,7 @@ This report is rewritten each time the checks run. Do not edit it by hand. It ch
 
 | ID | Check | Result | Detail |
 | --- | --- | --- | --- |
-| V01 | Every relative Markdown link and heading anchor resolves | PASS | 1618 relative links checked |
+| V01 | Every relative Markdown link and heading anchor resolves | PASS | 1624 relative links checked |
 | V02 | The identifier register parses and every canonical location exists | PASS | 31 identifier families registered |
 | V03 | Every referenced identifier is defined in its canonical location | PASS | 1827 distinct identifiers checked |
 | V04 | Every identifier prefix in use is registered | PASS | prefixes found compared with the register |
@@ -34,7 +34,7 @@ This report is rewritten each time the checks run. Do not edit it by hand. It ch
 | V25 | Counts stated in the sample-data and search-evaluation documents match the data files | PASS | document counts compared with data |
 | V26 | Every request has one row in the request coverage, with workflows and test cases that exist | PASS | 121 requests, 17 without a test case |
 | V29 | The event example parses and uses an event of the events page | PASS |  |
-| V32 | Markdown tables are well formed: no blank line between rows and the same number of columns in every row | PASS | 573 tables checked |
+| V32 | Markdown tables are well formed: no blank line between rows and the same number of columns in every row | PASS | 575 tables checked |
 | V33 | The owner-decision queue, the contract review findings and the quality profiles have the required shape | PASS | 34 owner decisions, 73 review findings, 12 quality profiles |
 | V35 | Counts of events, interactions, permissions and screens stated in current documents match the records | PASS | 8 stated counts compared with the contracts |
 
@@ -55,7 +55,7 @@ Gaps are measured against the documentation standard. They do not fail the run.
 | --- | --- |
 | Markdown documents | 112 |
 | Pictures (.png) | 58 |
-| Relative links checked | 1618 |
+| Relative links checked | 1624 |
 | Identifier families registered | 31 |
 | DEC identifiers defined | 262 |
 | PQA identifiers defined | 266 |
