@@ -68,9 +68,6 @@ In the table, `nnn` is a number with three digits, `nn` is a number with two dig
 | `AS` | AS-nnn | Example that shows a rule at work | [Acceptance scenarios](../10-testing/acceptance-scenarios.md) |
 | `TV` | TV-AAA-nnn | Test case of one business area | [Domain specifications](../03-domains/README.md), [product specification](../02-business/01-product-specification.md) |
 | `NFR` | NFR-AAA-nnn | Quality goal, such as speed | [Quality goals](../11-operations/quality-requirements.md) |
-| `ODN` | ODN-nnn | Choice for the owner of the project | [Owner decisions](../13-delivery/owner-decisions-needed.md) |
-| `CRF` | CRF-nnn | Finding from a review of the contracts | [Contract review](../13-delivery/contract-review-findings.md) |
-| `AUD` | AUD-nnn | Finding from a review of the documents | [Audit](../13-delivery/documentation-audit-and-completion-plan.md) |
 
 A new kind of number must be added to this table first.
 

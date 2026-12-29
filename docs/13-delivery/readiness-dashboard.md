@@ -1,72 +1,51 @@
-# Readiness dashboard
+# What works today
 
 Version 1.0 | December 2026 | Status: first version.
 
-## How to use this page
+The whole store is built, and it is online. This page shows each part, how it was checked, and what is missing.
 
-This is the one place that summarizes overall status. The [coverage assessment](documentation-coverage-assessment.md), [completeness review](specification-completeness-review.md), and [workflow package review](workflow-package-review.md) keep their own scope and should link here rather than restate totals. Update this page in the same change that alters a status. The [audit](documentation-audit-and-completion-plan.md) explains why each missing item matters.
+## The parts of the store
 
-Nothing here reports an executed test, a built service or a verified deployment. Application code does not exist yet.
+| Part | What works | Service | Workflows | Test cases |
+| --- | --- | --- | --- | --- |
+| [Accounts and roles](../03-domains/02-access-and-identity.md) | Customer sign-in, saved addresses, sample staff accounts, roles, the basket | Access | [BW-001](../04-workflows/journeys/bw-001.md), [BW-002](../04-workflows/journeys/bw-002.md), [BW-003](../04-workflows/journeys/bw-003.md), [BW-005](../04-workflows/journeys/bw-005.md) | 74 (TV-ACC) |
+| [Products and stock](../03-domains/03-catalog-and-inventory.md) | 24 products with 40 options, units held for open orders, stock counts with a history | Ordering | [BW-003](../04-workflows/journeys/bw-003.md), [BW-004](../04-workflows/journeys/bw-004.md) | 6 (TV-CAT), 18 (TV-INV) |
+| [Search](../03-domains/04-search-and-discovery.md) | A search with a sentence and filters | Customer website | [BW-004](../04-workflows/journeys/bw-004.md) | 28 (TV-SRC) |
+| [Orders, offers and payments](../03-domains/05-checkout-and-payments.md) | Checkout, sales, flash sales, coupons, free delivery, three payment gateways, disputes, the money ledger | Ordering, Payments | [BW-006](../04-workflows/journeys/bw-006.md) | 58 (TV-CHK) |
+| [Parcels](../03-domains/06-shipping-and-fulfillment.md) | Packing, labels, couriers, tracking, lost parcels and missing units | Fulfillment | [BW-007](../04-workflows/journeys/bw-007.md), [BW-011](../04-workflows/journeys/bw-011.md) | 31 (TV-SHP) |
+| [Cancellations and refunds](../03-domains/07-cancellation-and-refunds.md) | A part or the whole order, and refunds with two people | Ordering, Payments | [BW-008](../04-workflows/journeys/bw-008.md), [BW-012](../04-workflows/journeys/bw-012.md) | 10 (TV-CAN), 11 (TV-RFD) |
+| [Returns and exchanges](../03-domains/08-returns-and-exchanges.md) | Returns, exchanges with a price difference, and faulty items | Ordering | [BW-009](../04-workflows/journeys/bw-009.md), [BW-010](../04-workflows/journeys/bw-010.md) | 30 (TV-RET), 21 (TV-EXC) |
+| [Messages and the AI chat](../03-domains/09-customer-notifications.md) | Emails, texts and alerts for the team, and a chat for customers and staff | Notifications | [BW-013](../04-workflows/journeys/bw-013.md) | 20 (TV-NTF) |
 
-| Status | Meaning |
+A test case says what must be true. It is not a test result.
+
+## How it was checked
+
+| Way | What it shows |
 | --- | --- |
-| Drafted | Written to the intended scope and awaiting review |
-| Partial | Written, with named open decisions or gaps that change behavior |
-| Not started | No substantive document exists |
+| **About 140 automatic checks** | They run with every change to the main code, and all of them must pass before a release. The [test strategy](../10-testing/test-strategy.md) says what they do |
+| **40 scenarios** | Each of the [acceptance scenarios](../10-testing/acceptance-scenarios.md) says if a test checks it, or only a person |
+| **Orders in the online store** | A person ordered with the test mode of all three payment gateways. Parcels were delivered with two shippers. A cancellation, a return and a replacement of a faulty item went through all their steps |
+| **Measured times** | The [quality goals](../11-operations/quality-requirements.md) show what was measured in the online store |
 
-## Readiness gate
+Not every combination was tried online. For example, the price difference of an exchange was not paid with each gateway, not every shipper delivered a parcel there, and the test mode of one gateway has not confirmed a refund yet.
 
-DEC-150 requires the required specifications to be complete and reviewed before application coding. **The owner signed the gate off without an independent review (DEC-221).** The items shown below that are not Reviewed are accepted as non-blocking for the demonstration, and the hosting proof of milestone M1 is the first build step.
+## What is missing
 
-## By business area
+| Subject | What is true today |
+| --- | --- |
+| Browser tests | No automatic test opens a page and clicks. A person does this |
+| Many visitors | The store was not tested with many visitors at once |
+| Payment after the order closed | It is recorded, and a person decides what to do |
+| Exchange with a price difference | If the gateway declines the payment, the customer cannot pay again. A person has to help |
+| Products | They change only with a new release. There is no page to edit them |
+| Search | It does not understand opinions or numbers of features. The [search examples](../10-testing/search-evaluation-set.md) show this |
+| Accounts | There is no page to delete an account |
+| Failed messages | There is no button to send a failed message between services again |
+| Backups | The store makes none. An administrator can put back the sample data |
+| Alerts for the team | They work, but they are off until somebody sets where they go |
+| Security | No outside expert has tested it |
 
-| Area (service) | Business policy | Workflows | Domain specification | Architecture | Contracts | Planned test cases | Open items |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Access and demonstration (SVC-001, SVC-002) | Partial | Drafted: [BW-001](../04-workflows/journeys/bw-001.md), [BW-002](../04-workflows/journeys/bw-002.md), [BW-003](../04-workflows/journeys/bw-003.md) | Partial: [access and identity](../03-domains/02-access-and-identity.md) | Drafted: [access and demonstration](../06-architecture/access-and-demonstration-collaboration.md) | Specification Drafted; operations and events Proposed; contracts Proposed | 74 (TV-ACC) | OPEN-001, 002, 011, 012; GAP-EXP-002, 005, 007 |
-| Catalog and discovery (SVC-003) | Partial | Drafted: [BW-003](../04-workflows/journeys/bw-003.md), [BW-004](../04-workflows/journeys/bw-004.md) | Partial: [catalog](../03-domains/03-catalog-and-inventory.md), [search](../03-domains/04-search-and-discovery.md) | Drafted: [catalog, basket and management](../06-architecture/catalog-basket-and-management-collaboration.md) | Specification Drafted; operations and events Proposed; contracts Proposed | 6 (TV-CAT), 28 (TV-SRC) | OPEN-003, 008; GAP-EXP-001, 009 |
-| Inventory (SVC-004) | Partial | Drafted: [BW-006](../04-workflows/journeys/bw-006.md), [BW-009](../04-workflows/journeys/bw-009.md), [BW-010](../04-workflows/journeys/bw-010.md) | Partial: [catalog and inventory](../03-domains/03-catalog-and-inventory.md) | Drafted: [domain model](../03-domains/01-domain-model.md) | Specification Drafted; operations and events Proposed; contracts Proposed | 18 (TV-INV) | OPEN-003, 004, 006; GAP-EXP-001, 003 |
-| Basket (SVC-005) | Drafted | Drafted: [BW-005](../04-workflows/journeys/bw-005.md) | Partial: [access and identity](../03-domains/02-access-and-identity.md) | Drafted: [catalog, basket and management](../06-architecture/catalog-basket-and-management-collaboration.md) | Specification Drafted; operations and events Proposed; contracts Proposed | Within TV-ACC | OPEN-013 |
-| Ordering and checkout (SVC-006) | Partial | Drafted: [BW-006](../04-workflows/journeys/bw-006.md), [BW-008](../04-workflows/journeys/bw-008.md) | Partial: [checkout and payments](../03-domains/05-checkout-and-payments.md) | Drafted: [checkout and payment](../06-architecture/checkout-and-payment-collaboration.md) | Specification Drafted; operations and events Proposed; contracts Proposed | 58 (TV-CHK) | OPEN-004, 005, 014; GAP-EXP-004 |
-| Promotions (SVC-006) | Partial | Drafted: [BW-003](../04-workflows/journeys/bw-003.md), [BW-006](../04-workflows/journeys/bw-006.md) | Partial: [checkout and payments](../03-domains/05-checkout-and-payments.md) | Drafted: [checkout and payment](../06-architecture/checkout-and-payment-collaboration.md) | Specification Drafted; operations and events Proposed; contracts Proposed | Within TV-CHK | OPEN-014; GAP-EXP-001 |
-| Payments and refunds (SVC-007) | Partial | Drafted: [BW-006](../04-workflows/journeys/bw-006.md), [BW-012](../04-workflows/journeys/bw-012.md) | Partial: [cancellation and refunds](../03-domains/07-cancellation-and-refunds.md) | Drafted: [refund and notification](../06-architecture/refund-and-notification-collaboration.md) | Specification Drafted; operations and events Proposed; contracts Proposed | 10 (TV-CAN), 11 (TV-RFD) | OPEN-004, 005, 006, 014; GAP-EXP-004 |
-| Fulfillment and delivery (SVC-008) | Partial | Drafted: [BW-007](../04-workflows/journeys/bw-007.md), [BW-011](../04-workflows/journeys/bw-011.md) | Partial: [shipping and fulfillment](../03-domains/06-shipping-and-fulfillment.md) | Drafted: [fulfillment and cancellation](../06-architecture/fulfillment-and-cancellation-collaboration.md) | Specification Drafted; operations and events Proposed; contracts Proposed | 31 (TV-SHP) | OPEN-001, 007; GAP-EXP-003 |
-| Returns and exchanges (SVC-009) | Partial | Drafted: [BW-009](../04-workflows/journeys/bw-009.md), [BW-010](../04-workflows/journeys/bw-010.md) | Partial: [returns and exchanges](../03-domains/08-returns-and-exchanges.md) | Drafted: [returns, exchanges and delivery](../06-architecture/returns-exchanges-and-delivery-collaboration.md) | Specification Drafted; operations and events Proposed; contracts Proposed | 30 (TV-RET), 21 (TV-EXC) | OPEN-006, 014; GAP-EXP-003 |
-| Customer notifications (SVC-010) | Partial | Drafted: [BW-013](../04-workflows/journeys/bw-013.md) | Partial: [customer notifications](../03-domains/09-customer-notifications.md) | Drafted: [refund and notification](../06-architecture/refund-and-notification-collaboration.md) | Specification Drafted; operations and events Proposed; contracts Proposed | 20 (TV-NTF) | OPEN-015; GAP-EXP-009 |
+These are limits of a sample store, not hidden problems. The pages of each folder say more about them.
 
-Test cases say what must be true. They are not test results. Fifty-four workflow cases (VC) and forty acceptance scenarios (AS) sit across these areas in the [verification matrix](../12-traceability/workflow-verification-matrix.md) and [acceptance scenarios](../10-testing/acceptance-scenarios.md).
-
-## Cross-cutting layers
-
-| Layer | Status | Source and what is missing |
-| --- | --- | --- |
-| Business rules and glossary | Drafted | [Rules BR-001 to BR-124](../02-business/04-business-rules.md), [glossary](../02-business/02-business-glossary.md) |
-| Role, permission and screen coverage | Drafted | The [screen catalog](../05-experience/screen-and-navigation-catalog.md) lists every screen with its pictures, and the [role coverage](../05-experience/role-and-interaction-coverage.md) lists every action. The payment form has no picture |
-| Shared architecture views | Drafted | [Architecture index](../06-architecture/README.md); review of the new engineering designs is unchecked |
-| Data records | Drafted | The [records](../07-data-and-contracts/records.md) of every service, field by field. UBL 2.4 is a guide for words only |
-| Requests, events and refusals | Drafted | [Requests](../07-data-and-contracts/requests.md), [events](../07-data-and-contracts/events.md) and [common rules](../07-data-and-contracts/common-rules.md), written from the code |
-| Service specifications | Done | [Five specifications](../06-architecture/services/README.md), one for each service |
-| Quality goals with numbers | Drafted | [Quality goals](../11-operations/quality-requirements.md): 12 goals for speed, several visitors and reliability. Each one says what was measured or tested, and what was not |
-| Security and threat model | Drafted | [Threat model](../09-security/threat-model.md): what somebody could try, what stops it and what is still possible. No outside expert has tested it |
-| Privacy and data lifecycle | Drafted | [Privacy page](../09-security/privacy-and-data-lifecycle.md): what is kept, who sees it, what leaves the store and when it goes away. No page deletes an account |
-| Platform foundation | Drafted | [Platform foundation](../08-platform-foundation/README.md): the parts that all services share, written from the code |
-| Tests | Drafted | [Test strategy](../10-testing/test-strategy.md): about 140 automatic checks with the real services, and what they do not cover. Each of the 40 [acceptance scenarios](../10-testing/acceptance-scenarios.md) says how it is checked |
-| Request coverage | Partial | [Request coverage](../12-traceability/operation-coverage-matrix.md): each request with its workflows and test cases, and the requests without a test case. Made by hand; not a test result |
-| Coding gate checklist | Drafted | [Checklist](coding-gate-checklist.md) lists each DEC-150 item with its blockers and reviewer; the owner signed off the gate (DEC-221) without an independent review |
-| Decision application plans | Drafted | [Plans](decision-application-plans.md) record the method used to apply the seventeen answers and what each option would have changed |
-| Guided demo script | Proposed | [Script](../05-experience/guided-demo-script.md): sixteen steps from entry to reset using the sample personas, orders and cases. Nothing has been run |
-| Portfolio overview | Drafted | [Overview](../01-project/05-portfolio-overview.md) summarizes what exists, what is open and what is not built |
-| Sample data and search examples | Drafted | [Demonstration sample data](../02-business/07-demonstration-sample-data.md), and [search examples](../10-testing/search-evaluation-set.md) with what the store shows for 36 sentences |
-| Hosting and provider verification | Deferred | VERIFY-001 to VERIFY-010; see [decisions](../01-project/03-decisions-and-open-questions.md) |
-| Identifier register, status vocabulary and changelog | Drafted | [Documentation standard](../01-project/07-documentation-standard.md), [changelog](../01-project/08-documentation-changelog.md); existing documents adopt the status vocabulary when next changed |
-| Automated document checks and report | Drafted | An automatic checker (35 checks, including table shape, queue shape and coverage-matrix agreement) and the generated [validation report](validation-report.md); structural checks only |
-| Events and requests | Drafted | [Requests](../07-data-and-contracts/requests.md), [events](../07-data-and-contracts/events.md) and an [event table](../06-architecture/services/README.md#events) |
-| Messages to outside companies (payment, shipping, email, text, AI) | Drafted | [Outside companies](../07-data-and-contracts/outside-companies.md): what is sent, what comes back and what is saved |
-| Notification message catalog | Drafted | [Message catalog](../02-business/06-notification-message-catalog.md); Proposed wording, exact event mapping stays OPEN-015 |
-| Architecture decision records | Not started | Decisions are in the DEC register, not in ADR form |
-| Exchange, refund and search policies | Confirmed | DEC-177 (unit funding, repeat exchanges, per-payment refunds) and DEC-178 (search defaults); [money policy](../02-business/05-money-allocation-and-cancellation-policies.md) |
-| Risk and assumption register | Drafted | [Assumptions and risks](../01-project/04-assumptions-and-risks.md); ratings are proposed and unreviewed |
-| Business-policy decision batch | Confirmed | [Six groups answered](../01-project/03-decisions-and-open-questions.md) as DEC-171 to DEC-176; per-screen detail and the remaining OPEN items are not closed, and DEC-150 is unchanged |
-| Added actor capabilities | Proposed | DEC-196 adds sign-out, password change, saved addresses, an order receipt, staff order lookup, an administrator store overview with low-stock warnings and an audit history view: FR-ACC-050 to FR-ACC-054, FR-CHK-035, FR-CHK-036, FR-INV-017, FR-INV-018, PERM-042 to PERM-048, SCR-036 to SCR-040, eleven operations and nine TV cases. The capability is Confirmed; the details are Proposed |
-| Contract and lifecycle decisions | Confirmed | [Seventeen answers](../01-project/03-decisions-and-open-questions.md) as DEC-179 to DEC-195 and DEC-197 to DEC-220, with BR-069 to BR-085. Three answers defer a choice that the owner accepted as non-blocking: DEC-179, DEC-180 and DEC-190 |
-| Release slicing | Drafted | DEC-176: milestones M0 to M9 are the build order; accurate scope labels for earlier releases remain required (OPEN-010) |
-| Application code and executed tests | Not started | None |
+**Back to:** [Delivery](README.md).

@@ -55,7 +55,7 @@ Each service has its own database, and no service reads the database of another.
 - More than one coupon code for an order.
 - A separate copy of the store for each visitor. Everyone shares one store.
 - Real money, real parcels or a real tax calculation.
-- A measured speed. The store is made for a few visitors at a time.
+- A test with many visitors. The store is made for a few visitors at a time.
 
 ## Where to read more
 
@@ -65,6 +65,7 @@ Each service has its own database, and no service reads the database of another.
 | What the business needs | [Business requirements](03-decisions-and-open-questions.md) |
 | How the shop must work | [Business rules](../02-business/04-business-rules.md) |
 | How the parts work together | [Architecture, told as a story](../06-architecture/README.md#read-it-as-a-story) |
+| What works today, and what is missing | [What works today](../13-delivery/readiness-dashboard.md) |
 | Where the store can run | [Cloud views](../06-architecture/cloud-views.md) |
 
 **Next page:** [documentation structure](06-documentation-structure.md), what each folder holds.

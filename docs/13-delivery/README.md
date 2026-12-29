@@ -1,29 +1,30 @@
-# Delivery management
+# Delivery
 
 Version 1.0 | December 2026 | Status: first version.
 
-Keep the shared baseline, implementation work and recruiter publication evidence traceable in the repository and Projects.
+This folder answers two questions: how does a change get online, and what works today?
 
-## Current NexShop records
-
-| Record | Shared coverage |
+| Page | What it answers |
 | --- | --- |
-| [Status and next steps](status-and-next-steps.md) | Hand-off page: current state, working agreements, how to validate and the order of remaining work |
-| [Customer view plan](customer-view-plan.md) | Proposed customer section for staff: steps with their status, proposed roles and owner questions |
-| [Coding gate checklist](coding-gate-checklist.md) | Each DEC-150 gate item with its status, blockers, completion test and reviewer |
-| [Decision application plans](decision-application-plans.md) | What each owner answer would change, option by option, so an answer can be applied in one pass |
-| [Contract review findings](contract-review-findings.md) | Static ten-service comparison, corrections, severity and owner-decision gates |
-| [Owner decisions needed](owner-decisions-needed.md) | Proposed options, affected operations and explicit blocked behavior; no new policy adoption |
-| [Documentation and GitHub plan](documentation-and-github-plan.md) | Milestones, boards, workflow and publication requirements |
-| [Specification completeness](specification-completeness-review.md) | Written coverage versus unfinished business/design/evidence |
-| [Structure and coverage assessment](documentation-coverage-assessment.md) | Current coverage, gaps and scope of the documentation structure |
-| [Readiness dashboard](readiness-dashboard.md) | Single summary of readiness by business area and cross-cutting layer, with the DEC-150 gate |
-| [Prototype conformance review](prototype-conformance-review.md) | Partial browser walkthrough of the local UI/UX prototype against the guided demo script and workflows: what matched, three defects and what was not checked |
-| [Validation report](validation-report.md) | Generated structural checks, completeness gaps and counts from the document checks |
-| [Documentation audit and completion plan](documentation-audit-and-completion-plan.md) | Link/identifier checks, defects found and prioritized missing specifications |
+| [What works today](readiness-dashboard.md) | Which parts of the store are built, how they were checked, and what is missing |
 
-## Work still needed
+## How a change gets online
 
-Source/docs/boards remain private until the agreed recruiter-ready release. Issues stay open until their actual acceptance requirements are met; a navigation index or diagram is not a delivered application feature.
+| Step | Who | What happens |
+| --- | --- | --- |
+| 1. Describe | Person | Finds the rule and the pages that belong to the change. The [traceability pages](../12-traceability/README.md) help |
+| 2. Build | Person | Changes the code and its tests, and tries it on a computer |
+| 3. Test | Automatic | Every change to the main code starts [all the tests](../10-testing/test-strategy.md), with new and empty databases |
+| 4. Release | Person | Starts the release by hand. It stops if the tests of exactly this version did not pass |
+| 5. Update | Automatic | The services are updated first, and then the websites |
+| 6. Check | Person | Opens the store that is online and tries the change there |
+| 7. Write down | Person | Corrects these documents, so that they say what the store does |
 
-Use the [documentation structure](../01-project/06-documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
+## Why it works like this
+
+- **A test decides, not a feeling.** Nobody can release a version with a failed test by mistake.
+- **A person chooses the moment.** A change to the code never changes the online store by itself, for example during a demonstration.
+- **Small steps.** A small change is easy to test, and easy to correct.
+- **No way back with a button.** If a version has a mistake, a corrected version is released. The [operations page](../11-operations/README.md#when-something-goes-wrong) says more.
+
+**Next page:** [What works today](readiness-dashboard.md).

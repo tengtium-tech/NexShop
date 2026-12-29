@@ -54,7 +54,7 @@ The folders are numbered in reading order: the idea first, then how the shop wor
 | 10 | [Testing](10-testing/README.md) | Which tests there are, what they cover, and what the search finds |
 | 11 | [Operations](11-operations/README.md) | What to do when something goes wrong, and the goals for speed and reliability |
 | 12 | [Traceability](12-traceability/README.md) | Which rule, journey and test belong together |
-| 13 | [Delivery](13-delivery/README.md) | Planning and review records |
+| 13 | [Delivery](13-delivery/README.md) | How a change gets online, and what works today |
 | 14 | [Reference](14-reference/README.md) | Standards the project looked at |
 
 Where two pages differ, the [business rules](02-business/04-business-rules.md) and the [domain pages](03-domains/README.md) are right.
