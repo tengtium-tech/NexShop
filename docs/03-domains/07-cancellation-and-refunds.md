@@ -98,6 +98,7 @@ If a line is cancelled in steps, its price and its tax are divided so that the p
 | --- | --- |
 | A sale | The other units keep their sale price |
 | A coupon | Each item gives back what was paid for it, after its part of the discount. The rest of the order keeps its part, also when it is now below the minimum of the coupon |
+| A coupon that paid for the units completely | The units are cancelled, but no refund is prepared, because nothing was paid for them |
 | Free delivery | It stays free, also when the rest is now below the amount |
 | The use of a coupon, and units of a flash sale | They stay used. The customer does not get them back |
 

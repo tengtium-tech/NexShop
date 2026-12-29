@@ -345,6 +345,7 @@ Some limits to know:
 - **A replacement cannot be returned or exchanged again.** Requests are only for the items of the first order.
 - **An exchange does not become a refund.** If the option is out of stock, the customer tries again later.
 - **An accepted difference has no deadline.** The exchange waits until it is paid.
+- **A declined difference cannot be paid again.** If the gateway reports the payment as declined, the store starts no second one. The exchange stays open, and a person has to help.
 - **The extra payment of an exchange cannot be refunded in the store.**
 - **There is no email** about the steps of a request. The order page shows them. There are emails when the difference of an exchange is paid, when the new parcel leaves and arrives, and when a refund is complete.
 

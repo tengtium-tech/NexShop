@@ -65,7 +65,7 @@ Details: [checkout and payments](../03-domains/05-checkout-and-payments.md) and 
 | Rule | Business rule |
 | --- | --- |
 | BR-016 | The customer sees items, discount, delivery, tax and total before ordering. If a price changed since then, the store refuses the order and shows the new price. The order keeps the prices it was made with. |
-| BR-098 | One order holds up to 20 different products, with 1 to 10 units of each. |
+| BR-098 | One order holds up to 20 different options, with 1 to 10 units of each. |
 | BR-017 | An order is accepted only when every item is in stock. Otherwise nothing is held and nothing is charged. |
 | BR-018 | An unpaid order holds its stock for 15 minutes and then closes. Opening the page again gives no extra time. If closing is late, the stock is free after 20 minutes. |
 | BR-019 | No answer from the payment gateway is not a refusal. The store checks again before anyone pays twice. A declined order is closed, and the customer starts a new one. |

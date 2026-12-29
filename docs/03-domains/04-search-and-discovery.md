@@ -53,7 +53,7 @@ The store reads the sentence and turns the words that it knows into filters. The
 
 Small words such as "the", "for" and "with" are left out.
 
-**Every other word must be in the text of the product**: its name, brand, description or features. A part of a word is enough, so "ergo" finds "ergonomic". The store does not guess what a word means. "Quiet" finds the Northkey Quiet 75, because the word is in its name.
+**Every other word must be in the text of the product**: its name, brand, description or features. A part of a word is enough, so "vert" finds "Vertical". The store does not guess what a word means. "Quiet" finds the Northkey Quiet 75, because the word is in its name.
 
 If the sentence names two groups, no group is chosen.
 

@@ -42,7 +42,7 @@ An outside sign-in service checks the customer: the password, the code by email,
 
 **The first time**, Access makes a new customer account. It also adds a made-up address, so nobody has to type a real one to try the store.
 
-**The next time**, Access recognizes the customer by the permanent number from the sign-in service, not by the email address. An email address can change.
+**The next time**, Access recognizes the customer by the permanent number from the sign-in service, not by the email address. An email address can change. The store keeps the name and the email address from the first sign-in, also when the customer changes them at the service later.
 
 **If the email address already belongs to another account**, Access refuses and tells the customer to sign in the way they did before. It never joins two accounts by itself.
 
@@ -105,7 +105,7 @@ Three rules go deeper than the role:
 - **A parcel belongs to one shipper.** A courier of another shipper gets the answer that the parcel is not with their shipper.
 - **A refund needs two people.** The person who prepared it cannot approve it. The store remembers the person, not the role.
 
-Administrators see the full email address of a customer. Operations staff see it partly hidden. The public sample accounts always see it partly hidden, also as administrator.
+On the customers page, administrators see the full email address of a customer, and operations staff see it partly hidden. The search for one order hides a part of it for both. The public sample accounts always see it partly hidden, also as administrator.
 
 Each service checks these rules itself. A hidden button on a page protects nothing.
 

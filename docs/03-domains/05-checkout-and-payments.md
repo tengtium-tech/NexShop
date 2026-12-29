@@ -40,7 +40,7 @@ The customer must be signed in, with a verified email address.
 
 If one item is short in step 5, the whole order is refused. The page says which item it is and how many units are left. Nothing is held, nothing is charged, and the basket stays as it was.
 
-One order has up to 20 different products, with 1 to 10 units of each. An address must be in the 48 connected states or Washington, DC. Changing the address removes the delivery prices, so the customer asks for them again.
+One order has up to 20 different options, with 1 to 10 units of each. An address must be in the 48 connected states or Washington, DC. Changing the address removes the delivery prices, so the customer asks for them again.
 
 ### Pressing the button twice
 
@@ -385,7 +385,7 @@ One gateway takes payments in another currency. Its adapter changes the dollars 
 | `PurchaseAccepted` | Ordering | The customer gets an email |
 | `PaymentVerified` | Payments | Ordering marks the order as paid, or sends the item of an exchange. The customer gets an email |
 | `PurchaseReady` | Ordering | Fulfillment makes a parcel |
-| `PaymentDeclined` | Payments | Ordering closes the order |
+| `PaymentDeclined` | Payments | Ordering closes the order. For the difference of an [exchange](08-returns-and-exchanges.md#what-the-store-does-not-do), nothing changes |
 | `PurchaseClosedAfterDecline` | Ordering | The customer gets an email |
 
 Starting a payment is a direct call and not an event, because the customer is waiting for the payment form. The [checkout and payment](../06-architecture/checkout-and-payment-collaboration.md) chapter shows all steps in a picture.

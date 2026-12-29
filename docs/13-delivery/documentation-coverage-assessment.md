@@ -6,7 +6,7 @@ Version 1.0 | December 2026 | Status: first version.
 
 NexShop's current workflow package is a structured draft of the principal commerce journeys. It is not the complete specification for the whole microservices system. Whole-system coverage requires business processes connected to module boundaries, domain records/rules, application behavior, contracts, persistence/security concerns, verification and operations.
 
-The [shared section structure](../01-project/06-documentation-structure.md) and [business-area catalog](../03-domains/domain-catalog.md) now establish that organization at the start of the remaining work. They make current content and gaps navigable; they do not claim that the missing specifications are written.
+The [shared section structure](../01-project/06-documentation-structure.md) and [domain overview](../03-domains/README.md) now establish that organization at the start of the remaining work. They make current content and gaps navigable; they do not claim that the missing specifications are written.
 
 The [readiness dashboard](readiness-dashboard.md) is the single current summary by area and layer; this assessment keeps the layer-level reasoning below.
 
@@ -16,7 +16,7 @@ The [readiness dashboard](readiness-dashboard.md) is the single current summary 
 | --- | --- | --- |
 | Project and business | Scope, decisions, constraints, rules and product overview | Consolidated capability/area ownership coverage and glossary refinement |
 | Workflows | 13 structured business journeys, all 34 existing domain WF IDs cross-referenced, 11 lifecycle models and planned cases | Complete per-area behavior and cross-area/service responsibility/handoff mapping; review of existing policy gates |
-| Domain/module specifications | Eight product-domain drafts and the new business-area catalog | Consistent area boundaries/exclusions, primary business records, invariants and authoritative facts; reviewed ownership, not just proposed service names |
+| Domain/module specifications | Eight product-domain drafts and the new domain overview | Consistent area boundaries/exclusions, primary business records, invariants and authoritative facts; reviewed ownership, not just proposed service names |
 | Shared architecture | [System-context draft](../06-architecture/system-context.md), adopted [DDD and branch architecture policy](../06-architecture/architecture-principles-and-design-approach.md), independence/data ownership and a [context/service ownership baseline](../06-architecture/bounded-contexts-and-service-boundaries.md) with journey handoffs | Review the drafted conceptual invariants, coordination/recovery, trust and operational designs; complete concrete ownership/API/event/security contracts, branch component decisions and execution evidence |
 | Platform foundation | Identity, isolation, audit and reliable-processing requirements in rules/workflows | Explicit cross-cutting specifications for authorization scope, event publication/consumption, retries/reconciliation, observability and configuration |
 | Data and contracts | JSON exchange direction and UBL 2.4 semantic reference | Shared glossary/dictionary/mappings, contract schemas and version/error/compatibility conventions; source-of-truth and precision decisions |
@@ -35,7 +35,7 @@ The [business folder](../02-business/README.md) supplies a glossary/capability m
 
 The consolidation checks cover the shared Markdown documents, local links/anchors, preserved identifiers, workflow/case mappings and all 24 diagram source/render pairs. Publication, month-only date and shared-neutrality checks apply to the relocated documents. These are documentation checks, not executed service/application tests.
 
-1. Use the named shared sections and business-area catalog as the documentation entry structure.
+1. Use the named shared sections and domain overview as the documentation entry structure.
 2. Review each area's scope, exclusions, business responsibilities and current workflows; identify genuinely missing accepted behavior before moving to detailed data modeling.
 3. Define shared domain vocabulary/records and UBL semantic mappings, then explicit ownership/collaboration contracts and cross-cutting specifications.
 4. Put runtime/provider-specific implementations on their branches; preserve the $0/no-card budget and deferred hosting proof.

@@ -295,7 +295,7 @@ Each line says what must be true. These are descriptions of tests, not test resu
 Some limits to know:
 
 - **A problem with a replacement cannot be reported in the store.** Reports are for the parcel of the order.
-- **One report for a whole parcel, also if staff did not confirm it.** The customer cannot report the same parcel again.
+- **One report for a whole parcel, also if staff did not confirm it.** The customer cannot report the same parcel again. After a report about missing units, the whole parcel cannot be reported either.
 - **Units in a return are not taken off a delivery problem.** Staff see both and check them before they approve money.
 - **After a parcel came back to the warehouse**, the 60 days start again at the new handover.
 - **There is no email** when a customer reports a problem or when staff answer. The order page shows it.

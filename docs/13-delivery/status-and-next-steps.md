@@ -30,13 +30,9 @@ The owner signed off the gate in DEC-150 (DEC-221) and waived the independent re
 
 ## How to check the work
 
-Run the validator after every change and fix every failure before moving on. Do not weaken or remove a check.
+Run the document checks after every change and fix every failure before moving on. Do not weaken or remove a check. The [validation report](validation-report.md) shows the last result.
 
-```bash
-python -I scripts/validate-docs.py --write-report
-```
-
-It must end with "Overall: PASS". The validator treats an identifier that does not exist yet as an error, so write "the next unused number" rather than a future identifier. A table with a blank line inside it or a row with the wrong column count also fails.
+The run must end with "Overall: PASS". The validator treats an identifier that does not exist yet as an error, so write "the next unused number" rather than a future identifier. A table with a blank line inside it or a row with the wrong column count also fails.
 
 The contract JSON and the catalogs are maintained by hand. A contract change must update together: the OpenAPI or schema file, the matching catalog with its "Counts:" lines, the [service specification](../06-architecture/services/README.md) and, for a new or removed public operation, the [coverage matrix](../12-traceability/operation-coverage-matrix.md). The [decision application plans](decision-application-plans.md) describe the method that was used for the seventeen answers.
 

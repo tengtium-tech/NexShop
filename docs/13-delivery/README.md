@@ -19,7 +19,7 @@ Keep the shared baseline, implementation work and recruiter publication evidence
 | [Structure and coverage assessment](documentation-coverage-assessment.md) | Current coverage, gaps and scope of the documentation structure |
 | [Readiness dashboard](readiness-dashboard.md) | Single summary of readiness by business area and cross-cutting layer, with the DEC-150 gate |
 | [Prototype conformance review](prototype-conformance-review.md) | Partial browser walkthrough of the local UI/UX prototype against the guided demo script and workflows: what matched, three defects and what was not checked |
-| [Validation report](validation-report.md) | Generated structural checks, completeness gaps and counts from `scripts/validate-docs.py` |
+| [Validation report](validation-report.md) | Generated structural checks, completeness gaps and counts from the document checks |
 | [Documentation audit and completion plan](documentation-audit-and-completion-plan.md) | Link/identifier checks, defects found and prioritized missing specifications |
 
 ## Work still needed
