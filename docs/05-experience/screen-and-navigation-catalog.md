@@ -1,6 +1,6 @@
 # Screen and navigation catalog
 
-Version 0.1 | October 2026 | Status: proposed screen families for specification review; no prototype or application implemented.
+Version 1.0 | December 2026 | Status: first version.
 
 ## Confirmed structure and design boundary
 

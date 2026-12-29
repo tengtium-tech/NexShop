@@ -2,7 +2,7 @@
 
 Version 1.0 | December 2026 | Status: first version.
 
-NexShop is an online store for tech accessories, built as a portfolio project by one person. Customers shop, pay and follow their parcel. The team packs orders, handles returns and approves refunds. Behind the two websites are five small services that keep working together even when a message is late or arrives twice.
+NexShop is an online store for tech accessories, built as a portfolio project by one person. Customers shop, pay, follow their parcel and can ask an AI chat for help. The team packs orders, handles returns, runs sales and approves refunds. Behind the two websites are five small services that keep working together even when a message is late or arrives twice.
 
 ## Try it
 
@@ -16,19 +16,36 @@ It is a demonstration store. The products and sample people are fictional, payme
 ## What it does
 
 - **Shopping:** search in plain English, such as "wireless keyboards under $75", with live stock and prices in US dollars.
+- **Offers:** discounts, flash sales with limits, coupon codes, and free delivery from an amount.
+- **AI chat:** customers ask about products, delivery and their own orders. Staff ask what is waiting for them. The chat looks up every price, stock number and order in the store, and an answer that does not match is not shown.
 - **Checkout:** the store checks the price again, and holds the stock for a short time while the customer pays. It never guesses the result of a payment that got no answer.
 - **Delivery:** staff pack the order and hand it to a shipper, and the customer follows each step.
 - **After the sale:** cancellations, returns, exchanges, replacements and delivery problems.
 - **Refunds:** one person prepares a refund and a different person approves it.
-- **For the team:** a dashboard, stock and warehouses, customers, alerts, and the choice of payment gateway and shipper.
+- **Records that only grow:** a money ledger with every payment, gateway fee, refund and lost dispute, and a history of every stock change. The database refuses to change or delete a line.
+- **For the team:** a dashboard, stock and warehouses, customers, and alerts. An administrator chooses the payment gateway and the email, text and AI service. The messages exchanged with these companies and the shippers can be read on the staff site.
 
 ## How it is built
 
-![Customers use the customer store; staff and couriers use the staff site. Both websites send requests to the gateway, which passes them to five services: Access, Ordering, Payments, Fulfillment and Notifications. Each service has its own database, and a message broker carries events between the services. Outside NexShop are a sign-in service, payment gateways, shippers, an email service and a text message service. All five services share a secret store, logs and a scheduler.](docs/06-architecture/images/parts.png)
+![Customers use the customer store; staff and couriers use the staff site. Both websites send requests to the gateway, which passes them to five services: Access, Ordering, Payments, Fulfillment and Notifications. Each service has its own database, and a message broker carries the events between them: order events, payment and refund events, and parcel events. Notifications turns events into emails. Outside NexShop are a sign-in service, payment gateways, shippers, an email service, a text message service and an AI service. All five services share a secret store, logs and a scheduler.](docs/06-architecture/images/parts.png)
 
 - **Each service owns its data.** Access, Ordering, Payments, Fulfillment and Notifications each have their own database.
 - **Messages are not lost and not handled twice.** A service saves its change and its message together, and the receiver remembers what it has already handled.
+- **An AI answer is checked before anyone sees it.** The AI can only look things up, with the rights of the person who asks. It cannot buy, cancel or refund.
 - **It is not tied to one cloud.** The same code can run on different clouds, or on a mix of them. The [cloud views](docs/06-architecture/cloud-views.md) show how, and where the store runs today at no cost.
+
+### One payment, many steps
+
+When a payment is confirmed, several things must happen, and one of them can fail. So Payments does not call the others one by one. It gives one event to the **message broker**, and each service does its own step when it is ready:
+
+| Step | Who does it | If it fails |
+| --- | --- | --- |
+| Write the payment in the money ledger | Payments, in the same save as the payment | Neither is saved, and the store asks the payment gateway again |
+| Mark the order as paid | Ordering, when the event arrives | The event comes again |
+| Email the customer | Notifications, when the event arrives | The email is saved first, and tried again for about a day |
+| Start the packing | Fulfillment, after Ordering says that the order is ready | The event comes again |
+
+A slow email never holds up the parcel, and an event that comes twice counts once.
 
 ## Read more
 
@@ -41,8 +58,8 @@ Start with the [architecture story](docs/06-architecture/README.md#read-it-as-a-
 
 | Also here | What it holds |
 | --- | --- |
-| [Business rules](docs/02-business/business-rules.md) | How the shop must work |
-| [Business requirements](docs/01-project/decisions-and-open-questions.md) | What the business asked for, and what became of each request |
+| [Business rules](docs/02-business/04-business-rules.md) | How the shop must work |
+| [Business requirements](docs/01-project/03-decisions-and-open-questions.md) | What the business needs from the shop |
 | [All documentation](docs/README.md) | Every section, in reading order |
 
 This repository holds the documentation. The source code is in a separate private repository.

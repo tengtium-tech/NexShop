@@ -1,17 +1,17 @@
 # Decision application plans
 
-Version 0.1 | October 2026 | Status: Applied; the owner chose the recommended option for every question and the changes listed for those options were made. The page stays as the method for later answers.
+Version 1.0 | December 2026 | Status: first version.
 
 When the owner answers a question in the [owner decision queue](owner-decisions-needed.md), the answer touches several documents that must change together. This page says, for each question and option, which records change, which files are edited and whether a contract changes. It exists so that an answer can be applied in one pass and checked by the [validator](validation-report.md). It is not a decision, a recommendation or an instruction to implement.
 
 ## Steps that follow every answer
 
-1. **Record the decision.** Add the next free DEC to the [decision register](../01-project/decisions-and-open-questions.md), the next PQA to the [questions and answers](../01-project/questions-and-answers.md), and narrow or close the OPEN record the question belongs to. Add a business rule (next free BR in the [rule register](../02-business/business-rules.md)) only when the answer is a rule. Take the next unused number in each register.
-2. **Put the canonical text in one place.** Use the policy document nearest the subject, or a new section of the [remaining business policies](../02-business/remaining-business-policy-decision-batch.md). Other documents link to it and do not copy it.
+1. **Record the decision.** Add the next free DEC to the [decision register](../01-project/03-decisions-and-open-questions.md), the next PQA to the [questions and answers](../01-project/02-questions-and-answers.md), and narrow or close the OPEN record the question belongs to. Add a business rule (next free BR in the [rule register](../02-business/04-business-rules.md)) only when the answer is a rule. Take the next unused number in each register.
+2. **Put the canonical text in one place.** Use the page nearest the subject, such as the [business rules](../02-business/04-business-rules.md). Other documents link to it and do not copy it.
 3. **Close the queue row.** In the owner decision queue change the recommendation to "Answered by DEC-nnn" and keep the row. In the [contract review findings](contract-review-findings.md) change the matching row's Fixed column to Yes only after the contract or document change is made.
 4. **Change the contracts together** when a contract changes. Edit the OpenAPI or schema JSON, the service specification table, the counts in the services index, and the generated catalogs including every "Counts:" line (API, permission, error, event, data dictionary). Add or change the coverage row in the [operation coverage matrix](../12-traceability/operation-coverage-matrix.md) when an operation is added or removed.
 5. **Add verification cases.** Use the next free TV number in the domain document (the families currently end at: ACC 53, CAN 10, CAT 5, CHK 38, EXC 19, INV 12, NTF 12, RET 24, RFD 10, SHP 25, SRC 26), then cite it in the matrix. A case stays Planned.
-6. **Update status pages.** Update the [readiness dashboard](readiness-dashboard.md), the [coding gate checklist](coding-gate-checklist.md) and the [changelog](../01-project/documentation-changelog.md). Run `python -I scripts/validate-docs.py --write-report` and fix every failure.
+6. **Update status pages.** Update the [readiness dashboard](readiness-dashboard.md), the [coding gate checklist](coding-gate-checklist.md) and the [changelog](../01-project/08-documentation-changelog.md). Run `python -I scripts/validate-docs.py --write-report` and fix every failure.
 
 A new error or operation takes the next unused number in its own service (the shared ERR-CMN series for a shared error). A new public operation raises the totals in the services index (161 operations today) and in the API and permission catalogs (153 public today).
 
@@ -47,10 +47,10 @@ A new error or operation takes the next unused number in its own service (the sh
 
 | ODN | Option | Records | Files edited, in order | Contract change | Cases affected |
 | --- | --- | --- | --- | --- | --- |
-| ODN-005 | A fifteen minutes | DEC; PQA; BR; OPEN-006 narrowed | [Returns and exchanges](../03-domains/returns-and-exchanges.md); [open-input proposals](../07-data-and-contracts/open-input-proposals.md); `ExchangeQuote.valid_until` in `after-sales.json` (make it required and non-null); an expiry error only if ERR-AFT-007 does not cover it | Yes: field shape and description; the data dictionary field count is unchanged unless a field is added | New TV in EXC for quote expiry; screen SCR-015 |
+| ODN-005 | A fifteen minutes | DEC; PQA; BR; OPEN-006 narrowed | [Returns and exchanges](../03-domains/08-returns-and-exchanges.md); [open-input proposals](../07-data-and-contracts/open-input-proposals.md); `ExchangeQuote.valid_until` in `after-sales.json` (make it required and non-null); an expiry error only if ERR-AFT-007 does not cover it | Yes: field shape and description; the data dictionary field count is unchanged unless a field is added | New TV in EXC for quote expiry; screen SCR-015 |
 | ODN-005 | B thirty minutes | As A with the value | As A | As A | As A |
 | ODN-005 | C reprice at every acceptance | DEC; PQA | Same documents; keep the field nullable and state that null means no promised lifetime | Description only | New TV in EXC |
-| ODN-006 | A ten minutes or source expiry | DEC; PQA; BR; OPEN-007 narrowed | [Shipping and fulfillment](../03-domains/shipping-and-fulfillment.md); add a validity timestamp to the delivery quote schema in `fulfillment.json` and the checkout terms in `ordering-and-promotions.json`; service tables | Yes: new field in two documents; field counts change in the data dictionary | New TV in SHP; SCR-008 |
+| ODN-006 | A ten minutes or source expiry | DEC; PQA; BR; OPEN-007 narrowed | [Shipping and fulfillment](../03-domains/06-shipping-and-fulfillment.md); add a validity timestamp to the delivery quote schema in `fulfillment.json` and the checkout terms in `ordering-and-promotions.json`; service tables | Yes: new field in two documents; field counts change in the data dictionary | New TV in SHP; SCR-008 |
 | ODN-006 | B fifteen minutes | As A with the value | As A | As A | As A |
 | ODN-006 | C fresh quote at confirmation | DEC; PQA | Same documents; OP-ORD-003 always revalidates; no new field | Description only | New TV in SHP and CHK |
 | ODN-007 | A clear at readiness, unchanged revision only | DEC; PQA; BR | Basket and checkout domain documents; add the basket revision to `BasketReleaseRequest` in `basket.json`; ordering specification | Yes: one request field; data dictionary count changes | New TV in ACC and CHK |
@@ -62,7 +62,7 @@ A new error or operation takes the next unused number in its own service (the sh
 | ODN-014 | A set the total | DEC; PQA | Basket specification and screen details; summaries in `basket.json` | Description only | New TV in ACC |
 | ODN-014 | B interpret as an increment | DEC; PQA | As A, and rename the request field to a delta | Yes: request field renamed | As A |
 | ODN-014 | C separate add and set commands | DEC; PQA | Add a new Basket operation; services index; catalogs; matrix | Yes: one public operation, so totals change | New TV; new matrix row |
-| ODN-016 | A move committed to shipped once | DEC; PQA; BR | [Inventory specification](../06-architecture/services/inventory.md) balance equation; `ProgressionRequest` and `StockView` in `inventory.json` | Yes: stock view fields | New TV in INV and SHP |
+| ODN-016 | A move committed to shipped once | DEC; PQA; BR | [Inventory specification](../06-architecture/services/ordering.md) balance equation; `ProgressionRequest` and `StockView` in `inventory.json` | Yes: stock view fields | New TV in INV and SHP |
 | ODN-016 | B separate physical balance | As A with a new balance | As A | Yes: new fields | As A |
 | ODN-016 | C defer | None | Keep the OPEN item; M6 cannot start | None | None |
 | ODN-017 | A add the service caller | DEC; PQA | Fulfillment specification caller column; add `serviceAuth` to OP-FUL-001 in `fulfillment.json`; permission metadata | Yes: security metadata | New TV in SHP |

@@ -1,8 +1,8 @@
 # Demonstration path screen details
 
-Version 0.1 | October 2026 | Status: Proposed
+Version 1.0 | December 2026 | Status: first version.
 
-Scope: the existing BW-001 through BW-013 paths exercised by the [sample pack](../02-business/demonstration-sample-data.md). This is a bounded task specification, not a replacement for all forty-five screen families. Existing [permissions](../09-security/role-permission-matrix.md), [screen catalog](screen-and-navigation-catalog.md) and written workflows remain authoritative. Unanswered behavior stays OPEN in the [owner-decision queue](../13-delivery/owner-decisions-needed.md).
+Scope: the existing BW-001 through BW-013 paths exercised by the [sample pack](../02-business/07-demonstration-sample-data.md). This is a bounded task specification, not a replacement for all forty-five screen families. Existing [permissions](../09-security/role-permission-matrix.md), [screen catalog](screen-and-navigation-catalog.md) and written workflows remain authoritative. Unanswered behavior stays OPEN in the [owner-decision queue](../13-delivery/owner-decisions-needed.md).
 
 The [wireframes](demo-path-wireframes.md) illustrate these details and add no rule. No application UI or complete prototype is built here. Full staff-management/catalog forms, all recovery variants and unrelated screens remain outside this batch.
 

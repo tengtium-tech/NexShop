@@ -1,6 +1,6 @@
 # Architecture coverage and completion review
 
-Version 0.1 | October 2026 | Status: shared architecture package drafted across all scoped views and thirteen journeys; design review, downstream specifications and execution evidence remain separate gates.
+Version 1.0 | December 2026 | Status: first version.
 
 This review covers the architecture package only. For overall readiness by area and layer, use the [readiness dashboard](../13-delivery/readiness-dashboard.md).
 
@@ -18,7 +18,7 @@ DEC-153 through DEC-155 adopt the context/service and ownership baseline. Other 
 | Principles and implementation flexibility | [Architecture principles](architecture-principles-and-design-approach.md) | Shared DDD/microservices and branch-owned internal choices accepted. |
 | Contexts, services and authoritative owners | [Boundary baseline](bounded-contexts-and-service-boundaries.md) | Twelve contexts / ten service responsibilities and coordinator map adopted. |
 | Logical components, data/process and deployment boundaries | [Component/deployment view](system-components-and-deployment-view.md) | Draft complete; actual provider/resource mapping belongs to branches/proof. |
-| Conceptual records, claims and consistency guards | [Model/consistency view](domain-model-and-consistency-boundaries.md) | Draft complete; concrete dictionary, allocations, schema and concurrency tests remain separate. |
+| Conceptual records, claims and consistency guards | [Model/consistency view](../03-domains/01-domain-model.md) | Draft complete; concrete dictionary, allocations, schema and concurrency tests remain separate. |
 | Identity, linking, staff and isolated visit lifecycle | [Access/demo collaboration](access-and-demonstration-collaboration.md) | Draft complete; security limits, bootstrap/recovery and cleanup policy inputs remain. |
 | Discovery, basket continuity and owner-scoped management | [Shopping/management collaboration](catalog-basket-and-management-collaboration.md) | Draft complete; missing management task policies and search evaluation still apply. |
 | Checkout, payment uncertainty and late recovery | [Checkout/payment collaboration](checkout-and-payment-collaboration.md) | Three sequence views and checkpoints; contracts/monetary detail and executable evidence pending. |
@@ -64,7 +64,7 @@ All ten SVC owners and twelve BC contexts retain the adopted responsibilities. T
 
 These are explicit external policy/contract/evidence dependencies, not blank architecture sections. An architecture diagram cannot decide missing business policy. If a later specification changes scope, authority, valuation or service grouping, update its decision and affected architecture rather than treating this package as an override.
 
-Business decisions DEC-156 through DEC-161 now define catalog lifecycle/no deletion, administrator ordinary stock actions, controlled other-staff management, proportional discount distribution, line/delivery tax rounding and protected unresolved-payment cancellation. Canonical [administration](../02-business/administration-and-stock-policies.md) and [money/cancellation](../02-business/money-allocation-and-cancellation-policies.md) policies supersede the corresponding unresolved-input wording in the earlier architecture draft; DEC-162 through DEC-164 additionally close percentage rounding, first-exchange credit/tax/no-new-promotion and admitted promotion eligibility within current capacity. DEC-165/166 select structured return/fault evidence without file uploads and no discretionary deadline/condition exceptions. Remaining factual-correction/disposition/security/data/contracts still apply. DEC-171 through DEC-176 add the correction procedure, access limits, recipient and retention, demonstration policy, staff exceptions and build order.
+Business decisions DEC-156 through DEC-161 now define catalog lifecycle/no deletion, administrator ordinary stock actions, controlled other-staff management, proportional discount distribution, line/delivery tax rounding and protected unresolved-payment cancellation. The [business rules](../02-business/04-business-rules.md#products-and-stock) and [money/cancellation](../02-business/05-money-allocation-and-cancellation-policies.md) policies supersede the corresponding unresolved-input wording in the earlier architecture draft; DEC-162 through DEC-164 additionally close percentage rounding, first-exchange credit/tax/no-new-promotion and admitted promotion eligibility within current capacity. DEC-165/166 select structured return/fault evidence without file uploads and no discretionary deadline/condition exceptions. Remaining factual-correction/disposition/security/data/contracts still apply. DEC-171 through DEC-176 add the correction procedure, access limits, recipient and retention, demonstration policy, staff exceptions and build order.
 
 ## Review and verification checklist
 

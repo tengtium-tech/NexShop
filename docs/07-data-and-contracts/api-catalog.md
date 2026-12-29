@@ -1,6 +1,6 @@
 # API catalog
 
-Version 0.1 | October 2026 | Status: Proposed; generated from the OpenAPI files of all ten services.
+Version 1.0 | December 2026 | Status: first version.
 
 Counts: 191 operations in OpenAPI, 8 internal operations without a public contract
 
@@ -55,7 +55,11 @@ Document: [demonstration.json](openapi/demonstration.json). Path prefix `/demons
 | OP-DEM-008 | GetGuide | `GET /visits/{visit_id}/guide` | query | Visitor | `demonstration.get_guide` | none |
 | OP-DEM-010 | ListVisitPersonas | `GET /visits/{visit_id}/personas` | query | Visitor | `demonstration.list_visit_personas` | none |
 
-Internal operations, not exposed: OP-DEM-009 RecordVisitActivity.
+Internal operations, not exposed:
+
+| ID | Operation | Kind |
+| --- | --- | --- |
+| OP-DEM-009 | RecordVisitActivity | internal |
 
 ## SVC-003 Catalog and discovery
 
@@ -101,7 +105,11 @@ Document: [inventory.json](openapi/inventory.json). Path prefix `/inventory/v1`.
 | OP-INV-016 | ListLowStock | `GET /management/low-stock` | query | Administrator | `inventory.list_low_stock` | none |
 | OP-INV-017 | ListStockAdjustments | `GET /management/stock-adjustments` | query | Administrator | `inventory.list_stock_adjustments` | none |
 
-Internal operations, not exposed: OP-INV-013 ExpireHolds.
+Internal operations, not exposed:
+
+| ID | Operation | Kind |
+| --- | --- | --- |
+| OP-INV-013 | ExpireHolds | internal |
 
 ## SVC-005 Basket
 
@@ -156,7 +164,11 @@ Document: [ordering-and-promotions.json](openapi/ordering-and-promotions.json). 
 | OP-ORD-029 | ListCustomers | `GET /management/customers` | query | Operations, administrator | `ordering.list_customers` | none |
 | OP-ORD-030 | GetCustomer | `GET /management/customers/{customer_id}` | query | Operations, administrator | `ordering.get_customer` | none |
 
-Internal operations, not exposed: OP-ORD-006 ReconcilePurchase.
+Internal operations, not exposed:
+
+| ID | Operation | Kind |
+| --- | --- | --- |
+| OP-ORD-006 | ReconcilePurchase | internal |
 
 ## SVC-007 Payments
 
@@ -186,7 +198,13 @@ Document: [payments.json](openapi/payments.json). Path prefix `/payments/v1`.
 | OP-PAY-023 | ListOrderPaymentMessages | `GET /orders/{order_id}/provider-messages` | query | Order owner | `payments.list_order_payment_messages` | none |
 | OP-PAY-024 | GetOrderPaymentProviders | `POST /order-payment-providers` | query | Operations, administrator | `payments.get_order_payment_providers` | none |
 
-Internal operations, not exposed: OP-PAY-003 ReconcilePayment, OP-PAY-010 SubmitRefundExecution, OP-PAY-011 ReconcileRefund.
+Internal operations, not exposed:
+
+| ID | Operation | Kind |
+| --- | --- | --- |
+| OP-PAY-003 | ReconcilePayment | internal |
+| OP-PAY-010 | SubmitRefundExecution | internal |
+| OP-PAY-011 | ReconcileRefund | internal |
 
 ## SVC-008 Shipping and fulfillment
 
@@ -259,7 +277,11 @@ Document: [after-sales.json](openapi/after-sales.json). Path prefix `/after-sale
 | OP-AFT-029 | RemoveReturnWarehouse | `DELETE /warehouses/{warehouse_id}` | command | Administrator | `after_sales.remove_return_warehouse` | Operation-Id, If-Match |
 | OP-AFT-030 | SendFaultReplacement | `POST /cases/{case_id}/replacement` | command | Operations, administrator | `after_sales.send_fault_replacement` | Operation-Id, If-Match |
 
-Internal operations, not exposed: OP-AFT-017 ReconcileCase.
+Internal operations, not exposed:
+
+| ID | Operation | Kind |
+| --- | --- | --- |
+| OP-AFT-017 | ReconcileCase | internal |
 
 ## SVC-010 Notifications
 
@@ -277,8 +299,12 @@ Document: [notifications.json](openapi/notifications.json). Path prefix `/notifi
 | OP-NTF-009 | InitializeVisitInbox | `POST /visits/{visit_id}/initialization` | command | Service (Demonstration) | `notifications.initialize_visit_inbox` | Operation-Id |
 | OP-NTF-010 | RetireVisitInbox | `POST /visits/{visit_id}/retirement` | command | Service (Demonstration) | `notifications.retire_visit_inbox` | Operation-Id |
 
-Internal operations, not exposed: OP-NTF-007 ReconcileDelivery.
+Internal operations, not exposed:
+
+| ID | Operation | Kind |
+| --- | --- | --- |
+| OP-NTF-007 | ReconcileDelivery | internal |
 
 ## Static review disposition
 
-The [contract findings](../13-delivery/contract-review-findings.md) cover all ten documents. The owner's answers to the open questions (DEC-179 to DEC-195) changed some fields, error references, security entries and one operation (OP-PAY-019); see the [changelog](../01-project/documentation-changelog.md). Counts are 191 contract operations and 8 internal operations.
+The [contract findings](../13-delivery/contract-review-findings.md) cover all ten documents. The owner's answers to the open questions (DEC-179 to DEC-195) changed some fields, error references, security entries and one operation (OP-PAY-019); see the [changelog](../01-project/08-documentation-changelog.md). Counts are 191 contract operations and 8 internal operations.

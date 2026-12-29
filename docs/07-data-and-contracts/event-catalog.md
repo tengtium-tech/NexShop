@@ -1,6 +1,6 @@
 # Event catalog
 
-Version 0.1 | October 2026 | Status: Proposed; generated from the event schemas of the eight services that publish events. Basket and Notifications publish none.
+Version 1.0 | December 2026 | Status: first version.
 
 Counts: 35 events
 

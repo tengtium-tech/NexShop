@@ -1,6 +1,6 @@
 # Business workflows
 
-Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
+Version 1.0 | December 2026 | Status: first version.
 
 Connect customer, operations and administrator activity to observable business outcomes and shared rules.
 
@@ -45,4 +45,4 @@ The [BW-006 specification](journeys/bw-006.md) defines the written policy behind
 
 The journey package is drafted for review. Full per-area and cross-service orchestration coverage remains incomplete; technical sequence and recovery contracts are later work.
 
-Use the [documentation structure](../01-project/documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
+Use the [documentation structure](../01-project/06-documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.

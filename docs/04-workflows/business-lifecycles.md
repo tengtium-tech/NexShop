@@ -1,6 +1,6 @@
 # Business lifecycles
 
-Version 0.1 | October 2026 | Status: shared business-state model for review; not a database or API state schema.
+Version 1.0 | December 2026 | Status: first version.
 
 ## Meaning and authority
 

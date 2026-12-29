@@ -1,6 +1,6 @@
 # Error catalog
 
-Version 0.1 | October 2026 | Status: Proposed; the shared error codes and those of all ten services.
+Version 1.0 | December 2026 | Status: first version.
 
 Counts: 102 errors
 

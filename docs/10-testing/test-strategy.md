@@ -1,6 +1,6 @@
 # Demonstration test strategy
 
-Version 0.1 | October 2026 | Status: Drafted
+Version 1.0 | December 2026 | Status: first version.
 
 This strategy defines Planned verification for the existing portfolio demonstration. It does not create application tests, approve Proposed contracts or report execution. The existing documentation validator checks documents and fixtures; that result is separate from an implementation test result.
 
@@ -8,7 +8,7 @@ DEC-150 still requires completion and review of required specifications before a
 
 ## Sources and authority
 
-Use [AS acceptance scenarios](acceptance-scenarios.md), [BW specifications](../04-workflows/journeys/README.md), [workflow traceability](../12-traceability/workflow-verification-matrix.md), the domain TV catalogs and [ten service specifications](../06-architecture/services/README.md). Written rules remain authoritative. A diagram or generated example cannot add a business policy.
+Use [AS acceptance scenarios](acceptance-scenarios.md), [BW specifications](../04-workflows/journeys/README.md), [workflow traceability](../12-traceability/workflow-verification-matrix.md), the domain TV catalogs and [five service specifications](../06-architecture/services/README.md). Written rules remain authoritative. A diagram or generated example cannot add a business policy.
 
 The [API catalog](../07-data-and-contracts/api-catalog.md), [OpenAPI documents](../07-data-and-contracts/openapi/access.json), [event catalog](../07-data-and-contracts/event-catalog.md), [event envelope](../07-data-and-contracts/schemas/event-envelope.json), [common definitions](../07-data-and-contracts/schemas/common.json), [error catalog](../07-data-and-contracts/error-catalog.md) and [permission catalog](../07-data-and-contracts/permission-catalog.md) are the Proposed contract inputs. Implementation branches choose tools; the shared strategy chooses no framework or provider.
 
@@ -53,7 +53,7 @@ Maintain one execution manifest per run. List every applicable source case and i
 
 ## Data, clocks and isolation
 
-Use the canonical [demonstration pack](../02-business/demonstration-sample-data.md) and its linked JSON seed files. Keep generated test copies outside the canonical files. Label all financial/shipping facts as seeded, simulated or provider test evidence, as applicable. Never use normal credentials, live payment data or another project's data.
+Use the canonical [demonstration pack](../02-business/07-demonstration-sample-data.md) and its linked JSON seed files. Keep generated test copies outside the canonical files. Label all financial/shipping facts as seeded, simulated or provider test evidence, as applicable. Never use normal credentials, live payment data or another project's data.
 
 Create three independent visits for concurrency, with distinct session contexts and copies of owner data. Also use the two customer personas within one visit to test customer ownership. A role switch in one visit is not another independent visitor. Switching administrators does not erase the refund preparer identity or create independent real people.
 

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "NexShop Catalog and discovery",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "description": "Products, variants and current prices with their lifecycle, and natural-language search with hard filters and a labeled keyword fallback. Operations and fields are Proposed contracts for review. They select no implementation technology. See the contract conventions.",
     "x-status": "Proposed",
     "x-service": "SVC-003"

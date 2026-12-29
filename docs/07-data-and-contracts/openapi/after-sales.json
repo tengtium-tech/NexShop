@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "NexShop After-sales",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "description": "Return, exchange and delivery-remedy cases: authorization, handover, receipt, inspection, resale decision, quotes and corrections. Operations and fields are Proposed contracts for review. They select no implementation technology. See the contract conventions.",
     "x-status": "Proposed",
     "x-service": "SVC-009"

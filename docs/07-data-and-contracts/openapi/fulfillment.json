@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "NexShop Fulfillment",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "description": "Test delivery quotes, packing, parcels and handover, tracking, the cancellation guard, delivery investigations and evidence corrections. Operations and fields are Proposed contracts for review. They select no implementation technology. See the contract conventions.",
     "x-status": "Proposed",
     "x-service": "SVC-008"

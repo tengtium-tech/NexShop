@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "NexShop Payments",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "description": "Verified test-payment evidence, refund proposals and approval, per-payment refund splits, compensation and reconciliation. Operations and fields are Proposed contracts for review. They select no implementation technology. See the contract conventions.",
     "x-status": "Proposed",
     "x-service": "SVC-007"

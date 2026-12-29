@@ -1,6 +1,6 @@
 # Demonstration path wireframe notes
 
-Version 0.1 | October 2026 | Status: Proposed
+Version 1.0 | December 2026 | Status: first version.
 
 These low-fidelity arrangements illustrate the [demo-path screen details](demo-path-screen-details.md). They are documentation sketches, not application code or an adopted visual design. The linked task detail and existing permission matrix are authoritative. A bracketed control appears only when its existing actor/state permits it.
 

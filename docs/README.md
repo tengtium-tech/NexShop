@@ -28,10 +28,13 @@ If you have only a few minutes, read these in order:
 | --- | --- |
 | Signing in, staff roles and sample accounts | [Signing in and sample accounts](06-architecture/access-and-demonstration-collaboration.md) |
 | Products, search, stock and the basket | [Products, stock and the basket](06-architecture/catalog-basket-and-management-collaboration.md) |
+| Sales, flash sales, coupon codes and free delivery | [Offers](03-domains/05-checkout-and-payments.md#sales-and-flash-sales) |
 | Orders and test payments | [Checkout and payment](06-architecture/checkout-and-payment-collaboration.md) |
 | Packing, couriers, tracking and cancelling | [Packing, delivery and cancellation](06-architecture/fulfillment-and-cancellation-collaboration.md) |
 | Returns, exchanges, faults and lost parcels | [Returns, exchanges and delivery problems](06-architecture/returns-exchanges-and-delivery-collaboration.md) |
 | Refund approval, emails and alerts | [Refunds and notifications](06-architecture/refund-and-notification-collaboration.md) |
+| Every movement of money, and every change of the stock | [Money ledger](03-domains/05-checkout-and-payments.md#the-money-ledger) and [stock history](03-domains/03-catalog-and-inventory.md#what-administrators-do) |
+| Questions to the AI chat | [AI chat](03-domains/09-customer-notifications.md#the-ai-chat) |
 
 ## All sections
 
@@ -40,7 +43,7 @@ The folders are numbered in reading order: the idea first, then how the shop wor
 | No. | Section | Contents |
 | --- | --- | --- |
 | 01 | [Project](01-project/README.md) | Purpose, scope and how the documents are written |
-| 02 | [Business](02-business/README.md) | Business rules, words used in the store, policies and customer messages |
+| 02 | [Business](02-business/README.md) | Business rules, words used in the store, how money is calculated and customer messages |
 | 03 | [Domains](03-domains/README.md) | Detailed rules for each business area |
 | 04 | [Workflows](04-workflows/README.md) | Step-by-step journeys with diagrams |
 | 05 | [Experience](05-experience/README.md) | Screens and navigation for customers and staff |
@@ -54,6 +57,6 @@ The folders are numbered in reading order: the idea first, then how the shop wor
 | 13 | [Delivery](13-delivery/README.md) | Planning and review records |
 | 14 | [Reference](14-reference/README.md) | Standards the project looked at |
 
-Most sections were written before the store was built, and they are being updated one by one. Where a page differs from the architecture pages listed above, the architecture pages are right.
+Where two pages differ, the [business rules](02-business/04-business-rules.md) and the [domain pages](03-domains/README.md) are right.
 
 Return to the [project overview](../README.md).

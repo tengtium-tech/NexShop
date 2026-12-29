@@ -1,6 +1,6 @@
 # Data dictionary
 
-Version 0.1 | October 2026 | Status: Proposed; generated from the OpenAPI component schemas. The UBL column is a provisional semantic reference to UBL 2.4 (DEC-144) and claims no document conformance.
+Version 1.0 | December 2026 | Status: first version.
 
 Counts: 258 schemas, 989 fields
 

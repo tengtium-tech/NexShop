@@ -1,12 +1,12 @@
 # Local UBL mapping review
 
-Version 0.1 | October 2026 | Status: Partial
+Version 1.0 | December 2026 | Status: first version.
 
 This is a review of the current local field annotations and dictionary against NexShop's own business meanings. It is not an independent validation against the full UBL specification, an adopted profile or evidence of conformance. DEC-144 selects the reference; OPEN-016 and DEC-186 keep the field-level mapping Proposed until this review is done.
 
 ## Sources and observed scope
 
-The [data dictionary](data-dictionary.md) is derived from the ten OpenAPI component sets. [Common definitions](schemas/common.json) define shared exchange values. The [contract conventions](contract-conventions.md) state JSON format, whole cents, USD and whole units. [Product data scope](../02-business/product-specification.md#edi-conformance-requirement) does not require UBL document serialization or trading-partner messages.
+The [data dictionary](data-dictionary.md) is derived from the ten OpenAPI component sets. [Common definitions](schemas/common.json) define shared exchange values. The [contract conventions](contract-conventions.md) state JSON format, whole cents, USD and whole units. [Product data scope](../02-business/01-product-specification.md#the-words-the-store-uses) does not require UBL document serialization or trading-partner messages.
 
 A local inspection found sixty-one x-ubl annotations on top-level component/common-definition properties. That is an annotation inventory, not a count of correct mappings or an exhaustive nested-field coverage result. The machine-readable annotations remain authoritative for the current provisional notes; this document does not copy or edit them.
 

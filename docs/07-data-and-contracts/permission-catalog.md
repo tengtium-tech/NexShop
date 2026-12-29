@@ -1,6 +1,6 @@
 # Permission catalog
 
-Version 0.1 | October 2026 | Status: Proposed; generated from the OpenAPI files. It restates the [role-permission matrix](../09-security/role-permission-matrix.md) at operation level and adds no authority.
+Version 1.0 | December 2026 | Status: first version.
 
 Counts: 191 permissions
 

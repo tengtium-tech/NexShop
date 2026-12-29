@@ -1,23 +1,40 @@
-# Project baseline
+# Project
 
-Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
+Version 1.0 | December 2026 | Status: first version.
 
-Purpose, scope, actors, budget, decisions and delivery constraints establish the baseline before module or service design.
+NexShop answers a simple question: can one person build a complete online store, from the business idea to a working website, and run it for free? This folder is the starting point. It says what the store is, who it is for, and what belongs in the first version.
 
-## Current NexShop records
+## The idea
 
-| Record | Shared coverage |
+- **The shop:** one store that sells tech accessories, such as keyboards, headsets and webcams, to customers in the United States.
+- **The people it is for:** recruiters and engineers. They open one link, use the store like a customer or a member of staff, and then read how it works.
+- **The whole journey:** not only browsing and paying, but also packing, delivery, cancellations, returns, exchanges and refunds, because those are the hard parts of a real shop.
+- **The limits:** it must cost nothing to run. Payments and parcels are tests, and the products are fictional.
+
+## The first version
+
+- **Ordering:** customers sign in before they order. There is no guest checkout.
+- **One shared store:** visitors use the same store, and an administrator can put the sample data back to its starting point.
+- **Prices:** administrators can start discounts and flash sales, make coupon codes, and set the amount from which delivery is free.
+- **AI chat:** customers and staff can ask questions. The chat answers from the store's own data and cannot change anything.
+- **Records:** a money ledger and a stock history keep every change, and the database refuses to edit them.
+- **Services:** five services cover all the business areas.
+
+The [business requirements](03-decisions-and-open-questions.md) list everything the store needs.
+
+## Read this folder
+
+| Page | What it tells you |
 | --- | --- |
-| [Portfolio overview](portfolio-overview.md) | One-page summary of what exists, what is Proposed or open and what is not built |
-| [Discovery brief](concept-and-project-discovery.md) | Retailer scope, audience, complete recruiter demonstration and $0 constraint |
-| [Questions and answers](questions-and-answers.md) | Recorded decisions and their context |
-| [Business requirements](decisions-and-open-questions.md) | What the business asked for, and what became of each request |
-| [Documentation standard](documentation-standard.md) | Writing principles, status vocabulary, identifier register, workflow template and validation |
-| [Assumptions and risks](assumptions-and-risks.md) | Constraints, assumptions (ASM) and proposed risks (RSK) with mitigations |
-| [Documentation changelog](documentation-changelog.md) | Documentation baselines and unreleased changes |
+| **What the shop is** | |
+| [Project discovery](01-concept-and-project-discovery.md) | The purpose, the audience, the scope and the limits |
+| [Questions and answers](02-questions-and-answers.md) | The 266 questions asked about the shop, with the answer to each one |
+| [Business requirements](03-decisions-and-open-questions.md) | What the business needs from the shop |
+| [Assumptions and risks](04-assumptions-and-risks.md) | What NexShop relies on, what can go wrong, and how the store handles it |
+| [Portfolio overview](05-portfolio-overview.md) | The project on one page |
+| **How the documents are kept** | |
+| [Documentation structure](06-documentation-structure.md) | What each folder holds |
+| [Documentation standard](07-documentation-standard.md) | How the pages are written, numbered and checked |
+| [Documentation changelog](08-documentation-changelog.md) | What each version of the documents holds |
 
-## Work still needed
-
-Keep scope, phased milestones and confirmed decisions distinct. Whole-system readiness cannot be inferred from a completed writing task.
-
-Use the [documentation structure](documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
+**Next folder:** [Business](../02-business/README.md), the rules the shop runs on.

@@ -1,8 +1,8 @@
 # Contract input resolutions
 
-Version 0.1 | October 2026 | Status: Confirmed under DEC-183, DEC-184, DEC-185 and DEC-186; the owner narrowed the UBL scope in DEC-219, so no field-level review is required before coding.
+Version 1.0 | December 2026 | Status: first version.
 
-This page records how four contract inputs that were open were settled by the owner, and what each answer means for the contracts and the Planned cases. The canonical wording of each decision is in the [contract and lifecycle decisions](../02-business/contract-and-lifecycle-decisions.md). The [owner decision queue](../13-delivery/owner-decisions-needed.md) keeps the questions with their options.
+This page records how four contract inputs that were open were settled by the owner, and what each answer means for the contracts and the Planned cases. The canonical wording of each decision is in the [business requirements](../01-project/03-decisions-and-open-questions.md). The [owner decision queue](../13-delivery/owner-decisions-needed.md) keeps the questions with their options.
 
 ## Exchange quote validity
 

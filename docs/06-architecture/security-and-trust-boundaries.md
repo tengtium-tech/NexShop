@@ -27,6 +27,8 @@ Getting in is not enough. For every request that needs a sign-in, the service as
 | See another shipper's parcels as a courier | Refused. A courier sees one shipper only |
 | Approve a refund they prepared | Refused. A different administrator must do it |
 | Send their own price or refund amount | It is not used. The services work out the amount |
+| Ask the AI chat about another customer's order | The chat reads orders with the customer's own sign-in, so it never receives that order |
+| Edit the money ledger or the stock history | No page can do it, and the database refuses to change or delete a line |
 | Guess a password | After five failures, each further try has to wait longer |
 
 The sample staff accounts are public on purpose, so the last rule does not lock them. [Signing in and sample accounts](access-and-demonstration-collaboration.md) explains how other people stay protected there.
@@ -37,6 +39,18 @@ A payment gateway or a shipper sends NexShop a message when something changes. A
 
 Where the message broker calls the services itself, they check that the call really comes from the broker.
 
+## The AI service
+
+The AI service is an outside company too, and its answers are only text. A visitor can also try to trick it with words such as "ignore your rules". So the protection does not depend on the AI:
+
+- **It has no key to anything.** It can only name a fact that it needs. Notifications decides whether to get it.
+- **It can only read.** There is no way to change an order, a price or a refund through the chat.
+- **Private coupon codes never reach it.** It cannot tell a secret that it does not know.
+- **Its answer is checked** before it is shown. Prices, stock numbers, order numbers and codes must be in the facts.
+- **Questions are limited** for each visitor, so nobody can use up the free plan alone. For this count, the store keeps only a fingerprint of the internet address.
+
+The question and the facts for the answer go to the AI service. The chat tells customers not to write private details.
+
 ## Card details never reach NexShop
 
 The customer types the card number into a field or page of the payment gateway. NexShop only gets a payment number and a result. All payments use test money: NexShop has no live payment keys and refuses to start with one where the key shows it.
@@ -45,7 +59,7 @@ The customer types the card number into a field or page of the payment gateway. 
 
 | Secret | Where it is kept |
 | --- | --- |
-| Keys of payment gateways, shippers, email and text services | In the secret store of the hosting. A service reads them when it starts |
+| Keys of payment gateways, shippers, email, text and AI services | In the secret store of the hosting. A service reads them when it starts |
 | Database logins | In the secret store. Each service has its own database and its own login |
 | Customer passwords | Not in NexShop. The outside sign-in service keeps them |
 | Sign-in sessions | Access keeps only a one-way fingerprint |
@@ -58,6 +72,7 @@ No secret is written in the code or in these pages.
 - When NexShop records its messages with outside companies, it saves only a fixed list of harmless fields. Everything else is left out, so a key or an address cannot slip in.
 - Operations staff and all sample accounts see customer email addresses partly hidden.
 - The text of an email is deleted after it is sent.
+- The record of a call to the AI service has no words from the chat. The chat itself is saved for staff.
 
 ## In the browser
 

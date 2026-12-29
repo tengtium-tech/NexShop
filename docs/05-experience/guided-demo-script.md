@@ -1,8 +1,8 @@
 # Guided demo script
 
-Version 0.1 | October 2026 | Status: Proposed; a step-by-step walkthrough of the demonstration, not yet reviewed. Nothing here has been run.
+Version 1.0 | December 2026 | Status: first version.
 
-This script turns the guide outline in the [demonstration sample data](../02-business/demonstration-sample-data.md) into a walkthrough that a recruiter or reviewer can follow. It connects the sample personas, orders and cases to the screens, operations and rules they show, including the order timeline, the receipt, saved addresses and the staff tools. It adds no policy. Step order, wording and length are Proposed and can change without a new decision.
+This script turns the guide outline in the [demonstration sample data](../02-business/07-demonstration-sample-data.md) into a walkthrough that a recruiter or reviewer can follow. It connects the sample personas, orders and cases to the screens, operations and rules they show, including the order timeline, the receipt, saved addresses and the staff tools. It adds no policy. Step order, wording and length are Proposed and can change without a new decision.
 
 ## Ground rules for the guide
 

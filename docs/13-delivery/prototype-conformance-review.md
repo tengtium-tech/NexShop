@@ -1,6 +1,6 @@
 # Prototype conformance review
 
-Version 0.1 | October 2026 | Status: Drafted; a partial walkthrough of a local prototype against the shared documents, not an approval of the prototype and not implementation evidence.
+Version 1.0 | December 2026 | Status: first version.
 
 This page records what was seen when the local UI/UX prototype was walked in a browser and compared with the [guided demo script](../05-experience/guided-demo-script.md), the [business workflows](../04-workflows/journeys/README.md) and the decisions they cite. It adds no policy. The prototype is plain web pages with a simulated in-memory model. It is not the planned frontend framework, has no backend, and keeps nothing between page loads. It lives in the implementation branch's untracked `work/ui-ux-prototype` folder, so it is not part of this repository's history.
 

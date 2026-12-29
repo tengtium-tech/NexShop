@@ -22,13 +22,26 @@ The keyboard is in the basket and the customer presses the order button. In the 
 
 Solid lines are direct requests. Dashed lines are events, and nobody waits for them.
 
-The browser sends only product codes, quantities, the address, and the delivery service. Ordering takes the prices from its own product list, asks Fulfillment for the delivery price, and adds the tax.
+The browser sends product codes, quantities, the address, the delivery service and a coupon code. Ordering works out the prices itself, asks Fulfillment for the delivery price, and adds the tax.
+
+The browser also sends the price of the items and of the delivery that the customer saw. Ordering only compares them with its own. If a sale ended a minute ago, the order is refused, and the page shows the new total.
 
 | Part of the total | In this version |
 | --- | --- |
-| Items | Up to 20 different products, 1 to 10 units of each |
-| Delivery | Fixed sample prices: standard $5.00, express $14.00 |
-| Tax | A flat 8% as an example, not a real tax calculation |
+| Items | Up to 20 different product options, 1 to 10 units of each, at today's price with a sale |
+| Coupon | One for each order. It takes a percentage or an amount off, after the sale |
+| Delivery | Fixed sample prices: standard $5.00, express $14.00. Standard is free from an amount that an administrator sets, or with a free delivery coupon |
+| Tax | A flat 8% as an example, on what is left after the discount. It is not a real tax calculation |
+
+### The last unit, and the last use
+
+Two customers can want the last keyboard at the same moment. A flash sale and a coupon have the same problem: only so many units, only so many uses. So Ordering checks all three together and saves the order in the same step, one checkout at a time:
+
+1. Is there enough stock?
+2. Are there units left at the flash sale price, for everybody and for this customer?
+3. Does the coupon still have a use, for everybody and for this customer?
+
+If one answer is no, nothing is saved, and the page says why. If the order is not paid, the units and the use are free again. The [domain page](../03-domains/05-checkout-and-payments.md#coupons) has the rules for coupons and free delivery.
 
 ## One order, one payment
 
@@ -57,14 +70,26 @@ The browser never decides that an order is paid.
 | Situation | What happens |
 | --- | --- |
 | Not enough stock | No order is made. The customer sees how many are left |
+| A price changed, or the coupon has no uses left | No order is made. The page says why, and the customer can order with the new total |
 | Payment service does not answer | The order is saved. The customer can try to pay again and is not charged twice |
 | Payment declined | The order closes and the units are free again |
-| Not paid within 15 minutes | At its next check, Payments cancels the payment and the order closes. The units are free again then, and after 20 minutes at the latest |
+| Not paid within 15 minutes | At its next check, Payments cancels the payment and the order closes. The units and the coupon use are free again then, and after 20 minutes at the latest |
 | Paid at the last moment | The payment gateway decides. If it was paid, the order is paid |
 | Declined first, but the payment gateway later says paid | The payment is recorded as paid. The order is already closed, so a person must check it |
 | The same result arrives twice | The second one changes nothing |
 
 A closed order is not opened again. The customer starts a new checkout.
+
+## The money ledger
+
+When a payment is confirmed, Payments writes one more line, in the money ledger. Each movement of money has its own line: the payment, the fee that the gateway kept, a completed refund, and a lost dispute.
+
+- **The line and its cause are saved together.** There is no confirmed payment without its line.
+- **A repeated message writes nothing.** Each movement has a unique name, and the database accepts it once.
+- **A line can never be edited.** The database refuses it. A mistake is corrected with a new line.
+- **The fee is asked for.** The gateway knows it a moment after the payment, so Payments asks again until it has the number, up to 12 times.
+
+Administrators see the ledger with the balance after each line. For each gateway, the page compares the sum of the lines with the payments, fees, refunds and disputes that Payments has, and says if they match. The [domain page](../03-domains/05-checkout-and-payments.md#the-money-ledger) says what the ledger does not hold.
 
 ## Choosing the payment gateway
 

@@ -10,6 +10,7 @@ In [chapter 2](system-components-and-deployment-view.md), five services worked o
 | --- | --- |
 | "Is this really my order?" | **Access** knows who is asking. **Ordering** knows whose order it is |
 | "How many of these keyboards are left?" | **Ordering** |
+| "Why is this keyboard cheaper today?" | **Ordering**, which owns prices and offers |
 | "Did my payment arrive?" | **Payments** |
 | "Has my parcel left the warehouse?" | **Fulfillment** |
 | "Did you send me an email about it?" | **Notifications** |
@@ -18,7 +19,7 @@ In [chapter 2](system-components-and-deployment-view.md), five services worked o
 
 Every fact has one owner. Only the owner can change it. Other services ask the owner, or keep a copy that they never treat as the truth.
 
-![What each service owns. Access: accounts, sessions, saved addresses, and which shipper a courier works for. Ordering: products, stock, orders, cancellations, returns and exchanges, and what is owed. Payments: payments, refunds, refund approval, disputes and the gateway choice. Fulfillment: delivery prices, parcels, courier steps, tracking, investigations and the usual shipper. Notifications: emails, alerts and each customer's email choice.](images/owners.png)
+![What each service owns. Access: accounts, sessions, saved addresses, and which shipper a courier works for. Ordering: products, offers, stock, orders, cancellations, returns and exchanges, and what is owed. Payments: payments, refunds, refund approval, disputes, the money ledger and the gateway choice. Fulfillment: delivery prices, parcels, courier steps, tracking, investigations and the usual shipper. Notifications: emails, alerts, each customer's email choice, chats, and the choice of email, text and AI service.](images/owners.png)
 
 There are no lines in the picture because nothing is shared. Each service has its own database, and no service opens the database of another.
 
@@ -28,21 +29,24 @@ There are no lines in the picture because nothing is shared. Each service has it
 | --- | --- | --- |
 | Who a person is, their role, and whether they are signed in | Access | Ask on every request that needs a sign-in, then decide themselves what that person may do |
 | Products, options and today's prices | Ordering | The websites show them. An order keeps the price the customer agreed to |
+| Sales, coupons and free delivery, and who used them | Ordering | The websites and the AI chat ask. Nobody else works out a price |
 | How many items are in stock | Ordering | Nobody else counts stock |
 | What the customer ordered, the price and the address | Ordering | Fulfillment and Notifications ask for what they need |
 | Which units are cancelled, returned or exchanged | Ordering | Nobody else can claim a unit, so it cannot be used twice |
 | What the shop owes the customer | Ordering | Payments asks for the amount. Nobody types it in |
 | Whether a payment or refund really happened | Payments | Ordering waits for the event. An approved refund is not yet a completed refund |
+| Every movement of money | Payments | Nobody can edit a line of the ledger, also not Payments itself |
 | Who prepared a refund and who approved it | Payments | Ordering only asks if a refund is already prepared |
 | Where the parcel is, and when it was packed, handed over and delivered | Fulfillment | Ordering asks before it cancels, and hears each step as an event |
 | Whether a parcel problem is confirmed | Fulfillment | Ordering asks for the finding, then offers a replacement or a refund |
 | Whether a customer wants order emails | Notifications | Nobody else sends order emails |
+| What was asked in the AI chat | Notifications | It asks the owners for every fact in an answer, and keeps no copy of prices or orders |
 
 The basket belongs to no service. It stays in the customer's browser, and nothing in it is reserved.
 
 ## Why the lines are here
 
-- **Ordering is the largest service.** Products, stock, orders and returns change together. When a customer orders the last item, the stock check and the order must be saved as one step, so nobody else can buy it. One database can promise that.
+- **Ordering is the largest service.** Products, offers, stock, orders and returns change together. When a customer orders the last item, or uses a coupon for the last time, the check and the order must be saved as one step, so nobody else can take it. One database can promise that.
 - **Payments is separate.** Money needs its own checks: two people for each refund, and never more back than was paid. Only Payments talks to the payment gateways.
 - **Fulfillment is separate.** It follows a real parcel, which moves at its own speed. Only Fulfillment talks to the shippers.
 - **Access is separate.** Every other service needs the same answer about who is signed in.
@@ -61,7 +65,9 @@ A service keeps a copy when it must work without asking each time.
 
 ## What the services share
 
-They share a small set of agreed messages: the events, the order details one service gives another, and who the caller is. They also share technical code, such as sending events and checking keys. They do not share business rules or database tables.
+They share a small set of agreed messages: the events, the order details one service gives another, and who the caller is. They also share technical code, such as sending events and checking keys. Two small rules are shared too: what a valid delivery address is, and the 15 minutes a customer has to pay. All other business rules, and all database tables, belong to one service.
+
+The [domain model](../03-domains/01-domain-model.md) explains the borders in more detail, with the records inside each service.
 
 **Next, chapter 4:** [a customer signs in, and so does the team](access-and-demonstration-collaboration.md). The three lists below are for looking things up.
 
@@ -98,7 +104,7 @@ The business was described as twelve areas. Each area has its own words and rule
 | BC-005 | Inventory | A returned item is not automatically for sale again | Ordering |
 | BC-006 | Basket | Filling a basket reserves nothing | Customer's browser |
 | BC-007 | Ordering | A placed order is not yet a paid order | Ordering |
-| BC-008 | Promotions | | Not in the first version |
+| BC-008 | Promotions | A coupon that is typed in is not yet used | Ordering |
 | BC-009 | Payments and refunds | An approved refund is not yet a completed one | Payments |
 | BC-010 | Fulfillment and delivery | A label is not yet a handover | Fulfillment |
 | BC-011 | After-sales | An accepted return is not yet a refund | Ordering |
@@ -108,9 +114,9 @@ The business was described as twelve areas. Each area has its own words and rule
 
 | Number | Question | Answer in the first version |
 | --- | --- | --- |
-| BND-001 | How many services? | Five. Search and the basket run in the browser, and promotions are not included |
+| BND-001 | How many services? | Five. Search and the basket run in the browser, and promotions are part of Ordering |
 | BND-002 | Who protects a unit and the money? | Ordering protects each unit. Payments protects the total of each payment |
 | BND-003 | Who leads when several services take part? | The service in the journey table above |
 | BND-004 | Who starts and resets the sample data? | An administrator. Notifications passes the reset to every service |
-| BND-005 | Which details were left out? | The [business rules](../02-business/business-rules.md) mark each one that is simpler or not included |
+| BND-005 | Which details were left out? | The [business rules](../02-business/04-business-rules.md) mark each one that is simpler or not included |
 | BND-006 | Can the services run for free? | Yes. The [cloud views](cloud-views.md) show where they run |

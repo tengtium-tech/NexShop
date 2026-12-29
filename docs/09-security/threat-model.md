@@ -1,12 +1,12 @@
 # Demonstration threat model
 
-Version 0.1 | October 2026 | Status: Drafted
+Version 1.0 | December 2026 | Status: first version.
 
 Scope: threats to the existing demonstration and normal account/staff journeys. This is a design review input, not a security assessment of running software. Controls trace to existing rules, permissions and Proposed service contracts. The additional request budgets below remain Proposed, and DEC-180 defers their adoption.
 
 ## Sources and assets
 
-Use the [architecture trust view](../06-architecture/security-and-trust-boundaries.md), [permission matrix](role-permission-matrix.md), [service specifications](../06-architecture/services/README.md), [contract conventions](../07-data-and-contracts/contract-conventions.md), [access requirements](../03-domains/access-and-identity.md) and [confirmed access policy](../02-business/remaining-business-policy-decision-batch.md#access-and-recovery-limits).
+Use the [architecture trust view](../06-architecture/security-and-trust-boundaries.md), [permission matrix](role-permission-matrix.md), [service specifications](../06-architecture/services/README.md), [contract conventions](../07-data-and-contracts/contract-conventions.md), [access requirements](../03-domains/02-access-and-identity.md) and [confirmed access policy](../03-domains/02-access-and-identity.md#sessions).
 
 | Asset | Authority and confidentiality |
 | --- | --- |
@@ -45,7 +45,7 @@ The API catalog's term public operation means contract-exposed, not anonymous. E
 
 ## Access limits and Proposed additional budgets
 
-DEC-172 and BR-063 are authoritative for normal email proof, attempts, resends, sessions, invitations, recovery-code sets and sign-in throttling. Do not duplicate their numerical values here or override them through a general request budget. See [confirmed access limits](../02-business/remaining-business-policy-decision-batch.md#access-and-recovery-limits).
+DEC-172 and BR-063 are authoritative for normal email proof, attempts, resends, sessions, invitations, recovery-code sets and sign-in throttling. Do not duplicate their numerical values here or override them through a general request budget. See [confirmed access limits](../03-domains/02-access-and-identity.md#sessions).
 
 The following budgets cover different request classes. They are Proposed engineering controls, not Confirmed business limits or current contract behavior. DEC-180 defers their adoption until normal guided tasks have been measured, and implementation design is still required.
 

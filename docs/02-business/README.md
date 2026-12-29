@@ -1,30 +1,41 @@
-# Business requirements
+# Business
 
-Version 0.1 | October 2026 | Status: Partial; business completion in progress, with twenty-three confirmed business-policy decisions recorded (DEC-156 through DEC-178) and the remaining items listed as OPEN.
+Version 1.0 | December 2026 | Status: first version.
 
-This area answers how the store operates independently of runtime, database, deployment or transport details.
+This folder explains how the shop does business: what it sells, who does what, and which rules it follows. It describes the shop without the technology, so you don't need to be a developer to read it.
 
-## Current NexShop records
+## The business in short
 
-| Record | Shared coverage |
+- **What it sells:** 24 made-up tech accessories in six groups, in US dollars.
+- **Where it delivers:** the 48 connected states and Washington, DC, for a fixed delivery price.
+- **What it offers:** discounts, flash sales, coupon codes, and free standard delivery from an amount.
+- **How an order goes:** the customer signs in, orders and pays. Staff pack the order, and a courier delivers it.
+- **When something goes wrong:** the customer can cancel, return or exchange an item, or report a fault or a missing parcel.
+- **Where to ask:** an AI chat answers questions about the store and the customer's own orders.
+- **How money goes back:** one person prepares the refund, and a different administrator approves it.
+
+## Who does what
+
+| Person | Work |
 | --- | --- |
-| [Business glossary](business-glossary.md) | Shared customer/staff/catalog/stock/money/case meanings; no schema or UBL conformance claim |
-| [Business capability map](business-capability-map.md) | Existing CAP-001 through CAP-010 mapped to actors, all thirteen journeys and remaining business work |
-| [Administration and stock policies](administration-and-stock-policies.md) | Confirmed lifecycle, ordinary stock authority and controlled staff management tasks |
-| [Money allocation and cancellation policies](money-allocation-and-cancellation-policies.md) | Confirmed discount/tax rounding and allocation, exchange settlement, admitted promotion terms and protected unresolved-payment cancellation |
-| [Return evidence and eligibility](return-evidence-and-eligibility-policy.md) | Structured submission/inspection information, no uploads, no discretionary policy exceptions and recorded non-saleable goods holds |
-| [Customer notification policy](../03-domains/customer-notifications.md#preference-scope-and-sending-boundary) | Account-wide customer/per-order guest commerce preferences, pre-send checks and no catch-up on re-enable |
-| [Business review and open decisions](business-review-and-open-decisions.md) | Current completion status, twenty-three decisions and the remaining OPEN items |
-| [Contract and lifecycle decisions](contract-and-lifecycle-decisions.md) | The owner's answers to the seventeen open questions: validity windows, basket clearing and quantity edits, callback trust, lost responses, catalog scope, refund outcome view, stock at handover and retention clocks (DEC-179 through DEC-195) |
-| [Remaining business policies](remaining-business-policy-decision-batch.md) | Confirmed policies for return and delivery corrections, access limits, notification retention, demonstration content, staff and stock exceptions, and the build order (DEC-171 through DEC-176) |
-| [Demonstration sample data](demonstration-sample-data.md) | Proposed 24-product catalog, personas, promotions, sample orders and cases, with JSON seed files |
-| [Notification message catalog](notification-message-catalog.md) | Proposed entries and wording for the six milestone groups and the confidential messages |
-| [Product specification](product-specification.md) | Actors, commerce scope, entry experience and confirmed requirements |
-| [Business rules](business-rules.md) | Shared policies for shopping, money, stock and post-purchase work |
-| [Business-area catalog](../03-domains/domain-catalog.md) | Documentation grouping and current coverage for each commerce area |
+| Customer | Searches, orders, pays, follows the order and asks for help with it |
+| Operations staff | Pack parcels, handle cancellations and returns, and prepare refunds |
+| Administrator | Does the work of operations staff, and also manages stock, offers and settings, and approves refunds |
+| Courier | Accepts the parcels of one shipper and delivers them, and collects returns |
 
-## Work still needed
+## Read this folder
 
-Glossary and capability mapping are written; administration/calculation/cancellation policies now expand the confirmed baseline. Resolve the remaining material policy groups in the review register and align affected workflows/permissions/screens before claiming business completion. Existing scope and rules remain authoritative.
+| Page | What it tells you |
+| --- | --- |
+| **What the shop is** | |
+| [Product specification](01-product-specification.md) | What customers and staff can do in the store |
+| [Business glossary](02-business-glossary.md) | What the business words mean |
+| [Business capability map](03-business-capability-map.md) | The thirteen things the business can do, and the workflow for each one |
+| **How the shop works** | |
+| [Business rules](04-business-rules.md) | The 124 rules the shop follows |
+| [Money, refunds and exchanges](05-money-allocation-and-cancellation-policies.md) | How totals, discounts, refunds and exchange prices are calculated, with examples |
+| **What the shop says and shows** | |
+| [Notification messages](06-notification-message-catalog.md) | The emails customers get, when, and what they say |
+| [Sample data](07-demonstration-sample-data.md) | The products, offers, people and orders in the sample store |
 
-Use the [documentation structure](../01-project/documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
+**Next folder:** [Domains](../03-domains/README.md), each business area in detail.

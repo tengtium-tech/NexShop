@@ -39,7 +39,7 @@ The gateway makes no business choices. The services decide who may do what.
 
 ## Which service asks which
 
-![Notifications asks Payments and Fulfillment if they have problems, and asks Ordering for order details. Ordering asks Payments to start a payment, and Payments asks Ordering what is owed back. Ordering asks Fulfillment for delivery prices, and Fulfillment asks Ordering for the address and items. Payments, Ordering, Fulfillment and Notifications all ask Access who is signed in.](images/asks.png)
+![Notifications asks Payments and Fulfillment if they have problems, and asks Ordering for order details. For the AI chat, Notifications also reads from all three. Ordering asks Payments to start a payment, and Payments asks Ordering what is owed back. Ordering asks Fulfillment for delivery prices, and Fulfillment asks Ordering for the address and items. Payments, Ordering, Fulfillment and Notifications all ask Access who is signed in.](images/asks.png)
 
 These are direct requests: the service that asks waits for the answer. The picture shows the main question on each line. The table has all of them.
 
@@ -49,9 +49,10 @@ These are direct requests: the service that asks waits for the answer. The pictu
 | Ordering | Access | Names of customers, for the staff customer list |
 | Ordering | Payments | Start a payment, finish checking late payments, which payment gateway was used, is a refund already prepared? |
 | Ordering | Fulfillment | Delivery prices, can these items still be cancelled, which shipper was used, what did an investigation find? |
-| Payments | Ordering | What does the shop owe the customer, and which order does a payment or dispute belong to? |
+| Payments | Ordering | What does the shop owe the customer, and which order does a payment, a dispute or a line of the money ledger belong to? |
 | Fulfillment | Ordering | The address and items of an order or a replacement |
 | Notifications | Ordering | Order details for an email |
+| Notifications | Ordering, Payments, Fulfillment | Facts for the AI chat: products, offers, the customer's own orders and parcels, or the open work of staff |
 | Notifications | All four others | Do you have a problem? This runs only when alerts are switched on. Also: reset your sample data |
 | Access | Notifications | Send a sign-in code. Used only on a developer's computer, because online customers use the outside sign-in service |
 
@@ -64,8 +65,8 @@ Facts that others only need to hear about travel as events instead. The [archite
 | Work | Service | What it does |
 | --- | --- | --- |
 | Send saved events | Ordering, Payments, Fulfillment | Sends each saved event to the broker, and tries again if that fails |
-| Check waiting payments | Payments | Asks the payment gateway about results that never arrived, closes unpaid payments and sends refunds again |
-| Send emails | Notifications | Sends waiting emails, and tries each one up to five times |
+| Check waiting payments | Payments | Asks the payment gateway about results that never arrived, closes unpaid payments, sends refunds again, and asks what fee the gateway kept |
+| Send emails and texts | Notifications | Sends waiting messages with one worker for emails and one for texts, and tries each message again for about a day |
 | Watch for problems | Notifications | Every five minutes, asks each service for problems and tells the team. Off until someone sets where alerts go. Runs on time only where Notifications stays on |
 
 One setting decides when the first three run. They run all the time where a service stays on. Where a service sleeps, they run after a request that changes something and when the hourly scheduler wakes the service. Checking payments takes longer, so there it waits for the scheduler or for Ordering to ask.
@@ -79,7 +80,8 @@ One setting decides when the first three run. They run all the time where a serv
 | The message broker | Events stay saved in the sender's database and are sent later |
 | Access or Ordering | A new visitor sees "The demo store is waking up", and the page opens by itself when both answer. In a page that is already open, anything that needs a sign-in fails until Access is back |
 | A payment gateway | The payment stays waiting, and Payments asks again |
-| The email service | Emails wait and are tried again. After five failed tries, an email is not sent |
+| The AI service | The chat says that it cannot answer now. Everything else works, and an administrator can choose another AI service |
+| The email service | Emails wait and are tried again for about a day. An administrator can choose another service or send a failed email again |
 
 **Next, chapter 3:** [who is responsible for what](bounded-contexts-and-service-boundaries.md). The two lists below are for looking things up.
 
@@ -88,10 +90,10 @@ One setting decides when the first three run. They run all the time where a serv
 | Service | Main parts |
 | --- | --- |
 | Access | Accounts, saved addresses, sessions, sign-in, staff members |
-| Ordering | Products, stock, purchases, cancellations, returns and exchanges, what the customer gets back, order progress, staff lists |
-| Payments | Payments, messages from payment gateways, the choice of payment gateway, refund proposals, disputes, checks for missed results |
+| Ordering | Products, sales, coupons, free delivery, stock and its history, purchases, cancellations, returns and exchanges, what the customer gets back, order progress, staff lists |
+| Payments | Payments, messages from payment gateways, the choice of payment gateway, refund proposals, disputes, the money ledger, checks for missed results |
 | Fulfillment | Delivery prices, parcels, courier steps, tracking, cancellations before packing, investigations |
-| Notifications | Order emails, email choices, sending, alerts, sample data reset |
+| Notifications | Order emails, email choices, sending, alerts, the AI chat, the choice of email, text and AI service, sample data reset |
 
 Shared code holds only what every service needs, such as sending events, checking who is signed in, and reading settings. Business rules stay inside their own service.
 
@@ -106,7 +108,7 @@ The business was first planned as ten service areas. Five services were built, b
 | SVC-003 | Catalog and discovery | Ordering |
 | SVC-004 | Inventory | Ordering |
 | SVC-005 | Basket | The customer's browser |
-| SVC-006 | Ordering and promotions | Ordering. Promotions are not in the first version |
+| SVC-006 | Ordering and promotions | Ordering. Promotions are the sales, coupons and free delivery |
 | SVC-007 | Payments | Payments |
 | SVC-008 | Fulfillment | Fulfillment |
 | SVC-009 | After-sales | Ordering |

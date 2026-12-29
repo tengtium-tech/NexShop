@@ -1,6 +1,6 @@
 # Workflow verification matrix
 
-Version 0.1 | October 2026 | Status: documentation traceability; verification cases are planned, not executed.
+Version 1.0 | December 2026 | Status: first version.
 
 ## Journey coverage
 
@@ -34,40 +34,41 @@ Every existing WF identifier remains attached to its original domain document. S
 
 | Existing domain workflow | Shared journey specification | Original domain source |
 | --- | --- | --- |
-| WF-ACC-006 | [BW-001](../04-workflows/journeys/bw-001.md) | [Domain requirements and TV cases](../03-domains/access-and-identity.md) |
-| WF-ACC-002 | [BW-002](../04-workflows/journeys/bw-002.md) | [Domain requirements and TV cases](../03-domains/access-and-identity.md) |
-| WF-ACC-003 | [BW-002](../04-workflows/journeys/bw-002.md) | [Domain requirements and TV cases](../03-domains/access-and-identity.md) |
-| WF-ACC-004 | [BW-002](../04-workflows/journeys/bw-002.md) | [Domain requirements and TV cases](../03-domains/access-and-identity.md) |
-| WF-ACC-005 | [BW-002](../04-workflows/journeys/bw-002.md) | [Domain requirements and TV cases](../03-domains/access-and-identity.md) |
-| WF-ACC-007 | [BW-003](../04-workflows/journeys/bw-003.md) | [Domain requirements and TV cases](../03-domains/access-and-identity.md) |
-| WF-ACC-008 | [BW-003](../04-workflows/journeys/bw-003.md) | [Domain requirements and TV cases](../03-domains/access-and-identity.md) |
-| WF-ACC-009 | [BW-003](../04-workflows/journeys/bw-003.md) | [Domain requirements and TV cases](../03-domains/access-and-identity.md) |
-| WF-CAT-002 | [BW-003](../04-workflows/journeys/bw-003.md) | [Domain requirements and TV cases](../03-domains/catalog-and-inventory.md) |
-| WF-CAT-001 | [BW-004](../04-workflows/journeys/bw-004.md) | [Domain requirements and TV cases](../03-domains/catalog-and-inventory.md) |
-| WF-INV-001 | [BW-004](../04-workflows/journeys/bw-004.md) | [Domain requirements and TV cases](../03-domains/catalog-and-inventory.md) |
-| WF-SRC-001 | [BW-004](../04-workflows/journeys/bw-004.md) | [Domain requirements and TV cases](../03-domains/search-and-discovery.md) |
-| WF-SRC-002 | [BW-004](../04-workflows/journeys/bw-004.md) | [Domain requirements and TV cases](../03-domains/search-and-discovery.md) |
-| WF-SRC-003 | [BW-004](../04-workflows/journeys/bw-004.md) | [Domain requirements and TV cases](../03-domains/search-and-discovery.md) |
-| WF-SRC-004 | [BW-004](../04-workflows/journeys/bw-004.md) | [Domain requirements and TV cases](../03-domains/search-and-discovery.md) |
-| WF-ACC-001 | [BW-005](../04-workflows/journeys/bw-005.md) | [Domain requirements and TV cases](../03-domains/access-and-identity.md) |
-| WF-CHK-001 | [BW-006](../04-workflows/journeys/bw-006.md) | [Domain requirements and TV cases](../03-domains/checkout-and-payments.md) |
-| WF-CHK-002 | [BW-006](../04-workflows/journeys/bw-006.md) | [Domain requirements and TV cases](../03-domains/checkout-and-payments.md) |
-| WF-CHK-003 | [BW-006](../04-workflows/journeys/bw-006.md) | [Domain requirements and TV cases](../03-domains/checkout-and-payments.md) |
-| WF-CHK-004 | [BW-006](../04-workflows/journeys/bw-006.md) | [Domain requirements and TV cases](../03-domains/checkout-and-payments.md) |
-| WF-INV-002 | [BW-006](../04-workflows/journeys/bw-006.md) | [Domain requirements and TV cases](../03-domains/catalog-and-inventory.md) |
-| WF-INV-003 | [BW-006](../04-workflows/journeys/bw-006.md) | [Domain requirements and TV cases](../03-domains/catalog-and-inventory.md) |
-| WF-SHP-001 | [BW-007](../04-workflows/journeys/bw-007.md) | [Domain requirements and TV cases](../03-domains/shipping-and-fulfillment.md) |
-| WF-SHP-002 | [BW-007](../04-workflows/journeys/bw-007.md) | [Domain requirements and TV cases](../03-domains/shipping-and-fulfillment.md) |
-| WF-CAN-001 | [BW-008](../04-workflows/journeys/bw-008.md) | [Domain requirements and TV cases](../03-domains/cancellation-and-refunds.md) |
-| WF-CAN-002 | [BW-008](../04-workflows/journeys/bw-008.md) | [Domain requirements and TV cases](../03-domains/cancellation-and-refunds.md) |
-| WF-RET-001 | [BW-009](../04-workflows/journeys/bw-009.md) | [Domain requirements and TV cases](../03-domains/returns-and-exchanges.md) |
-| WF-EXC-001 | [BW-010](../04-workflows/journeys/bw-010.md) | [Domain requirements and TV cases](../03-domains/returns-and-exchanges.md) |
-| WF-EXC-002 | [BW-010](../04-workflows/journeys/bw-010.md) | [Domain requirements and TV cases](../03-domains/returns-and-exchanges.md) |
-| WF-EXC-003 | [BW-010](../04-workflows/journeys/bw-010.md) | [Domain requirements and TV cases](../03-domains/returns-and-exchanges.md) |
-| WF-SHP-003 | [BW-011](../04-workflows/journeys/bw-011.md) | [Domain requirements and TV cases](../03-domains/shipping-and-fulfillment.md) |
-| WF-SHP-004 | [BW-011](../04-workflows/journeys/bw-011.md) | [Domain requirements and TV cases](../03-domains/shipping-and-fulfillment.md) |
-| WF-NTF-001 | [BW-013](../04-workflows/journeys/bw-013.md) | [Domain requirements and TV cases](../03-domains/customer-notifications.md) |
-| WF-NTF-002 | [BW-013](../04-workflows/journeys/bw-013.md) | [Domain requirements and TV cases](../03-domains/customer-notifications.md) |
+| WF-ACC-006 | [BW-001](../04-workflows/journeys/bw-001.md) | [Domain requirements and TV cases](../03-domains/02-access-and-identity.md) |
+| WF-ACC-002 | [BW-002](../04-workflows/journeys/bw-002.md) | [Domain requirements and TV cases](../03-domains/02-access-and-identity.md) |
+| WF-ACC-003 | [BW-002](../04-workflows/journeys/bw-002.md) | [Domain requirements and TV cases](../03-domains/02-access-and-identity.md) |
+| WF-ACC-004 | [BW-002](../04-workflows/journeys/bw-002.md) | [Domain requirements and TV cases](../03-domains/02-access-and-identity.md) |
+| WF-ACC-005 | [BW-002](../04-workflows/journeys/bw-002.md) | [Domain requirements and TV cases](../03-domains/02-access-and-identity.md) |
+| WF-ACC-007 | [BW-003](../04-workflows/journeys/bw-003.md) | [Domain requirements and TV cases](../03-domains/02-access-and-identity.md) |
+| WF-ACC-008 | [BW-003](../04-workflows/journeys/bw-003.md) | [Domain requirements and TV cases](../03-domains/02-access-and-identity.md) |
+| WF-ACC-009 | [BW-003](../04-workflows/journeys/bw-003.md) | [Domain requirements and TV cases](../03-domains/02-access-and-identity.md) |
+| WF-CAT-002 | [BW-003](../04-workflows/journeys/bw-003.md) | [Domain requirements and TV cases](../03-domains/03-catalog-and-inventory.md) |
+| WF-CAT-001 | [BW-004](../04-workflows/journeys/bw-004.md) | [Domain requirements and TV cases](../03-domains/03-catalog-and-inventory.md) |
+| WF-INV-001 | [BW-004](../04-workflows/journeys/bw-004.md) | [Domain requirements and TV cases](../03-domains/03-catalog-and-inventory.md) |
+| WF-SRC-001 | [BW-004](../04-workflows/journeys/bw-004.md) | [Domain requirements and TV cases](../03-domains/04-search-and-discovery.md) |
+| WF-SRC-002 | [BW-004](../04-workflows/journeys/bw-004.md) | [Domain requirements and TV cases](../03-domains/04-search-and-discovery.md) |
+| WF-SRC-003 | [BW-004](../04-workflows/journeys/bw-004.md) | [Domain requirements and TV cases](../03-domains/04-search-and-discovery.md) |
+| WF-SRC-004 | [BW-004](../04-workflows/journeys/bw-004.md) | [Domain requirements and TV cases](../03-domains/04-search-and-discovery.md) |
+| WF-ACC-001 | [BW-005](../04-workflows/journeys/bw-005.md) | [Domain requirements and TV cases](../03-domains/02-access-and-identity.md) |
+| WF-CHK-001 | [BW-006](../04-workflows/journeys/bw-006.md) | [Domain requirements and TV cases](../03-domains/05-checkout-and-payments.md) |
+| WF-CHK-002 | [BW-006](../04-workflows/journeys/bw-006.md) | [Domain requirements and TV cases](../03-domains/05-checkout-and-payments.md) |
+| WF-CHK-003 | [BW-006](../04-workflows/journeys/bw-006.md) | [Domain requirements and TV cases](../03-domains/05-checkout-and-payments.md) |
+| WF-CHK-004 | [BW-006](../04-workflows/journeys/bw-006.md) | [Domain requirements and TV cases](../03-domains/05-checkout-and-payments.md) |
+| WF-INV-002 | [BW-006](../04-workflows/journeys/bw-006.md) | [Domain requirements and TV cases](../03-domains/03-catalog-and-inventory.md) |
+| WF-INV-003 | [BW-006](../04-workflows/journeys/bw-006.md) | [Domain requirements and TV cases](../03-domains/03-catalog-and-inventory.md) |
+| WF-SHP-001 | [BW-007](../04-workflows/journeys/bw-007.md) | [Domain requirements and TV cases](../03-domains/06-shipping-and-fulfillment.md) |
+| WF-SHP-002 | [BW-007](../04-workflows/journeys/bw-007.md) | [Domain requirements and TV cases](../03-domains/06-shipping-and-fulfillment.md) |
+| WF-CAN-001 | [BW-008](../04-workflows/journeys/bw-008.md) | [Domain requirements and TV cases](../03-domains/07-cancellation-and-refunds.md) |
+| WF-CAN-002 | [BW-008](../04-workflows/journeys/bw-008.md) | [Domain requirements and TV cases](../03-domains/07-cancellation-and-refunds.md) |
+| WF-RET-001 | [BW-009](../04-workflows/journeys/bw-009.md) | [Domain requirements and TV cases](../03-domains/08-returns-and-exchanges.md) |
+| WF-EXC-001 | [BW-010](../04-workflows/journeys/bw-010.md) | [Domain requirements and TV cases](../03-domains/08-returns-and-exchanges.md) |
+| WF-EXC-002 | [BW-010](../04-workflows/journeys/bw-010.md) | [Domain requirements and TV cases](../03-domains/08-returns-and-exchanges.md) |
+| WF-EXC-003 | [BW-010](../04-workflows/journeys/bw-010.md) | [Domain requirements and TV cases](../03-domains/08-returns-and-exchanges.md) |
+| WF-SHP-003 | [BW-011](../04-workflows/journeys/bw-011.md) | [Domain requirements and TV cases](../03-domains/06-shipping-and-fulfillment.md) |
+| WF-SHP-004 | [BW-011](../04-workflows/journeys/bw-011.md) | [Domain requirements and TV cases](../03-domains/06-shipping-and-fulfillment.md) |
+| WF-NTF-001 | [BW-013](../04-workflows/journeys/bw-013.md) | [Domain requirements and TV cases](../03-domains/09-customer-notifications.md) |
+| WF-NTF-002 | [BW-013](../04-workflows/journeys/bw-013.md) | [Domain requirements and TV cases](../03-domains/09-customer-notifications.md) |
+| WF-NTF-003 | [BW-013](../04-workflows/journeys/bw-013.md) | [Domain requirements and TV cases](../03-domains/09-customer-notifications.md) |
 
 BW-012 is the connected ordinary-refund journey across access, cancellation, returns, exchanges and delivery problems. It references existing FR-RFD/FR-ACC and domain verification records without inventing a competing WF-RFD identifier.
 

@@ -1,6 +1,6 @@
 # Shared data and contracts
 
-Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
+Version 1.0 | December 2026 | Status: first version.
 
 Preserve common business meanings across variants. JSON is the selected service exchange format; UBL 2.4 is the semantic reference for applicable commerce definitions.
 
@@ -10,7 +10,7 @@ The [architecture approach](../06-architecture/architecture-principles-and-desig
 
 | Record | Shared coverage |
 | --- | --- |
-| [Conceptual model / consistency](../06-architecture/domain-model-and-consistency-boundaries.md) and [interaction protocol](../06-architecture/messaging-reliability-and-recovery.md) | Owner record families, invariants and logical contract obligations; concrete dictionary/UBL mappings and API/event schemas remain next work |
+| [Conceptual model / consistency](../03-domains/01-domain-model.md) and [interaction protocol](../06-architecture/messaging-reliability-and-recovery.md) | Owner record families, invariants and logical contract obligations; concrete dictionary/UBL mappings and API/event schemas remain next work |
 | [Checkout/payment collaboration draft](../06-architecture/checkout-and-payment-collaboration.md) | Required owner evidence, operation correlation, deadline and conditional outcome contracts to specify; no schemas selected |
 | [Provider-neutral integration ports](integration-ports.md) | Proposed payment, shipping and email adapter actions, callback field mappings, uncertainty and labelled modes; existing contracts unchanged |
 | [Contract conventions](contract-conventions.md) | Proposed conventions: money, time, identifiers, operation identity, revision guards, outcome classes, errors, paging, versions and security schemes |
@@ -23,8 +23,8 @@ The [architecture approach](../06-architecture/architecture-principles-and-desig
 | [Contract input resolutions](open-input-proposals.md) | How quote validity, basket clearing and the UBL review were settled (DEC-183 to DEC-186) |
 | [Local UBL mapping review](ubl-mapping-review.md) | Local semantic questions and review scope; no annotation change or conformance claim |
 | [Data dictionary](data-dictionary.md) | Generated field tables of all ten services with a provisional UBL 2.4 reference |
-| [Seed data](seed/catalog.json) | Proposed machine-readable sample catalog, [personas](seed/personas.json), [promotions](seed/promotions.json) and [sample orders and cases](seed/sample-cases.json), described in [demonstration sample data](../02-business/demonstration-sample-data.md) |
-| [Shared data requirement](../02-business/product-specification.md#edi-conformance-requirement) | Selected semantic reference, mapping requirement and conformance limits |
+| [Seed data](seed/catalog.json) | Proposed machine-readable sample catalog, [personas](seed/personas.json), [promotions](seed/promotions.json) and [sample orders and cases](seed/sample-cases.json), described in [demonstration sample data](../02-business/07-demonstration-sample-data.md) |
+| [Shared data requirement](../02-business/01-product-specification.md#the-words-the-store-uses) | Selected semantic reference, mapping requirement and conformance limits |
 | [Standards evaluation](../14-reference/edi-standards-evaluation.md) | Research basis and selected scope |
 | [Current business record notes](../04-workflows/workflow-catalog.md#shared-business-records-and-later-design) | Concepts that must retain consistent meaning |
 
@@ -34,4 +34,4 @@ The [ownership table](../06-architecture/bounded-contexts-and-service-boundaries
 
 All ten services have Proposed contracts, and the UBL references are provisional until OPEN-016 is reviewed. [Provider-neutral ports](integration-ports.md) are now Proposed; exact adapter handoff and branch capabilities still need review and evidence. The [quality profile](../11-operations/quality-requirements.md) is Proposed, the [threat model](../09-security/threat-model.md) is Drafted and the [test strategy](../10-testing/test-strategy.md) defines Planned contract checks; none establishes runtime behavior. Internal database columns and concrete implementations are not selected here.
 
-Use the [documentation structure](../01-project/documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
+Use the [documentation structure](../01-project/06-documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.

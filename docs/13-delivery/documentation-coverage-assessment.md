@@ -1,12 +1,12 @@
 # Documentation coverage assessment
 
-Version 0.1 | October 2026 | Status: coverage and gap assessment; whole-system documentation incomplete.
+Version 1.0 | December 2026 | Status: first version.
 
 ## Conclusion
 
 NexShop's current workflow package is a structured draft of the principal commerce journeys. It is not the complete specification for the whole microservices system. Whole-system coverage requires business processes connected to module boundaries, domain records/rules, application behavior, contracts, persistence/security concerns, verification and operations.
 
-The [shared section structure](../01-project/documentation-structure.md) and [business-area catalog](../03-domains/domain-catalog.md) now establish that organization at the start of the remaining work. They make current content and gaps navigable; they do not claim that the missing specifications are written.
+The [shared section structure](../01-project/06-documentation-structure.md) and [business-area catalog](../03-domains/domain-catalog.md) now establish that organization at the start of the remaining work. They make current content and gaps navigable; they do not claim that the missing specifications are written.
 
 The [readiness dashboard](readiness-dashboard.md) is the single current summary by area and layer; this assessment keeps the layer-level reasoning below.
 
@@ -29,7 +29,7 @@ The [checkout/payment collaboration draft](../06-architecture/checkout-and-payme
 
 The [architecture coverage and completion review](../06-architecture/architecture-review-and-completion.md) records complete first-draft architecture writing for all scoped views and all thirteen journeys. Remaining architecture work is design review and downstream policy/contract/branch/evidence closure, rather than another set of missing overview sections.
 
-The [business completion pass](../02-business/business-review-and-open-decisions.md) now supplies a glossary/capability map and twenty-three confirmed business policies under DEC-156 through DEC-178. The remaining OPEN items are listed in the business review; no business-completion or executed acceptance claim is made.
+The [business folder](../02-business/README.md) supplies a glossary/capability map and twenty-three confirmed business policies under DEC-156 through DEC-178. The big questions are answered in the [business requirements](../01-project/03-decisions-and-open-questions.md); no business-completion or executed acceptance claim is made.
 
 ## Priority from here
 

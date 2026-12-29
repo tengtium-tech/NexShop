@@ -1,124 +1,120 @@
-# SVC-008 Fulfillment
+# Fulfillment service
 
-Version 0.1 | October 2026 | Status: Drafted; operations and events are Proposed; parcel and origin rules, evidence validation and surplus-goods handling remain OPEN.
+Version 1.0 | December 2026 | Status: first version.
 
-| Item | Value |
+Fulfillment knows where each parcel is, from the shelf to the door. It is the only service that talks to the shippers.
+
+The business rules are in [shipping and fulfillment](../../03-domains/06-shipping-and-fulfillment.md).
+
+## What it decides
+
+| Fulfillment decides | It leaves to others |
 | --- | --- |
-| Context | BC-010 Fulfillment and delivery |
-| Code | FUL |
-| Workflows | BW-007, BW-011, BW-008 (guard); WF-SHP-001 to WF-SHP-004 |
-| Operations | 28 (OP-FUL-001 to OP-FUL-028) |
-| Events published | 6 (EVT-FUL-001 to EVT-FUL-006) |
-| Domain record | [Shipping and fulfillment](../../03-domains/shipping-and-fulfillment.md) |
+| If an address can get a delivery, and what the delivery costs | If the delivery is free. Ordering decides that |
+| How far a parcel is | What the customer bought and paid. Ordering knows that |
+| If units can still come out of a parcel | If a cancellation is accepted. Ordering asks and then decides |
+| If a delivery problem is confirmed | What the customer gets for it. The customer chooses in Ordering |
 
-## 1. Purpose and boundary
+## What it keeps
 
-Fulfillment owns physical progress: test delivery quotes with their source label, the packing start, the one original-order parcel, test shipments, recorded handover (dispatch), tracking evidence, delivery investigations with their audited findings, and late-arrival review. It also serializes cancellation against packing and handover with a durable change guard.
-
-It does not own accepted purchase terms (Ordering), stock (Inventory), refunds (Payments) or case decisions (After-sales). A label alone is not dispatch. A customer report is not a confirmed loss. A tracking event cannot restock goods, approve a refund or override an investigation. Everything stays in test or simulated operation, with no live label purchase and no real delivery.
-
-## 2. Workflows served
-
-| Workflow | Responsibility |
+| Record | What it is |
 | --- | --- |
-| BW-006 | Test or labeled-simulator quotes for review; destination validation |
-| BW-007 | Pack all remaining items into one parcel; record handover; tracking |
-| BW-008 | Grant, deny or hold the cancellation change guard by actual phase |
-| BW-011 | Non-delivery reports, evidence, audited findings and late-arrival review |
-| BW-009, BW-010 | Recorded delivery evidence for deadlines; replacement shipments as separate parcels |
+| Fulfillment order | One parcel, with its own copy of the name, the address and the items |
+| Delivery tracking | The shipper, the tracking number and the latest status |
+| Courier progress | What the courier recorded last on this parcel |
+| Delivery default | The shipper that is used when staff do not choose one |
+| Investigation | A customer's report that something did not arrive |
+| Investigation finding | What staff found, and the evidence |
+| Outside message | A message to or from a shipper, without secrets |
 
-## 3. Owned records
+## What it can be asked
 
-| Record family | Meaning | Lifecycle |
+**Customer**
+
+| Request | What it does | Who |
 | --- | --- | --- |
-| Delivery quote | Service, rate, source (test or labeled simulator) and validity | |
-| Fulfillment order | Eligible purchase, remaining quantities with a revision, and phase (awaiting, packing, ready for handover, dispatched, delivered) | LC-007 |
-| Change guard | A recorded hold on incompatible work while a cancellation decision is pending | LC-007 |
-| Parcel and shipment | One original parcel, test shipment facts and handover evidence. Replacement parcels are separate | LC-007 |
-| Tracking evidence | Events with provenance and association, with correction handling | LC-007 |
-| Investigation | Report, evidence, audited finding (loss, non-receipt, missing units) and late-arrival review | LC-007 |
-| Provider message | Listed safe fields of a message exchanged with a delivery company; evidence only (DEC-233) | None |
+| `POST /delivery-quotes` | Checks an address and gives the delivery services with their prices | Everybody |
+| `GET /orders/{orderId}/tracking` | Lists the parcels of an order, with shipper and tracking number | Customer |
+| `GET /orders/{orderId}/tracking/{parcel}` | Asks the shipper where this parcel is | Customer |
+| `POST /orders/{orderId}/non-delivery-reports` | Reports that a parcel, or a part of it, did not arrive | Customer |
+| `GET /orders/{orderId}/investigations` | Shows these reports and what staff found | Customer |
 
-## 4. Operations
+**Warehouse and staff**
 
-| ID | Operation | Kind | Caller and authority | Outcome and key rules | Source |
-| --- | --- | --- | --- | --- | --- |
-| OP-FUL-001 | GetDeliveryQuotes | Query | Guest or customer, or Ordering for a visitor (DEC-195) | Test services and rates, or clearly labeled simulated ones when the provider is unavailable. Contiguous US and DC only. The simulator does not widen the region. Each choice is valid for ten minutes or until its source expires, whichever is earlier (DEC-184) | FR-SHP-001, FR-SHP-002, FR-SHP-008 |
-| OP-FUL-002 | ValidateDeliveryChoice | Query | Service (Ordering) | Confirms the selected service, rate and source are unchanged at confirmation. A changed charge, or an expired choice, needs renewed review. An accepted order is never repriced (DEC-184) | FR-SHP-003 |
-| OP-FUL-003 | ListFulfillmentQueue | Query | Operations, administrator, service (Ordering) | Scoped orders with remaining quantities and phase. Each original or replacement fulfillment order has its own identifier, and a filter by order finds the instances of one order (DEC-201) | PERM-023 |
-| OP-FUL-004 | GetFulfillmentOrder | Query | Staff, service | Phase and remaining quantities. Used for cancellation checks, so a stale page cannot authorize cancellation after the boundary. Addressed by the fulfillment order identifier (DEC-201) | FR-SHP-006 |
-| OP-FUL-005 | StartPacking | Command | Operations, administrator | Serializes against active change guards. Reconciles remaining quantities with Ordering before recording. Packing cannot pass an incompatible guard. Addressed by the fulfillment order identifier (DEC-201) | FR-SHP-006; PERM-023 |
-| OP-FUL-006 | CreateTestShipment | Command | Operations, administrator | Prepares one parcel for all remaining items, as a test or simulated shipment. A lost response is reconciled as the same operation. Label creation is not dispatch. Addressed by the fulfillment order identifier (DEC-201). The shipment carries its fulfillment order identifier (BR-082) | FR-SHP-004, FR-SHP-009 |
-| OP-FUL-007 | RecordHandover | Command | Operations, administrator | Records carrier handover, which is dispatch. Guarded against conflicting change. Supplies deadlines for later windows | FR-SHP-010; BR-026 |
-| OP-FUL-008 | ReceiveTrackingUpdate | Integration | Integration adapter for the test provider or simulator | Accepts only the adapter's authenticated handoff (DEC-187), then tracking with provenance, association and stale or correction handling. An earlier fact never overwrites newer evidence. In the demonstration, an update is kept for reference and never delivers a parcel (DEC-227) | FR-SHP-005 |
-| OP-FUL-009 | RequestCancellationGuard | Command | Service (Ordering) | Returns granted, needs permitted staff review, too late, or unresolved, by the current phase. Packing and handover cannot pass an incompatible active guard | FR-CAN-004 |
-| OP-FUL-010 | ResolveCancellationGuard | Command | Service (Ordering) | Resolves the guard only from Ordering's recorded commit or abort, then updates remaining quantities. A timeout is never a guessed abort. A persistent unknown guard blocks conflicting packing | FR-CAN-004 |
-| OP-FUL-011 | GetDeliveryEvidence | Query | Service (After-sales, Ordering) | Recorded handover and delivery instants used for deadlines | FR-RET-001, FR-SHP-014 |
-| OP-FUL-012 | ReportNonDelivery | Command | Order owner | Accepted within delivery plus 30 elapsed days, or handover plus 60 when no delivery is recorded, independent of timezone. A timely report starts investigation and confirms nothing | FR-SHP-014, FR-SHP-015; PERM-018 |
-| OP-FUL-013 | RecordInvestigationFinding | Command | Operations, administrator | Audited finding with evidence and actor: loss, non-receipt or missing units. It authorizes no refund | FR-SHP-016, FR-SHP-019; PERM-027 |
-| OP-FUL-014 | RecordLateArrivalReview | Command | Operations, administrator | Records late arrival after a remedy began and requires staff review before further action. No automatic charge, no reversal of a completed refund, no new replacement, and goods are not treated as returned or restocked | FR-SHP-017, BR-042 |
-| OP-FUL-015 | GetInvestigation | Query | Order owner, staff | Report, evidence and finding | PERM-014 |
-| OP-FUL-016 | AcceptReplacementShipment | Command | Service (After-sales) | Receives an eligible replacement only after every gate holds. Packed and handed over as a separate parcel by the same staff operations. Returns a separate fulfillment order with its own identifier (DEC-201) | FR-SHP-013 |
-| OP-FUL-017 | InitializeVisitFulfillment | Command | Service (Demonstration) | Creates the visit's labeled sample shipments and investigations | FR-ACC-033 |
-| OP-FUL-018 | RetireVisitFulfillment | Command | Service (Demonstration) | Retires the visit's scoped records | BR-011 |
-| OP-FUL-019 | RequestEvidenceCorrection | Command | Operations, administrator | Requests correction of a recorded handover, delivery or tracking fact using independent evidence. The original fact and history are kept, and no reporting or return deadline is extended | DEC-171; PERM-027 |
-| OP-FUL-020 | DecideEvidenceCorrection | Command | An administrator other than the requester | Approves or rejects the correction with a recorded reason. Approval changes the evidenced milestone used for later eligibility checks and never rewrites the original record | DEC-171; PERM-027 |
-| OP-FUL-021 | ListCourierParcels | Query | Courier (demonstration) | Parcels handed to the courier's own delivery company, with the deliveries of the last day. Another company's parcel is never listed | FR-SHP-020; PERM-050 |
-| OP-FUL-022 | AcceptCourierParcel | Command | Courier (demonstration) | Accepts the parcel, once per handover. Every other courier step is refused until then | FR-SHP-020; PERM-051 |
-| OP-FUL-023 | RecordOutForDelivery | Command | Courier (demonstration) | Records that the accepted parcel left for the customer | FR-SHP-020; PERM-051 |
-| OP-FUL-024 | RecordFailedAttempt | Command | Courier (demonstration) | Records the reason and whether the parcel stays with the courier for another try or returns to the warehouse, where staff hand it over again | FR-SHP-020; PERM-051 |
-| OP-FUL-025 | RecordCourierDelivery | Command | Courier (demonstration) | Records the delivery, which is the delivery evidence for later deadlines. It is the only way a demonstration parcel is delivered | FR-SHP-020; PERM-052 |
-| OP-FUL-026 | ListDeliveryCompanyMessages | Query | Administrator | Newest messages with delivery companies, listed safe fields only | FR-CHK-041; PERM-056 |
-| OP-FUL-027 | ListOrderDeliveryMessages | Query | Order owner | Messages about the owner's order. Another customer's order answers as not found | FR-CHK-041; PERM-056 |
-| OP-FUL-028 | CountParcelsByDeliveryCompany | Query | Operations, administrator | Parcels each delivery company received in the chosen period, and how many of those are delivered. Replacement parcels count; parcels not handed over do not (DEC-239) | FR-ACC-054; PERM-047 |
+| Request | What it does | Who |
+| --- | --- | --- |
+| `GET /fulfillment-orders` | Lists the parcels: the newest 200 open ones and the newest 200 delivered ones. A search looks through all | Staff |
+| `POST /fulfillment-orders/{id}/packing` | Starts the packing | Staff |
+| `POST /fulfillment-orders/{id}/shipments` | Makes the label | Staff |
+| `POST /fulfillment-orders/{id}/handover` | Gives the parcel to a shipper | Staff |
+| `POST /fulfillment-orders/{id}/simulated-delivery` | Records a delivery without a shipper. Only the automated tests use it, and it refuses a parcel that a real shipper has | Staff |
+| `GET /investigations`, `POST /investigations/{id}/finding` | Lists the delivery problems, and records what staff found | Staff |
+| `GET /shipper-counts` | Counts the parcels of each shipper for the dashboard | Staff |
+| `GET /delivery-providers` | Lists the shippers that are set up | Staff |
+| `PUT /delivery-providers/default` | Chooses the usual shipper | Administrator |
 
-Operations used from other services: [OP-ORD-014](ordering-and-promotions.md) for remaining eligible quantities; [OP-ACC-017](access.md); [OP-DEM-004](demonstration.md).
+**Courier**
 
-## 5. Events
+| Request | What it does | Who |
+| --- | --- | --- |
+| `GET /courier/parcels` | Lists the parcels of this shipper, with those delivered in the last day | Courier |
+| `POST /courier/parcels/{id}/acceptance` | Accepts a parcel | Courier |
+| `POST /courier/parcels/{id}/pickup` | Records that it is out for delivery | Courier |
+| `POST /courier/parcels/{id}/delivery` | Records that it is delivered | Courier |
+| `POST /courier/parcels/{id}/failed-attempts` | Records a failed try, and if the parcel goes back to the warehouse | Courier |
 
-Published:
+**For the other services, and from outside**
 
-| ID | Event | Published when | Consumers |
-| --- | --- | --- | --- |
-| EVT-FUL-001 | PackingStarted | Packing is recorded; the payload names the parcel kind | Ordering (cancellation cutoff and order timeline) |
-| EVT-FUL-002 | ParcelHandedOver | Carrier handover is recorded | Ordering, Inventory (progression), After-sales, Notifications |
-| EVT-FUL-003 | DeliveryRecorded | Delivery evidence is recorded; the payload names the parcel kind | Ordering, After-sales, Notifications |
-| EVT-FUL-004 | InvestigationFindingRecorded | A staff finding of loss, non-receipt or missing units is recorded | After-sales |
-| EVT-FUL-005 | LateArrivalRecorded | Late arrival after a started remedy is recorded | After-sales |
-| EVT-FUL-006 | CourierProgressRecorded | A courier accepted a parcel, went out for delivery or recorded a failed attempt; the payload names the parcel kind | Ordering (the courier step on the order) |
+| Request | What it does | Who |
+| --- | --- | --- |
+| `POST /orders/{orderId}/remaining-units` | Takes cancelled units out of a parcel, or says that it is too late | Service |
+| `GET /orders/{orderId}/shipper` | Tells who delivered an order, so the same shipper collects a return | Service |
+| `GET /investigations/{id}/facts` | Gives the result of an investigation, for the replacement or refund | Service |
+| `GET /shippers/{shipper}/orders` | Tells which orders a shipper has, so a courier sees only questions about those | Service |
+| `POST /delivery-callbacks/{provider}` | Takes a tracking update of a shipper | Outside company |
 
-Consumed: EVT-ORD-002 PurchaseReady (creates the fulfillment order), EVT-ORD-005 CancellationCommitted (updates remaining quantities), EVT-AFT-002 ReplacementDispatchEligible, EVT-DEM-002 VisitRetired.
+## Events
 
-## 6. Permissions and scope
-
-Operations or administrator: OP-FUL-003, 005, 006, 007, 013, 014, 019, 028. A different administrator decides 020. Order owner: 012, 015, 027. Administrator: 026 (DEC-233). Public or customer: 001, which Ordering may also call for a visitor (DEC-195). Services: 002, 003 (to find an order's fulfillment orders), 004, 009 to 011, 016. Integration: 008. Courier, in the demonstration and only for their own delivery company's parcels: 021 to 025 (DEC-227). Loss or non-receipt confirmation is by operations or an administrator after evidence review, and it does not bypass distinct-administrator refund approval (DEC-108). Under DEC-175, operations or an administrator decides post-packing cancellation (PERM-024).
-
-## 7. Rules enforced here
-
-| Rule | Enforcement |
+| Sends | When |
 | --- | --- |
-| BR-025 | Contiguous US and DC only; test quotes or labeled simulator |
-| BR-026 | One parcel for all remaining original items; handover is dispatch; label alone is not |
-| BR-027 | Phase boundaries the cancellation route depends on |
-| BR-041 | Reporting windows and audited findings |
-| BR-042 | Store-funded same-item replacement or refund after confirmed loss; late arrival needs staff review and no automatic charge |
-| BR-061 | Confirmed missing-unit findings feed exact-unit replacement or ordinary refund |
+| PackingStarted | Staff start to pack |
+| ParcelHandedOver | The shipper has the parcel |
+| CourierStepRecorded | The courier accepted it, took it out, could not deliver it, or brought it back |
+| DeliveryRecorded | The parcel is delivered |
 
-## 8. Concurrency, failure and recovery
-
-- The change guard is a recorded workflow state, not a lock that silently expires. After a restart the service reconciles active guards before packing resumes.
-- Dispatch is recorded once per handover. Duplicate or out-of-order tracking cannot create a second one.
-- A provider limitation selects the labeled simulator. It never claims real postage.
-- Timeliness uses authoritative recorded instants and elapsed time, not the visitor's timezone.
-
-## 9. Verification links
-
-AS-016, AS-017, AS-027; VC-BW-007-01 to 04, VC-BW-008-01 to 05, VC-BW-011-01 to 04; the TV-SHP family. All are Planned. No real shipment is claimed.
-
-## 10. Open items
-
-| Item | Status |
+| Receives | What it does |
 | --- | --- |
-| Origin, parcel limits, rounding, provider failure behavior | OPEN-007. DEC-184 fixes delivery-choice validity |
-| Store-funded return of surplus goods after late arrival | OPEN-006, OPEN-007. DEC-171 fixes correction authority, replacement-parcel windows and staff review |
-| Test shipping provider at $0 | VERIFY-006 |
+| PurchaseReady | Asks Ordering for the name, the address and the items, and creates the parcel |
+| ReplacementReady | Does the same for a replacement, as a parcel of its own |
+
+Fulfillment uses no other event of Ordering. For a cancellation, Ordering asks it directly, because the answer decides what the customer is told.
+
+## What it always protects
+
+- **One order, one parcel.** The database refuses a second one. A replacement has its own number.
+- **The steps have an order.** A step that does not fit the state of the parcel is refused. If two people press at the same time, the first one counts.
+- **Packing and cancelling cannot both win.** Both change the same parcel, and the second one sees that it changed.
+- **A courier reaches only the parcels of one shipper.** For any other parcel, the answer is that it is not with this shipper.
+- **A missing item is reported once.** The reports together never pass what was in the parcel.
+- **A report proves nothing by itself.** Staff must write down the evidence before anything is replaced or refunded.
+
+## Work in the background
+
+Fulfillment sends its saved events and receives those of Ordering. It does not ask the shippers all the time: when a customer opens the tracking page, it asks at that moment and keeps the answer for one minute.
+
+## When something fails
+
+| What happens | What Fulfillment does |
+| --- | --- |
+| The shipper does not answer at the handover | The parcel stays ready for handover. Staff try again, or choose another shipper |
+| The shipper does not answer when a customer looks | The page says so. The steps that NexShop recorded are still on the order page |
+| A tracking update has no valid proof | It is refused, and its text is not kept |
+| Ordering does not answer when a parcel is created | The event comes again later |
+
+## Limits
+
+- One order is one parcel. It cannot be split.
+- A label that was made before a cancellation is not made again.
+- A new report on a delivery problem is only on the staff page. No email goes to staff.
+
+**Next page:** [Notifications](notifications.md).

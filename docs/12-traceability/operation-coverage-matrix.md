@@ -1,6 +1,6 @@
 # Operation coverage matrix
 
-Version 0.1 | October 2026 | Status: Partial; a derived trace of Planned cases, not execution evidence.
+Version 1.0 | December 2026 | Status: first version.
 
 Counts: 191 operations, 191 with journey and TV cases, 0 with journey cases only, 0 not yet mapped
 

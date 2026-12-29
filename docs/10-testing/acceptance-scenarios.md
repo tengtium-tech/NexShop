@@ -1,10 +1,10 @@
 # Shared acceptance scenarios
 
-Version 0.1 | October 2026 | Status: planned business acceptance; no scenarios executed.
+Version 1.0 | December 2026 | Status: first version.
 
 ## Scope and traceability
 
-Use these scenarios to review business outcomes across every implementation branch. AS identifiers connect the [business rules](../02-business/business-rules.md) and [business workflows](../04-workflows/workflow-catalog.md) to the existing CAP release checklist and GitHub delivery issues. Existing domain TV cases retain their more detailed checks; this catalog does not replace them or claim full technical-test coverage.
+Use these scenarios to review business outcomes across every implementation branch. AS identifiers connect the [business rules](../02-business/04-business-rules.md) and [business workflows](../04-workflows/workflow-catalog.md) to the existing CAP release checklist and GitHub delivery issues. Existing domain TV cases retain their more detailed checks; this catalog does not replace them or claim full technical-test coverage.
 
 The [workflow verification matrix](../12-traceability/workflow-verification-matrix.md) now maps these outcomes to individual business specifications, its planned VC cases for each journey, activity views and lifecycle models. Fifty-four workflow cases are specified, not executed; existing domain TV cases remain applicable.
 
@@ -52,14 +52,14 @@ All scenarios are planned. AS-029 requires later deployment evidence; AS-030 use
 
 | Area | Existing requirement/workflow and verification source |
 | --- | --- |
-| Identity, permissions, guest proof and demo access | [Access requirements, WF-ACC journeys and TV-ACC catalog](../03-domains/access-and-identity.md) |
-| Catalog and stock | [FR-CAT/FR-INV, WF-CAT/WF-INV and TV-CAT/TV-INV catalogs](../03-domains/catalog-and-inventory.md) |
-| Checkout, promotion and payment | [FR-CHK, WF-CHK and payment verification catalog](../03-domains/checkout-and-payments.md) |
-| Delivery, fulfillment and non-receipt | [FR-SHP, WF-SHP and TV-SHP catalog](../03-domains/shipping-and-fulfillment.md) |
-| Cancellation and refunds | [FR-CAN/FR-RFD, WF-CAN and verification catalog](../03-domains/cancellation-and-refunds.md) |
-| Returns and exchanges | [FR-RET/FR-EXC, WF-RET/WF-EXC and TV-RET/TV-EXC catalogs](../03-domains/returns-and-exchanges.md) |
-| Search | [FR-SRC, WF-SRC and TV-SRC catalog](../03-domains/search-and-discovery.md) |
-| Customer notifications | [FR-NTF, WF-NTF and TV-NTF catalog](../03-domains/customer-notifications.md) |
+| Identity, permissions, guest proof and demo access | [Access requirements, WF-ACC journeys and TV-ACC catalog](../03-domains/02-access-and-identity.md) |
+| Catalog and stock | [FR-CAT/FR-INV, WF-CAT/WF-INV and TV-CAT/TV-INV catalogs](../03-domains/03-catalog-and-inventory.md) |
+| Checkout, promotion and payment | [FR-CHK, WF-CHK and payment verification catalog](../03-domains/05-checkout-and-payments.md) |
+| Delivery, fulfillment and non-receipt | [FR-SHP, WF-SHP and TV-SHP catalog](../03-domains/06-shipping-and-fulfillment.md) |
+| Cancellation and refunds | [FR-CAN/FR-RFD, WF-CAN and verification catalog](../03-domains/07-cancellation-and-refunds.md) |
+| Returns and exchanges | [FR-RET/FR-EXC, WF-RET/WF-EXC and TV-RET/TV-EXC catalogs](../03-domains/08-returns-and-exchanges.md) |
+| Search | [FR-SRC, WF-SRC and TV-SRC catalog](../03-domains/04-search-and-discovery.md) |
+| Customer notifications | [FR-NTF, WF-NTF and TV-NTF catalog](../03-domains/09-customer-notifications.md) |
 
 AS-030 is a future cross-workflow domain-model check. Its detailed contracts and schemas belong to the later design phase.
 

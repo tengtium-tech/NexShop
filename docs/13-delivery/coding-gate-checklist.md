@@ -1,6 +1,6 @@
 # Coding gate checklist
 
-Version 0.1 | October 2026 | Status: Drafted; records the owner sign-off of DEC-221 and reports no executed test.
+Version 1.0 | December 2026 | Status: first version.
 
 DEC-150 requires the required specifications to be complete and reviewed before application coding. DEC-176 keeps that gate and orders the build as milestones M0 to M9. This page lists each required item, what "complete" means for it, what blocks it today and who must review it. The [readiness dashboard](readiness-dashboard.md) remains the single summary of status; this page adds the gate view and the dependencies.
 
@@ -8,7 +8,7 @@ DEC-150 requires the required specifications to be complete and reviewed before 
 
 ## How to read the table
 
-Status uses the [documentation standard](../01-project/documentation-standard.md) vocabulary and describes the document, not the software. "Complete" is the single test an independent reviewer would apply. Blocking identifiers are the OPEN records, deferred decisions and [contract review findings](contract-review-findings.md) that must be answered or closed before the row can be called complete. A row can have no blocker and still need review.
+Status uses the [documentation standard](../01-project/07-documentation-standard.md) vocabulary and describes the document, not the software. "Complete" is the single test an independent reviewer would apply. Blocking identifiers are the OPEN records, deferred decisions and [contract review findings](contract-review-findings.md) that must be answered or closed before the row can be called complete. A row can have no blocker and still need review.
 
 ## Gate items
 

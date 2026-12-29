@@ -1,10 +1,10 @@
 # Role-permission matrix
 
-Version 0.1 | October 2026 | Status: accepted authority summarized; unresolved permissions remain explicit review gates.
+Version 1.0 | December 2026 | Status: first version.
 
 ## Scope and interpretation
 
-This is an action-level view of the [access requirements](../03-domains/access-and-identity.md), existing domain policies and the [role/interaction coverage](../05-experience/role-and-interaction-coverage.md). Each PERM row corresponds to the same-numbered INT interaction. It distinguishes viewing, requesting, preparing, authorizing and executing; permission for one stage does not imply permission for another.
+This is an action-level view of the [access requirements](../03-domains/02-access-and-identity.md), existing domain policies and the [role/interaction coverage](../05-experience/role-and-interaction-coverage.md). Each PERM row corresponds to the same-numbered INT interaction. It distinguishes viewing, requesting, preparing, authorizing and executing; permission for one stage does not imply permission for another.
 
 **Own** means the verified customer account or the specific unlinked guest order proved through its stored email. **Scoped** means authorized store/workspace records for the staff action, with demonstration access restricted to the current visit. **Not granted** means the role has no established authority for that action; a future decision cannot be inferred from a visible screen. **Unresolved** means exact authority/procedure is a recorded gap, not an implicit grant or a new resolved business rule.
 
@@ -105,7 +105,7 @@ The courier is a demonstration role with sample accounts only (DEC-227, FR-ACC-0
 
 Every demo role is barred from real staff invitations, global settings and other visits. Any later simulation of staff activation must be specified as synthetic; this matrix does not approve an invitation bypass or normal-staff authenticator bypass for demonstration access.
 
-DEC-165/166 require structured return/fault details without file uploads and deny discretionary return-policy deadline/condition exceptions to both staff roles. Staff authorization/inspection and different-administrator refund approval remain separate. See [return eligibility policy](../02-business/return-evidence-and-eligibility-policy.md).
+DEC-165/166 require structured return/fault details without file uploads and deny discretionary return-policy deadline/condition exceptions to both staff roles. Staff authorization/inspection and different-administrator refund approval remain separate. See [returns and exchanges](../03-domains/08-returns-and-exchanges.md).
 
 ## Authorization review checks
 

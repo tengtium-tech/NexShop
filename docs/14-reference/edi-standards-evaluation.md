@@ -1,12 +1,12 @@
 # EDI standards evaluation
 
-Version 0.1 | October 2026 | Status: UBL 2.4 selected as semantic reference; detailed mappings and validation pending.
+Version 1.0 | December 2026 | Status: first version.
 
-**Selected scope — DEC-144 / PQA-157:** Use UBL 2.4 as the reference for applicable shared order, party, item, quantity, amount and shipment definitions. DEC-143 keeps JSON as the service exchange format. Complete shared business review before detailed field mappings/constraints. The document-exchange examples below remain research history, not approved import/export, partner-integration or transport scope. JSON payloads are not claimed to be conformant UBL documents; see the [current product requirement](../02-business/product-specification.md#edi-conformance-requirement).
+**Selected scope — DEC-144 / PQA-157:** Use UBL 2.4 as the reference for applicable shared order, party, item, quantity, amount and shipment definitions. DEC-143 keeps JSON as the service exchange format. Complete shared business review before detailed field mappings/constraints. The document-exchange examples below remain research history, not approved import/export, partner-integration or transport scope. JSON payloads are not claimed to be conformant UBL documents; see the [current product requirement](../02-business/01-product-specification.md#the-words-the-store-uses).
 
 ## Requirement and decision boundary
 
-DEC-140 introduced EDI conformance; DEC-143 clarifies domain-model alignment alongside JSON service exchange. DEC-141 requested evaluation without a preselected partner standard; DEC-144 now selects UBL 2.4 as the semantic reference. The [product requirement](../02-business/product-specification.md#edi-conformance-requirement) remains authoritative. OPEN-016 retains detailed mappings, constraints and evidence. The comparison records the research basis rather than an implemented technical design.
+DEC-140 introduced EDI conformance; DEC-143 clarifies domain-model alignment alongside JSON service exchange. DEC-141 requested evaluation without a preselected partner standard; DEC-144 now selects UBL 2.4 as the semantic reference. The [product requirement](../02-business/01-product-specification.md#the-words-the-store-uses) remains authoritative. OPEN-016 retains detailed mappings, constraints and evidence. The comparison records the research basis rather than an implemented technical design.
 
 This comparison concerns shared business-document standards, independent of an implementation language or hosting provider. Public documentation access is evidence of availability, rather than proof of a tested integration or unrestricted redistribution.
 

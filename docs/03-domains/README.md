@@ -1,40 +1,42 @@
-# Business areas and domain models
+# Domains
 
-Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
+Version 1.0 | December 2026 | Status: first version.
 
-Organize commerce knowledge into cohesive documentation areas with responsibilities, exclusions, business records and handoffs.
+A domain is one part of the business with its own words, records and rules. This folder starts with the model of the whole business. Then it describes the eight domains of NexShop, one page for each.
 
-The shared [DDD approach and architecture policy](../06-architecture/architecture-principles-and-design-approach.md) guides the next model/boundary work; internal component architecture is chosen in each implementation branch. Documentation areas are not automatically bounded contexts or deployable services; exact model language, invariant boundaries and assignments require explicit design.
+The [business rules](../02-business/04-business-rules.md) say each rule in one sentence. The domain pages add the details that a developer or a tester needs: every requirement, every step and every special case.
 
-Use the [boundary and ownership baseline](../06-architecture/bounded-contexts-and-service-boundaries.md) for adopted context/service assignments and journey handoffs under DEC-153 through DEC-155. Detailed area models, invariants and existing policy gaps still require specification.
+## Read this folder
 
-The [model/consistency view](../06-architecture/domain-model-and-consistency-boundaries.md) and [complete architecture draft](../06-architecture/architecture-review-and-completion.md) now connect area records to conceptual invariants and every principal service collaboration. They do not close missing area task/policy or dictionary/schema specifications.
+Start with the [domain model](01-domain-model.md): the words, the borders, the records that belong together, the rules that always hold, and the patterns behind them. It covers all eight domains.
 
-## Current NexShop records
+The other pages follow a purchase, from signing in to the last email. Offers have no domain of their own. They are part of checkout, because they are checked in the same step as the order.
 
-| Record | Shared coverage |
+| Page | What it is about | Services |
+| --- | --- | --- |
+| [Access and identity](02-access-and-identity.md) | Who somebody is, what they may see and do, and how a basket continues after sign-in | Access |
+| [Catalog and inventory](03-catalog-and-inventory.md) | Products, their options, how many units can be sold, and the history of the stock | Ordering |
+| [Search and discovery](04-search-and-discovery.md) | How plain words become filters, and how results are sorted | Ordering gives the products. The search runs in the browser |
+| [Checkout and payments](05-checkout-and-payments.md) | How an order is accepted and paid, also when the payment is slow, late or declined. Sales, coupons, free delivery and the money ledger | Ordering, Payments |
+| [Shipping and fulfillment](06-shipping-and-fulfillment.md) | Packing, the shipper, tracking, and parcels that do not arrive | Fulfillment, Ordering |
+| [Cancellation and refunds](07-cancellation-and-refunds.md) | Stopping an order or a part of it, and paying money back | Ordering, Payments |
+| [Returns and exchanges](08-returns-and-exchanges.md) | Items that come back, faulty items, and replacements | Ordering, Payments, Fulfillment |
+| [Customer notifications](09-customer-notifications.md) | The emails to a customer, the setting to switch them off, and the AI chat | Notifications |
+
+## Domains and services
+
+NexShop has eight domains and five services, so a domain is not the same as a service. A domain is about the business: what must be true. A service is about the software: which program does the work and keeps the data.
+
+Each fact has one owner. For example, only Payments decides if a payment is complete, and only Fulfillment decides if a parcel is delivered. The other services hear about it and follow. The [services chapter](../06-architecture/bounded-contexts-and-service-boundaries.md) explains who owns what.
+
+## The numbers on these pages
+
+| Number | What it is |
 | --- | --- |
-| [Business-area catalog](domain-catalog.md) | Ten initial documentation groupings mapped to current requirements and workflows |
-| [Business rules](../02-business/business-rules.md) | Shared policy basis |
-| [Lifecycle meanings](../04-workflows/business-lifecycles.md) | Existing business-state distinctions |
+| `FR-CHK-001` | A requirement: something the store must do |
+| `WF-CHK-001` | A workflow: the steps of one task inside a domain |
+| `TV-CHK-001` | A test case: how to check that it works |
 
-## Domain specifications
+The letters in the middle name the domain, such as CHK for checkout. The [documentation standard](../01-project/07-documentation-standard.md#identifier-register) lists all kinds of numbers.
 
-| Specification | Scope |
-| --- | --- |
-| [Access and identity](access-and-identity.md) | Customer/guest access, staff permissions and isolated demonstration visits |
-| [Catalog and inventory](catalog-and-inventory.md) | Products, variants, stock availability and reservations |
-| [Checkout and payments](checkout-and-payments.md) | Purchase admission, promotions, totals and test-payment resolution |
-| [Shipping and fulfillment](shipping-and-fulfillment.md) | Test delivery, packing, handover, tracking and non-delivery |
-| [Cancellation and refunds](cancellation-and-refunds.md) | Cancellation eligibility, financial adjustments and refund approval |
-| [Returns and exchanges](returns-and-exchanges.md) | Claims, inspection, replacements and resale decisions |
-| [Search and discovery](search-and-discovery.md) | Query interpretation, catalog-backed matching, filters and sorting |
-| [Customer notifications](customer-notifications.md) | Milestone messages, preferences and private synthetic inboxes |
-
-These specifications remain drafts with their recorded review/design gates. A document's presence does not establish implementation or deployment.
-
-## Work still needed
-
-These groupings are a documentation scaffold, not an approved count of deployable microservices. Each area still needs reviewed ownership boundaries, glossary/records and later contract/data mappings.
-
-Use the [documentation structure](../01-project/documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
+**Next folder:** [Workflows](../04-workflows/README.md), each task from start to end.

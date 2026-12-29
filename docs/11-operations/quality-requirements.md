@@ -1,6 +1,6 @@
 # Demonstration quality requirements
 
-Version 0.1 | October 2026 | Status: Proposed
+Version 1.0 | December 2026 | Status: first version.
 
 This document defines a small quality-verification profile for the portfolio demonstration. It selects no implementation technology or hosting provider. New numerical targets and measurement procedures are Proposed, and DEC-179 keeps them Proposed until the hosting evidence of milestone M1 is reviewed. No result has been measured.
 
@@ -8,7 +8,7 @@ The existing sixty-second usable-visit target and three-simultaneous-visitor wor
 
 ## Scope and measurement rules
 
-Use the [operational architecture](../06-architecture/operations-observability-and-quality.md), [startup acceptance protocol](../13-delivery/documentation-and-github-plan.md#startup-acceptance-target), [sample-data pack](../02-business/demonstration-sample-data.md) and [test strategy](../10-testing/test-strategy.md). All services retain their adopted authority and recovery rules. Numerical targets cannot justify relaxed ownership, duplicate effects or altered purchase terms.
+Use the [operational architecture](../06-architecture/operations-observability-and-quality.md), [startup acceptance protocol](../13-delivery/documentation-and-github-plan.md#startup-acceptance-target), [sample-data pack](../02-business/07-demonstration-sample-data.md) and [test strategy](../10-testing/test-strategy.md). All services retain their adopted authority and recovery rules. Numerical targets cannot justify relaxed ownership, duplicate effects or altered purchase terms.
 
 Measure the future assembled implementation at a named revision. Record environment, resource limits, dependency modes, fixture revision, active visits, sample count, failures and timing boundaries. Record cold and warm runs separately. Do not warm services through routine keep-alive traffic or omit a slow first search. A simulator result is evidence only for the labelled simulator path.
 

@@ -19,8 +19,9 @@ Each service knows its own problems best, so each one can say what is wrong. Not
 | A message could not be handled and was set aside | The service that receives it |
 | A refund has waited more than an hour for the payment gateway | Payments |
 | A dispute needs an answer | Payments |
+| An email or a text could not be sent for a day | Notifications |
 
-The team gets one alert when a problem starts and one when it is solved, not one every five minutes. An email that cannot be sent is tried again. A text message is not.
+The team gets one alert when a problem starts and one when it is solved, not one every five minutes. An email or a text that cannot be sent is tried again for about a day.
 
 Alerts are off until someone sets where they go. They need a place where Notifications stays on. Where it sleeps when idle, alerts can come late or not at all.
 
@@ -29,7 +30,11 @@ Alerts are off until someone sets where they go. They need a place where Notific
 An administrator opens these on the staff site:
 
 - **Messages between services:** what was sent, when it was handled, and how often a repeated one was ignored.
-- **Messages with outside companies:** every call to or from a payment gateway, a shipper, the email service and the text service, with its answer and time. Only [harmless fields](security-and-trust-boundaries.md#what-is-kept-out-of-records) are kept.
+- **Messages with outside companies:** every call to or from a payment gateway, a shipper, the email service, the text service and the AI service, with its answer and time. Only [harmless fields](security-and-trust-boundaries.md#what-is-kept-out-of-records) are kept.
+- **The money ledger:** every movement of money, and whether it still agrees with the payments, fees, refunds and disputes.
+- **The stock history:** every change of a count, with the person and the reason.
+
+Operations staff and administrators can read the questions of customers to the AI chat, also those without an answer.
 
 Customers can open the payment and delivery messages of their own order.
 

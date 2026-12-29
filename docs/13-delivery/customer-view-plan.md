@@ -1,6 +1,6 @@
 # Customer view plan
 
-Version 0.1 | December 2026 | Status: Complete in the local application; not published. A row shows when something is decided or built.
+Version 1.0 | December 2026 | Status: first version.
 
 This page tracks one addition: a customer view in the staff workspace. Staff could open one customer and see their orders and problems together. Update the status here whenever a step changes.
 

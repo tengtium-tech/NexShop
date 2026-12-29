@@ -1,6 +1,6 @@
 # Testing and verification
 
-Version 0.1 | October 2026 | Status: shared documentation section and coverage index.
+Version 1.0 | December 2026 | Status: first version.
 
 Trace expected business behavior to implementation evidence without equating document validation with application tests.
 
@@ -22,4 +22,4 @@ Trace expected business behavior to implementation evidence without equating doc
 
 Contract, integration, isolation, competing-request, recovery and deployed acceptance tests still need implementation/execution. The future 60-second/three-visitor targets remain unmeasured.
 
-Use the [documentation structure](../01-project/documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.
+Use the [documentation structure](../01-project/06-documentation-structure.md) for the common writing standard, current-versus-planned status and separation of shared/implementation material. Each linked document is maintained in its section as the authoritative record for that topic.

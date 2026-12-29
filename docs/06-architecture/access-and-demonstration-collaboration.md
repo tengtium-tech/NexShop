@@ -45,8 +45,8 @@ Staff and couriers use sample accounts with one shared sample password. The sign
 
 | Role | Sees |
 | --- | --- |
-| Operations | Orders, parcels, returns, delivery problems and refund preparation |
-| Administrator | The same, plus stock, refund approval, settings, history and the sample data |
+| Operations | Orders, parcels, returns, delivery problems, refund preparation, customers, and the sales and coupons without changing them |
+| Administrator | The same, plus stock, changing sales and coupons, refund approval, the money ledger, settings, history and the sample data |
 | Courier | Only the parcels and return pickups of one shipper |
 
 The accounts are public, so the store protects other people:
@@ -65,6 +65,6 @@ All visitors share one store and one set of orders. An administrator can put the
 2. Every service then puts back its own copy.
 3. If one service fails halfway, running the reset again repairs it.
 
-Open alerts stay after a reset, so the same alert is not sent twice.
+Open alerts stay after a reset, so the same alert is not sent twice. The questions to the AI chat stay too, because real visitors asked them. The money ledger and the stock history start again from the saved copy. This is the only moment when the database lets their lines go.
 
 **Next, chapter 5:** [the customer finds a product and fills a basket](catalog-basket-and-management-collaboration.md).

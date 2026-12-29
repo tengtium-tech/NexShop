@@ -1,6 +1,6 @@
 # Contract conventions
 
-Version 0.1 | October 2026 | Status: Proposed; conventions for the machine-readable contracts, applied to all ten services. They are engineering designs for review, not accepted decisions.
+Version 1.0 | December 2026 | Status: first version.
 
 These conventions make the [service specifications](../06-architecture/services/README.md) precise. They follow DEC-143 (JSON service exchange), DEC-144 (UBL 2.4 as the semantic reference) and the [reliability protocol](../06-architecture/messaging-reliability-and-recovery.md). They select no language, framework, provider or transport for events.
 

@@ -1,6 +1,6 @@
 # Provider-neutral integration ports
 
-Version 0.1 | October 2026 | Status: Proposed
+Version 1.0 | December 2026 | Status: first version.
 
 This document defines adapter responsibilities for payment, shipping and email. The existing owner operations and JSON contracts remain unchanged. Port actions below are logical adapter capabilities, not new public operations, schemas or permissions. Providers, credentials and concrete protocols belong to implementation branches.
 

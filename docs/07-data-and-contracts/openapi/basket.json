@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "NexShop Basket",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "description": "Guest and account baskets, requested quantities and the once-only merge at sign-in. Operations and fields are Proposed contracts for review. They select no implementation technology. See the contract conventions.",
     "x-status": "Proposed",
     "x-service": "SVC-005"

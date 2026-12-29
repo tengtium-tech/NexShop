@@ -1,6 +1,6 @@
 # Individual business workflow specifications
 
-Version 0.1 | October 2026 | Status: shared business package drafted; review pending.
+Version 1.0 | December 2026 | Status: first version.
 
 This package specifies thirteen connected business journeys for every implementation branch. It preserves all 34 existing domain WF identifiers through the [verification matrix](../../12-traceability/workflow-verification-matrix.md#existing-domain-workflow-crosswalk), rather than creating replacement domain IDs. The journey catalog remains the overview; the individual pages provide a consistent business specification.
 
@@ -33,7 +33,7 @@ Detailed endpoints, service messages, technical sequence diagrams, database colu
 - [Business lifecycles](../business-lifecycles.md): eleven models and guarded transition tables; proposed status vocabulary is marked.
 - [Workflow verification matrix](../../12-traceability/workflow-verification-matrix.md): rules, acceptance cases, per-workflow VC cases, diagrams, lifecycles and domain-ID crosswalk.
 - [Workflow package review](../../13-delivery/workflow-package-review.md): actual documentation checks and remaining gates.
-- [Business rules](../../02-business/business-rules.md) and [acceptance scenarios](../../10-testing/acceptance-scenarios.md): shared policy and release-level outcomes.
+- [Business rules](../../02-business/04-business-rules.md) and [acceptance scenarios](../../10-testing/acceptance-scenarios.md): shared policy and release-level outcomes.
 
 The [journey table](../../06-architecture/bounded-contexts-and-service-boundaries.md#who-leads-each-journey) shows which service leads each journey, BW-001 through BW-013, and which services take part.
 

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "NexShop Ordering and promotions",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "description": "Accepted purchases, checkout admission, purchase-unit claims, cancellation, guest-order linking and promotion codes. Operations and fields are Proposed contracts for review. They select no implementation technology. See the contract conventions.",
     "x-status": "Proposed",
     "x-service": "SVC-006"

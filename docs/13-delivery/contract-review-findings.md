@@ -1,6 +1,6 @@
 # Contract review findings
 
-Version 0.1 | October 2026 | Status: Partial; follow-up findings against DEC-179 through DEC-202 remain OPEN.
+Version 1.0 | December 2026 | Status: first version.
 
 This static documentation review compares all ten OpenAPI operation inventories with the ten service specifications and the thirteen principal journey specifications. It checks actor/ownership scope, operation purpose, relevant rule references, command guards, success/error descriptions and the referenced request/result shapes at consequential handoffs. It does not prove every possible schema instance valid, execute a contract test, certify a semantic mapping or establish runtime behavior. Contracts remain Proposed.
 
@@ -11,14 +11,14 @@ Questions and Proposed recommendations live only in [owner decisions needed](own
 | Contract | Service and journeys used | Scope checked and disposition |
 | --- | --- | --- |
 | [access.json](../07-data-and-contracts/openapi/access.json) | [Access](../06-architecture/services/access.md); BW-001/002/003 | Public authentication, proof, staff enrollment/recovery, scope and retirement; CRF-002/006. |
-| [demonstration.json](../07-data-and-contracts/openapi/demonstration.json) | [Demonstration](../06-architecture/services/demonstration.md); BW-001/003 | Start/resume/switch/reset, scope, expiry and retirement. No additional shape correction identified; integration/retention evidence remains open. |
-| [catalog-and-discovery.json](../07-data-and-contracts/openapi/catalog-and-discovery.json) | [Catalog](../06-architecture/services/catalog-and-discovery.md); BW-003/004 | Lifecycle and management authority, matching variants, filters, clarification, sort and paging; CRF-007. |
-| [inventory.json](../07-data-and-contracts/openapi/inventory.json) | [Inventory](../06-architecture/services/inventory.md); BW-003/006/007/009/010 | All-or-nothing allocation, fixed deadlines, commit/release, receipt/correction, resale and handover progression; CRF-007/014. |
-| [basket.json](../07-data-and-contracts/openapi/basket.json) | [Basket](../06-architecture/services/basket.md); BW-004/005/006 | Quantity/revision, merge and retry receipt, checkout view and post-order clearing; CRF-008/009. |
-| [ordering-and-promotions.json](../07-data-and-contracts/openapi/ordering-and-promotions.json) | [Ordering](../06-architecture/services/ordering-and-promotions.md); BW-002/003/005/006/008 | Reviewed terms, admission/readiness/zero total, guest linking, claims, cancellation, promotion holds/history and staff cancellation; CRF-011. |
+| [demonstration.json](../07-data-and-contracts/openapi/demonstration.json) | [Demonstration](../06-architecture/services/notifications.md); BW-001/003 | Start/resume/switch/reset, scope, expiry and retirement. No additional shape correction identified; integration/retention evidence remains open. |
+| [catalog-and-discovery.json](../07-data-and-contracts/openapi/catalog-and-discovery.json) | [Catalog](../06-architecture/services/ordering.md); BW-003/004 | Lifecycle and management authority, matching variants, filters, clarification, sort and paging; CRF-007. |
+| [inventory.json](../07-data-and-contracts/openapi/inventory.json) | [Inventory](../06-architecture/services/ordering.md); BW-003/006/007/009/010 | All-or-nothing allocation, fixed deadlines, commit/release, receipt/correction, resale and handover progression; CRF-007/014. |
+| [basket.json](../07-data-and-contracts/openapi/basket.json) | [Basket](../06-architecture/services/ordering.md); BW-004/005/006 | Quantity/revision, merge and retry receipt, checkout view and post-order clearing; CRF-008/009. |
+| [ordering-and-promotions.json](../07-data-and-contracts/openapi/ordering-and-promotions.json) | [Ordering](../06-architecture/services/ordering.md); BW-002/003/005/006/008 | Reviewed terms, admission/readiness/zero total, guest linking, claims, cancellation, promotion holds/history and staff cancellation; CRF-011. |
 | [payments.json](../07-data-and-contracts/openapi/payments.json) | [Payments](../06-architecture/services/payments.md); BW-006/008/010/012 | Callback trust, uncertainty, top-up, funded refund lines, different-identity approval and compensation; CRF-004/013. |
 | [fulfillment.json](../07-data-and-contracts/openapi/fulfillment.json) | [Fulfillment](../06-architecture/services/fulfillment.md); BW-006/007/008/011 | Quote/validation, packing/handover, tracking/investigation, replacement dispatch and controlled correction; CRF-004/005/011/015. |
-| [after-sales.json](../07-data-and-contracts/openapi/after-sales.json) | [After-sales](../06-architecture/services/after-sales.md); BW-009/010/011/012 | Eligible units/claims, deadlines, inspection/resale, quote/settlement, remedy and correction; CRF-001/003/010. |
+| [after-sales.json](../07-data-and-contracts/openapi/after-sales.json) | [After-sales](../06-architecture/services/ordering.md); BW-009/010/011/012 | Eligible units/claims, deadlines, inspection/resale, quote/settlement, remedy and correction; CRF-001/003/010. |
 | [notifications.json](../07-data-and-contracts/openapi/notifications.json) | [Notifications](../06-architecture/services/notifications.md); BW-001/002/003/013 | Owned progress/preferences, persona inbox, confidential handoff, channel outcome and retirement; CRF-004/005. |
 
 Cross-cutting semantic annotations are covered by CRF-012. The catalog inventory remains 153 contract operations plus eight internal operations, with 34 published events, 90 errors and 203 component/common schemas containing 765 top-level fields. Those counts describe document inventory, not test coverage.

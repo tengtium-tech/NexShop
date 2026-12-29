@@ -1,10 +1,10 @@
 # Search evaluation set
 
-Version 0.1 | October 2026 | Status: Proposed; a judged query set for the sample catalog, drafted for review. No search has been run against it.
+Version 1.0 | December 2026 | Status: first version.
 
 Counts: 36 queries
 
-This set supports the evaluation required by the [search specification](../03-domains/search-and-discovery.md#evidence-and-evaluation-direction) and the search defaults in DEC-178. The machine-readable file is [search-queries.json](fixtures/search-queries.json). The validator recomputes every expected product list and price order from the [sample catalog](../07-data-and-contracts/seed/catalog.json), so the expectations cannot drift from the data.
+This set supports the evaluation required by the [search specification](../03-domains/04-search-and-discovery.md#test-cases) and the search defaults in DEC-178. The machine-readable file is [search-queries.json](fixtures/search-queries.json). The validator recomputes every expected product list and price order from the [sample catalog](../07-data-and-contracts/seed/catalog.json), so the expectations cannot drift from the data.
 
 ## How to read it
 

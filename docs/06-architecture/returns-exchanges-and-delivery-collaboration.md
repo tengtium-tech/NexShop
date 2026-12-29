@@ -36,6 +36,8 @@ The same unit cannot be cancelled, returned or exchanged twice.
 - The customer has 14 days to send it. For a drop-off, the customer enters the receipt number and staff confirm it. For a pickup, the courier records it.
 - Every step keeps the person, the time, the evidence and any note. A refusal always tells the customer why.
 
+At the inspection, staff can tick "Put back in stock". It is off at the start, so nothing goes back by accident, and it is not possible for a fault. The units are then for sale again, with a line in the [stock history](catalog-basket-and-management-collaboration.md#stock-management).
+
 No step moves money. A return that passed inspection waits for the [refund approval](refund-and-notification-collaboration.md#refund-approval).
 
 ## Fault reports
@@ -55,9 +57,11 @@ A fault report is for an item that is defective, damaged or not the one that was
 
 | New option | What happens |
 | --- | --- |
-| Costs the same, or is the same option | The new parcel is made at once |
+| Has the same normal price, or is the same option | The new parcel is made at once |
 | Costs more | The customer pays the difference as a separate payment, then the parcel is made |
 | Costs less | The parcel is made at once, and the difference waits for refund approval |
+
+Only the difference between the two options counts. If the customer bought the old one with a sale or a coupon, the new one gets the same discount, also when the sale is over. The [domain page](../03-domains/08-returns-and-exchanges.md#the-price) has examples.
 
 Stock is checked when the price is given, but not held.
 

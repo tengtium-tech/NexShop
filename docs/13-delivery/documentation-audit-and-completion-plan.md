@@ -1,6 +1,6 @@
 # Documentation audit and completion plan
 
-Version 0.1 | October 2026 | Status: audit of the shared documentation baseline with a prioritized completion plan; recommendations are proposals until accepted.
+Version 1.0 | December 2026 | Status: first version.
 
 ## Conclusion
 
@@ -15,7 +15,7 @@ Run over all 127 tracked files under the repository root.
 | Check | Result |
 | --- | --- |
 | Relative Markdown links and heading anchors in `docs/` | 0 broken |
-| BR-001 to BR-100, BW-001 to BW-013, AS-001 to AS-033, DEC-001 to DEC-225, PQA-001 to PQA-238, OPEN-001 to OPEN-016, VERIFY-001 to VERIFY-010, INT/PERM-001 to 041, SCR-001 to 035, LC-001 to 011, SVC-001 to 010, BC-001 to 012 | Every referenced identifier has a definition |
+| BR-001 to BR-124, BW-001 to BW-013, AS-001 to AS-033, DEC-001 to DEC-225, PQA-001 to PQA-238, OPEN-001 to OPEN-016, VERIFY-001 to VERIFY-010, INT/PERM-001 to 041, SCR-001 to 035, LC-001 to 011, SVC-001 to 010, BC-001 to 012 | Every referenced identifier has a definition |
 | BW and LC diagrams | 24 source/render pairs present |
 | Counts stated in the README and docs index | Match the catalogs |
 
@@ -27,9 +27,9 @@ These are document checks only; no application behavior exists to test.
 | --- | --- | --- | --- | --- |
 | AUD-001 | Stated the business-rule range as ending at BR-046; the catalog now ends at BR-061 | [specification-completeness-review.md](specification-completeness-review.md) line 11 | Update the range | Fixed |
 | AUD-002 | Five status documents restate the same coverage and gap picture (coverage assessment, completeness review, workflow package review, architecture review, business review). AUD-001 shows they drift | `13-delivery/`, `06-architecture/`, `02-business/` | Keep one readiness dashboard (see P1-6) and reduce the others to their own scope | Dashboard added and linked from the coverage assessment and completeness review. The architecture, business and workflow-package reviews still restate status and are not yet trimmed |
-| AUD-003 | The domain catalog lists ten areas but only eight domain documents exist. Basket, Inventory, Ordering and Promotions live inside the access, catalog and checkout documents. [Documentation structure](../01-project/documentation-structure.md) says no workflow or policy should be hidden inside a general catalog | `03-domains/` | Add the missing area sections or explicit exclusions and ownership notes to those documents | Fixed: each host document now has a "Purpose, areas and exclusions" section naming the areas, requirement IDs and boundaries. Splitting them into separate files was not done |
+| AUD-003 | The domain catalog lists ten areas but only eight domain documents exist. Basket, Inventory, Ordering and Promotions live inside the access, catalog and checkout documents. [Documentation structure](../01-project/06-documentation-structure.md) says no workflow or policy should be hidden inside a general catalog | `03-domains/` | Add the missing area sections or explicit exclusions and ownership notes to those documents | Fixed: each host document now has a "Purpose, areas and exclusions" section naming the areas, requirement IDs and boundaries. Splitting them into separate files was not done |
 | AUD-004 | The eight-point area template is not applied uniformly. `access-and-identity`, `cancellation-and-refunds` and `customer-notifications` have no exclusions or out-of-scope statement | `03-domains/` | Add purpose and exclusions to each | Fixed |
-| AUD-005 | Every document is stamped Version 0.1 with a month-only date, and no document carries a change history. The decision register records decisions but not document revisions | all | Add a short revision note to canonical documents, or rely on Git history and say so once in the documentation structure | Fixed: the documentation structure now states that Git history and the decision register are the revision record |
+| AUD-005 | No document carries a change history. The decision register records decisions but not document revisions | all | Add a short revision note to canonical documents, or rely on Git history and say so once in the documentation structure | Fixed: the documentation structure now states that Git history and the decision register are the revision record |
 | AUD-006 | A local `implementations/` copy of `docs/` is git-ignored but is easy to edit by mistake and doubles search results | repository root | Note in the contributor guidance that only `docs/` is canonical on `main` | Fixed: noted in the documentation structure |
 
 ## Missing for completeness
@@ -37,7 +37,7 @@ These are document checks only; no application behavior exists to test.
 ### P0: blocks the DEC-150 gate
 
 1. **Resolve the remaining business policy groups in one batch.** Return and delivery evidence, access and recovery limits, notification routing and retention, demonstration content, and stock/staff exceptions (OPEN-001/002/003/005/006/007/011/012/013/014/015). Propose a default for each, label it, and accept or change all of them in one review rather than question by question.
-2. **Shared data dictionary and UBL 2.4 mapping** (OPEN-016, AS-030, FR-DAT-001). Per-record field tables for every owned record family in the [domain model](../06-architecture/domain-model-and-consistency-boundaries.md): identifier format, money as integer cents with USD, quantity, UTC timestamps, enumerations taken from the [lifecycles](../04-workflows/business-lifecycles.md), and the UBL element each applicable field maps to or the reason it does not.
+2. **Shared data dictionary and UBL 2.4 mapping** (OPEN-016, AS-030, FR-DAT-001). Per-record field tables for every owned record family in the [domain model](../03-domains/01-domain-model.md): identifier format, money as integer cents with USD, quantity, UTC timestamps, enumerations taken from the [lifecycles](../04-workflows/business-lifecycles.md), and the UBL element each applicable field maps to or the reason it does not.
 3. **Service contracts.** Only one file mentions OpenAPI, AsyncAPI or JSON Schema today. Needed for SVC-001 to SVC-010:
    - an operation catalog with caller, authorization, idempotency key, success and error outcomes;
    - an event catalog with producer, consumers, payload, ordering and deduplication rules;
@@ -75,7 +75,7 @@ HMO built up in stages: v0.1 foundation and workflows, v0.2 module specification
 
 | HMO v0.4.1 layer | What it holds | NexShop today | Gap |
 | --- | --- | --- | --- |
-| 00-project | Documentation standard (ID prefix register, status vocabulary, workflow template, diagram rules), change control and changelog, assumptions-risks-constraints, release plan, decision, open-decision, rule and evidence-gate registers | Registers exist (DEC, PQA, OPEN, VERIFY, BR). [Documentation structure](../01-project/documentation-structure.md) covers layout, not identifiers or status wording | Add the identifier register and status vocabulary, a risk and assumption register, a changelog, and a release roadmap (OPEN-010) |
+| 00-project | Documentation standard (ID prefix register, status vocabulary, workflow template, diagram rules), change control and changelog, assumptions-risks-constraints, release plan, decision, open-decision, rule and evidence-gate registers | Registers exist (DEC, PQA, OPEN, VERIFY, BR). [Documentation structure](../01-project/06-documentation-structure.md) covers layout, not identifiers or status wording | Add the identifier register and status vocabulary, a risk and assumption register, a changelog, and a release roadmap (OPEN-010) |
 | 01-business | Actors, capabilities, operating model, journeys, rules by area | Present and comparable: capability map, glossary, rules, interaction coverage | None material |
 | 02-workflows | Catalog, 98 specifications with a fixed 20-field template, activity and sequence diagrams, lifecycles | 13 journeys on a 16-section template, 13 activity diagrams, 11 lifecycles, 34 domain WF specs | Granularity is coarser. Sequence diagrams for workflows exist only in architecture. HMO also requires at least two verification cases per workflow and one per rule; check NexShop against that |
 | 03-domain | Ubiquitous language, context map, aggregates and invariants, commands and queries, domain events, integration patterns, 19 module specifications on a fixed template | Glossary, context map, conceptual model | No commands-and-queries catalog, no domain-event catalog, no per-service specification |
@@ -91,7 +91,7 @@ HMO built up in stages: v0.1 foundation and workflows, v0.2 module specification
 | 13-api-and-events | API, event, error and permission catalogs; one OpenAPI 3.1 file per module; JSON Schema per event set | Nothing | The largest gap |
 | 14-database | Data dictionary per module, physical model, DDL executed and tested on PostgreSQL | Nothing | See the adaptation note below |
 | 15-reports | Report definitions | Not applicable unless an administrator reporting scope is confirmed | Confirm there is none |
-| 16-notifications | Notification catalog, template texts, channel and delivery rules | [Customer notifications](../03-domains/customer-notifications.md) | No message catalog (OPEN-015) |
+| 16-notifications | Notification catalog, template texts, channel and delivery rules | [Customer notifications](../03-domains/09-customer-notifications.md) | No message catalog (OPEN-015) |
 | 17-integrations | One page per external interface, layouts, samples, a gateway port as OpenAPI | Providers are only named under VERIFY-006, 007, 008, 009, 010 | No interface specifications |
 | validation report | 46 automated checks over links, IDs, counts, rule-to-case coverage, stubs, diagram hashes, contracts and SQL | Ad hoc checks run during this audit | Add a script and a generated report |
 
@@ -109,7 +109,7 @@ HMO built up in stages: v0.1 foundation and workflows, v0.2 module specification
 Revised to follow the HMO build sequence.
 
 1. Done: AUD-001 and AUD-003 to AUD-006 fixed and the readiness dashboard added. Remaining small item: trim status restatements in the architecture, business and workflow-package reviews (AUD-002).
-2. **Foundations (HMO v0.1 gaps).** Done: [documentation standard](../01-project/documentation-standard.md) with the identifier register and status vocabulary, [assumptions and risks](../01-project/assumptions-and-risks.md), [changelog](../01-project/documentation-changelog.md), and `scripts/validate-docs.py` with its [generated report](validation-report.md). Remaining: run the P0-1 decision batch, and clear the four gaps the report lists.
+2. **Foundations (HMO v0.1 gaps).** Done: [documentation standard](../01-project/07-documentation-standard.md) with the identifier register and status vocabulary, [assumptions and risks](../01-project/04-assumptions-and-risks.md), [changelog](../01-project/08-documentation-changelog.md), and `scripts/validate-docs.py` with its [generated report](validation-report.md). Remaining: run the P0-1 decision batch, and clear the four gaps the report lists.
 3. **Contracts (HMO v0.2).** Commands-and-queries and domain-event catalogs, service specifications SVC-001 to SVC-010, logical data dictionary and UBL mapping, seed data, OpenAPI per service and JSON Schema per event set, error and permission catalogs. Start with checkout and payment (BW-006).
 4. **Experience and integrations (HMO v0.3).** Per-screen specifications, notification message catalog, provider-neutral ports for payment, shipping and email with simulators and sample files.
 5. **Quality and operations (HMO v0.4).** Numeric quality requirements, threat model, privacy and retention, test strategy and verification register, shared pipeline rules, risk review.

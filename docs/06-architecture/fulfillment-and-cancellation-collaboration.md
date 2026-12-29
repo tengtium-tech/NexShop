@@ -34,7 +34,8 @@ Ordering asks Fulfillment where the parcel is at that moment. Fulfillment uses t
 
 - Ordering sends the units that should stay in the parcel, not the ones to remove. Sending the request again changes nothing.
 - If the parcel is handed over while staff are deciding, the approval is refused.
-- The delivery price is refunded only when nothing is left to send.
+- The delivery price is refunded only when nothing is left to send. Free delivery stays free when a part is cancelled.
+- A cancelled unit gives back what was really paid for it, after a sale and a coupon. The use of the coupon does not come back.
 - An unpaid order cannot be cancelled by the customer. It closes by itself after 15 minutes.
 
 The money goes back only after the [refund approval](refund-and-notification-collaboration.md#refund-approval).

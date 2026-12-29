@@ -21,36 +21,39 @@ Payments asks Ordering twice: once when the refund is prepared, and again when i
 | Exchange for a cheaper option | The difference |
 | Confirmed delivery problem | Items and tax, plus delivery when the whole parcel is missing |
 
-- The amount always comes from Ordering. Nobody types it in.
+- The amount always comes from Ordering. Nobody types it in. It is what the customer really paid for the units, after a sale and a coupon.
 - Only an administrator can approve, and never a refund they prepared themselves. The service checks this, not only the screen.
 - A refusal needs a reason, and it is final in this version.
 - Everything refunded for a payment can never be more than what was paid.
 
 ## When the answer is not clear
 
-Payments sets the amount aside before it calls the payment gateway. If no clear answer comes back, the refund stays waiting, and Payments sends it again under the same number. It never makes a second refund. Where the services sleep when idle, this happens the next time Payments wakes.
+Payments sets the amount aside before it calls the payment gateway. If no clear answer comes back, the refund stays waiting, and Payments sends it again under the same number. It never makes a second refund: the gateway recognizes the number, or Payments first compares the amount that the gateway has already refunded. Where the services sleep when idle, this happens the next time Payments wakes.
 
 A failed refund gives the amount back, so the total stays right. If the payment gateway first reports a refund as completed and later as failed, the order's refunded total is corrected too.
 
+A completed refund is a line in the [money ledger](checkout-and-payment-collaboration.md#the-money-ledger). If it fails later, a second line brings the money back. The first line stays.
+
 ## Disputes
 
-A customer can ask their bank to take a payment back. When the payment gateway reports this, Payments records it and shows it to administrators with the order. The answer to the bank is given on the site of the payment gateway. In this version, one of the payment gateways reports disputes to NexShop.
+A customer can ask their bank to take a payment back. When the payment gateway reports this, Payments records it and shows it to administrators with the order. The answer to the bank is given on the site of the payment gateway. In this version, one of the payment gateways reports disputes to NexShop. A lost dispute is a line in the money ledger too.
 
 ## Emails to customers
 
 Notifications listens to the events of the other services and writes one email for each of these moments:
 
 - Order recorded
-- Payment verified
+- Payment verified, also for the difference of an exchange
 - Order closed, because the payment was declined or not made in time
-- Units cancelled
+- Units cancelled, also when the store ran out of stock
 - Parcel handed over, also for a replacement
 - Delivery recorded, also for a replacement
 - Refund completed
 
 Notifications asks Ordering for the name, address and items when it writes the email, because events carry no personal data.
 
-- The email is saved first and sent after that. If the email service is down, the email waits. It is tried up to five times, with a longer pause each time. Where the service sleeps when idle, it tries again when it wakes.
+- The email is saved first and sent after that. If the email service is down, the email waits. It is tried again for about a day, with longer pauses. Where the service sleeps when idle, it tries again when it wakes.
+- An administrator can choose another email service. The waiting emails then go through that one. An email that still failed after a day is on a list, with a "Send again" button.
 - Once an email is sent, its text is deleted. The customer has it.
 - The same event a second time does not write a second email.
 - A customer can switch order emails off. The order page still shows everything. Emails that were skipped are not sent later.
@@ -60,6 +63,6 @@ A problem with an email never stops an order, a parcel or a refund.
 
 ## Alerts to staff
 
-When alerts are switched on, Notifications asks every service for its problems every five minutes. It sends an email, and a text message if one is set up, when a problem starts and again when it is solved. Examples are a service that does not answer, a message that could not be handled, and a new dispute. Without an address for alerts, they stay off. The five-minute check needs a place where Notifications stays on. Where it sleeps when idle, alerts can come late or not at all.
+When alerts are switched on, Notifications asks every service for its problems every five minutes. It sends an email, and a text message if one is set up, when a problem starts and again when it is solved. Examples are a service that does not answer, a message that could not be handled, and a new dispute. The email and the text are saved and tried again like every other message. Without an address for alerts, they stay off. The five-minute check needs a place where Notifications stays on. Where it sleeps when idle, alerts can come late or not at all.
 
 **Next, chapter 10:** [a message gets lost or arrives twice, and nothing breaks](messaging-reliability-and-recovery.md).

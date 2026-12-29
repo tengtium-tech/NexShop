@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "NexShop Notifications",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "description": "Milestone updates, the commerce-email preference, delivery attempts and the private synthetic sample inbox. Operations and fields are Proposed contracts for review. They select no implementation technology. See the contract conventions.",
     "x-status": "Proposed",
     "x-service": "SVC-010"

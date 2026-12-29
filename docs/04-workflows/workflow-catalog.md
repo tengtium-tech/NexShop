@@ -1,10 +1,10 @@
 # Business workflow catalog
 
-Version 0.1 | October 2026 | Status: shared workflow draft for review; no implemented behavior claimed.
+Version 1.0 | December 2026 | Status: first version.
 
 ## How to read this catalog
 
-These workflows connect the confirmed [business rules](../02-business/business-rules.md) to observable [acceptance scenarios](../10-testing/acceptance-scenarios.md). BW identifiers describe complete business journeys; existing domain WF identifiers retain their detailed scope. The diagrams summarize written rules and do not define service boundaries, database tables, wire formats or new permissions.
+These workflows connect the confirmed [business rules](../02-business/04-business-rules.md) to observable [acceptance scenarios](../10-testing/acceptance-scenarios.md). BW identifiers describe complete business journeys; existing domain WF identifiers retain their detailed scope. The diagrams summarize written rules and do not define service boundaries, database tables, wire formats or new permissions.
 
 Every journey requires authorized customer/staff access and the correct demonstration workspace where applicable. Recheck actual eligibility when committing an action. Preserve history and reconcile unknown outcomes rather than repeating money or stock effects. Audit privileged decisions and compensation without exposing secrets. Domain documents retain detailed FR/WF/TV references and known design gaps.
 
@@ -24,7 +24,7 @@ The [individual workflow package](journeys/README.md) supplies a consistent spec
 
 **Alternatives and outcomes:** access expires at two hours idle or one day absolute, whichever comes first. During detected overload, show busy/retry without a waiting queue. If the frontend is reachable but the backend is unavailable, show project/status links and retry. Startup within 60 seconds and three simultaneous visitors remain unverified deployment targets.
 
-**Rules:** BR-009, BR-010, BR-011, BR-044. **Source:** [WF-ACC-006 and demo lifecycle](../03-domains/access-and-identity.md#optional-demonstration-role-boundary-wf-acc-006).
+**Rules:** BR-009, BR-010, BR-011, BR-044. **Source:** [WF-ACC-006 and demo lifecycle](../03-domains/02-access-and-identity.md#trying-the-staff-roles).
 
 ```mermaid
 flowchart TD
@@ -54,7 +54,7 @@ Normal account sign-in is covered separately below. Diagram wording does not sel
 
 **Alternatives and outcomes:** invalid proof grants no access. Order reference alone is insufficient. Linked orders reject old and new guest-access routes. Demo-persona messages remain in the private sample inbox; normal customer email is a distinct capability.
 
-**Rules:** BR-005, BR-006, BR-007, BR-010. **Source:** [WF-ACC-002 through WF-ACC-005](../03-domains/access-and-identity.md). Exact proof/session limits remain design work.
+**Rules:** BR-005, BR-006, BR-007, BR-010. **Source:** [WF-ACC-002 through WF-ACC-005](../03-domains/02-access-and-identity.md). Exact proof/session limits remain design work.
 
 ## BW-003: access staff work and administer the store
 
@@ -70,7 +70,7 @@ Normal account sign-in is covered separately below. Diagram wording does not sel
 
 **Alternatives and outcomes:** demo roles cannot issue real invitations, alter global settings or access another visitor. Lost-factor owner recovery and exact action/override permissions remain explicit design gaps; do not infer an unrestricted override.
 
-**Rules:** BR-007, BR-008, BR-010, BR-024, BR-040. **Sources:** [WF-ACC-007 through WF-ACC-009](../03-domains/access-and-identity.md), [catalog administration](../03-domains/catalog-and-inventory.md), [promotion authority](../03-domains/checkout-and-payments.md).
+**Rules:** BR-007, BR-008, BR-010, BR-024, BR-040. **Sources:** [WF-ACC-007 through WF-ACC-009](../03-domains/02-access-and-identity.md), [catalog administration](../03-domains/03-catalog-and-inventory.md), [promotion authority](../03-domains/05-checkout-and-payments.md).
 
 ## BW-004: discover a product and choose a variant
 
@@ -86,7 +86,7 @@ Normal account sign-in is covered separately below. Diagram wording does not sel
 
 **Alternatives and outcomes:** semantic unavailability uses labeled keyword fallback with unchanged filters. No matches offer filter editing without silent relaxation. Unavailable stock remains visible but cannot be ordered; discovery reserves nothing.
 
-**Rules:** BR-003, BR-012, BR-013, BR-014. **Sources:** [WF-CAT-001](../03-domains/catalog-and-inventory.md#product-selection-wf-cat-001), [WF-SRC-001 through WF-SRC-004](../03-domains/search-and-discovery.md).
+**Rules:** BR-003, BR-012, BR-013, BR-014. **Sources:** [WF-CAT-001](../03-domains/03-catalog-and-inventory.md#the-products), [WF-SRC-001 through WF-SRC-004](../03-domains/04-search-and-discovery.md).
 
 ## BW-005: prepare a basket and continue after sign-in
 
@@ -102,7 +102,7 @@ Normal account sign-in is covered separately below. Diagram wording does not sel
 
 **Alternatives and outcomes:** a newer account edit requires recalculation. Failed or uncertain merge keeps sign-in and browsing available but blocks checkout until resolved. Preserve recoverable data and reconcile before retrying; never add the same contribution twice.
 
-**Rules:** BR-014, BR-015, BR-016. **Source:** [WF-ACC-001](../03-domains/access-and-identity.md#basket-continuity-at-sign-in-wf-acc-001). Retry mechanics and storage choices belong to later design.
+**Rules:** BR-014, BR-015, BR-016. **Source:** [WF-ACC-001](../03-domains/02-access-and-identity.md#the-basket). Retry mechanics and storage choices belong to later design.
 
 ## BW-006: confirm a purchase and resolve payment
 
@@ -119,7 +119,7 @@ Normal account sign-in is covered separately below. Diagram wording does not sel
 
 **Alternatives and outcomes:** changed terms require review rather than a silent higher charge. Expired holds do not establish payment failure; refresh does not extend them. A rejected attempt preserves the basket. Successful paid promotion use stays consumed after a later refund/cancellation.
 
-**Rules:** BR-016 through BR-025. **Sources:** [WF-CHK-001 through WF-CHK-004](../03-domains/checkout-and-payments.md), [WF-INV-002](../03-domains/catalog-and-inventory.md#concurrent-stock-wf-inv-002).
+**Rules:** BR-016 through BR-025. **Sources:** [WF-CHK-001 through WF-CHK-004](../03-domains/05-checkout-and-payments.md), [WF-INV-002](../03-domains/03-catalog-and-inventory.md#two-customers-and-the-last-unit).
 
 ```mermaid
 flowchart TD
@@ -154,7 +154,7 @@ The diagram describes outcomes, not a distributed transaction or final state enu
 
 **Alternatives and outcomes:** simulator mode is labeled. Requests arriving after packing go to staff review; after dispatch use the appropriate post-purchase route. Address changes require cancellation/new purchase. Delivery records do not automatically dismiss non-receipt reports.
 
-**Rules:** BR-025, BR-026, BR-027, BR-041. **Source:** [WF-SHP-001 and WF-SHP-002](../03-domains/shipping-and-fulfillment.md). Exact origin, parcel constraints and tracking corrections remain design work.
+**Rules:** BR-025, BR-026, BR-027, BR-041. **Source:** [WF-SHP-001 and WF-SHP-002](../03-domains/06-shipping-and-fulfillment.md). Exact origin, parcel constraints and tracking corrections remain design work.
 
 ## BW-008: cancel all or part of a purchase
 
@@ -170,7 +170,7 @@ The diagram describes outcomes, not a distributed transaction or final state enu
 
 **Alternatives and outcomes:** after dispatch use return or delivery-problem workflows. A request is not a confirmed cancellation. Whole pre-dispatch cancellation includes original delivery/tax; partial cancellation retains delivery while items remain. Reconcile prior/pending adjustments and unknown financial outcomes before further effects.
 
-**Rules:** BR-027, BR-028, BR-029, BR-040. **Source:** [WF-CAN-001 and WF-CAN-002](../03-domains/cancellation-and-refunds.md).
+**Rules:** BR-027, BR-028, BR-029, BR-040. **Source:** [WF-CAN-001 and WF-CAN-002](../03-domains/07-cancellation-and-refunds.md).
 
 ```mermaid
 flowchart TD
@@ -200,7 +200,7 @@ flowchart TD
 
 **Alternatives and outcomes:** staff delay or later transit does not make timely submission/handover late. A label alone does not prove handover. Mixed/failed inspection or evidence exceptions retain recorded findings for policy review; this draft grants no automatic deduction or override.
 
-**Rules:** BR-030 through BR-035, BR-040. **Source:** [WF-RET-001 and inspection boundaries](../03-domains/returns-and-exchanges.md).
+**Rules:** BR-030 through BR-035, BR-040. **Source:** [WF-RET-001 and inspection boundaries](../03-domains/08-returns-and-exchanges.md).
 
 ## BW-010: exchange inspected goods for a same-product variant
 
@@ -216,7 +216,7 @@ flowchart TD
 
 **Alternatives and outcomes:** shortage offers another available same-product variant or eligible refund. Expiry releases uncommitted replacement stock while preserving the case. Late verified extra payment attempts exact recovery while eligible, otherwise compensates only that extra payment; original-item value remains separate. Exact allocation and retry details remain design work.
 
-**Rules:** BR-032, BR-036 through BR-040. **Source:** [WF-EXC-001 through WF-EXC-003](../03-domains/returns-and-exchanges.md).
+**Rules:** BR-032, BR-036 through BR-040. **Source:** [WF-EXC-001 through WF-EXC-003](../03-domains/08-returns-and-exchanges.md).
 
 ```mermaid
 flowchart TD
@@ -254,7 +254,7 @@ The diagram does not impose the 24-hour approval hold on every exchange or defin
 
 **Alternatives and outcomes:** no invented delivery timestamp; do not require a standard goods return for a parcel not received. If the original later arrives after a remedy starts, record it and route staff review before further action, without an automatic charge.
 
-**Rules:** BR-041, BR-042, BR-040. **Source:** [WF-SHP-003 and WF-SHP-004](../03-domains/shipping-and-fulfillment.md).
+**Rules:** BR-041, BR-042, BR-040. **Source:** [WF-SHP-003 and WF-SHP-004](../03-domains/06-shipping-and-fulfillment.md).
 
 ## BW-012: prepare, approve and complete a refund
 
@@ -270,7 +270,7 @@ The diagram does not impose the 24-hour approval hold on every exchange or defin
 
 **Alternatives and outcomes:** deny self-approval, caller-selected destinations, store credit and excess/duplicate refunds. Qualified technical compensation remains audited and duplicate-protected; staff cannot bypass approval by labeling an ordinary refund as technical. Zero-value purchases do not invent captured funds.
 
-**Rules:** BR-020, BR-021, BR-029, BR-034, BR-038, BR-039, BR-040, BR-042. **Sources:** [refund authority](../03-domains/access-and-identity.md#refund-authority-boundary), [refund amount rules](../03-domains/cancellation-and-refunds.md#refund-destination-and-amount-rules).
+**Rules:** BR-020, BR-021, BR-029, BR-034, BR-038, BR-039, BR-040, BR-042. **Sources:** [refund authority](../03-domains/02-access-and-identity.md#what-each-role-may-do), [refund amount rules](../03-domains/07-cancellation-and-refunds.md#how-the-money-goes-back).
 
 ```mermaid
 flowchart TD
@@ -299,7 +299,7 @@ This diagram covers ordinary refunds. Qualified system compensation is the separ
 
 **Alternatives and outcomes:** mute preserves pages/in-app progress and separately requested verification/recovery. Failed/uncertain sending cannot replay commerce or imply email delivery/read status. Delayed messages do not replace current business state.
 
-**Rules:** BR-006, BR-010, BR-043. **Source:** [WF-NTF-001 and WF-NTF-002](../03-domains/customer-notifications.md).
+**Rules:** BR-006, BR-010, BR-043. **Source:** [WF-NTF-001 and WF-NTF-002](../03-domains/09-customer-notifications.md).
 
 ## Shared business records and later design
 

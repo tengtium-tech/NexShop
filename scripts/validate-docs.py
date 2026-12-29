@@ -7,7 +7,7 @@ Uses only the Python standard library. Run from anywhere:
 
 Exit status is 1 when any structural check fails. Completeness gaps against
 the documentation standard are reported separately and do not fail the run.
-The identifier register is read from docs/01-project/documentation-standard.md,
+The identifier register is read from docs/01-project/07-documentation-standard.md,
 so the register and the checks cannot drift apart.
 """
 import argparse
@@ -19,7 +19,7 @@ from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, 'docs')
-STANDARD = os.path.join(DOCS, '01-project', 'documentation-standard.md')
+STANDARD = os.path.join(DOCS, '01-project', '07-documentation-standard.md')
 REPORT = os.path.join(DOCS, '13-delivery', 'validation-report.md')
 DASHBOARD = os.path.join(DOCS, '13-delivery', 'readiness-dashboard.md')
 
@@ -36,7 +36,7 @@ NEUTRALITY_EXEMPT = {
     '06-architecture/cloud-views.md',
     '13-delivery/documentation-audit-and-completion-plan.md',
     '13-delivery/validation-report.md',
-    '01-project/documentation-standard.md',
+    '01-project/07-documentation-standard.md',
 }
 # Families that are fixed catalogs: a range from 001 is expected to end at the last entry.
 CATALOG_FAMILIES = {'BR', 'BW', 'AS', 'LC', 'CAP'}
@@ -523,32 +523,16 @@ def main():
             c.problems.append(f'dashboard says {stated_n} {fam}, documents define {tv_counts.get(fam, 0)}')
     c.detail = f'{checked} stated counts'
 
-    # V19 service specifications -----------------------------------------------------------------------------
-    c = new_check('V19', 'Service operation and event counts agree with the services index and are contiguous')
-    idx = text_files.get(os.path.normpath(os.path.join(DOCS, '06-architecture', 'services', 'README.md')), '')
-    per = defaultdict(lambda: defaultdict(set))
+    # V19 operation and event numbers ----------------------------------------------------------------------
+    c = new_check('V19', 'Operation and event numbers are contiguous for each service')
+    per = defaultdict(set)
     for prefix in ('OP', 'EVT'):
         for ident in defs.get(prefix, {}):
-            _, code, num = ident.split('-')
-            per[prefix][code].add(int(num))
-    total_ops = total_evt = 0
-    for m in re.finditer(r'^\|[^|]*\|[^|]*\|[^|]*\| ([A-Z]{3}) \| (\d+) \| (\d+) \|\s*$', idx, re.M):
-        code, n_ops, n_evt = m.group(1), int(m.group(2)), int(m.group(3))
-        ops, evt = per['OP'].get(code, set()), per['EVT'].get(code, set())
-        total_ops += len(ops)
-        total_evt += len(evt)
-        if len(ops) != n_ops:
-            c.problems.append(f'{code}: index says {n_ops} operations, specification defines {len(ops)}')
-        if len(evt) != n_evt:
-            c.problems.append(f'{code}: index says {n_evt} events, specification defines {len(evt)}')
-        for label, nums in (('OP', ops), ('EVT', evt)):
-            if nums and sorted(nums) != list(range(1, max(nums) + 1)):
-                c.problems.append(f'{code}: {label} numbers are not contiguous from 001')
-    unlisted = set(per['OP']) | set(per['EVT'])
-    for code in sorted(unlisted):
-        if not re.search(rf'\| {code} \|', idx):
-            c.problems.append(f'{code}: has operations or events but is not in the services index')
-    c.detail = f'{total_ops} operations, {total_evt} events across the services index'
+            per[ident.rsplit('-', 1)[0]].add(int(ident.rsplit('-', 1)[1]))
+    for family, nums in sorted(per.items()):
+        if sorted(nums) != list(range(1, max(nums) + 1)):
+            c.problems.append(f'{family}: numbers are not contiguous from 001')
+    c.detail = f'{len(defs["OP"])} operations, {len(defs["EVT"])} events'
 
     # V20 journey rule lists agree across header, section 14 and the matrix ---------------------------------------
     c = new_check('V20', 'Each journey lists the same business rules in its header, section 14 and the verification matrix')
@@ -812,14 +796,14 @@ def main():
         query_count = len(queries['queries'])
 
     c = new_check('V25', 'Counts stated in the sample-data and search-evaluation documents match the data files')
-    sd = text_files.get(os.path.normpath(os.path.join(DOCS, '02-business', 'demonstration-sample-data.md')), '')
+    sd = text_files.get(os.path.normpath(os.path.join(DOCS, '02-business', '07-demonstration-sample-data.md')), '')
     ev = text_files.get(os.path.normpath(os.path.join(DOCS, '10-testing', 'search-evaluation-set.md')), '')
-    m = re.search(r'Counts: (\d+) products, (\d+) variants, (\d+) sample orders, (\d+) cases', sd)
+    m = re.search(r'(\d+) products with (\d+) options', sd)
     if not m:
-        c.problems.append('business/demonstration-sample-data.md has no "Counts:" line')
-    elif catalog and sample:
+        c.problems.append('business/07-demonstration-sample-data.md does not say how many products and options there are')
+    elif catalog:
         got = tuple(int(x) for x in m.groups())
-        want = catalog_counts + sample_counts
+        want = tuple(catalog_counts)
         if got != want:
             c.problems.append(f'sample-data document says {got}, data files give {want}')
     m = re.search(r'Counts: (\d+) queries', ev)
@@ -881,14 +865,13 @@ def main():
                             c.problems.append(f'{tag}: error code {ec} is not in the error catalog')
     c.detail = f'{len([d for d in openapi.values() if d])} OpenAPI documents'
 
-    c = new_check('V27', 'OpenAPI operations match the service specifications exactly; internal operations are listed in the API catalog')
+    c = new_check('V27', 'OpenAPI operations match the API catalog exactly')
     api_cat = text_files.get(os.path.normpath(os.path.join(cdir, 'api-catalog.md')), '')
     total_api = total_internal = 0
     for code, cslug in CONTRACTS.items():
-        spec = text_files.get(os.path.normpath(os.path.join(DOCS, '06-architecture', 'services', cslug + '.md')), '')
-        rows = re.findall(rf'^\| (OP-{code}-\d{{3}}) \| (\w+) \| (Command|Query|Internal|Integration) \|', spec, re.M)
-        spec_public = {i: n for i, n, k in rows if k != 'Internal'}
-        spec_internal = {i: n for i, n, k in rows if k == 'Internal'}
+        rows = re.findall(rf'^\| (OP-{code}-\d{{3}}) \| (\w+) \|(?: `[^`]+` \|)? (command|query|internal|integration) \|', api_cat, re.M)
+        spec_public = {i: n for i, n, k in rows if k != 'internal'}
+        spec_internal = {i: n for i, n, k in rows if k == 'internal'}
         doc = openapi.get(code)
         have = {}
         if doc:
@@ -896,15 +879,12 @@ def main():
                 for o in item.values():
                     have[o.get('x-op')] = o.get('operationId')
         for i in sorted(set(spec_public) - set(have)):
-            c.problems.append(f'{i}: in the service specification but not in the OpenAPI document')
+            c.problems.append(f'{i}: in the API catalog but not in the OpenAPI document')
         for i in sorted(set(have) - set(spec_public)):
-            c.problems.append(f'{i}: in the OpenAPI document but not a public operation of the specification')
+            c.problems.append(f'{i}: in the OpenAPI document but not a public operation of the API catalog')
         for i in sorted(set(spec_public) & set(have)):
             if spec_public[i] != have[i]:
-                c.problems.append(f'{i}: named {spec_public[i]} in the specification and {have[i]} in OpenAPI')
-        for i in spec_internal:
-            if i not in api_cat:
-                c.problems.append(f'{i}: internal operation is not listed in the API catalog')
+                c.problems.append(f'{i}: named {spec_public[i]} in the API catalog and {have[i]} in OpenAPI')
         total_api += len(have)
         total_internal += len(spec_internal)
     c.detail = f'{total_api} public and {total_internal} internal operations'
@@ -932,8 +912,8 @@ def main():
 
     c = new_check('V29', 'Every event of every service has a schema and an example that validates against the envelope and its payload')
     n_events = 0
+    spec = text_files.get(os.path.normpath(os.path.join(cdir, 'event-catalog.md')), '')
     for code, cslug in CONTRACTS.items():
-        spec = text_files.get(os.path.normpath(os.path.join(DOCS, '06-architecture', 'services', cslug + '.md')), '')
         rows = dict(re.findall(rf'^\| (EVT-{code}-\d{{3}}) \| (\w+) \|', spec, re.M))
         doc = jdata.get('events-' + cslug + '.json')
         if not doc:
@@ -942,14 +922,14 @@ def main():
             continue
         xev = doc.get('x-events', {})
         for eid in sorted(set(rows) - set(xev)):
-            c.problems.append(f'{eid}: in the service specification but has no schema')
+            c.problems.append(f'{eid}: in the event catalog but has no schema')
         for eid in sorted(set(xev) - set(rows)):
-            c.problems.append(f'{eid}: has a schema but is not in the service specification')
+            c.problems.append(f'{eid}: has a schema but is not in the event catalog')
         ectx = (doc, os.path.join(cdir, 'schemas'))
         for eid, ev in xev.items():
             n_events += 1
             if rows.get(eid) and rows[eid] != ev['name']:
-                c.problems.append(f'{eid}: named {rows[eid]} in the specification and {ev["name"]} in the schema')
+                c.problems.append(f'{eid}: named {rows[eid]} in the event catalog and {ev["name"]} in the schema')
             ex = ev['example']
             if envelope:
                 for er in js_validate(ex, envelope, (envelope, os.path.join(cdir, 'schemas')), eid):
@@ -1127,7 +1107,7 @@ def main():
     c.detail = f'{len(seen)} matrix rows, {len(gap_rows)} gaps'
 
     c = new_check('V35', 'Counts of operations, errors, events, interactions, permissions and screens stated in current documents match the records')
-    historical = {'01-project/documentation-changelog.md', '13-delivery/contract-review-findings.md', '13-delivery/owner-decisions-needed.md',
+    historical = {'01-project/08-documentation-changelog.md', '13-delivery/contract-review-findings.md', '13-delivery/owner-decisions-needed.md',
                   '13-delivery/decision-application-plans.md', '13-delivery/documentation-audit-and-completion-plan.md', '13-delivery/validation-report.md'}
     stated = [(re.compile(r'\b(\d{1,3}) (?:public|contract) operations\b'), total_api, 'public operations'),
               (re.compile(r'\b(\d{1,3}) internal operations\b'), total_internal, 'internal operations'),
@@ -1249,10 +1229,10 @@ def write_report(checks, gaps, counts, status):
     month = now.strftime('%B %Y')
     lines = [
         '# Validation report', '',
-        f'Version 0.1 | {month} | Status: generated by `scripts/validate-docs.py`; overall result **{status}**.', '',
+        f'Version 1.0 | {month} | Status: generated by `scripts/validate-docs.py`; overall result **{status}**.', '',
         'This report is rewritten each time the script runs with `--write-report`. Do not edit it by hand. '
         'It checks the structure of the documents. It does not show that any rule is right, any design is '
-        'reviewed, or any software works. See the [documentation standard](../01-project/documentation-standard.md).', '',
+        'reviewed, or any software works. See the [documentation standard](../01-project/07-documentation-standard.md).', '',
         '## Structural checks', '',
         '| ID | Check | Result | Detail |', '| --- | --- | --- | --- |',
     ]

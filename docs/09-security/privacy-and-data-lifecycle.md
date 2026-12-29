@@ -1,12 +1,12 @@
 # Privacy and data lifecycle
 
-Version 0.1 | October 2026 | Status: Drafted; the clocks of DEC-181 and the account procedure of DEC-182 are Confirmed, branch storage and backup detail stays OPEN
+Version 1.0 | December 2026 | Status: first version.
 
 This document classifies the data in the existing design and proposes a safe retirement/purge process. It does not add a deletion endpoint. The clocks and the protected-history period come from DEC-181 and BR-069, and account retirement from DEC-182. Branch storage and backup detail stays OPEN.
 
 ## Authority and scope
 
-DEC-173 and BR-064 are the authoritative source for message, delivery-metadata and diagnostic retention and removal of consumed/expired proof from active use. DEC-174 and BR-065 govern retired synthetic content and the exception for minimal unresolved recovery evidence. Read their [canonical policy](../02-business/remaining-business-policy-decision-batch.md) instead of duplicating numerical periods here.
+DEC-173 and BR-064 are the authoritative source for message, delivery-metadata and diagnostic retention and removal of consumed/expired proof from active use. DEC-174 and BR-065 govern retired synthetic content and the exception for minimal unresolved recovery evidence. The periods are in [recipient and retention](../03-domains/09-customer-notifications.md#the-address-and-the-text).
 
 The [data dictionary](../07-data-and-contracts/data-dictionary.md), [owner boundaries](../06-architecture/services/README.md), [threat model](threat-model.md) and [integration ports](../07-data-and-contracts/integration-ports.md) supply record and access context. The shared dictionary describes exchange fields; it is not a chosen storage or backup design.
 

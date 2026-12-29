@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "NexShop Access",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "description": "Customer accounts, purpose-bound proofs, guest-order grants, staff invitation, authentication, recovery and suspension, and the identities of demonstration personas. Operations and fields are Proposed contracts for review. They select no implementation technology. See the contract conventions.",
     "x-status": "Proposed",
     "x-service": "SVC-001"
