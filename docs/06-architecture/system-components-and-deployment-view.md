@@ -39,7 +39,7 @@ The gateway makes no business choices. The services decide who may do what.
 
 ## Which service asks which
 
-![Notifications asks Payments and Fulfillment if they have problems, and asks Ordering for order details. For the AI chat, Notifications also reads from all three. Ordering asks Payments to start a payment, and Payments asks Ordering what is owed back. Ordering asks Fulfillment for delivery prices, and Fulfillment asks Ordering for the address and items. Payments, Ordering, Fulfillment and Notifications all ask Access who is signed in.](images/asks.png)
+![Notifications asks Payments and Fulfillment if they have problems, and asks Ordering for order details. For the AI chat, Notifications also reads from all three. Ordering asks Payments to start a payment, and Payments asks Ordering what is owed back. Payments asks Fulfillment for tracking numbers. Ordering asks Fulfillment for delivery prices, and Fulfillment asks Ordering for the address and items. Payments, Ordering, Fulfillment and Notifications all ask Access who is signed in.](images/asks.png)
 
 These are direct requests: the service that asks waits for the answer. The picture shows the main question on each line. The table has all of them.
 
@@ -50,6 +50,7 @@ These are direct requests: the service that asks waits for the answer. The pictu
 | Ordering | Payments | Start a payment, finish checking late payments, which payment gateway was used, is a refund already prepared? |
 | Ordering | Fulfillment | Delivery prices, can these items still be cancelled, which shipper was used, what did an investigation find? |
 | Payments | Ordering | What does the shop owe the customer, and which order does a payment, a dispute or a line of the money ledger belong to? |
+| Payments | Fulfillment | The tracking numbers of an order, as proof for a dispute |
 | Fulfillment | Ordering | The address and items of an order or a replacement |
 | Notifications | Ordering | Order details for an email |
 | Notifications | Ordering, Payments, Fulfillment | Facts for the AI chat: products, offers, the customer's own orders and parcels, or the open work of staff |
@@ -65,7 +66,7 @@ Facts that others only need to hear about travel as events instead. The [archite
 | Work | Service | What it does |
 | --- | --- | --- |
 | Send saved events | Ordering, Payments, Fulfillment | Sends each saved event to the broker, and tries again if that fails |
-| Check waiting payments | Payments | Asks the payment gateway about results that never arrived, closes unpaid payments, sends refunds again, and asks what fee the gateway kept |
+| Check waiting payments | Payments | Asks the payment gateway about results that never arrived, closes unpaid payments, sends refunds again, and asks what fee the gateway kept and if there are new disputes |
 | Send emails and texts | Notifications | Sends waiting messages with one worker for emails and one for texts, and tries each message again for about a day |
 | Watch for problems | Notifications | Every five minutes, asks each service for problems and tells the team. Off until someone sets where alerts go. Runs on time only where Notifications stays on |
 

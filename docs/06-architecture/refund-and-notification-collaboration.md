@@ -36,7 +36,14 @@ A completed refund is a line in the [money ledger](checkout-and-payment-collabor
 
 ## Disputes
 
-A customer can ask their bank to take a payment back. When the payment gateway reports this, Payments records it and shows it to administrators with the order. The answer to the bank is given on the site of the payment gateway. In this version, one of the payment gateways reports disputes to NexShop. A lost dispute is a line in the money ledger too.
+A customer can ask their bank, or the payment gateway, to take a payment back. Payments records it and shows it to administrators with the order. One payment gateway sends a message about it. Payments asks another one every five minutes. The third one reports no disputes to NexShop.
+
+Administrators can answer in two ways:
+
+- **Send the tracking number.** Payments asks Fulfillment for the parcels that a shipper has, and sends their tracking numbers to the payment gateway as proof.
+- **Refund the customer.** One administrator asks, and a different one approves, like for every refund. The approval is saved before the payment gateway is asked. If the gateway refuses, the request waits again.
+
+A lost dispute is a line in the money ledger, and Payments sends the event DisputeLost, saved together with that line. When the whole payment is lost, Ordering cancels everything that the shipper does not have yet, so nobody sends a parcel that was already paid back. It asks Fulfillment first, like for every cancellation. Payments counts the lost money as gone, so it can never be refunded a second time.
 
 ## Emails to customers
 

@@ -83,7 +83,7 @@ SCR-043, SCR-047 and SCR-048.
 
 ### Disputes
 
-Customers who asked their bank to take a payment back. The answer is given at the payment gateway, not here.
+Customers who asked their bank to take a payment back. An administrator sends the tracking number as proof, or asks for a refund, which a different administrator approves.
 
 <table>
 <tr><th align="left">Computer</th><th align="left">Phone</th></tr>

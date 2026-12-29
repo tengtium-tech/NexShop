@@ -66,6 +66,8 @@ Sometimes a stock count finds fewer units than the paid orders need. Then the st
 
 See [products and stock](03-catalog-and-inventory.md) for the count.
 
+The store also cancels when the customer got the whole payment back through a [dispute](05-checkout-and-payments.md#disputes). Everything that the shipper does not have yet is cancelled, also when it is already packed. The refund of this cancellation is complete at once, because the money is already back.
+
 ## What comes back
 
 The amount always comes from the prices of the order, never from today's prices. It is what the customer really paid, after a sale and a coupon. Nobody types it in.

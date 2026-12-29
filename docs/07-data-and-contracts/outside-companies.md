@@ -19,8 +19,10 @@ Payments is the only service that talks to a gateway.
 | Close an unpaid payment | Its number for the payment | That it is closed, or that the customer has already paid |
 | Give money back | Its number for the payment, the amount, and our refund number where it has a place for it | Completed, waiting or failed |
 | Tell what it kept | Its number for the payment | The fee, or "not known yet" |
+| Take proof for a dispute | Its number for the dispute, the shipper and the tracking number | How the dispute stands |
+| Give disputed money back | Its number for the dispute | That the dispute is lost |
 
-**What it sends by itself.** Some gateways send a signed message when a payment, a refund or a dispute changes. For the others, NexShop asks again until the answer is final.
+**What it sends by itself.** Some gateways send a signed message when a payment, a refund or a dispute changes. For the others, NexShop asks again until the answer is final. One of them is also asked every five minutes for new disputes.
 
 **How we stay safe**
 

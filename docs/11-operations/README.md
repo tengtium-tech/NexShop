@@ -25,7 +25,7 @@ How the store finds its own problems, wakes up and gets a new version is in the 
 | Events wait to be sent | The message broker does not accept them | Check the broker. The events are saved, and are sent when it is back |
 | Messages could not be handled | A service failed several times with the same message | Read the reason in the tools of the broker and in the log. Correct the cause first. The store has no button to send the message again |
 | A refund waits for the payment gateway | The gateway has not said yet if the money went back | Look at the refund at the gateway. Do not make a second one |
-| A dispute needs an answer | A customer asked the bank for the money back | Answer it on the website of the payment gateway, before its date |
+| A dispute needs an answer | A customer asked the bank for the money back | Answer it on the page of the disputes, before its date. Other proof than the tracking number is sent on the website of the payment gateway |
 | An email or a text could not be sent | The service refused it for a day | Check the service. An administrator can change to another one that is set up |
 | The AI chat does not answer | The free amount of the day is used, or the AI service has a problem | Change to another AI service, or wait for the next day. The rest of the store works |
 | The numbers of the ledger do not agree | A payment, fee, refund or dispute has no line, or a wrong one | The administrator sees it on the page of the ledger. Find the cause. Lines are never changed |

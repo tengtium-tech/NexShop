@@ -57,7 +57,7 @@ This page explains the business words of NexShop. Every document and every page 
 | Refund | Money that goes back the way it was paid | There is no store credit |
 | Refund proposal | A refund that one person prepared and that waits for approval | No money has moved yet |
 | Refund approval | The "yes" of a different administrator | The money goes back only when the page says "Refund sent" |
-| Dispute | A customer asks their bank to take a payment back | It is not a refund from the shop |
+| Dispute | A customer asks their bank, or the payment gateway, to take a payment back | It is not a refund from the shop |
 | Gateway fee | What the payment gateway keeps from a payment | The gateway reports it, sometimes later |
 | Money ledger | The list of all money that came in and went out | Nobody can change or delete a line |
 

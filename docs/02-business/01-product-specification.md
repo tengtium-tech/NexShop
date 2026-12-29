@@ -43,7 +43,7 @@ Operations staff and administrators use the same website. Each person sees only 
 | Delivery cases | Check a missing or incomplete parcel and record the finding | Both |
 | Returns and exchanges | Approve a request, choose how the item comes back, and record the inspection. A tick puts a returned item back in stock | Both |
 | Refunds | Prepare a refund. Only an administrator approves it, and never their own | Both |
-| Disputes | See when a customer asks their bank to take a payment back | Administrator |
+| Disputes | See when a customer asks their bank to take a payment back, and answer it | Administrator |
 | Money ledger | See every payment, gateway fee, refund and lost dispute, and whether the list matches the store | Administrator |
 | Payment gateway | Choose the payment gateway for new orders | Administrator |
 | Catalog | Look at the products and their options. Prices and products are not changed here | Administrator |

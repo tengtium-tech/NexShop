@@ -226,7 +226,8 @@ The days count from the payment, and from the handover once the shipper has the 
 | See all messages with the gateways and shippers | No | Yes |
 | See sales, coupons and the free delivery offer | Yes | Yes |
 | Start, change or end them | No | Yes |
-| See disputes and the money ledger | No | Yes |
+| See and answer disputes | No | Yes |
+| See the money ledger | No | Yes |
 
 The sample accounts are public. An administrator who uses one also sees the emails partly hidden.
 
@@ -252,7 +253,23 @@ A customer can be in two groups, for example Repeat and Inactive. The page of a 
 
 ### Disputes
 
-A customer can ask their bank to take a payment back. The gateway reports it, and administrators see it with the order. They answer on the gateway's own site. This works for one of the gateways. A dispute does not change the order or the stock.
+A customer can ask their bank, or the gateway, to take a payment back. Administrators see it with the order. Two of the three gateways report disputes. One sends a message, and the store asks the other one every five minutes while Payments is awake.
+
+While a dispute waits for an answer, an administrator can choose one of these:
+
+| Answer | What happens |
+| --- | --- |
+| Send the tracking number | The gateway gets the shipper and the tracking number of every parcel that a shipper has, as proof. The bank or the gateway then decides |
+| Refund the customer | One administrator asks for it with a reason, and a **different** one approves it. The gateway gives the money back, and the dispute ends as lost |
+
+- The tracking number is sent at once, without a second person, because it moves no money. Without a parcel at a shipper, there is no number to send.
+- Any other proof is sent on the gateway's own site. A payment that was already refunded in part is answered there too, if the money should go back.
+
+**When the whole payment is lost, the order stops.** Units that the shipper does not have yet are cancelled and can be sold again. The customer gets an email. A parcel that is already with the shipper goes on.
+
+**The same money never goes back twice.** What a lost dispute gave back can no longer be refunded.
+
+A dispute about a part of a payment, or about the difference of an exchange, does not change the order. Staff decide what to do.
 
 ## The money ledger
 
@@ -339,7 +356,8 @@ They share only the number of the order and the amount. So the same Payments als
 | --- | --- | --- |
 | **Payment** | Entity, the root | One amount for one order, its gateway, its state, and how much is set aside for refunds |
 | **Refund** | Entity | One amount that goes back. [Cancellation and refunds](07-cancellation-and-refunds.md) explains it |
-| **Dispute** | Entity | What the bank reported |
+| **Dispute** | Entity | What the gateway reported |
+| **Dispute answer** | Entity | The tracking numbers that were sent, or the refund that was asked for, with the decision about it |
 | **Ledger line** | A record that is only added | One movement of money: the amount, its cause, the gateway and the time |
 | **Gateway fee** | Entity | What the gateway keeps for a payment, or that it is not known yet |
 | **Gateway switch** | A record that is only added | Who chose which gateway, when and why. The newest one is the choice, the others are the history |
@@ -389,6 +407,7 @@ One gateway takes payments in another currency. Its adapter changes the dollars 
 | `PurchaseReady` | Ordering | Fulfillment makes a parcel |
 | `PaymentDeclined` | Payments | Ordering closes the order. For the difference of an [exchange](08-returns-and-exchanges.md#if-the-payment-is-declined), the customer can try again |
 | `PurchaseClosedAfterDecline` | Ordering | The customer gets an email |
+| `DisputeLost` | Payments | Ordering cancels what the shipper does not have yet, when the whole payment is lost |
 
 Starting a payment is a direct call and not an event, because the customer is waiting for the payment form. The [checkout and payment](../06-architecture/checkout-and-payment-collaboration.md) chapter shows all steps in a picture.
 

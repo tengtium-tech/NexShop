@@ -56,7 +56,7 @@ There are two websites. The customer website is for shopping. The staff website 
 | SCR-046 | Both see, administrator changes | Sales, also flash sales | When a sale runs, and that placed orders keep their price | [Offers](staff-administration-screens.md#offers) |
 | SCR-030 | Both see, administrator changes | Coupons and free delivery | What can still change after a coupon was made | [Offers](staff-administration-screens.md#offers) |
 | SCR-026 | Administrator | Approve or decline a refund, and follow it to the bank | Who prepared it. Approved is not yet sent | [Refund approvals](staff-administration-screens.md#refund-approvals) |
-| SCR-047 | Administrator | Disputes | That the answer is given at the payment gateway | [Money](staff-administration-screens.md#money) |
+| SCR-047 | Administrator | Disputes | Which ones need an answer, and that a refund needs another administrator | [Money](staff-administration-screens.md#money) |
 | SCR-048 | Administrator | Money ledger | If the lines match the records | [Money](staff-administration-screens.md#money) |
 | SCR-043 | Administrator | Payment gateway | That a change is for new orders only | [Money](staff-administration-screens.md#money) |
 | SCR-027 | Administrator | Catalog. Products and options, only for reading | That nothing is changed here | [Products and stock](staff-administration-screens.md#products-and-stock) |

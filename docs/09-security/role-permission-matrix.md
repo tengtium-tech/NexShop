@@ -84,7 +84,7 @@ A customer does this for the own orders only. Staff cannot do it in the name of 
 | PERM-033 | Make, change or end a coupon | See | Yes | The code and the discount cannot be changed |
 | PERM-061 | Make or end a sale | See | Yes | A sale cannot be changed, only ended |
 | PERM-062 | Set or switch off free delivery | See | Yes | Standard delivery only |
-| PERM-063 | Watch disputes | – | See | The answer is given at the payment gateway |
+| PERM-063 | See and answer disputes | – | Yes | A refund needs the approval of a different administrator |
 | PERM-064 | Read the money ledger | – | See | Nobody can change or delete a line |
 | PERM-055 | Choose the payment gateway | – | Yes | Needs a reason. For new payments only |
 | PERM-065 | Choose the email or text service, and send a failed message again | – | Yes | A change needs a reason |

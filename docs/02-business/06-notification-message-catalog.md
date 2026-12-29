@@ -29,6 +29,7 @@ Some messages have other words in a special case:
 | MSG-003 | The order was not paid in time | The subject is "Order closed for NX-000123". The text says that the order was not paid within 15 minutes and that nothing was charged |
 | MSG-004 and MSG-005 | The parcel is a replacement | The subject says "Your replacement for NX-000123", and the text lists the items in the replacement parcel. MSG-005 then says nothing about a return, because a replacement cannot be returned |
 | MSG-006 | The shop ran out of stock after the order | The text adds: "We ran out of stock after you ordered, and we are sorry." |
+| MSG-006 | The customer got the money back through a dispute | The last sentence is: "Your payment was already given back after your dispute, so there is no other refund." |
 
 Every email starts with the customer's name and ends with this line: "NexShop is a demonstration store with fictional products and test payments. Nothing here is a real order."
 

@@ -188,7 +188,8 @@ Every movement of money is one line. **Lines are only added.** The database refu
 | Record | Fields | Meaning |
 | --- | --- | --- |
 | Gateway fee | `payment_id`, `cents`\*, `asks`, `next_ask_at` | What the gateway kept. It is empty until the gateway says it. NexShop asks 12 times at most |
-| Dispute | `id`, `payment_id`, `order_id`, `amount_cents`, `reason`, `status`, `opened_at`, `updated_at` | The customer asked the bank for the money. `status` is the word of the gateway |
+| Dispute | `id`, `payment_id`, `order_id`, `amount_cents`, `reason`, `status`, `opened_at`, `updated_at` | The customer asked the bank for the money. `status` is one of the states that all gateways share, such as `needs_response`, `under_review`, `won` or `lost` |
+| Dispute answer | `id`, `dispute_id`, `kind`, `note`, `status`, `by`, `by_name`, `at`, `decided_by_name`\*, `decided_at`\* | What administrators did. `kind` is `tracking` or `refund`. `note` has the tracking numbers or the reason. `status` is `Waiting for approval`, `Sent` or `Not approved` |
 | Gateway switch | `id`, `provider`, `before`, `setting`, `reason`, `changed_by`, `changed_by_name`, `at` | Who chose another gateway, and why. `setting` is the gateway from the settings at that moment |
 
 ## Access

@@ -128,7 +128,7 @@ An aggregate is a group of records that must be right together. One of them is t
 | --- | --- | --- |
 | Payments | **Payment**, with its refunds | All refunds together are never more than the payment, also when two are sent at the same time |
 | Payments | **Refund proposal** | The person who prepares a refund cannot approve it. Each cancellation or case has one proposal |
-| Payments | **Dispute** | What the customer's bank reported, kept for administrators |
+| Payments | **Dispute**, with its answers | What the gateway reported, and what administrators answered. The person who asks for a refund cannot approve it |
 | Payments | **Ledger line** | Each movement of money is written once, together with the change that caused it, and is never changed |
 | Fulfillment | **Parcel**, with tracking and courier steps | An order has one original parcel. A step cannot be skipped or done twice |
 | Fulfillment | **Investigation**, with its finding | A report proves nothing until staff record what they found, once |
@@ -225,10 +225,11 @@ A domain event is something that happened and that others care about. Its name i
 | `PurchaseAccepted` | Ordering | The customer placed an order |
 | `PurchaseReady` | Ordering | It is paid, so the warehouse can start |
 | `PurchaseClosedAfterDecline` | Ordering | It was not paid, so it closed |
-| `CancellationCommitted` | Ordering | Units are cancelled for good, by the customer, by staff, or because a count found too few |
+| `CancellationCommitted` | Ordering | Units are cancelled for good, by the customer, by staff, because a count found too few, or because the payment was lost in a dispute |
 | `ReplacementReady` | Ordering | A free or exchanged item must be sent |
 | `PaymentVerified`, `PaymentDeclined` | Payments | The result of a payment, for an order or for the difference of an exchange |
 | `RefundCompleted`, `RefundFailed` | Payments | The result of a refund |
+| `DisputeLost` | Payments | The customer got the money back through a dispute |
 | `PackingStarted`, `ParcelHandedOver`, `CourierStepRecorded`, `DeliveryRecorded` | Fulfillment | Where the parcel is |
 
 Three rules keep them reliable:

@@ -71,6 +71,7 @@ On a developer's computer there are also a few requests that start with `/demo`.
 | Payments | PaymentDeclined | Closes the order | | |
 | Payments | RefundCompleted | Adds the refund to the order | | Writes an email |
 | Payments | RefundFailed | Shows that it failed | | |
+| Payments | DisputeLost | Cancels what is not sent yet | | |
 | Fulfillment | PackingStarted | Shows the progress | | |
 | Fulfillment | ParcelHandedOver | Takes the units out of stock | | Writes an email |
 | Fulfillment | CourierStepRecorded | Shows the progress | | |

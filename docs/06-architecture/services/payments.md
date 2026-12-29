@@ -13,7 +13,7 @@ The business rules are in [checkout and payments](../../03-domains/05-checkout-a
 | If a payment is verified, declined or too late | How much an order costs. Ordering gives the amount |
 | If there is still enough left on a payment to refund | How much is owed, and why. Ordering answers that |
 | If a refund has the approval of a second person | The card details. The customer types them on the gateway's own form |
-| Which gateway takes new payments | The answer to a dispute. Staff give it on the gateway's website |
+| Which gateway takes new payments | Who wins a dispute. The bank or the gateway decides |
 
 ## What it keeps
 
@@ -23,6 +23,7 @@ The business rules are in [checkout and payments](../../03-domains/05-checkout-a
 | Refund | Money on its way back, or already back |
 | Refund proposal | A refund that staff prepared, with the decision about it |
 | Dispute | A customer asked the bank to take the money back |
+| Dispute answer | The tracking numbers that were sent, or the refund that was asked for, and who approved it |
 | Ledger line | One movement of money. Lines are only added |
 | Gateway fee | What the gateway kept from a payment |
 | Gateway switch | Who changed the payment gateway, when and why |
@@ -49,7 +50,10 @@ The business rules are in [checkout and payments](../../03-domains/05-checkout-a
 | `POST /refund-proposals` | Prepares a refund | Staff |
 | `POST /refund-proposals/{id}/decision` | Approves or declines it | Administrator, but not the one who prepared it |
 | `POST /paid-with` | Shows how orders were paid, up to 500 at a time | Staff |
-| `GET /disputes` | Lists the newest 100 disputes | Administrator |
+| `GET /disputes` | Lists the newest 100 disputes with their answers | Administrator |
+| `POST /disputes/{id}/tracking` | Sends the tracking numbers of the order to the gateway | Administrator |
+| `POST /disputes/{id}/refund` | Asks to give the disputed money back | Administrator |
+| `POST /disputes/{id}/refund/decision` | Approves or declines it | Administrator, but only a different one can approve |
 | `GET /money-ledger` | Shows the newest 500 lines and the totals | Administrator |
 | `GET /payment-gateways`, `POST /payment-gateways/switches` | Shows the gateways, and chooses one for new payments | Administrator |
 
@@ -67,6 +71,7 @@ The business rules are in [checkout and payments](../../03-domains/05-checkout-a
 | PaymentDeclined | The gateway refuses, or 15 minutes are over |
 | RefundCompleted | The gateway confirms the refund |
 | RefundFailed | The refund did not work, also when it looked complete before |
+| DisputeLost | The customer got the money back through a dispute |
 
 Payments receives no events. Ordering asks it directly to start a payment, because the customer waits for the answer.
 
@@ -75,7 +80,7 @@ Payments receives no events. Ordering asks it directly to start a payment, becau
 - **One order, one payment.** The database refuses a second one that is open or paid. Only for the difference of an exchange can a new payment follow a declined one, after the declined one is closed at the gateway.
 - **Only the gateway can say "paid".** The customer's browser cannot.
 - **The amount must match.** A payment with a different amount or currency is not accepted.
-- **Refunds never pass the payment.** The amount is reserved before the gateway is asked, so two refunds at once cannot both take the same money.
+- **Refunds never pass the payment.** The amount is reserved before the gateway is asked, so two refunds at once cannot both take the same money. What a lost dispute gave back counts as gone.
 - **One reason, one refund.** A cancellation, a case or a delivery problem can be refunded only once. The same request again sends no second refund.
 - **Two people for every refund.** Payments asks Ordering again if the money is still owed, just before it goes back.
 - **The ledger explains every cent.** Payment, fee, refund and lost dispute are lines of their own. The database refuses to change or remove a line.
@@ -91,6 +96,7 @@ One job runs every few seconds. Only one copy of the service does it at a time.
 | Close payments that are older than 15 minutes | In every round. If the customer paid in the last moment, the payment counts |
 | Send refunds again that have no result | After 30 seconds, and then in every round. One of the gateways is asked every ten minutes |
 | Ask what the gateway kept as its fee | Up to 12 times: a few times at once, then every six hours |
+| Ask the gateway that sends no messages about disputes for new and changed ones | Every five minutes |
 
 The extra payment of an exchange is not closed after 15 minutes, because nothing is held for it.
 
@@ -106,7 +112,8 @@ The extra payment of an exchange is not closed after 15 minutes, because nothing
 
 ## Limits
 
-- A lost dispute does not change the order or the stock. Staff decide what to do.
+- A dispute about a part of a payment does not change the order or the stock. Staff decide what to do.
+- The tracking number is the only proof that NexShop sends for a dispute. Other proof is sent on the gateway's website.
 - A refund that was not approved cannot be prepared again on the staff site.
 - The ledger is a list of movements, not a full bookkeeping system.
 

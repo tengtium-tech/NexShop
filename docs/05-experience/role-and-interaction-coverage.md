@@ -82,7 +82,7 @@ Operations staff and administrators can do all of this.
 | INT-033 | Make, change or end a coupon | For new orders only | SCR-030 | FR-CHK-022, FR-CHK-034, [BW-003](../04-workflows/journeys/bw-003.md) |
 | INT-061 | Make or end a sale | The store shows the lower price by itself while the sale runs | SCR-046 | FR-CHK-044, FR-CHK-045, [BW-003](../04-workflows/journeys/bw-003.md) |
 | INT-062 | Set or switch off free delivery | For standard delivery, from an amount, with dates if needed | SCR-030 | FR-CHK-047, [BW-003](../04-workflows/journeys/bw-003.md) |
-| INT-063 | Watch disputes | Shows each one with its reason and state | SCR-047 | [BW-012](../04-workflows/journeys/bw-012.md) |
+| INT-063 | Watch and answer disputes | Sends the tracking number as proof, or gives the money back after a different administrator approved it | SCR-047 | [BW-012](../04-workflows/journeys/bw-012.md) |
 | INT-064 | Read the money ledger | Shows every line and compares them with the records | SCR-048 | FR-CHK-050, [BW-003](../04-workflows/journeys/bw-003.md) |
 | INT-055 | Choose the payment gateway | Needs a reason. For new payments only | SCR-043 | FR-CHK-040, [BW-003](../04-workflows/journeys/bw-003.md) |
 | INT-065 | Choose the email or text service, and send a failed message again | Needs a reason. Waiting messages go through the new service | SCR-049 | FR-NTF-012, FR-NTF-013, [BW-013](../04-workflows/journeys/bw-013.md) |
@@ -155,7 +155,7 @@ These interactions are not in the store. Their numbers are not used again.
 | GAP-EXP-005 | The basket stays in one browser. Another device has its own | INT-010 |
 | GAP-EXP-006 | The pages are in English only, and prices are in US dollars only | All pages |
 | GAP-EXP-007 | All visitors share one store, so one visitor can change what another one sees | INT-036, INT-037 |
-| GAP-EXP-008 | Evidence for a dispute cannot be sent from the staff website | INT-063 |
+| GAP-EXP-008 | The tracking number is the only proof for a dispute that can be sent from the staff website | INT-063 |
 | GAP-EXP-009 | Chats of staff and couriers are not kept, so they cannot be read later | INT-059 |
 
 **Next page:** [demo script](guided-demo-script.md).

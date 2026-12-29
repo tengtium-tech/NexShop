@@ -118,7 +118,10 @@ The customer sees the notes of the staff, but never the evidence that staff wrot
 | `POST /refund-proposals` | Staff | `kind` (`cancellation`, `case`, `delivery` or `exchange`), `source_id` | The prepared refund: `proposal_id`, `label`, `amount_cents`, `status`, who prepared it, who decided, and how the refund went |
 | `POST /refund-proposals/{id}/decision` | Administrator, but not the one who prepared it | `approve`, `note` (needed for "no") | The prepared refund |
 | `POST /paid-with` | Staff | `order_ids`, 500 at most | For each order, its gateway |
-| `GET /disputes` | Administrator | – | List of `dispute_id`, `order_reference`, `customer_name`, `amount_cents`, `reason`, `status`, `is_open` and the dates |
+| `GET /disputes` | Administrator | – | List of `dispute_id`, `order_reference`, `customer_name`, `amount_cents`, `reason`, `status`, `is_open`, `needs_answer`, the `answers` and the dates |
+| `POST /disputes/{id}/tracking` | Administrator | – | Nothing, or 409 when no shipper has a parcel of the order |
+| `POST /disputes/{id}/refund` | Administrator | `reason` (3 to 300 characters) | Nothing |
+| `POST /disputes/{id}/refund/decision` | Administrator. Only a different one can approve | `approve` | Nothing |
 | `GET /money-ledger` | Administrator | – | `balance_cents`, the totals of each gateway, and the newest lines |
 | `GET /payment-gateways` | Administrator | – | `active`, `gateways` (`name`, `ready`) and the last 50 `switches` |
 | `POST /payment-gateways/switches` | Administrator | `provider`, `reason` (3 to 300 characters) | The same as above |
@@ -169,6 +172,7 @@ A customer signs in with the proof of an outside sign-in service. The page [Acce
 | `POST /courier/parcels/{id}/failed-attempts` | Courier | `reason` (3 to 200 characters), `return_to_warehouse` | `id`, `phase` |
 | `POST /orders/{orderId}/remaining-units` | Service | `lines` (`line_id`, `quantity`), `staff_review` | `outcome`: `NotStarted`, `Applied`, `PackingStarted` or `Shipped` |
 | `GET /orders/{orderId}/shipper` | Service | – | `shipper` |
+| `GET /orders/{orderId}/sent-parcels` | Service | – | List of `shipper`, `tracking_number` |
 | `GET /investigations/{id}/facts` | Service | – | `order_id`, `problem`, `sku`, `quantity`, `status` |
 | `GET /shippers/{shipper}/orders` | Service | – | `order_ids` |
 | `POST /delivery-callbacks/{provider}` | Outside company | The tracking update of the shipper | `recorded` |

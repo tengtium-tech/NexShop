@@ -67,6 +67,8 @@ This page connects every [request](../07-data-and-contracts/requests.md) of the 
 | `POST /refund-proposals/{id}/decision` | BW-012 | TV-ACC-012, TV-ACC-014, TV-CHK-011 |
 | `POST /paid-with` | BW-003 | TV-CHK-050 |
 | `GET /disputes` | BW-012 | None |
+| `POST /disputes/{id}/tracking` | BW-012 | None |
+| `POST /disputes/{id}/refund`, `POST /disputes/{id}/refund/decision` | BW-012 | None |
 | `GET /money-ledger` | BW-003 | TV-CHK-058 |
 | `GET /payment-gateways`, `POST /payment-gateways/switches` | BW-003 | TV-CHK-048 |
 | `POST /provider-callbacks/{provider}` | BW-006, BW-012 | TV-CHK-014, TV-CHK-039 |
@@ -109,6 +111,7 @@ This page connects every [request](../07-data-and-contracts/requests.md) of the 
 | `POST /courier/parcels/{id}/failed-attempts` | BW-007 | TV-SHP-031 |
 | `POST /orders/{orderId}/remaining-units` | BW-008 | TV-SHP-006, TV-SHP-011, TV-CAN-004 |
 | `GET /orders/{orderId}/shipper` | BW-009 | TV-RET-028 |
+| `GET /orders/{orderId}/sent-parcels` | BW-012 | None |
 | `GET /investigations/{id}/facts` | BW-011 | TV-SHP-013 |
 | `GET /shippers/{shipper}/orders` | BW-013 | TV-NTF-020 |
 | `POST /delivery-callbacks/{provider}` | BW-007 | TV-SHP-027 |
@@ -137,6 +140,9 @@ This page connects every [request](../07-data-and-contracts/requests.md) of the 
 | `GET /payment-gateways/current` | Gives the name of the payment gateway to the AI chat | No |
 | `GET /refund-prepared/{kind}/{id}` | Tells if a refund was prepared, so that nobody also gets a replacement | Yes, as a part of a replacement |
 | `GET /disputes` | Shows what the payment gateway reported | Yes |
+| `POST /disputes/{id}/tracking` | Sends the tracking number as proof | Partly: the message to each gateway, and the refusal without a parcel |
+| `POST /disputes/{id}/refund`, `POST /disputes/{id}/refund/decision` | Gives the disputed money back | Partly: the message to each gateway, and that one person cannot do it alone |
+| `GET /orders/{orderId}/sent-parcels` | Gives the tracking numbers for a dispute | Partly: an order without a sent parcel |
 | `GET /orders/{orderId}/tracking`, `GET /orders/{orderId}/tracking/{parcel}` | Shows the steps of a parcel | Partly: who may see it |
 | `POST /fulfillment-orders/{id}/simulated-delivery` | Delivers a parcel of the stand-in shipper | Yes. It exists only while the tests run |
 | `GET /shipper-counts` | Counts the parcels for the dashboard | Yes |

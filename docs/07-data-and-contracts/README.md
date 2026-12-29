@@ -10,7 +10,7 @@ NexShop has five services. They ask each other questions, send each other events
 | --- | --- |
 | [Common rules](common-rules.md) | How do we write money, time and numbers? What happens when a request comes twice, or is refused? |
 | [Requests](requests.md) | What can I ask each service, what do I send, and what comes back? |
-| [Events](events.md) | Which 13 events do the services send, and what is in them? |
+| [Events](events.md) | Which 14 events do the services send, and what is in them? |
 | [Records](records.md) | What does each service save, field by field? |
 | [Outside companies](outside-companies.md) | What do we send to payment, shipping, email, text and AI services, and what do we read back? |
 

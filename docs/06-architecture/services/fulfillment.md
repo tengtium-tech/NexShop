@@ -69,6 +69,7 @@ The business rules are in [shipping and fulfillment](../../03-domains/06-shippin
 | --- | --- | --- |
 | `POST /orders/{orderId}/remaining-units` | Takes cancelled units out of a parcel, or says that it is too late | Service |
 | `GET /orders/{orderId}/shipper` | Tells who delivered an order, so the same shipper collects a return | Service |
+| `GET /orders/{orderId}/sent-parcels` | Gives the shipper and tracking number of each parcel that a shipper has, as proof for a dispute | Service |
 | `GET /investigations/{id}/facts` | Gives the result of an investigation, for the replacement or refund | Service |
 | `GET /shippers/{shipper}/orders` | Tells which orders a shipper has, so a courier sees only questions about those | Service |
 | `POST /delivery-callbacks/{provider}` | Takes a tracking update of a shipper | Outside company |
