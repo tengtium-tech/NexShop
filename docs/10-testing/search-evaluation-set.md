@@ -4,7 +4,7 @@ Version 1.0 | December 2026 | Status: first version.
 
 This page shows what the search finds for 36 sentences. They were run through the search of the store with the [sample products](../07-data-and-contracts/seed/catalog.json) and no sale running. The page about [search](../03-domains/04-search-and-discovery.md) explains the rules.
 
-**In short:** the search is good with products, colors, prices and features such as wireless or HDMI. It understands a number of ports, DPI or watts after words such as "at least". It does not understand opinions. When it does not know a word, it looks for the word in the text of the product.
+**In short:** the search is good with products, colors, prices and features such as wireless or HDMI. It also understands a number of ports, DPI or watts. It does not understand opinions. When it does not know a word, it looks for the word in the text of the product.
 
 ## Sentences that work
 
@@ -31,6 +31,7 @@ This page shows what the search finds for 36 sentences. They were run through th
 | Q20 | usb-c hub with hdmi | HUB-02, HUB-03 | |
 | Q21 | hub with ethernet | HUB-03 | |
 | Q22 | hub with at least 5 ports under $60 | HUB-02 | It has 7 ports and costs $59.00 |
+| Q23 | 65W charger | CHG-01 | Exactly 65 W. "At least 65W" also finds CHG-03 with 100 W |
 | Q26 | charger under $20 in stock | CHG-02 | "In stock" turns on the filter "In stock only" |
 | Q27 | wireless headset, with the filter "Keyboards" | KEY-01, KEY-03 | The filter that the customer chose is stronger than the sentence |
 | Q29 | white keyboard | KEY-01, KEY-02 | |
@@ -42,7 +43,6 @@ This page shows what the search finds for 36 sentences. They were run through th
 | Number | The customer writes | The store shows | Why |
 | --- | --- | --- | --- |
 | Q04 | quiet keyboard for office work | Nothing | No keyboard has "quiet", "office" and "work" in its text |
-| Q23 | 65W charger | CHG-01 | Only exactly "65W". "At least 65W" also finds CHG-03 with 100 W |
 | Q24 | GaN charger with cable included | CHG-01 | CHG-03 fits too, but its text does not have all these words |
 | Q25 | cheap charger | Nothing | "Cheap" is an opinion. Sorting by the lowest price helps |
 | Q28 | mouse with 20 buttons | Nothing | The number of buttons is not a filter |

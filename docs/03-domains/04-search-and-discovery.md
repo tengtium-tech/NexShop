@@ -43,7 +43,8 @@ The store reads the sentence and turns the words that it knows into filters. The
 | up to or at most $75 | $75.00 or less |
 | over, above or more than $75 | More than $75.00 |
 | at least $75 | $75.00 or more |
-| the same words with ports, DPI or watts, such as "at least 5 ports" | The number of ports, the DPI of a mouse or the watts of a charger |
+| the same words with ports, DPI or watts, such as "at least 5 ports" | The number of ports, the DPI of a mouse, or the watts of a charger or hub |
+| a number of ports, DPI or watts alone, such as "7 ports" or "65W" | Exactly this number |
 | in stock | The option must be in stock |
 | wireless, wired | The connection |
 | backlit, ergonomic, noise cancelling, microphone, autofocus, privacy shutter, HDMI, Ethernet | The product must have it |
@@ -115,7 +116,7 @@ These are results with the products of the [sample data](../02-business/07-demon
 | headset without a microphone | Headsets, no microphone | None | 1: Peakwave Studio Wired |
 | webcam with microphone | Webcams, microphone | None | 3 |
 | gaming mouse | Mice | gaming | 1: Peakwave Pro Gaming |
-| 65W charger | Chargers | 65w | 1: Voltra GaN 65W |
+| 65W charger | Chargers, 65 W | None | 1: Voltra GaN 65W |
 | keyboards under $79 | Keyboards, up to $78.99 | None | 3 |
 | keyboards up to $79 | Keyboards, up to $79.00 | None | 4 |
 | comfortable headset | Headsets | comfortable | None. No product has this word |
@@ -231,7 +232,7 @@ The search knows words, not meanings. These are its limits:
 
 - **No spelling help.** "Keybord" finds nothing.
 - **No opinions.** "Cheap" or "comfortable" finds a product only if the word is in its text.
-- **No number without a comparison.** "At least 7 ports" is understood, but "hub with 7 ports" is not. "65W" alone is looked up as a word.
+- **No other numbers for features.** Ports, DPI and watts are understood. "Mouse with 20 buttons" is not.
 
 These numbers stay in the list, so that nobody looks for something that is not there.
 
