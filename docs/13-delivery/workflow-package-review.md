@@ -23,7 +23,7 @@ Start with the [workflow package index](../04-workflows/journeys/README.md), [bu
 
 | Check | Actual result |
 | --- | --- |
-| Mermaid rendering | All 24 sources rendered successfully into SVGs; no parser/render failure |
+| Pictures | Every workflow picture is used on a page and listed in the verification matrix |
 | Visual spot check | Checkout, exchange and refund lifecycle renderings inspected; labels, branches and notes are visible |
 | Structural counts and specification sections | Passed: 13 workflow pages with all sixteen sections, 11 lifecycle models and 39 unique workflow cases |
 | Relative links, anchors and source/render pairs | Passed across 37 Markdown documents; all 24 rendered diagrams match their current source hashes |

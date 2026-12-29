@@ -26,7 +26,7 @@ The [architecture approach](../06-architecture/architecture-principles-and-desig
 | [Seed data](seed/catalog.json) | Proposed machine-readable sample catalog, [personas](seed/personas.json), [promotions](seed/promotions.json) and [sample orders and cases](seed/sample-cases.json), described in [demonstration sample data](../02-business/07-demonstration-sample-data.md) |
 | [Shared data requirement](../02-business/01-product-specification.md#the-words-the-store-uses) | Selected semantic reference, mapping requirement and conformance limits |
 | [Standards evaluation](../14-reference/edi-standards-evaluation.md) | Research basis and selected scope |
-| [Current business record notes](../04-workflows/workflow-catalog.md#shared-business-records-and-later-design) | Concepts that must retain consistent meaning |
+| [Current business record notes](../04-workflows/workflow-catalog.md#shared-business-words) | Concepts that must retain consistent meaning |
 
 The [ownership table](../06-architecture/bounded-contexts-and-service-boundaries.md#who-owns-which-fact) names the service that owns each fact.
 

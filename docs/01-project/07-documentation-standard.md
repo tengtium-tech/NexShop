@@ -101,8 +101,8 @@ Every workflow has at least two test cases.
 
 ## Pictures
 
-- **Architecture and domain pages** use a picture file from the `images` folder. Every picture has a description in words, for people who cannot see it.
-- **Workflow pages** use a diagram that is kept as text (`.mmd`), with a picture (`.svg`) made from it.
+- **Pictures** are files in the `images` folder of the same part of the documents. Every picture has a description in words, for people who cannot see it.
+- **Workflow pages** have a flowchart. Six of them also have a sequence diagram, and the lifecycles have state diagrams.
 - **The text is the reference.** A picture helps to understand the text, and never adds a rule of its own.
 
 **Next page:** [documentation changelog](08-documentation-changelog.md), what each version of the documents holds.

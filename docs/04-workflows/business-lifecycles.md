@@ -2,239 +2,250 @@
 
 Version 1.0 | December 2026 | Status: first version.
 
-## Meaning and authority
+A lifecycle shows the states that one thing can be in, and what moves it from one state to the next. The [workflows](journeys/README.md) tell the story of a task. This page looks at one thing at a time.
 
-These models make workflow handoffs and guards explicit. Names are proposed business vocabulary for review; the underlying ownership, deadlines, money and approval rules come from the confirmed domain policies. A diagram adds no permission or automatic exception. Separate status dimensions must not be flattened into one implementation enum merely because they appear on the same page.
+| Number | What it is about | Question |
+| --- | --- | --- |
+| [LC-001](#lc-001) | The store | Is the store ready, and whose data is in it? |
+| [LC-002](#lc-002) | A session | Is this person signed in? |
+| [LC-003](#lc-003) | A basket | Is something in it, or is it waiting for a payment? |
+| [LC-004](#lc-004) | An order | How far is the order? |
+| [LC-005](#lc-005) | A payment | Did the money arrive? |
+| [LC-006](#lc-006) | A unit in the stock | Can this unit be sold? |
+| [LC-007](#lc-007) | A parcel | Where is the parcel? |
+| [LC-008](#lc-008) | A return, an exchange or a fault | How far is the request? |
+| [LC-009](#lc-009) | A solution | What does the customer get? |
+| [LC-010](#lc-010) | A refund | Is the money back? |
+| [LC-011](#lc-011) | An email | Did the email leave the store? |
+| [LC-012](#lc-012) | A sale or a coupon | Does the offer count now? |
 
-Each transition table names the actor/trigger and required condition. The [individual workflow specifications](journeys/README.md) retain main paths and verification cases; the [verification matrix](../12-traceability/workflow-verification-matrix.md) connects them. Concrete transactions, retry schedules, endpoints and database columns remain later design.
+**One order has several states at the same time.** The order can be delivered, its parcel for a replacement can be packed, and a refund can wait for approval. They are different facts, so NexShop keeps them apart.
+
+**Most states are not saved.** An order, a parcel and a sale save what happened and when. The state is worked out from that, so it can never disagree with the facts.
+
+**In the pictures,** the green arrows are the normal way. Blue means on the way, green means as it should be, and red means stopped or over. A double border is a final state.
 
 ## LC-001
 
-**Demonstration visit access.** Pending initialization, Active access, Expired access and Retired visit are distinct business outcomes. Unavailable startup does not prove an active visit exists. Labels describe access, not physical deletion.
+**The store.** Is the store ready, and whose data is in it? All visitors share this one store.
 
 Workflows: [BW-001](journeys/bw-001.md).
 
-![LC-001 business lifecycle](diagrams/lc-001.svg)
+![A state diagram of LC-001: the store. The table below has the same steps in words.](images/lc-001.png)
 
-[Diagram source](diagrams/lc-001.mmd); diagram ID DG-LC-001.
+| From | To | What causes it |
+| --- | --- | --- |
+| Asleep | Waking up | Somebody opens a page, where the services sleep when idle |
+| Waking up | Ready | All services answer. This can take about two minutes |
+| Ready | Being reset | An administrator starts a reset, and every service has a saved copy |
+| Being reset | Ready | The saved data is back |
+| Ready | Asleep | Nobody used the store for a while, where the services sleep when idle |
 
-| From / situation | Result | Actor or trigger | Required business condition |
-| --- | --- | --- | --- |
-| Pending | Active | Visitor/sample initialization | Authorized isolated personas and records are usable. |
-| Pending | Unavailable | Startup failure or overload | Show truthful status/retry; reconcile an uncertain earlier start. |
-| Active | Expired | Access timer | Earlier of two hours idle and one day absolute. |
-| Active | Retired | Visitor confirms Start fresh | Only the own old visit retires; a separate new visit is initialized. |
-| Expired / Retired | No renewed old grant | Any later request | Fresh access cannot revive the retired/expired workspace grant. |
-
-Retirement is not immediate deletion. Existing test financial/events work needs safe handling under OPEN-002; no new cleanup schedule is selected.
+If one service has no saved copy, the reset does not start.
 
 ## LC-002
 
-**Account and staff eligibility.** Customer email verification, staff invitation/enrollment and purpose-specific proof are separate status dimensions. Verified email is not a staff role; sign-in alone does not verify email or guest-order ownership.
+**A session.** Is this person signed in? Access answers this for every request, so an ended session stops everywhere at once.
 
 Workflows: [BW-002](journeys/bw-002.md), [BW-003](journeys/bw-003.md).
 
-![LC-002 business lifecycle](diagrams/lc-002.svg)
+![A state diagram of LC-002: a session. The table below has the same steps in words.](images/lc-002.png)
 
-[Diagram source](diagrams/lc-002.mmd); diagram ID DG-LC-002.
+| From | To | What causes it |
+| --- | --- | --- |
+| Signed out | Signed in | The proof of the sign-in service is good, or the password of a sample account |
+| Signed in | Signed in | The person does something. The time without activity starts again |
+| Signed in | Signed out | The person signs out. For staff, an administrator can end the session too, and it ends when the person is taken off the staff list |
+| Signed in | Signed out | No activity for 30 minutes, or 24 hours in all. For staff, 15 minutes and 8 hours |
 
-| From / situation | Result | Actor or trigger | Required business condition |
-| --- | --- | --- | --- |
-| Customer account unverified | Email verified | Customer provides valid email proof | Permit account-checkout/linking gate only after successful proof. |
-| Staff invited | Staff access eligible | Invitee and administrator-scoped invitation | Password/authenticator setup and role eligibility are satisfied. |
-| Proof requested | Purpose verified or not verified | Correct recipient/purpose proof | No cross-purpose proof reuse or order-reference-only access. |
-| Eligible unlinked guest order | Account-owned / guest access disabled | Verified account customer selects linking | Ownership changes only for explicitly selected eligible orders. |
-| Lost staff factor | Controlled recovery required | Recovery-code holder or different administrator | Required proofs/checks remain; owner lockout procedure is separate. |
-
-No invitation expiry, suspension transition or emergency identity rule is invented. OPEN-001/OPEN-011/OPEN-012 retain detailed policies.
+Each device has its own session. A session never changes from customer to staff.
 
 ## LC-003
 
-**Basket merge and review.** Merge outcome and line availability are separate facts. A saved basket may still need customer corrections; successful sign-in does not establish successful merging.
+**A basket.** The basket is in the browser. No service knows it, so these states are only on the page.
 
 Workflows: [BW-005](journeys/bw-005.md).
 
-![LC-003 business lifecycle](diagrams/lc-003.svg)
+![A state diagram of LC-003: a basket. The table below has the same steps in words.](images/lc-003.png)
 
-[Diagram source](diagrams/lc-003.mmd); diagram ID DG-LC-003.
+| From | To | What causes it |
+| --- | --- | --- |
+| Empty | Filled | The customer adds an option |
+| Filled | Empty | The customer removes the last one |
+| Filled | Waiting for the payment | The order is placed |
+| Waiting for the payment | Empty | The payment is confirmed |
+| Waiting for the payment | Filled | The payment is declined or not finished |
 
-| From / situation | Result | Actor or trigger | Required business condition |
-| --- | --- | --- | --- |
-| Guest/account sources | Merge pending | Customer signs in | Authorized sources; retain recoverable originals. |
-| Merge pending | Saved for review | Successful saving | Latest account state used; guest contribution applied once. |
-| Merge pending | Outcome uncertain | Save failure/unknown result | Keep sign-in/browsing; block checkout until resolution. |
-| Outcome uncertain | Reconciled merge outcome | Recovery under BW-005 | Do not duplicate a possibly saved contribution. |
-| Saved for review | Ready for checkout review or attention required | Customer and authoritative line review | Shortages/discontinued lines require correction; no reservation is implied. |
-
-Guest source retires only after saving. Retry/version mechanics remain OPEN-013; ready for review is not a stock or price guarantee.
+If the order is refused, for example because a unit is missing, the basket stays filled.
 
 ## LC-004
 
-**Purchase admission and accepted quantities.** A rejected attempt, a purchase awaiting payment and an accepted purchase are distinct. Partial cancellation/returns adjust eligible unit histories rather than pretending the whole purchase is cancelled.
+**An order.** How far is the order? Ordering saves the time of each fact and works out the state from them.
 
-Workflows: [BW-006](journeys/bw-006.md).
+Workflows: [BW-006](journeys/bw-006.md), [BW-007](journeys/bw-007.md), [BW-008](journeys/bw-008.md).
 
-![LC-004 business lifecycle](diagrams/lc-004.svg)
+![A state diagram of LC-004: an order. The table below has the same steps in words.](images/lc-004.png)
 
-[Diagram source](diagrams/lc-004.mmd); diagram ID DG-LC-004.
+| From | To | What causes it |
+| --- | --- | --- |
+| Waiting for payment | Paid | Payments has proof |
+| Waiting for payment | Closed, payment declined | The gateway refused it |
+| Waiting for payment | Closed, not paid in time | The 15 minutes are over |
+| Paid | Packing | Staff start packing |
+| Packing | Shipped | The shipper has the parcel |
+| Shipped | Delivered | The courier recorded it |
+| Paid or Packing | Cancelled | Every unit is cancelled |
 
-| From / situation | Result | Actor or trigger | Required business condition |
-| --- | --- | --- | --- |
-| Reviewed intent | Admission rejected | Final confirmation | Any definitive stock/promotion admission failure: no charge/partial hold. |
-| Reviewed intent | Awaiting payment | Successful admission | Positive total; preserve accepted snapshot and fixed holds. |
-| Reviewed intent | Accepted without provider charge | Successful zero-total admission | Commit stock/consume promotion once; no fabricated transaction. |
-| Awaiting payment | Accepted for fulfillment | Verified payment and valid admission/recovery | Actual resources and payment satisfy the agreed guards. |
-| Awaiting payment | Cannot fulfill / compensation route | Verified captured payment, failed exact recovery | Do not fulfill or silently increase accepted price. |
-| Accepted quantities | Partly adjusted or all eligible units cancelled | Authorized cancellation/post-purchase work | Preserve uncancelled units and prior financial history. |
-
-A timeout is not rejected payment. Cancellation and refund completion remain separate; no generic closed-order policy or new terminal-state override is selected.
+The order page has more steps, such as "out for delivery" and "received". A cancelled part does not change the state of the order. A closed or cancelled order never opens again.
 
 ## LC-005
 
-**Test payment outcome.** Pending, Unknown, Verified success and Definitive decline describe financial evidence. A late success is verified success with timing/resource recovery consequences, not a new customer charge.
-
-Workflows: [BW-006](journeys/bw-006.md).
-
-![LC-005 business lifecycle](diagrams/lc-005.svg)
-
-[Diagram source](diagrams/lc-005.mmd); diagram ID DG-LC-005.
-
-| From / situation | Result | Actor or trigger | Required business condition |
-| --- | --- | --- | --- |
-| Pending | Verified success | Authoritative payment evidence | Link to the accepted purchase/quote; use fulfillment resource guards. |
-| Pending | Definitive decline | Authoritative failure evidence | Release unpaid holds; original declined order cannot accept another payment. |
-| Pending | Unknown | Timeout or uncertain result | Reconcile before another independent payment. |
-| Unknown | Verified success or definitive decline | Reconciliation evidence | Do not guess the outcome from hold expiry or browser display. |
-| Verified late success | Exact resource recovery or qualifying compensation | Relevant purchase/exchange workflow | Do not alter verified payment history or charge again. |
-
-Refund status is tracked separately in LC-010. Fresh checkout after definitive decline creates a new order/attempt rather than reviving this payment.
-
-## LC-006
-
-**Stock and limited-promotion allocations.** Held, Released and Committed allocations are distinct. A released hold is not revived by refresh or stale approval; reacquisition is a newly validated allocation under the same accepted business case.
+**A payment.** Did the money arrive? Only the payment gateway knows, and Payments keeps its answer.
 
 Workflows: [BW-006](journeys/bw-006.md), [BW-010](journeys/bw-010.md).
 
-![LC-006 business lifecycle](diagrams/lc-006.svg)
+![A state diagram of LC-005: a payment. The table below has the same steps in words.](images/lc-005.png)
 
-[Diagram source](diagrams/lc-006.mmd); diagram ID DG-LC-006.
+| From | To | What causes it |
+| --- | --- | --- |
+| Pending | Verified | The gateway says that it was paid |
+| Pending | Declined | The gateway refused it, or the 15 minutes of the order are over |
+| Declined | Verified | The gateway corrects itself. The order stays closed, and a person looks at it |
 
-| From / situation | Result | Actor or trigger | Required business condition |
-| --- | --- | --- | --- |
-| No hold | Held | Final purchase or accepted inspected-exchange admission | Basket browsing/selection does not reserve resources. |
-| Held | Committed | Verified eligible settlement/admission | Protect valid commitment from stale expiry/release. |
-| Held | Released | Definitive unpaid failure or expiry | Release once without increasing balances twice. |
-| Released | New validated allocation or recovery fails | Late verified payment recovery | Exact stock and applicable promotion admission must pass again. |
-| Consumed paid promotion use | Remains consumed | Later cancellation/refund | Do not restore global redemption capacity. |
-| Received returned goods | New saleable stock credit only after resale check | Permitted operations/admin | Separate condition/saleability audit; not revival of an old hold. |
+No answer is not a state. The payment stays pending, and Payments asks again. A verified payment never goes back. The payment for the difference of an exchange has the same states, but no 15 minutes.
 
-Checkout stock/promotion: shared fixed 15 minutes. Exchange extra payment: 15 minutes. No extra payment but required difference-refund approval: 24 hours. These are not general shipment deadlines.
+## LC-006
+
+**A unit in the stock.** Can this unit be sold? Only the units on the shelf are counted and saved. Whether a unit is held is worked out from the open orders.
+
+Workflows: [BW-006](journeys/bw-006.md), [BW-007](journeys/bw-007.md), [BW-008](journeys/bw-008.md), [BW-009](journeys/bw-009.md), [BW-010](journeys/bw-010.md), [BW-011](journeys/bw-011.md).
+
+![A state diagram of LC-006: a unit in the stock. The table below has the same steps in words.](images/lc-006.png)
+
+| From | To | What causes it |
+| --- | --- | --- |
+| Can be sold | Held | An order is placed, or a replacement is promised |
+| Held | Can be sold | The payment is declined, 15 minutes pass, or the unit is cancelled |
+| Held | Left the shop | The parcel is handed to the shipper |
+| Left the shop | Can be sold | The unit came back, passed the inspection, and staff ticked "Put back in stock" |
+
+New units come in with a delivery. An administrator can also correct the count. Every change of the count has a line in the stock history.
 
 ## LC-007
 
-**Original shipment milestones.** Preparation, Packing, Ready for handover, Dispatched and Delivered describe recorded shipment progress. A delivery investigation/remedy is a separate case dimension and does not erase shipment evidence.
+**A parcel.** Where is the parcel? The person who does a step records it. A replacement has a parcel of its own, with the same states.
 
 Workflows: [BW-007](journeys/bw-007.md), [BW-008](journeys/bw-008.md), [BW-011](journeys/bw-011.md).
 
-![LC-007 business lifecycle](diagrams/lc-007.svg)
+![A state diagram of LC-007: a parcel. The table below has the same steps in words.](images/lc-007.png)
 
-[Diagram source](diagrams/lc-007.mmd); diagram ID DG-LC-007.
+| From | To | What causes it |
+| --- | --- | --- |
+| Waiting to be packed | Being packed | Staff start packing |
+| Being packed | Ready for handover | Staff make the label |
+| Ready for handover | With the shipper | Staff hand it over, and the shipper answers |
+| With the shipper | With the courier | The courier accepts it |
+| With the courier | Out for delivery | The courier takes it out |
+| With the courier or out for delivery | Delivered | The courier delivers it |
+| With the courier or out for delivery | With the courier | The delivery failed, and the courier tries again |
+| With the courier or out for delivery | Ready for handover | The delivery failed, and the parcel is back in the warehouse |
 
-| From / situation | Result | Actor or trigger | Required business condition |
-| --- | --- | --- | --- |
-| Preparing | Packing | Permitted staff starts packing | Actual milestone ends customer self-service cancellation. |
-| Packing | Ready for handover | Permitted staff prepares one parcel | Include all remaining original-order units; accepted address fixed. |
-| Ready for handover | Dispatched | Recorded test/simulated carrier handover | A label alone is insufficient. |
-| Dispatched | Delivered | Recorded delivery evidence | May start delivery-based reporting window; does not dismiss non-receipt. |
-| Any relevant shipment progress | Separate delivery investigation | Authorized customer/staff | Use applicable report deadline/evidence; no fabricated delivery state. |
-
-No split original-order shipments. Exact tracking correction and replacement-parcel models remain OPEN-007; no automatic backwards transition is defined.
+A label is not a handover. If every unit is cancelled before the handover, nothing is sent. A report about a problem does not change the state of the parcel.
 
 ## LC-008
 
-**Return authorization, receipt and inspection.** Requested, Authorized, Handover recorded, Received and Inspected are separate findings. Refund/exchange resolution and saleability are not inferred merely from warehouse receipt.
+**A return, an exchange or a fault.** How far is the request? All three kinds take the same steps until the inspection.
 
 Workflows: [BW-009](journeys/bw-009.md), [BW-010](journeys/bw-010.md).
 
-![LC-008 business lifecycle](diagrams/lc-008.svg)
+![A state diagram of LC-008: a return, an exchange or a fault. The table below has the same steps in words.](images/lc-008.png)
 
-[Diagram source](diagrams/lc-008.mmd); diagram ID DG-LC-008.
+| From | To | What causes it |
+| --- | --- | --- |
+| Requested | Authorized | Staff agree and choose the way back |
+| Requested | Not authorized | Staff refuse, with a reason |
+| Authorized | Sent back | Staff confirm the receipt number, or the courier records the pickup, within 14 days |
+| Sent back | Received | The warehouse has it |
+| Received | Inspection passed | Staff agree with the condition, or confirm the fault |
+| Received | Inspection failed | Staff refuse, with a reason |
+| Inspection passed | Refunded | The refund of a return or a fault is complete |
 
-| From / situation | Result | Actor or trigger | Required business condition |
-| --- | --- | --- | --- |
-| Requested | Authorized or review/not authorized | Operations/admin | Ownership, timely submission and eligible non-overlapping units checked. |
-| Authorized | Handover recorded | Recorded return-carrier evidence | Within 14 days of authorization; label alone does not prove it. |
-| Handover recorded | Received | Warehouse receipt evidence | Later transit does not make timely handover late. |
-| Received | Inspection recorded | Operations/admin inspector | Record condition/accessories or fault evidence by applicable reason. |
-| Eligible inspected units | Refund or exchange resolution | Permitted case handling | Apply separate financial/replacement gates. |
-| Received units | Separate resale disposition | Permitted operations/admin | Audit saleability before any saleable-stock credit. |
-
-Request/fault reporting is inclusive delivery plus 30 elapsed days. Failed/mixed inspection and exceptions retain review rather than an invented automatic deduction.
+After a passed inspection, an exchange goes on with its [price](#lc-009), and a confirmed fault with a new item or a refund. The tick "Put back in stock" is not a state.
 
 ## LC-009
 
-**Replacement exchange readiness.** Inspection eligibility, accepted replacement quote, replacement allocation and settlement are separate readiness facts. Case-open status after expiry does not authorize dispatch.
+**A solution.** What does the customer get? This is the price of an exchange, or the solution for a fault or a delivery problem.
 
-Workflows: [BW-010](journeys/bw-010.md).
+Workflows: [BW-009](journeys/bw-009.md), [BW-010](journeys/bw-010.md), [BW-011](journeys/bw-011.md).
 
-![LC-009 business lifecycle](diagrams/lc-009.svg)
+![A state diagram of LC-009: a solution. The table below has the same steps in words.](images/lc-009.png)
 
-[Diagram source](diagrams/lc-009.mmd); diagram ID DG-LC-009.
+| From | To | What causes it |
+| --- | --- | --- |
+| Quoted | Waiting for payment | The customer accepts a price with something to pay |
+| Quoted | Replacement on its way | The customer accepts a price with nothing to pay |
+| Quoted | Quoted | The 15 minutes are over, and the customer asks for a new price |
+| Waiting for payment | Replacement on its way | The difference is paid |
+| Replacement on its way | Replacement delivered | The parcel takes its [steps](#lc-007): packing, with the carrier, out for delivery, delivered |
 
-| From / situation | Result | Actor or trigger | Required business condition |
-| --- | --- | --- | --- |
-| Passed inspection | Quote accepted | Customer | Same-product replacement and current terms accepted. |
-| Quote accepted | Replacement held or choice required | Exact stock admission | Reserve before collecting extra payment; shortage offers allowed choices. |
-| Replacement held | Settlement pending | Applicable settlement branch | Extra payment or required refund approval uses its applicable hold timer. |
-| Replacement held / settlement pending | Case open, allocation released | Uncommitted hold expires | Preserve case and financial history; no automatic refund approval. |
-| Valid replacement resources | Dispatch permitted | Authorized staff | Inspection passed, stock committed, extra payment verified and required refund approved. |
-| Dispatch permitted | Dispatched with refund tracked if outstanding | Recorded shipment action | Approved difference refund may finish separately; dispatch does not complete it. |
-
-Exact late extra-payment recovery/compensation follows BW-010 and original-item value stays separate. Final quote/tax allocations and reacquisition details remain OPEN-006/OPEN-014.
+A free replacement for a fault or a delivery problem starts with "Replacement on its way". A refund for a delivery problem is only "Refund", and then takes the way of a [refund](#lc-010). "On its way" means that the warehouse has the task, not that the shipper has the parcel.
 
 ## LC-010
 
-**Ordinary refunds and technical compensation.** Proposed, Approved, Submitted, Completed, Failed and Uncertain describe distinct refund evidence. Cancellation, return acceptance and approval are not refund completion. Exact status labels are proposed vocabulary.
+**A refund.** Is the money back? The decision of people and the movement of money are two records.
 
 Workflows: [BW-008](journeys/bw-008.md), [BW-009](journeys/bw-009.md), [BW-010](journeys/bw-010.md), [BW-011](journeys/bw-011.md), [BW-012](journeys/bw-012.md).
 
-![LC-010 business lifecycle](diagrams/lc-010.svg)
+![A state diagram of LC-010: a refund. The table below has the same steps in words.](images/lc-010.png)
 
-[Diagram source](diagrams/lc-010.mmd); diagram ID DG-LC-010.
+| From | To | What causes it |
+| --- | --- | --- |
+| Owed | Waiting for approval | The first person prepares it |
+| Waiting for approval | Approved | A different administrator agrees, and it is still owed |
+| Waiting for approval | Not approved | A different administrator declines, with a reason |
+| Approved | Completed | The gateway sent the money |
+| Approved | Failed | The gateway refused |
+| Completed | Failed | The gateway first said "sent", and later "failed" |
 
-| From / situation | Result | Actor or trigger | Required business condition |
-| --- | --- | --- | --- |
-| Eligible basis | Proposed | Operations or administrator | Only eligible unrefunded value and original test method. |
-| Proposed | Approved | Different administrator | No self-approval; approval must match current material terms. |
-| Approved | Submitted | Authorized processing | Do not exceed remaining eligible payment value or repeat an earlier effect. |
-| Submitted | Completed or failed | Verified provider evidence | Notify actual outcome rather than assuming completion. |
-| Submitted | Uncertain | Unknown provider result | Reconcile before another refund effect. |
-| Explicit qualifying technical failure | Authorized compensation submission | Qualified system policy | Separate approved exception with audit/duplicate protection, not staff relabeling. |
-
-Uncertain/failed follow-up is not automatically another independent refund. Original returned-item credit and late exchange extra payment remain separately bounded.
+While the gateway has not answered, the refund is pending, and Payments asks again. "Not approved" and "Failed" are ends in the store.
 
 ## LC-011
 
-**Notification attempt and authoritative progress.** Notification preparation/attempt and actual success/failure/uncertainty are separate from commerce state. In-app progress remains available; email preference and demo inbox routing are independent channel decisions.
+**An email.** Did the email leave the store? A text message to staff takes the same way.
 
 Workflows: [BW-013](journeys/bw-013.md).
 
-![LC-011 business lifecycle](diagrams/lc-011.svg)
+![A state diagram of LC-011: an email. The table below has the same steps in words.](images/lc-011.png)
 
-[Diagram source](diagrams/lc-011.mmd); diagram ID DG-LC-011.
+| From | To | What causes it |
+| --- | --- | --- |
+| Waiting | Sent | The email service took it |
+| Waiting | Waiting | It did not work, and it is tried again later |
+| Waiting | Failed | 33 tries did not work |
+| Failed | Waiting | An administrator presses "Send again" |
 
-| From / situation | Result | Actor or trigger | Required business condition |
-| --- | --- | --- | --- |
-| Recorded milestone | Prepared in-app update | Authorized notification handling | Use selected groups and ownership scope. |
-| Prepared update | Email attempt or channel suppressed | Effective preference | Commerce mute retains in-app/progress and requested proof/recovery. |
-| Demo email equivalent | Private inbox recorded | Demo scope | No external send or normal-customer proof exposure. |
-| Normal attempt | Actual sending outcome | Delivery evidence | Requested send is not verified receipt/read. |
-| Failed / uncertain notification | Notification reconciliation | Bounded future delivery design | Never replay payment/refund/dispatch to recreate an update. |
-| Any notification link | Current authorized business progress | Customer access check | Late content cannot regress the authoritative state. |
+If the customer switched the emails off, no email is written. "Sent" does not mean that it arrived or was read.
 
-No guaranteed delivery time or read receipt is claimed. DEC-167/168 fix account-wide customer/per-order verified-guest scope, pre-send preference checks and future-only resumption without catch-up or recall after handoff. Event/recipient mappings, concurrent preference/handoff contracts and retention remain OPEN-015.
+## LC-012
 
-## Boundary for completion
+**A sale or a coupon.** Does the offer count now? The state is worked out from the dates, the limits and the orders. No program has to start or stop an offer.
 
-These eleven models cover the shared workflow status distinctions needed for review, not every future technical state. Pending policy gates remain in the workflow specifications and decision register. Actual code, executed verification and deployment evidence are separate deliverables.
+Workflows: [BW-003](journeys/bw-003.md), [BW-006](journeys/bw-006.md).
 
+![A state diagram of LC-012: a sale or a coupon. The table below has the same steps in words.](images/lc-012.png)
+
+| From | To | What causes it |
+| --- | --- | --- |
+| Planned | Running | The start time is here |
+| Running | Ended | The end time is here, or an administrator ends it |
+| Planned | Ended | An administrator ends it before it starts |
+| Running | Used up | A coupon has no uses left |
+| Used up | Running | An unpaid order gave its use back, or an administrator raised the limit |
+
+An offer that an administrator ended never starts again. A flash sale whose units are gone is still running, but that product has its normal price again.
+
+## What is not here
+
+A report about a parcel has only three states: open, confirmed or refused. [BW-011](journeys/bw-011.md) shows them. The outside services have states of their own. The store translates them into the states on this page.
+
+**Next folder:** [Experience](../05-experience/README.md), what each person sees on the screen.

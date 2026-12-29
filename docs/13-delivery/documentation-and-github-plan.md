@@ -34,7 +34,7 @@ docs/
   business/
   workflows/
     journeys/
-    diagrams/
+    images/
   domains/
   architecture/
   platform-foundation/

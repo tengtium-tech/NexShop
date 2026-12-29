@@ -1,9 +1,0 @@
-stateDiagram-v2
- [*] --> Pending
- Pending --> VerifiedSuccess: authoritative success
- Pending --> DefinitiveDecline: authoritative decline
- Pending --> Unknown: result uncertain
- Unknown --> VerifiedSuccess: reconciled success
- Unknown --> DefinitiveDecline: reconciled decline
- VerifiedSuccess --> [*]: retain evidence and apply resource gates
- DefinitiveDecline --> [*]: fresh checkout for new purchase
