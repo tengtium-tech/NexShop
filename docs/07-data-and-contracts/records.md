@@ -100,7 +100,7 @@ What a customer gets instead of the first item: a replacement, a refund, or the 
 | `credit_cents`, `cost_cents` | For an exchange: the value of the returned item and the price of the new one, both with tax |
 | `extra_cents`, `refund_cents` | What the customer still pays, or gets back |
 | `expires_at`\* | The price of an exchange is good for 15 minutes |
-| `status` | `Quoted`, `Waiting for payment`, `Replacement on its way`, `Replacement being packed`, `Replacement with the carrier`, `Replacement out for delivery`, `Replacement delivered` or `Refund` |
+| `status` | `Quoted`, `Waiting for payment`, `Payment declined`, `Replacement on its way`, `Replacement being packed`, `Replacement with the carrier`, `Replacement out for delivery`, `Replacement delivered` or `Refund` |
 | `refund_status`\*, `payment_id`\*, `parcel_reference`\* | The refund, the extra payment and the parcel |
 
 ### Stock
@@ -138,7 +138,7 @@ The products and their normal prices are a file that comes with the service, not
 
 | Field | Meaning |
 | --- | --- |
-| `id`, `order_id`, `created_at`, `row_version` | There is one payment for an order. The extra payment of an exchange belongs to its remedy |
+| `id`, `order_id`, `created_at`, `row_version` | There is one payment for an order. The extra payment of an exchange belongs to its remedy. After a decline it can have a new one, but only one is open or paid |
 | `amount_cents` | The full amount |
 | `provider`, `provider_reference`\* | The gateway, and its number for this payment |
 | `status` | `Pending`, `Declined` or `Verified` |

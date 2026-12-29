@@ -28,7 +28,7 @@ This page connects every [request](../07-data-and-contracts/requests.md) of the 
 | `POST /orders/{id}/after-sales-cases` | BW-009, BW-010 | TV-RET-002, TV-RET-005, TV-RET-006, TV-RET-015, TV-RET-022, TV-EXC-001 |
 | `POST /orders/{id}/after-sales-cases/{caseId}/drop-off` | BW-009 | TV-RET-027 |
 | `POST /orders/{id}/after-sales-cases/{caseId}/quote` | BW-010 | TV-EXC-005, TV-EXC-017, TV-EXC-020 |
-| `POST /orders/{id}/after-sales-cases/{caseId}/quote/acceptance` | BW-010 | TV-EXC-006, TV-EXC-007, TV-EXC-020 |
+| `POST /orders/{id}/after-sales-cases/{caseId}/quote/acceptance` | BW-010 | TV-EXC-006, TV-EXC-007, TV-EXC-020, TV-EXC-022 |
 | `POST /orders/{id}/delivery-remedies` | BW-011 | TV-SHP-014, TV-SHP-015, TV-SHP-017 |
 | `GET /orders/{id}/remedies` | BW-010, BW-011 | TV-EXC-021 |
 | `GET /store-overview` | BW-003 | TV-ACC-063, TV-ACC-068, TV-INV-015 |

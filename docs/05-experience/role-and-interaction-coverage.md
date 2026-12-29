@@ -46,7 +46,7 @@ The [role-permission matrix](../09-security/role-permission-matrix.md) says who 
 | INT-049 | Confirm that the order arrived | Adds the last step. Changes no deadline | SCR-011 | FR-CHK-038, [BW-007](../04-workflows/journeys/bw-007.md) |
 | INT-015 | Cancel items | At once until packing starts. After that, staff decide | SCR-013 | FR-CAN-001, FR-CAN-002, [BW-008](../04-workflows/journeys/bw-008.md) |
 | INT-016 | Ask for a return or report a fault | Checks the 30 days and opens a case | SCR-014 | FR-RET-001, FR-RET-013, [BW-009](../04-workflows/journeys/bw-009.md) |
-| INT-017 | Exchange an item | Shows the price after the inspection and sends the new item when it is accepted and paid | SCR-015 | FR-SHP-007, FR-INV-013, [BW-010](../04-workflows/journeys/bw-010.md) |
+| INT-017 | Exchange an item | Shows the price after the inspection and sends the new item when it is accepted and paid. After a declined payment, the customer can try again | SCR-015 | FR-SHP-007, FR-INV-013, [BW-010](../04-workflows/journeys/bw-010.md) |
 | INT-018 | Report a delivery problem and choose the solution | Opens a case for staff. After a yes, sends the items again or prepares a refund | SCR-016 | FR-SHP-011, FR-SHP-014, [BW-011](../04-workflows/journeys/bw-011.md) |
 | INT-019 | Switch the order emails on or off | For the whole account. Skipped emails are not sent later | SCR-017 | FR-NTF-008, FR-NTF-011, [BW-013](../04-workflows/journeys/bw-013.md) |
 | INT-056 | Read the messages with other companies | A customer sees those of an own order, an administrator sees all | SCR-044, SCR-011 | FR-CHK-041, [BW-006](../04-workflows/journeys/bw-006.md), [BW-007](../04-workflows/journeys/bw-007.md) |
@@ -151,7 +151,7 @@ These interactions are not in the store. Their numbers are not used again.
 | GAP-EXP-001 | Products and prices cannot be changed on a page | INT-030, INT-031 |
 | GAP-EXP-002 | People cannot be invited, blocked or given another role on a page | INT-020, INT-034, INT-035 |
 | GAP-EXP-003 | A parcel that arrives after it was confirmed as lost cannot be recorded | INT-027 |
-| GAP-EXP-004 | A declined payment for the difference of an exchange cannot be paid again | INT-017 |
+| GAP-EXP-004 | The new item of an exchange is not held while the customer pays the difference | INT-017 |
 | GAP-EXP-005 | The basket stays in one browser. Another device has its own | INT-010 |
 | GAP-EXP-006 | The pages are in English only, and prices are in US dollars only | All pages |
 | GAP-EXP-007 | All visitors share one store, so one visitor can change what another one sees | INT-036, INT-037 |

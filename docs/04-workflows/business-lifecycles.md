@@ -112,7 +112,7 @@ Workflows: [BW-006](journeys/bw-006.md), [BW-010](journeys/bw-010.md).
 | Pending | Declined | The gateway refused it, or the 15 minutes of the order are over |
 | Declined | Verified | The gateway corrects itself. The order stays closed, and a person looks at it |
 
-No answer is not a state. The payment stays pending, and Payments asks again. A verified payment never goes back. The payment for the difference of an exchange has the same states, but no 15 minutes.
+No answer is not a state. The payment stays pending, and Payments asks again. A verified payment never goes back. The payment for the difference of an exchange has the same states, but no 15 minutes. After a decline, the customer can start a new one. If the gateway corrects itself there, the new item is sent.
 
 ## LC-006
 
@@ -186,6 +186,8 @@ Workflows: [BW-009](journeys/bw-009.md), [BW-010](journeys/bw-010.md), [BW-011](
 | Quoted | Replacement on its way | The customer accepts a price with nothing to pay |
 | Quoted | Quoted | The 15 minutes are over, and the customer asks for a new price |
 | Waiting for payment | Replacement on its way | The difference is paid |
+| Waiting for payment | Payment declined | The gateway refused it |
+| Payment declined | Waiting for payment | The customer tries again, with a new payment |
 | Replacement on its way | Replacement delivered | The parcel takes its [steps](#lc-007): packing, with the carrier, out for delivery, delivered |
 
 A free replacement for a fault or a delivery problem starts with "Replacement on its way". A refund for a delivery problem is only "Refund", and then takes the way of a [refund](#lc-010). "On its way" means that the warehouse has the task, not that the shipper has the parcel.

@@ -63,6 +63,8 @@ A fault report is for an item that is defective, damaged or not the one that was
 
 Only the difference between the two options counts. If the customer bought the old one with a sale or a coupon, the new one gets the same discount, also when the sale is over. The [domain page](../03-domains/08-returns-and-exchanges.md#the-price) has examples.
 
+If the payment of the difference is declined, the exchange stays open and the customer can try again with a new payment. Payments first closes the declined one at the gateway, so nobody pays twice.
+
 Stock is checked when the price is given, but not held.
 
 ## Delivery problems

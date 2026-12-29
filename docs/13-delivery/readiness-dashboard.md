@@ -14,7 +14,7 @@ The whole store is built, and it is online. This page shows each part, how it wa
 | [Orders, offers and payments](../03-domains/05-checkout-and-payments.md) | Checkout, sales, flash sales, coupons, free delivery, three payment gateways, disputes, the money ledger | Ordering, Payments | [BW-006](../04-workflows/journeys/bw-006.md) | 58 (TV-CHK) |
 | [Parcels](../03-domains/06-shipping-and-fulfillment.md) | Packing, labels, couriers, tracking, lost parcels and missing units | Fulfillment | [BW-007](../04-workflows/journeys/bw-007.md), [BW-011](../04-workflows/journeys/bw-011.md) | 31 (TV-SHP) |
 | [Cancellations and refunds](../03-domains/07-cancellation-and-refunds.md) | A part or the whole order, and refunds with two people | Ordering, Payments | [BW-008](../04-workflows/journeys/bw-008.md), [BW-012](../04-workflows/journeys/bw-012.md) | 10 (TV-CAN), 11 (TV-RFD) |
-| [Returns and exchanges](../03-domains/08-returns-and-exchanges.md) | Returns, exchanges with a price difference, and faulty items | Ordering | [BW-009](../04-workflows/journeys/bw-009.md), [BW-010](../04-workflows/journeys/bw-010.md) | 30 (TV-RET), 21 (TV-EXC) |
+| [Returns and exchanges](../03-domains/08-returns-and-exchanges.md) | Returns, exchanges with a price difference, and faulty items | Ordering | [BW-009](../04-workflows/journeys/bw-009.md), [BW-010](../04-workflows/journeys/bw-010.md) | 30 (TV-RET), 22 (TV-EXC) |
 | [Messages and the AI chat](../03-domains/09-customer-notifications.md) | Emails, texts and alerts for the team, and a chat for customers and staff | Notifications | [BW-013](../04-workflows/journeys/bw-013.md) | 20 (TV-NTF) |
 
 A test case says what must be true. It is not a test result.
@@ -37,7 +37,6 @@ Not every combination was tried online. For example, the price difference of an 
 | Browser tests | No automatic test opens a page and clicks. A person does this |
 | Many visitors | The store was not tested with many visitors at once |
 | Payment after the order closed | It is recorded, and a person decides what to do |
-| Exchange with a price difference | If the gateway declines the payment, the customer cannot pay again. A person has to help |
 | Products | They change only with a new release. There is no page to edit them |
 | Search | It does not understand opinions, such as "comfortable", or spelling mistakes. The [search examples](../10-testing/search-evaluation-set.md) show this |
 | Accounts | There is no page to delete an account |

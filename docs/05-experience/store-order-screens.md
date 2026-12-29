@@ -211,6 +211,8 @@ After staff authorize it, the page shows the address and the last day. The custo
 
 After a passed inspection. The page shows the new item, the credit for the old one, and the difference. The price holds for 15 minutes.
 
+If the payment of the difference is declined, this place says that nothing was charged and has the button "Try again".
+
 <table>
 <tr><th align="left">Computer</th><th align="left">Phone</th></tr>
 <tr><td valign="top"><img src="images/store/order-exchange-price.webp" width="620" alt="The price of an exchange, on a computer"></td><td valign="top"><img src="images/store/order-exchange-price-phone.webp" width="190" alt="The price of an exchange, on a phone"></td></tr>

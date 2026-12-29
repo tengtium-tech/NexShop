@@ -132,6 +132,15 @@ The delivery of the new item is free. The credit counts only in this exchange. T
 
 The difference is a payment of its own, so the payment of the first order is never changed. If this payment arrives late, the new item is still sent.
 
+### If the payment is declined
+
+The customer is not charged, and the exchange stays open. The order page says so and has a button to try again, for the price that the customer already accepted.
+
+Each try is a new payment, and the declined one stays in the history. Two things make sure that nobody pays twice:
+
+1. **The old payment is closed first.** If the gateway says that it was paid after all, that payment counts and no new one starts. If the gateway gives no clear answer, no new one starts either, and the customer tries again later.
+2. **The database allows only one.** An exchange can have many declined payments, but only one that is open or paid. So two tabs that try at the same moment get the same payment.
+
 **The new item is not held.** The stock is checked when the price is made, and not again. When the last unit is sold in between, staff see it when they pack.
 
 ## Can the item be sold again?
@@ -206,13 +215,14 @@ The end of the 30 days is saved in the case. So everybody can see later which da
 | A case never gets a replacement and a refund | A replaced case is not owed any money. Payments asks Ordering again before the money moves |
 | A returned item is counted once | The units go back in the same step as the inspection, and a case has only one inspection |
 | An old exchange price is never accepted | The time of the price is checked when the customer accepts |
+| The difference is never paid twice | The declined payment is closed at the gateway before a new one starts, and the database allows only one open or paid payment |
 
 ### Who works together
 
 | With | How |
 | --- | --- |
 | Fulfillment | Ordering asks which shipper brought the order. `ReplacementReady` tells Fulfillment to make the new parcel |
-| Payments | It takes the difference of an exchange. `PaymentVerified` sends the parcel, and `RefundCompleted` closes the case |
+| Payments | It takes the difference of an exchange. `PaymentVerified` sends the parcel, `PaymentDeclined` lets the customer try again, and `RefundCompleted` closes the case |
 | Stock | It is asked if a new item can be promised. A passed inspection can put the returned units back |
 
 The [architecture chapter](../06-architecture/returns-exchanges-and-delivery-collaboration.md) tells the same story from the view of the services.
@@ -334,6 +344,7 @@ Each line says what must be true. These are descriptions of tests, not test resu
 | TV-EXC-019 | The examples on this page give exactly these amounts, also the one with a sale. |
 | TV-EXC-020 | A price older than 15 minutes is refused. |
 | TV-EXC-021 | The customer sees the credit, the cost and the difference, but no numbers of the payment gateway. |
+| TV-EXC-022 | After a declined payment, the customer can pay the same difference again. The declined payment stays closed, and two tries at the same time make one new payment. |
 
 ## What the store does not do
 
@@ -345,7 +356,6 @@ Some limits to know:
 - **A replacement cannot be returned or exchanged again.** Requests are only for the items of the first order.
 - **An exchange does not become a refund.** If the option is out of stock, the customer tries again later.
 - **An accepted difference has no deadline.** The exchange waits until it is paid.
-- **A declined difference cannot be paid again.** If the gateway reports the payment as declined, the store starts no second one. The exchange stays open, and a person has to help.
 - **The extra payment of an exchange cannot be refunded in the store.**
 - **There is no email** about the steps of a request. The order page shows them. There are emails when the difference of an exchange is paid, when the new parcel leaves and arrives, and when a refund is complete.
 

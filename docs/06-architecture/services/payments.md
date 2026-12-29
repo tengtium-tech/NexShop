@@ -72,7 +72,7 @@ Payments receives no events. Ordering asks it directly to start a payment, becau
 
 ## What it always protects
 
-- **One order, one payment.** The database refuses a second one.
+- **One order, one payment.** The database refuses a second one that is open or paid. Only for the difference of an exchange can a new payment follow a declined one, after the declined one is closed at the gateway.
 - **Only the gateway can say "paid".** The customer's browser cannot.
 - **The amount must match.** A payment with a different amount or currency is not accepted.
 - **Refunds never pass the payment.** The amount is reserved before the gateway is asked, so two refunds at once cannot both take the same money.

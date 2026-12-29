@@ -113,7 +113,7 @@ The products and their normal prices are a file that comes with the service. The
 | Receives | What it does |
 | --- | --- |
 | PaymentVerified | Checks the amount, marks the order as paid and sends PurchaseReady. For the difference of an exchange, it sends the new item |
-| PaymentDeclined | Closes the order. A late "declined" never undoes a payment that was verified |
+| PaymentDeclined | Closes the order. For the difference of an exchange, the customer can try again. A late "declined" never undoes a payment that was verified |
 | RefundCompleted, RefundFailed | Shows the result on the order, and on the cancellation or case that it was for |
 | PackingStarted, CourierStepRecorded, DeliveryRecorded | Moves the order or the replacement forward. An old message never undoes a newer step |
 | ParcelHandedOver | Also takes the units off the stock |

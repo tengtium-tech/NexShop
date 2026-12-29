@@ -179,6 +179,8 @@ A declined payment closes the order, and the units are free. The basket stays, s
 
 The store also closes the old payment at the gateway, so it cannot be paid later by mistake.
 
+The difference of an exchange is not like this. The exchange stays open, and the customer [can pay again](08-returns-and-exchanges.md#if-the-payment-is-declined).
+
 ## When a payment comes too late
 
 It is rare, but a gateway can report money for an order that is already closed. Payments records the payment as paid. Ordering does not accept it: the units may belong to another customer now. The order stays closed, nothing is sent, and the message is put aside for a person.
@@ -361,7 +363,7 @@ A payment moves through few states:
 | A discount is never more than the items, and its parts add up to it | The discount is capped first. The parts are cut from a running total |
 | The ledger is complete and never rewritten | A line is saved with its cause and has a unique name. The database refuses to change or delete it |
 | One purchase makes one order | The operation number is unique in the database. A fingerprint of the purchase shows if the content is the same |
-| One order has one payment | The order number is unique in Payments |
+| One order has one payment | The order number is unique among the open and paid payments. A closed order starts no new payment |
 | The amount is right | Ordering calculates it. Payments compares it with the gateway's answer, and Ordering compares it again |
 | A new state and its event belong together | Both are saved in one transaction. The event waits in the outbox until it is sent |
 | Two results at the same time do not overwrite each other | The payment has a version. The second one reads again and sees that nothing is left to do |
@@ -385,7 +387,7 @@ One gateway takes payments in another currency. Its adapter changes the dollars 
 | `PurchaseAccepted` | Ordering | The customer gets an email |
 | `PaymentVerified` | Payments | Ordering marks the order as paid, or sends the item of an exchange. The customer gets an email |
 | `PurchaseReady` | Ordering | Fulfillment makes a parcel |
-| `PaymentDeclined` | Payments | Ordering closes the order. For the difference of an [exchange](08-returns-and-exchanges.md#what-the-store-does-not-do), nothing changes |
+| `PaymentDeclined` | Payments | Ordering closes the order. For the difference of an [exchange](08-returns-and-exchanges.md#if-the-payment-is-declined), the customer can try again |
 | `PurchaseClosedAfterDecline` | Ordering | The customer gets an email |
 
 Starting a payment is a direct call and not an event, because the customer is waiting for the payment form. The [checkout and payment](../06-architecture/checkout-and-payment-collaboration.md) chapter shows all steps in a picture.
