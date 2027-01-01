@@ -23,7 +23,7 @@ A test case says what must be true. It is not a test result.
 
 | Way | What it shows |
 | --- | --- |
-| **About 140 automatic checks** | They run with every change to the main code, and all of them must pass before a release. The [test strategy](../10-testing/test-strategy.md) says what they do |
+| **More than 160 automatic checks** | They run with every change to the main code, and all of them must pass before a release. The [test strategy](../10-testing/test-strategy.md) says what they do |
 | **40 scenarios** | Each of the [acceptance scenarios](../10-testing/acceptance-scenarios.md) says if a test checks it, or only a person |
 | **Orders in the online store** | A person ordered with the test mode of all three payment gateways. Parcels were delivered with two shippers. A cancellation, a return and a replacement of a faulty item went through all their steps |
 | **Measured times** | The [quality goals](../11-operations/quality-requirements.md) show what was measured in the online store |

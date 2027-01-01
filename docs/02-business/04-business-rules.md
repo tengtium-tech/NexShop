@@ -154,7 +154,7 @@ Details: [returns and exchanges](../03-domains/08-returns-and-exchanges.md).
 | BR-033 | Staff approve the request, and the customer sends the item within 14 days. Staff then record the inspection. |
 | BR-089 | Staff choose how a return comes back: the customer drops it off for a chosen warehouse, or the shipper that brought the order collects it. Warehouses are return addresses only. |
 | BR-031 | A customer may open and try an item. The refund depends on the inspection. |
-| BR-034 | A refund for a return covers the items and their tax, not the first delivery. The customer is not charged for the return postage. |
+| BR-034 | A refund for a return covers the items and their tax, not the first delivery. The customer pays the return postage, and the store does not take it off the refund. For a confirmed fault, the shop pays the postage. |
 | BR-090 | A confirmed fault gets a free replacement while the item is in stock, and a refund only when it is not. A refund costs the shop more. |
 | BR-035 | A returned item is sold again only after a check. At the inspection, staff can tick "Put back in stock". The tick is off at first, and it is not possible for a faulty item. |
 | BR-060 | A returned item that cannot be sold again is not added to the stock. |

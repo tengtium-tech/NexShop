@@ -13,7 +13,7 @@ This page says which tests the store has, when they run, and what they do not co
 | **Test of the website host** | Checks which requests the website passes on, and which it refuses | It is the only way into the store |
 | **Database check** | Tries to change and to delete a line of the money ledger and of the stock history. The database must refuse | The rule must hold even if the program has a mistake |
 
-There are about 140 automatic checks. They take about five minutes, with the start of the store.
+There are more than 160 automatic checks. They take about five minutes, with the start of the store.
 
 ## What the full tests go through
 
@@ -58,7 +58,7 @@ So these tests do not show that the connection to a real company works. **A pers
 ## What is not tested automatically
 
 - **The pages.** No test opens a browser and clicks. The websites are only built, which finds mistakes in the types. A person looks at the pages, on a computer and on a phone.
-- **The basket and the results of a search.** They work in the browser. An automatic check reads thirteen sentences and compares the filters. The 36 [search examples](search-evaluation-set.md) were run through the code of the store by hand.
+- **The basket and the results of a search.** They work in the browser. An automatic check reads 17 sentences and compares the filters. The 36 [search examples](search-evaluation-set.md) were run through the code of the store by hand.
 - **Speed and many visitors.** The time for the start and the number of visitors at once are not measured by a test.
 - **A full reset of the sample data.** The tests check who may do it. The reset itself is checked by hand, because it would remove the orders of the other tests.
 - **Exact deadlines.** No test waits 30 days. A person checks these rules in the code.

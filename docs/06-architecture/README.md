@@ -63,7 +63,7 @@ Solid lines are direct requests and dashed lines are events. The gray boxes unde
 | Announced by | Events | Received by |
 | --- | --- | --- |
 | Ordering | Order placed, order ready to pack, order closed unpaid, items cancelled, replacement ready | Fulfillment, Notifications |
-| Payments | Payment verified, payment declined, refund completed, refund failed | Ordering, Notifications |
+| Payments | Payment verified, payment declined, refund completed, refund failed, dispute lost | Ordering, Notifications |
 | Fulfillment | Packing started, parcel handed over, courier step recorded, delivery recorded | Ordering, Notifications |
 
 A receiver uses only the events it needs. Fulfillment, for example, acts on "order ready to pack" and "replacement ready".
