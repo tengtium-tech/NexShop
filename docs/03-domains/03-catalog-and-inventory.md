@@ -78,6 +78,19 @@ Only *on hand* is saved. *Held* and *saleable* are worked out from the open orde
 
 Opening the payment page again gives no extra time. The 15 minutes start when the order is placed.
 
+### Why the order holds the item, and not the payment
+
+The first order that is placed gets the last unit, also when somebody else could pay faster. A customer should never pay and then hear that the item is gone.
+
+| | The order holds the item | The first payment gets the item |
+| --- | --- | --- |
+| Two customers want the last unit | One can pay. The other one reads "out of stock" before paying | Both can pay, and one of them needs a refund |
+| A customer orders and does not pay | The item is blocked for a short time | Nothing is blocked |
+
+NexShop works as in the first column. The weak side is the blocked item, and the limit of 15 minutes keeps it small. The second column fits a very busy sale better, where many people order and never pay.
+
+A paid order keeps its units, and a new order cannot take them. Payment time matters only when [a count finds too few units](#when-a-count-finds-too-few-units).
+
 ## Two customers and the last unit
 
 One white keyboard is left. Two customers press "Place order" in the same second.

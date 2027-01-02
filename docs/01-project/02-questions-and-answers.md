@@ -231,7 +231,7 @@ The shop has four kinds of offers: discounts, flash sales, coupon codes and free
 | --- | --- | --- |
 | PQA-057 | How long can a customer ask for a return? | 30 days after delivery. |
 | PQA-058 | Can an opened item be returned? | Yes. The inspection must find it undamaged and complete. |
-| PQA-061 | Who pays to send an item back? | The store does not charge for sending an item back. |
+| PQA-061 | Who pays to send an item back? | The customer pays the carrier. For a confirmed fault, the shop pays. The store takes nothing off the refund for it. |
 | PQA-063 | Is the first delivery refunded with a return? | No. The items and their tax are. |
 | PQA-064 | What can an item be exchanged for? | The same product, in the same or another option. |
 | PQA-065 | When is the new item held? | It is not held. The store checks the stock when it gives the price. |
